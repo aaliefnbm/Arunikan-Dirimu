@@ -1240,6 +1240,52 @@
     #loginGateCard .brand-logo-light {
       background: transparent;
     }
+
+    /* === HP & Tablet Comfort Polish === */
+    @media (max-width: 639px) {
+      #mobileHeaderBar {
+        min-height: 54px;
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: 10px;
+      }
+      #mobileHeaderBar button {
+        min-width: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #mainContent {
+        padding-top: 16px !important;
+        padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+      }
+      .mood-btn {
+        min-height: 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .jr-subtab {
+        padding: 7px 11px !important;
+        font-size: 11.5px !important;
+      }
+      .mobile-bottom-bar {
+        box-shadow: 0 -6px 24px rgba(15, 23, 30, 0.22);
+      }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      #mainContent {
+        padding: 20px 22px 36px !important;
+      }
+      .home-hero-bar {
+        gap: 12px;
+      }
+    }
+    /* Smooth touch scrolling & prevent accidental sideways wiggle */
+    html, body, .arunika-main-wrap {
+      overflow-x: clip;
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -3509,9 +3555,9 @@
                     <span>🛡️</span>
                     <span>${daysSince === null ? 'Belum ada cadangan JSON.' : `Terakhir backup <strong>${daysSince} hari lalu</strong>.`} Simpan salinan agar jurnal & habitmu aman.</span>
                   </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" id="homeQuickBackupBtn" class="btn-primary !py-1 !px-3 !text-[11px]">⬇ Backup Sekarang</button>
-                    <button type="button" id="homeDismissBackupBtn" class="text-[11px] font-semibold opacity-70 hover:opacity-100 px-1.5 py-1">Nanti</button>
+                  <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-between sm:justify-end">
+                    <button type="button" id="homeQuickBackupBtn" class="btn-primary !py-2 sm:!py-1 !px-4 sm:!px-3 !text-xs sm:!text-[11px]">⬇ Backup Sekarang</button>
+                    <button type="button" id="homeDismissBackupBtn" class="text-xs sm:text-[11px] font-semibold opacity-75 hover:opacity-100 px-3 py-1.5 rounded-full">Nanti</button>
                   </div>
                 </div>
               `;
@@ -3547,37 +3593,35 @@
               </div>
 
               <!-- Daily Emotional Check-in Summary + Quick Shortcuts -->
-              <div class="home-hero-bar rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+              <div class="home-hero-bar rounded-2xl p-3.5 sm:px-4 sm:py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 ${(() => {
                   const jToday = state.journals[today] || {};
                   const mObj = MOODS.find(x => x.id === jToday.mood);
                   if (mObj) {
                     const noteTxt = (jToday.checkinNote || '').trim();
                     return `
-                      <div class="flex items-center gap-3 min-w-0 flex-1">
+                      <div class="w-full md:w-auto flex items-center gap-3 min-w-0 md:flex-1">
                         <div class="w-10 h-10 rounded-full flex items-center justify-center text-xl flex-shrink-0 border" style="background: ${mObj.bg}; border-color: ${mObj.color};">${mObj.emoji}</div>
-                        <div class="min-w-0">
-                          <div class="flex flex-wrap items-center gap-1.5">
-                            <span class="text-xs font-extrabold" style="color: var(--text);">Suasana hati hari ini: ${escapeHtml(mObj.label)}</span>
-                          </div>
-                          ${noteTxt ? `<p class="text-xs truncate max-w-md mt-0.5 italic" style="color: var(--text-2);">“${escapeHtml(noteTxt)}”</p>` : `<p class="text-[11px] mt-0.5" style="color: var(--text-3);">Terima kasih sudah menyapa dirimu hari ini.</p>`}
+                        <div class="min-w-0 flex-1">
+                          <div class="text-xs sm:text-[13px] font-extrabold leading-snug" style="color: var(--text);">Suasana hati hari ini: ${escapeHtml(mObj.label)}</div>
+                          ${noteTxt ? `<p class="text-xs truncate mt-0.5 italic" style="color: var(--text-2);">“${escapeHtml(noteTxt)}”</p>` : `<p class="text-[11px] leading-snug mt-0.5" style="color: var(--text-3);">Terima kasih sudah menyapa dirimu hari ini.</p>`}
                         </div>
-                        <button type="button" id="homeEditCheckinBtn" class="ml-auto sm:ml-2 px-3 py-1.5 rounded-full text-[11px] font-bold border whitespace-nowrap transition hover:opacity-85 flex-shrink-0" style="background: var(--surface); border-color: var(--border); color: var(--text-2);">Lihat / Ubah</button>
+                        <button type="button" id="homeEditCheckinBtn" class="ml-auto px-3 py-1.5 min-h-[34px] rounded-full text-[11px] font-bold border whitespace-nowrap transition hover:opacity-85 flex-shrink-0" style="background: var(--surface); border-color: var(--border); color: var(--text-2);">Lihat / Ubah</button>
                       </div>
                     `;
                   }
                   return `
-                    <div class="flex flex-wrap items-center gap-2.5 min-w-0 flex-1">
-                      <span class="text-xs font-bold" style="color: var(--text-2);">Apa kabar semesta kecilmu hari ini?</span>
-                      <button type="button" id="homeOpenCheckinBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition hover:opacity-90" style="background: var(--mint-bg); color: var(--mint-solid); border: 1px solid rgba(46,125,91,0.22);">✨ Check-in Hari Ini</button>
+                    <div class="w-full md:w-auto flex flex-wrap items-center justify-between md:justify-start gap-2.5 min-w-0 md:flex-1">
+                      <span class="text-xs font-bold leading-snug" style="color: var(--text-2);">Apa kabar semesta kecilmu hari ini?</span>
+                      <button type="button" id="homeOpenCheckinBtn" class="px-3.5 py-2 min-h-[36px] rounded-full text-xs font-bold whitespace-nowrap transition hover:opacity-90" style="background: var(--mint-bg); color: var(--mint-solid); border: 1px solid rgba(46,125,91,0.22);">✨ Check-in Hari Ini</button>
                     </div>
                   `;
                 })()}
-                <div class="flex items-center gap-2 shrink-0 sm:ml-auto">
-                  <button type="button" id="homeFreeJournalBtn" class="h-9 px-4 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: #263038; color: #F3C66E;">
+                <div class="grid grid-cols-2 md:flex items-center gap-2 w-full md:w-auto shrink-0 pt-2.5 border-t md:pt-0 md:border-t-0" style="border-color: var(--border);">
+                  <button type="button" id="homeFreeJournalBtn" class="h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: #263038; color: #F3C66E;">
                     <span>🪶</span><span>Tulis Bebas</span>
                   </button>
-                  <button type="button" id="homeBreathBtn" class="h-9 px-4 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap border transition hover:opacity-90" style="background: var(--surface); color: var(--text); border-color: var(--border);" title="Ruang Bernapas • panduan napas tenang 1 menit">
+                  <button type="button" id="homeBreathBtn" class="h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap border transition hover:opacity-90" style="background: var(--surface); color: var(--text); border-color: var(--border);" title="Ruang Bernapas • panduan napas tenang 1 menit">
                     <span>🌬️</span><span>Ruang Bernapas</span>
                   </button>
                 </div>
@@ -3585,7 +3629,7 @@
             </div>
 
             <!-- 4 Frosted-Glass KPI Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="habits">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--mint-bg); color: var(--mint-solid);"><i data-lucide="leaf" class="w-5 h-5"></i></div>
                 <div class="min-w-0"><div class="text-[11px] font-semibold truncate" style="color: var(--text-2);">Habit Hari Ini</div><div class="text-2xl font-extrabold leading-tight">${habitsDone}</div><div class="text-[11px]" style="color: var(--text-3);">dari ${habitsTotal} habit</div></div>

@@ -2,16 +2,13 @@
 
 **Ruang Kelola Diri, Tumbuh Lebih Utuh.**
 
-ARUNIKA DIRI adalah aplikasi web manajemen diri dan refleksi harian satu file (`index.html`) yang membantu menata langkah harian sekaligus merawat isi hati—tanpa terasa kaku atau menghakimi.
-
-## Fitur Utama
-- **Planning 3 Bulan (Q1–Q4)**, **Jadwal Harian**, **Smart Routine**, **To Do List** (dengan tugas berulang & pembersihan otomatis), **Eisenhower Matrix**, dan **Pomodoro Focus Timer**.
-- **Ruang Diri**: Refleksi Harian, Tulis Bebas, Kapsul Waktu, Bank Syukur (Jar of Happiness), dan **Surat Senyap**.
-- **Daily Emotional Check-in** & **Grafik Mood** (Mingguan & Bulanan) beserta Evaluasi.
-- **Panduan** lengkap di dalam aplikasi, mode Terang/Gelap, serta sinkronisasi cloud Supabase.
+## Isi Paket
+- `index.html` — Aplikasi web ARUNIKA DIRI
+- `manifest.json` — Konfigurasi PWA (ikon any & maskable)
+- `favicon.png` — Favicon tab browser (`64×64`)
+- `icon-192.png` & `icon-512.png` — App icon standar
+- `icon-maskable-192.png` & `icon-maskable-512.png` — App icon maskable (safe zone 72%)
+- `.nojekyll` — Menjaga GitHub Pages langsung menyajikan file tanpa build Jekyll
 
 ## Deploy ke GitHub Pages
-1. Upload `index.html` dan `.nojekyll` ke branch `main` repository ini.
-2. Buka **Settings → Pages → Build and deployment**.
-3. Pilih **Branch: `main`**, folder **`/ (root)`**, lalu klik **Save**.
-4. Tambahkan URL GitHub Pages ke **Supabase → Authentication → URL Configuration → Redirect URLs**.
+Upload seluruh file di dalam folder ini ke branch `main` repository GitHub, lalu aktifkan **Settings → Pages → Branch: `main` / `(root)`**.

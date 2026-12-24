@@ -1068,6 +1068,357 @@
     .undo-toast button { border: 0; cursor: pointer; padding: 7px 12px; border-radius: 999px; background: rgba(124,224,180,0.14); color: #7CE0B4; font-weight: 800; }
     @media (max-width: 1023px) { #toastContainer { bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; } }
 
+
+    /* === Peluk Diri (Ruang Diri) === */
+    .pd-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 28px;
+      background: linear-gradient(135deg, #FFF6E8 0%, #FBEBD6 52%, #F6E2CA 100%);
+      border: 1px solid rgba(196, 146, 86, 0.25);
+      box-shadow: 0 10px 30px rgba(138, 96, 48, 0.08);
+    }
+    .dark .pd-hero {
+      background: linear-gradient(135deg, #221E1A 0%, #2B241C 52%, #1E2024 100%);
+      border-color: rgba(235, 190, 120, 0.18);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .pd-hero::after {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(242, 184, 102, 0.32), transparent 70%);
+      pointer-events: none;
+    }
+    .dark .pd-hero::after {
+      background: radial-gradient(circle, rgba(235, 180, 96, 0.18), transparent 70%);
+    }
+    .pd-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #FFFBF5;
+      background: linear-gradient(135deg, #C7823B 0%, #A96528 100%);
+      box-shadow: 0 8px 20px rgba(169, 101, 40, 0.28);
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    .pd-primary-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(169, 101, 40, 0.34); }
+    .pd-primary-btn:active { transform: translateY(0); }
+
+    #pelukOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(245, 198, 128, 0.26) 0%, rgba(28, 25, 22, 0.62) 55%, rgba(16, 15, 14, 0.78) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      animation: pdFadeIn .35s ease;
+    }
+    .dark #pelukOverlay {
+      background:
+        radial-gradient(circle at 50% 24%, rgba(226, 168, 86, 0.16) 0%, rgba(14, 15, 18, 0.80) 58%, rgba(8, 9, 11, 0.90) 100%);
+    }
+    @keyframes pdFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .pd-topbar {
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .pd-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #F7EFE3;
+      background: rgba(255, 250, 240, 0.14);
+      border: 1px solid rgba(255, 244, 224, 0.22);
+      cursor: pointer;
+      transition: background .18s ease;
+      backdrop-filter: blur(8px);
+    }
+    .pd-pill-btn:hover { background: rgba(255, 250, 240, 0.24); }
+
+    .pd-progress-track {
+      width: 100%;
+      max-width: 620px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 248, 236, 0.18);
+      overflow: hidden;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+    .pd-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F4D29A, #E4A257);
+      transition: width .45s cubic-bezier(.22,1,.36,1);
+    }
+
+    .pd-stage {
+      width: 100%;
+      max-width: 600px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pd-card {
+      width: 100%;
+      border-radius: 26px;
+      padding: 28px 26px 24px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF3E8 100%);
+      color: #2D2620;
+      border: 1px solid rgba(198, 152, 92, 0.26);
+      box-shadow: 0 24px 60px rgba(15, 12, 9, 0.34);
+      animation: pdCardIn .38s cubic-bezier(.22,1,.36,1);
+    }
+    .dark .pd-card {
+      background: linear-gradient(180deg, #24211D 0%, #1D1A17 100%);
+      color: #F3ECE2;
+      border-color: rgba(235, 190, 120, 0.20);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    @media (max-width: 639px) {
+      .pd-card { padding: 22px 18px 20px; border-radius: 22px; }
+    }
+    @keyframes pdCardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pd-step-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #B47231;
+      margin-bottom: 6px;
+    }
+    .dark .pd-step-kicker { color: #E8B572; }
+
+    .pd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(155, 124, 88, 0.26);
+      background: rgba(255, 255, 255, 0.72);
+      color: #463A2E;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .dark .pd-chip {
+      background: rgba(255, 245, 230, 0.06);
+      border-color: rgba(235, 190, 120, 0.20);
+      color: #E7DDD0;
+    }
+    .pd-chip:hover { transform: translateY(-1px); border-color: #C7823B; }
+    .pd-chip.active {
+      background: linear-gradient(135deg, #C7823B, #A96528);
+      color: #FFFBF5;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(169, 101, 40, 0.24);
+    }
+
+    .pd-textarea {
+      width: 100%;
+      min-height: 118px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      border: 1px solid rgba(155, 124, 88, 0.26);
+      background: rgba(255, 255, 255, 0.85);
+      color: #2D2620;
+      outline: none;
+      resize: vertical;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .pd-textarea:focus { border-color: #C7823B; box-shadow: 0 0 0 3px rgba(199, 130, 59, 0.16); }
+    .dark .pd-textarea {
+      background: rgba(255, 248, 238, 0.05);
+      border-color: rgba(235, 190, 120, 0.22);
+      color: #F3ECE2;
+    }
+    .pd-input {
+      width: 100%;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 14px;
+      border: 1px solid rgba(155, 124, 88, 0.26);
+      background: rgba(255, 255, 255, 0.85);
+      color: #2D2620;
+      outline: none;
+    }
+    .pd-input:focus { border-color: #C7823B; box-shadow: 0 0 0 3px rgba(199, 130, 59, 0.16); }
+    .dark .pd-input {
+      background: rgba(255, 248, 238, 0.05);
+      border-color: rgba(235, 190, 120, 0.22);
+      color: #F3ECE2;
+    }
+
+    /* Breathing pause circle */
+    .pd-breath-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 8px auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pd-breath-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(232, 178, 102, 0.42) 0%, rgba(232, 178, 102, 0.06) 72%);
+      animation: pdBreath 8s ease-in-out infinite;
+    }
+    .pd-breath-core {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F3D19B, #C98641);
+      box-shadow: 0 8px 24px rgba(199, 130, 59, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFBF5;
+      font-size: 11px;
+      font-weight: 800;
+      animation: pdBreathCore 8s ease-in-out infinite;
+    }
+    @keyframes pdBreath {
+      0%, 100% { transform: scale(0.86); opacity: 0.55; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    @keyframes pdBreathCore {
+      0%, 100% { transform: scale(0.92); }
+      50% { transform: scale(1.12); }
+    }
+
+    /* Cahaya Arunika Letter Reveal */
+    .pd-envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 8px;
+      text-align: center;
+    }
+    .pd-envelope {
+      position: relative;
+      width: 196px;
+      height: 126px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #F7E8D0 0%, #EBD2B0 100%);
+      border: 1px solid rgba(176, 126, 66, 0.35);
+      box-shadow: 0 18px 36px rgba(120, 78, 30, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: pdEnvFloat 2.6s ease-in-out infinite;
+    }
+    .pd-envelope::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 56%, 100% 0);
+      background: linear-gradient(180deg, #EED8BA 0%, #DFBE93 100%);
+      transform-origin: top center;
+      transition: transform .7s ease;
+    }
+    .pd-envelope.opening::before {
+      transform: rotateX(165deg);
+    }
+    .pd-seal {
+      position: relative;
+      z-index: 2;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D28E45, #9E5C22);
+      border: 2px solid #FBE9CF;
+      box-shadow: 0 6px 16px rgba(130, 74, 24, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .pd-seal img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      filter: brightness(0) invert(1) opacity(0.95);
+    }
+    @keyframes pdEnvFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .pd-letter-paper {
+      width: 100%;
+      border-radius: 22px;
+      padding: 28px 26px;
+      background:
+        radial-gradient(circle at top right, rgba(247, 212, 152, 0.32), transparent 48%),
+        linear-gradient(180deg, #FFFDF8 0%, #FBF2E4 100%);
+      border: 1px solid rgba(196, 146, 86, 0.30);
+      box-shadow: 0 18px 46px rgba(84, 54, 22, 0.16);
+      animation: pdLetterUnfold .65s cubic-bezier(.22,1,.36,1);
+    }
+    .dark .pd-letter-paper {
+      background:
+        radial-gradient(circle at top right, rgba(226, 170, 92, 0.14), transparent 50%),
+        linear-gradient(180deg, #27221C 0%, #1F1B17 100%);
+      border-color: rgba(235, 190, 120, 0.24);
+    }
+    @keyframes pdLetterUnfold {
+      from { opacity: 0; transform: translateY(22px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pd-letter-body {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15px;
+      line-height: 1.85;
+      color: #352B21;
+      white-space: pre-line;
+    }
+    .dark .pd-letter-body { color: #EFE6DA; }
+
     /* === Surat Senyap (Ruang Diri) === */
     .ss-wrap { max-width: 980px; margin: 0 auto; }
     .ss-subnav { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
@@ -2515,6 +2866,9 @@
           silentLetterDraft: { id: '', title: '', recipient: '', category: 'untuk-seseorang', body: '', prompt: '', paper: 'cream', font: 'serif', envelope: 'sage', seal: 'heart', theme: 'minimal', moodAfter: '', revisitPreset: 'none' },
           silentCustomCategories: [],
           silentPrivacyBlur: false,
+          pelukLetters: [],
+          pelukDraft: null,
+          pelukWorkerUrl: '',
           weeklyReviews: {},
           monthlyReviews: {},
           shutdownLogs: {},
@@ -2568,6 +2922,9 @@
           freeJournals: Array.isArray(parsed.freeJournals) ? parsed.freeJournals : [],
           freeJournalDraft: (parsed.freeJournalDraft && typeof parsed.freeJournalDraft === 'object') ? { title: String(parsed.freeJournalDraft.title || ''), body: String(parsed.freeJournalDraft.body || '') } : { title: '', body: '' },
           silentLetters: Array.isArray(parsed.silentLetters) ? parsed.silentLetters : [],
+          pelukLetters: Array.isArray(parsed.pelukLetters) ? parsed.pelukLetters : [],
+          pelukDraft: (parsed.pelukDraft && typeof parsed.pelukDraft === 'object') ? parsed.pelukDraft : null,
+          pelukWorkerUrl: String(parsed.pelukWorkerUrl || ''),
           silentLetterDraft: (parsed.silentLetterDraft && typeof parsed.silentLetterDraft === 'object') ? {
             id: String(parsed.silentLetterDraft.id || ''),
             title: String(parsed.silentLetterDraft.title || ''),
@@ -6804,6 +7161,651 @@
         `;
       }
 
+
+      // === Peluk Diri (15-step Alur Peluk Diri + 2 Jeda Quotes + Cahaya Arunika) ===
+      const PELUK_LOGO_SRC = "data:image/webp;base64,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";
+
+      const PELUK_STEPS = [
+        { num: 1, key: 'welcome', title: 'Duduk Sebentar', kind: 'intro',
+          question: 'Tarik napas pelan. Di sini tidak ada yang perlu dikejar atau dibuktikan.',
+          hint: 'Selama beberapa menit ke depan, ruangan akan meredup supaya kamu bisa ditemani satu pertanyaan pada satu waktu.' },
+        { num: 2, key: 'emotions', title: 'Menyapa Rasa', kind: 'chips', max: 3,
+          question: 'Kalau boleh jujur tanpa menyaring, emosi apa yang paling terasa hadir hari ini?',
+          hint: 'Pilih 1 sampai 3 rasa yang paling dekat.',
+          options: ['Lelah', 'Cemas', 'Sedih', 'Kecewa', 'Kesal', 'Bingung', 'Hampa', 'Takut', 'Rindu', 'Lega', 'Tenang', 'Berharap'] },
+        { num: 3, key: 'body', title: 'Mengecek Raga', kind: 'chips', max: 3,
+          question: 'Di mana perasaan itu paling terasa menumpang di tubuhmu?',
+          hint: 'Pilih sampai 3 sensasi tubuh, atau lewati kalau belum terasa.',
+          options: ['Dada terasa penuh', 'Bahu tegang', 'Kepala berat', 'Perut tidak nyaman', 'Mata lelah', 'Napas pendek', 'Badan lemas', 'Cukup ringan'] },
+        { num: 4, key: 'innerVoice', title: 'Mendengar Hati', kind: 'input',
+          question: 'Kalau perasaan itu bisa bicara satu kalimat jujur kepadamu, apa yang sedang ingin ia sampaikan?',
+          placeholder: 'Contoh: Aku cuma pengin istirahat sebentar tanpa merasa bersalah...' },
+        { num: 5, key: 'story', title: 'Menuliskan Kisah', kind: 'textarea',
+          question: 'Apa kejadian atau pikiran yang paling memicu perasaanmu belakangan ini?',
+          placeholder: 'Tulis seadanya saja. Tidak harus rapi...' },
+        { num: 6, key: 'letGo', title: 'Menaruh Beban', kind: 'textarea', afterPause: 'pause1',
+          question: 'Hal apa yang sebenarnya berada di luar kendalimu, dan hari ini boleh kamu letakkan sebentar?',
+          placeholder: 'Misalnya: ekspektasi orang lain, hal yang sudah terlanjur terjadi, hasil yang belum pasti...' },
+        { num: 7, key: 'soothing', title: 'Mereda', kind: 'chips', max: 3,
+          question: 'Hal kecil apa yang biasanya sanggup membuatmu sedikit lebih tenang?',
+          hint: 'Pilih 1–3 yang paling mungkin dilakukan.',
+          options: ['Minum hangat', 'Mandi air hangat', 'Jalan pelan', 'Tidur sejenak', 'Dengar musik lembut', 'Diam tanpa layar', 'Menangis sebentar', 'Duduk dekat jendela'] },
+        { num: 8, key: 'smallStep', title: 'Langkah Kecil', kind: 'input',
+          question: 'Dari seluruh hari ini, satu langkah kecil dan realistis apa yang paling mungkin kamu lakukan untuk merawat diri?',
+          placeholder: 'Contoh: Tidur 30 menit lebih awal malam ini...' },
+        { num: 9, key: 'trustedPerson', title: 'Menyandar', kind: 'input',
+          question: 'Adakah satu sosok (keluarga, sahabat, pasangan, atau dirimu sendiri) yang terasa cukup aman untuk kamu jadikan tempat bersandar?',
+          placeholder: 'Tulis namanya atau panggilan singkat...' },
+        { num: 10, key: 'supportNeed', title: 'Mengizinkan Bantuan', kind: 'chips', max: 2,
+          question: 'Kehadiran seperti apa yang sebenarnya paling kamu butuhkan saat sedang tidak baik-baik saja?',
+          hint: 'Pilih 1–2 yang paling cocok.',
+          options: ['Didengarkan tanpa disela', 'Ditemani diam', 'Dipuji sudah bertahan', 'Dibantu hal praktis', 'Pelukan hangat', 'Diberi ruang sendiri'] },
+        { num: 11, key: 'gratitude', title: 'Menghangatkan', kind: 'textarea',
+          question: 'Sekecil apa pun itu, hal apa yang masih membuatmu tetap hangat atau bertahan sampai hari ini?',
+          placeholder: 'Misalnya: sarapan pagi tadi, pesan singkat teman, atau fakta bahwa aku masih di sini...' },
+        { num: 12, key: 'breathe', title: 'Menarik Napas', kind: 'breathPause',
+          question: 'Berhenti sebentar. Biarkan bahumu turun dan napasmu melambat.',
+          hint: 'Saat sudah terasa cukup, kita lanjut melihat apa yang perlahan tumbuh darimu.' },
+        { num: 13, key: 'growth', title: 'Melihat Tumbuh', kind: 'textarea',
+          question: 'Dari semua yang sudah kamu lewati, kekuatan atau kesadaran kecil apa yang mulai tumbuh di dalam dirimu?',
+          placeholder: 'Contoh: Ternyata aku mulai berani bilang tidak saat terlalu capek...' },
+        { num: 14, key: 'promise', title: 'Menggenggam Janji', kind: 'input',
+          question: 'Tulis satu kalimat penerimaan versi dirimu sendiri yang ingin kamu bawa setelah sesi ini.',
+          placeholder: 'Contoh: Aku tidak harus sempurna hari ini untuk tetap layak dicintai...' },
+        { num: 15, key: 'letter', title: 'Cahaya Arunika', kind: 'letter',
+          question: 'Surat pelukan dari ceritamu hari ini.' }
+      ];
+
+      const PELUK_QUOTES_EMOTION = {
+        'Lelah': 'Berhenti sebentar bukan tanda kamu menyerah. Itu cara tubuhmu bilang, kamu sudah berjalan cukup jauh.',
+        'Cemas': 'Tidak semua yang kamu khawatirkan harus selesai hari ini. Cukup bernapas di titik ini dulu.',
+        'Sedih': 'Tidak apa-apa kalau hatimu masih berat. Perasaan tidak perlu dipaksa cepat reda untuk bisa dihargai.',
+        'Kecewa': 'Rasa kecewa cuma menunjukkan betapa tulus kamu pernah berharap. Pelan-pelan, hatimu akan menemukan ritmenya lagi.',
+        'Kesal': 'Rasa kesal sering kali tanda ada batas yang lelah dijaga. Sekarang, biarkan bahumu turun sebentar.',
+        'Bingung': 'Saat arahnya belum terlihat, kamu tidak harus menebak seluruh jalan—cukup temani dirimu di sini.',
+        'Hampa': 'Di hari yang terasa sunyi dan datar, keberadaanmu yang tetap mencoba bertahan sudah sangat berarti.',
+        'Takut': 'Berani mengakui rasa takut justru langkah paling jujur. Kamu tidak harus melangkah besar hari ini.',
+        'Rindu': 'Yang pernah hangat selalu meninggalkan jejak. Tidak apa-apa jika hari ini kamu hanya ingin mengingatnya pelan.',
+        'Lega': 'Simpan rasa lega ini baik-baik. Kamu pantas menikmati jeda tanpa rasa bersalah.',
+        'Tenang': 'Ketenangan kecil hari ini adalah hasil dari caramu mendengarkan dirimu sendiri.',
+        'Berharap': 'Sekecil apa pun harapan itu, ia tetap cukup untuk menyalakan pagi berikutnya.'
+      };
+
+      const PELUK_QUOTE_LETGO = 'Yang berada di luar tanganmu boleh diletakkan sebentar. Kamu tidak diciptakan untuk memikul semuanya sekaligus.';
+      const PELUK_QUOTE_WARM = 'Bahkan di hari yang terasa berat, masih ada hal kecil yang membuatmu bertahan sampai di menit ini.';
+
+      let pdSession = null; // { stepIdx, phase: 'step'|'pause1'|'loading'|'envelope'|'letter'|'error', answers: {}, letter: '', errorMsg: '', saved: false, viewingId: null, usedFallback: false }
+      let pdAudioOn = false;
+
+      function pdEmptyAnswers() {
+        return { emotions: [], body: [], innerVoice: '', story: '', letGo: '', soothing: [], smallStep: '', trustedPerson: '', supportNeed: [], gratitude: '', growth: '', promise: '' };
+      }
+
+      function pdPickPauseQuote(kind, answers) {
+        const emos = Array.isArray(answers.emotions) ? answers.emotions : [];
+        if (kind === 'pause1') {
+          if (emos.length && PELUK_QUOTES_EMOTION[emos[0]]) {
+            return { quote: PELUK_QUOTES_EMOTION[emos[0]], tag: `Untuk rasa ${emos[0].toLowerCase()} hari ini` };
+          }
+          if ((answers.letGo || '').trim()) {
+            return { quote: PELUK_QUOTE_LETGO, tag: 'Setelah meletakkan bebanmu' };
+          }
+          return { quote: PELUK_QUOTE_LETGO, tag: 'Jeda sejenak' };
+        }
+        // Jeda 2 (#12 Menarik Napas)
+        if ((answers.gratitude || '').trim()) {
+          return { quote: PELUK_QUOTE_WARM, tag: 'Dari hal kecil yang masih menghangatkan' };
+        }
+        if ((answers.trustedPerson || '').trim()) {
+          return { quote: `Kamu tidak harus melewati semuanya sendirian. Ingat, ada ${answers.trustedPerson.trim()} dan ruang aman yang bisa kamu tuju.`, tag: 'Pengingat lembut sebelum tumbuh' };
+        }
+        if (emos.length > 1 && PELUK_QUOTES_EMOTION[emos[1]]) {
+          return { quote: PELUK_QUOTES_EMOTION[emos[1]], tag: `Untuk rasa ${emos[1].toLowerCase()} hari ini` };
+        }
+        if (emos.length && PELUK_QUOTES_EMOTION[emos[0]]) {
+          return { quote: PELUK_QUOTES_EMOTION[emos[0]], tag: `Untuk rasa ${emos[0].toLowerCase()} hari ini` };
+        }
+        return { quote: 'Seperti fajar yang tidak pernah terburu-buru menyilaukan pagi, kamu pun boleh tumbuh pelan-pelan.', tag: 'Menarik napas sebelum melangkah' };
+      }
+
+      function pdBuildLocalFallbackLetter(a) {
+        const emoText = (a.emotions || []).length ? a.emotions.join(', ').toLowerCase() : 'campur aduk';
+        const bodyBit = (a.body || []).length ? ` Tubuhmu juga sempat menanggungnya—${a.body.join(', ').toLowerCase()}.` : '';
+        const letGoBit = (a.letGo || '').trim()
+          ? `Terima kasih sudah berani meletakkan "${a.letGo.trim()}" sebentar. Hal yang berada di luar kendalimu memang tidak perlu kamu pikul sendirian.`
+          : 'Terima kasih sudah mau duduk sebentar dan jujur kepada dirimu sendiri hari ini.';
+        const warmBit = (a.gratitude || '').trim()
+          ? ` Di tengah semuanya, kamu masih menemukan hal kecil yang hangat: ${a.gratitude.trim()}.`
+          : '';
+        const stepBit = (a.smallStep || '').trim()
+          ? ` Untuk hari ini, cukup pegang satu langkah kecil yang kamu pilih: ${a.smallStep.trim()}.`
+          : ' Untuk hari ini, cukup lakukan satu hal paling ringan yang membuatmu sedikit lebih lega.';
+        const personBit = (a.trustedPerson || '').trim()
+          ? ` Dan ingat, kamu tidak harus selalu kuat sendirian—ada ${a.trustedPerson.trim()} yang kamu rasa aman.`
+          : '';
+        const promiseBit = (a.promise || '').trim()
+          ? ` Simpan kalimatmu baik-baik: "${a.promise.trim()}".`
+          : '';
+
+        return `Terima kasih sudah datang dan memberi ruang untuk dirimu hari ini. Merasa ${emoText} itu manusiawi sekali—tidak ada yang perlu buru-buru disingkirkan.${bodyBit}\n\n${letGoBit}${warmBit} Itu bukti bahwa bagian dirimu yang lembut masih terus bekerja menjagamu sampai di titik ini.\n\n${stepBit}${personBit}${promiseBit}\n\nSeperti cahaya arunika di pagi hari, fajar tidak pernah memaksa dunia langsung terang benderang. Kamu juga boleh tumbuh pelan-pelan—satu napas, satu langkah kecil, satu pelukan untuk dirimu sendiri.`;
+      }
+
+      function renderPelukDiri(tabHeader) {
+        const letters = [...(state.pelukLetters || [])].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+        const hasDraft = state.pelukDraft && state.pelukDraft.answers;
+        const draftStep = hasDraft ? Math.min((state.pelukDraft.stepIdx || 0) + 1, 15) : 1;
+        const workerSet = Boolean((state.pelukWorkerUrl || '').trim());
+
+        return `
+          <div class="space-y-5">
+            ${tabHeader}
+
+            <div class="pd-hero space-y-4">
+              <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div class="space-y-2 max-w-xl">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full" style="background: rgba(199,130,59,0.14); color: #A96528;">🤍 Alur Peluk Diri · 15 Langkah</span>
+                  <h2 class="text-xl sm:text-2xl font-extrabold" style="color: var(--text);">Peluk Diri</h2>
+                  <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-2);">Ruangan akan meredup dan berfokus pada satu kartu setiap langkah. Di akhir perjalanan, <strong>Cahaya Arunika</strong> merangkai seluruh jawabanmu menjadi satu surat pelukan yang hangat.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 shrink-0">
+                  ${hasDraft ? `<button type="button" id="pdResumeBtn" class="btn-secondary text-xs font-bold px-4 py-2.5 rounded-full">Lanjutkan (#${String(draftStep).padStart(2,'0')})</button>` : ''}
+                  <button type="button" id="pdStartBtn" class="pd-primary-btn">🤍 Mulai Peluk Diri</button>
+                </div>
+              </div>
+              <div class="relative z-10 flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-[11.5px]" style="color: var(--text-2);">
+                <span>✨ 2 jeda quotes sesuai perasaanmu</span>
+                <span>🎵 Instrumen lembut opsional</span>
+                <span>${workerSet ? '🤖 AI Cahaya Arunika aktif' : '🧪 Mode pratinjau lokal (atur URL Worker di bawah untuk AI asli)'}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <div class="lg:col-span-2 card space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-extrabold">Arsip Surat Cahaya Arunika</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background: var(--surface-2); color: var(--text-2);">${letters.length} surat</span>
+                </div>
+                ${letters.length === 0 ? `
+                  <div class="text-center py-8 space-y-1.5 rounded-2xl border border-dashed" style="border-color: var(--border);">
+                    <p class="text-2xl">🌅</p>
+                    <p class="text-sm font-bold" style="color: var(--text);">Belum ada surat pelukan tersimpan</p>
+                    <p class="text-xs" style="color: var(--text-2);">Klik <strong>Mulai Peluk Diri</strong> saat kamu butuh ruang tenang untuk mendengarkan diri sendiri.</p>
+                  </div>
+                ` : `
+                  <div class="space-y-2.5">
+                    ${letters.map(l => `
+                      <div class="p-3.5 rounded-2xl border flex items-start justify-between gap-3 transition" style="background: var(--surface); border-color: var(--border);">
+                        <button type="button" class="pd-open-letter text-left flex-1 min-w-0" data-id="${escapeHtml(l.id)}">
+                          <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="text-[11px] font-extrabold" style="color: #B47231;">${escapeHtml(l.dateLabel || l.date || '')}</span>
+                            ${(l.emotions || []).slice(0, 3).map(em => `<span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style="background: rgba(199,130,59,0.12); color: #A96528;">${escapeHtml(em)}</span>`).join('')}
+                            ${l.usedFallback ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded" style="background: var(--surface-2); color: var(--text-2);">Pratinjau</span>` : ''}
+                          </div>
+                          <p class="text-xs line-clamp-2 leading-relaxed" style="color: var(--text-2);">${escapeHtml((l.letter || '').replace(/\s+/g, ' ').slice(0, 150))}</p>
+                        </button>
+                        <button type="button" class="pd-del-letter text-xs px-2 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-2);" data-id="${escapeHtml(l.id)}" title="Hapus surat">🗑️</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+
+              <div class="card space-y-3 h-fit">
+                <h3 class="text-sm font-extrabold">Sambungan AI (Cloudflare Worker)</h3>
+                <p class="text-[11.5px] leading-relaxed" style="color: var(--text-2);">Tempel URL Cloudflare Worker untuk mengaktifkan balasan <strong>Gemini Flash</strong> asli di surat <em>Cahaya Arunika</em>. Jika dikosongkan, aplikasi memakai mode pratinjau lokal.</p>
+                <input id="pdWorkerUrlInput" type="url" class="input-field text-xs w-full" placeholder="https://peluk-diri.namakamu.workers.dev" value="${escapeHtml(state.pelukWorkerUrl || '')}">
+                <div class="flex gap-2">
+                  <button type="button" id="pdSaveWorkerBtn" class="btn-primary text-xs flex-1">Simpan URL AI</button>
+                  ${workerSet ? `<button type="button" id="pdClearWorkerBtn" class="btn-secondary text-xs">Reset</button>` : ''}
+                </div>
+                <p class="text-[10.5px]" style="color: var(--text-2);">API key disimpan aman sebagai Secret di Cloudflare Worker, bukan di browser.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function pdEnsureOverlay() {
+        let el = document.getElementById('pelukOverlay');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'pelukOverlay';
+          el.setAttribute('role', 'dialog');
+          el.setAttribute('aria-modal', 'true');
+          el.setAttribute('aria-label', 'Sesi Peluk Diri');
+          document.body.appendChild(el);
+        }
+        return el;
+      }
+
+      function pdSaveDraft() {
+        if (!pdSession || pdSession.viewingId || pdSession.phase === 'letter') return;
+        state.pelukDraft = {
+          stepIdx: pdSession.stepIdx,
+          answers: pdSession.answers,
+          updatedAt: new Date().toISOString()
+        };
+        saveState();
+      }
+
+      function pdCloseOverlay(keepDraft = true) {
+        if (keepDraft) pdSaveDraft();
+        if (pdAudioOn) {
+          stopAmbient();
+          pdAudioOn = false;
+        }
+        const el = document.getElementById('pelukOverlay');
+        if (el) el.remove();
+        document.body.style.overflow = '';
+        pdSession = null;
+        renderCurrentView();
+      }
+
+      function pdToggleAudio() {
+        if (pdAudioOn) {
+          stopAmbient();
+          pdAudioOn = false;
+        } else {
+          startAmbient('teduh');
+          pdAudioOn = true;
+        }
+        const btn = document.getElementById('pdAudioBtn');
+        if (btn) btn.innerHTML = pdAudioOn ? '🎵 Teduh Aktif' : '🔇 Instrumen';
+      }
+
+      function pdReadCurrentInput() {
+        if (!pdSession) return;
+        const step = PELUK_STEPS[pdSession.stepIdx];
+        if (!step) return;
+        const ta = document.getElementById('pdFieldInput');
+        if (ta && (step.kind === 'input' || step.kind === 'textarea')) {
+          pdSession.answers[step.key] = ta.value;
+        }
+      }
+
+      async function pdGenerateLetter() {
+        if (!pdSession) return;
+        pdSession.phase = 'loading';
+        pdSession.errorMsg = '';
+        pdSession.usedFallback = false;
+        pdRenderOverlay();
+
+        const workerUrl = (state.pelukWorkerUrl || '').trim();
+        if (!workerUrl) {
+          setTimeout(() => {
+            if (!pdSession || pdSession.phase !== 'loading') return;
+            pdSession.letter = pdBuildLocalFallbackLetter(pdSession.answers);
+            pdSession.usedFallback = true;
+            pdSession.phase = 'envelope';
+            pdRenderOverlay();
+            setTimeout(() => {
+              const env = document.getElementById('pdEnvelopeEl');
+              if (env) env.classList.add('opening');
+            }, 650);
+            setTimeout(() => {
+              if (!pdSession || pdSession.phase !== 'envelope') return;
+              pdSession.phase = 'letter';
+              pdRenderOverlay();
+            }, 1550);
+          }, 1200);
+          return;
+        }
+
+        try {
+          const res = await fetch(workerUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ answers: pdSession.answers })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.letter) {
+            throw new Error(data.error || 'Gagal merangkai surat. Coba sebentar lagi ya.');
+          }
+          if (!pdSession) return;
+          pdSession.letter = String(data.letter).trim();
+          pdSession.usedFallback = false;
+          pdSession.phase = 'envelope';
+          pdRenderOverlay();
+          setTimeout(() => {
+            const env = document.getElementById('pdEnvelopeEl');
+            if (env) env.classList.add('opening');
+          }, 650);
+          setTimeout(() => {
+            if (!pdSession || pdSession.phase !== 'envelope') return;
+            pdSession.phase = 'letter';
+            pdRenderOverlay();
+          }, 1550);
+        } catch (err) {
+          if (!pdSession) return;
+          pdSession.errorMsg = err?.message || 'Koneksi terputus sementara. Jawabanmu tetap aman.';
+          pdSession.phase = 'error';
+          pdRenderOverlay();
+        }
+      }
+
+      function pdRenderOverlay() {
+        if (!pdSession) return;
+        const overlay = pdEnsureOverlay();
+        document.body.style.overflow = 'hidden';
+
+        const step = PELUK_STEPS[pdSession.stepIdx] || PELUK_STEPS[0];
+        const total = PELUK_STEPS.length;
+        const pct = Math.round(((pdSession.stepIdx + 1) / total) * 100);
+        const stepTag = `#${String(step.num).padStart(2, '0')} · ${step.num}/${total}`;
+
+        let bodyHtml = '';
+
+        if (pdSession.phase === 'pause1') {
+          const q = pdPickPauseQuote('pause1', pdSession.answers);
+          bodyHtml = `
+            <div class="pd-card text-center space-y-5 py-9">
+              <div class="pd-step-kicker">Jeda Singkat · ${escapeHtml(q.tag)}</div>
+              <p class="font-serif text-lg sm:text-xl leading-relaxed" style="font-family: Georgia, serif;">“${escapeHtml(q.quote)}”</p>
+              <p class="text-xs opacity-70">Ambil satu detik untuk menghela napas sebelum kita masuk ke langkah menenangkan diri.</p>
+              <div class="pt-2">
+                <button type="button" id="pdPauseNextBtn" class="pd-primary-btn">Lanjut ke #07 Mereda →</button>
+              </div>
+            </div>
+          `;
+        } else if (pdSession.phase === 'loading') {
+          bodyHtml = `
+            <div class="pd-card text-center space-y-4 py-12">
+              <div class="pd-breath-wrap">
+                <div class="pd-breath-halo"></div>
+                <div class="pd-breath-core">☀️</div>
+              </div>
+              <div class="pd-step-kicker">#15 · Cahaya Arunika</div>
+              <h2 class="text-lg font-extrabold">Sedang merangkai pelukan dari ceritamu...</h2>
+              <p class="text-xs opacity-75">Tarik napas pelan, sebentar lagi suratmu siap dibuka.</p>
+            </div>
+          `;
+        } else if (pdSession.phase === 'envelope') {
+          bodyHtml = `
+            <div class="pd-card pd-envelope-stage space-y-5 py-10">
+              <div class="pd-step-kicker">#15 · Cahaya Arunika</div>
+              <div id="pdEnvelopeEl" class="pd-envelope">
+                <div class="pd-seal"><img src="${PELUK_LOGO_SRC}" alt="Arunika Diri"></div>
+              </div>
+              <p class="text-sm font-bold opacity-80">Membuka surat untukmu...</p>
+            </div>
+          `;
+        } else if (pdSession.phase === 'error') {
+          bodyHtml = `
+            <div class="pd-card text-center space-y-4 py-9">
+              <p class="text-3xl">🌤️</p>
+              <div class="pd-step-kicker">#15 · Cahaya Arunika</div>
+              <h2 class="text-lg font-extrabold">Suratnya belum sempat terbuka</h2>
+              <p class="text-xs sm:text-sm opacity-80 max-w-md mx-auto">${escapeHtml(pdSession.errorMsg)}</p>
+              <p class="text-[11.5px] opacity-65">Semua jawabanmu dari #01–#14 tetap aman tersimpan.</p>
+              <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+                <button type="button" id="pdRetryAiBtn" class="pd-primary-btn">Coba Rangkai Lagi</button>
+                <button type="button" id="pdUseLocalBtn" class="btn-secondary text-xs rounded-full px-4">Gunakan Pratinjau Lokal</button>
+              </div>
+            </div>
+          `;
+        } else if (pdSession.phase === 'letter') {
+          const emos = pdSession.answers.emotions || [];
+          const todayLabel = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+          bodyHtml = `
+            <div class="pd-letter-paper space-y-5">
+              <div class="flex items-center justify-between gap-3 border-b pb-3.5" style="border-color: rgba(196,146,86,0.22);">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(199,130,59,0.14);">
+                    <img src="${PELUK_LOGO_SRC}" alt="Arunika Diri" style="width:22px;height:22px;object-fit:contain;">
+                  </div>
+                  <div>
+                    <div class="text-[10.5px] font-extrabold uppercase tracking-widest" style="color:#B47231;">Cahaya Arunika</div>
+                    <div class="text-[11.5px] opacity-70">${escapeHtml(pdSession.dateLabel || todayLabel)}</div>
+                  </div>
+                </div>
+                ${pdSession.usedFallback ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: rgba(199,130,59,0.14); color:#A96528;">Pratinjau Lokal</span>` : ''}
+              </div>
+
+              ${emos.length ? `<div class="flex flex-wrap gap-1.5">${emos.map(e => `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background: rgba(199,130,59,0.12); color:#A96528;">${escapeHtml(e)}</span>`).join('')}</div>` : ''}
+
+              <div class="pd-letter-body">${escapeHtml(pdSession.letter)}</div>
+
+              <div class="pt-3 border-t space-y-3" style="border-color: rgba(196,146,86,0.18);">
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+                  ${!pdSession.saved && !pdSession.viewingId
+                    ? `<button type="button" id="pdSaveLetterBtn" class="pd-primary-btn">🤍 Simpan ke Ruang Diri</button>`
+                    : `<span class="text-xs font-extrabold" style="color:#A96528;">✓ Tersimpan di Ruang Diri</span>`
+                  }
+                  <div class="flex gap-2">
+                    ${!pdSession.viewingId ? `<button type="button" id="pdRegenBtn" class="btn-secondary text-xs rounded-full px-3.5">Rangkai Ulang</button>` : ''}
+                    <button type="button" id="pdFinishBtn" class="btn-secondary text-xs rounded-full px-4">Tutup</button>
+                  </div>
+                </div>
+                <p class="text-[10.5px] opacity-60 text-center">Dirangkai oleh AI sebagai teman refleksi, bukan pengganti pendampingan profesional.</p>
+              </div>
+            </div>
+          `;
+        } else {
+          // Regular step card (#01 - #14)
+          let contentHtml = '';
+          if (step.kind === 'intro') {
+            contentHtml = `
+              <div class="py-3 space-y-3 text-center">
+                <div class="w-14 h-14 mx-auto rounded-full flex items-center justify-center" style="background: rgba(199,130,59,0.14);">
+                  <img src="${PELUK_LOGO_SRC}" alt="Arunika Diri" style="width:32px;height:32px;object-fit:contain;">
+                </div>
+                <p class="text-sm leading-relaxed opacity-80 max-w-md mx-auto">${escapeHtml(step.hint)}</p>
+                <p class="text-xs opacity-60">Kamu bisa berhenti kapan saja—jawaban otomatis tersimpan sebagai draf.</p>
+              </div>
+            `;
+          } else if (step.kind === 'chips') {
+            const selected = Array.isArray(pdSession.answers[step.key]) ? pdSession.answers[step.key] : [];
+            contentHtml = `
+              <div class="space-y-3">
+                <p class="text-xs opacity-65">${escapeHtml(step.hint || '')}</p>
+                <div class="flex flex-wrap gap-2">
+                  ${step.options.map(opt => {
+                    const active = selected.includes(opt);
+                    return `<button type="button" class="pd-chip ${active ? 'active' : ''}" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          } else if (step.kind === 'input') {
+            contentHtml = `<input id="pdFieldInput" type="text" class="pd-input" maxlength="400" placeholder="${escapeHtml(step.placeholder || '')}" value="${escapeHtml(pdSession.answers[step.key] || '')}">`;
+          } else if (step.kind === 'textarea') {
+            contentHtml = `<textarea id="pdFieldInput" class="pd-textarea" maxlength="600" placeholder="${escapeHtml(step.placeholder || '')}">${escapeHtml(pdSession.answers[step.key] || '')}</textarea>`;
+          } else if (step.kind === 'breathPause') {
+            const q2 = pdPickPauseQuote('pause2', pdSession.answers);
+            contentHtml = `
+              <div class="text-center space-y-4 py-2">
+                <div class="pd-breath-wrap">
+                  <div class="pd-breath-halo"></div>
+                  <div class="pd-breath-core">Napas</div>
+                </div>
+                <div class="text-[11px] font-bold uppercase tracking-wider opacity-65">${escapeHtml(q2.tag)}</div>
+                <p class="font-serif text-base sm:text-lg leading-relaxed max-w-md mx-auto" style="font-family: Georgia, serif;">“${escapeHtml(q2.quote)}”</p>
+                <p class="text-xs opacity-65">${escapeHtml(step.hint || '')}</p>
+              </div>
+            `;
+          }
+
+          const nextLabel = step.num === 14 ? 'Buka Cahaya Arunika ✨' : step.num === 1 ? 'Aku Siap →' : 'Lanjut →';
+          bodyHtml = `
+            <div class="pd-card space-y-5">
+              <div class="space-y-1.5 ${step.kind === 'intro' || step.kind === 'breathPause' ? 'text-center' : ''}">
+                <div class="pd-step-kicker">#${String(step.num).padStart(2, '0')} · ${escapeHtml(step.title)}</div>
+                <h2 class="text-lg sm:text-xl font-extrabold leading-snug">${escapeHtml(step.question)}</h2>
+              </div>
+              ${contentHtml}
+              <div class="flex items-center justify-between gap-2 pt-2">
+                ${pdSession.stepIdx > 0
+                  ? `<button type="button" id="pdBackBtn" class="btn-secondary text-xs rounded-full px-4">← Kembali</button>`
+                  : `<span></span>`
+                }
+                <button type="button" id="pdNextBtn" class="pd-primary-btn">${nextLabel}</button>
+              </div>
+            </div>
+          `;
+        }
+
+        overlay.innerHTML = `
+          <div class="pd-topbar">
+            <span class="pd-pill-btn" style="cursor:default;">${pdSession.viewingId ? 'Arsip Surat' : stepTag}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="pdAudioBtn" class="pd-pill-btn">${pdAudioOn ? '🎵 Teduh Aktif' : '🔇 Instrumen'}</button>
+              <button type="button" id="pdCloseBtn" class="pd-pill-btn">✕ Keluar</button>
+            </div>
+          </div>
+          ${!pdSession.viewingId ? `<div class="pd-progress-track"><div class="pd-progress-fill" style="width:${pct}%"></div></div>` : ''}
+          <div class="pd-stage">${bodyHtml}</div>
+        `;
+
+        // Bind overlay buttons
+        document.getElementById('pdCloseBtn')?.addEventListener('click', () => pdCloseOverlay(true));
+        document.getElementById('pdAudioBtn')?.addEventListener('click', pdToggleAudio);
+
+        document.querySelectorAll('#pelukOverlay .pd-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const opt = btn.dataset.opt;
+            const cur = Array.isArray(pdSession.answers[step.key]) ? [...pdSession.answers[step.key]] : [];
+            const idx = cur.indexOf(opt);
+            if (idx >= 0) cur.splice(idx, 1);
+            else {
+              if (step.max && cur.length >= step.max) cur.shift();
+              cur.push(opt);
+            }
+            pdSession.answers[step.key] = cur;
+            pdSaveDraft();
+            pdRenderOverlay();
+          });
+        });
+
+        document.getElementById('pdBackBtn')?.addEventListener('click', () => {
+          pdReadCurrentInput();
+          if (pdSession.stepIdx > 0) pdSession.stepIdx--;
+          pdSession.phase = 'step';
+          pdSaveDraft();
+          pdRenderOverlay();
+        });
+
+        document.getElementById('pdNextBtn')?.addEventListener('click', () => {
+          pdReadCurrentInput();
+          pdSaveDraft();
+          if (step.afterPause === 'pause1') {
+            pdSession.phase = 'pause1';
+            pdRenderOverlay();
+            return;
+          }
+          if (step.num === 14) {
+            pdSession.stepIdx = 14;
+            pdGenerateLetter();
+            return;
+          }
+          if (pdSession.stepIdx < PELUK_STEPS.length - 1) {
+            pdSession.stepIdx++;
+            pdSession.phase = 'step';
+            pdRenderOverlay();
+          }
+        });
+
+        document.getElementById('pdPauseNextBtn')?.addEventListener('click', () => {
+          pdSession.stepIdx = 6; // #07 Mereda
+          pdSession.phase = 'step';
+          pdSaveDraft();
+          pdRenderOverlay();
+        });
+
+        document.getElementById('pdRetryAiBtn')?.addEventListener('click', () => pdGenerateLetter());
+        document.getElementById('pdUseLocalBtn')?.addEventListener('click', () => {
+          pdSession.letter = pdBuildLocalFallbackLetter(pdSession.answers);
+          pdSession.usedFallback = true;
+          pdSession.phase = 'letter';
+          pdRenderOverlay();
+        });
+        document.getElementById('pdRegenBtn')?.addEventListener('click', () => pdGenerateLetter());
+        document.getElementById('pdSaveLetterBtn')?.addEventListener('click', () => {
+          if (!Array.isArray(state.pelukLetters)) state.pelukLetters = [];
+          const now = new Date();
+          state.pelukLetters.unshift({
+            id: uid(),
+            createdAt: now.toISOString(),
+            date: toDateKey(now),
+            dateLabel: now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+            emotions: [...(pdSession.answers.emotions || [])],
+            answers: { ...pdSession.answers },
+            letter: pdSession.letter,
+            usedFallback: Boolean(pdSession.usedFallback)
+          });
+          state.pelukDraft = null;
+          pdSession.saved = true;
+          saveState();
+          showToast('Surat Cahaya Arunika tersimpan di Ruang Diri 🤍');
+          pdRenderOverlay();
+        });
+        document.getElementById('pdFinishBtn')?.addEventListener('click', () => pdCloseOverlay(false));
+      }
+
+      function bindPelukDiriEvents() {
+        document.getElementById('pdStartBtn')?.addEventListener('click', () => {
+          pdSession = { stepIdx: 0, phase: 'step', answers: pdEmptyAnswers(), letter: '', errorMsg: '', saved: false, viewingId: null, usedFallback: false };
+          pdRenderOverlay();
+        });
+        document.getElementById('pdResumeBtn')?.addEventListener('click', () => {
+          const d = state.pelukDraft;
+          pdSession = {
+            stepIdx: Math.min(d?.stepIdx || 0, 13),
+            phase: 'step',
+            answers: { ...pdEmptyAnswers(), ...(d?.answers || {}) },
+            letter: '',
+            errorMsg: '',
+            saved: false,
+            viewingId: null,
+            usedFallback: false
+          };
+          pdRenderOverlay();
+        });
+        document.querySelectorAll('.pd-open-letter').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const found = (state.pelukLetters || []).find(x => x.id === btn.dataset.id);
+            if (!found) return;
+            pdSession = {
+              stepIdx: 14,
+              phase: 'letter',
+              answers: { ...pdEmptyAnswers(), ...(found.answers || {}), emotions: found.emotions || [] },
+              letter: found.letter || '',
+              errorMsg: '',
+              saved: true,
+              viewingId: found.id,
+              dateLabel: found.dateLabel || found.date || '',
+              usedFallback: Boolean(found.usedFallback)
+            };
+            pdRenderOverlay();
+          });
+        });
+        document.querySelectorAll('.pd-del-letter').forEach(btn => {
+          btn.addEventListener('click', () => {
+            askConfirm('Hapus Surat', 'Surat Cahaya Arunika ini akan dihapus dari arsip.', () => {
+              state.pelukLetters = (state.pelukLetters || []).filter(x => x.id !== btn.dataset.id);
+              saveState();
+              renderCurrentView();
+            });
+          });
+        });
+        document.getElementById('pdSaveWorkerBtn')?.addEventListener('click', () => {
+          const val = (document.getElementById('pdWorkerUrlInput')?.value || '').trim();
+          if (val && !/^https?:\/\//i.test(val)) {
+            showToast('URL harus diawali https://', 'warning');
+            return;
+          }
+          state.pelukWorkerUrl = val;
+          saveState();
+          showToast(val ? 'URL AI Cahaya Arunika tersimpan!' : 'Mode pratinjau lokal diaktifkan.');
+          renderCurrentView();
+        });
+        document.getElementById('pdClearWorkerBtn')?.addEventListener('click', () => {
+          state.pelukWorkerUrl = '';
+          saveState();
+          showToast('URL AI direset ke mode pratinjau lokal.');
+          renderCurrentView();
+        });
+      }
+
       function renderJournal() {
         const entry = state.journals[selectedJournalDate] || { mood: '', gratitude: '', highlight: '', plan: '', note: '' };
         const recentKeys = Object.keys(state.journals).sort().reverse().slice(0, 6);
@@ -6823,7 +7825,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h1 class="text-xl sm:text-2xl font-extrabold">Ruang Diri</h1>
-              <p class="text-xs sm:text-sm" style="color: var(--text-2);">${journalSubTab === 'silent' ? 'Beberapa kata memang tak ditujukan untuk dikirim, tapi layak untuk ditulis.' : journalSubTab === 'free' ? 'Ruang tenang seperti menulis di atas kertas — keluarkan semua isi kepalamu tanpa aturan.' : journalSubTab === 'capsule' ? 'Tulis pesan untuk dirimu di masa depan dan segel hingga tanggalnya tiba.' : journalSubTab === 'wins' ? 'Kumpulan kecil kemenangan dan hal-hal yang patut disyukuri.' : 'Refleksi singkat membantu menjaga kejernihan pikiran setiap hari.'}</p>
+              <p class="text-xs sm:text-sm" style="color: var(--text-2);">${journalSubTab === 'hug' ? 'Sesi refleksi 15 langkah dalam ruang redup yang berakhir dengan surat pelukan dari Cahaya Arunika.' : journalSubTab === 'silent' ? 'Beberapa kata memang tak ditujukan untuk dikirim, tapi layak untuk ditulis.' : journalSubTab === 'free' ? 'Ruang tenang seperti menulis di atas kertas — keluarkan semua isi kepalamu tanpa aturan.' : journalSubTab === 'capsule' ? 'Tulis pesan untuk dirimu di masa depan dan segel hingga tanggalnya tiba.' : journalSubTab === 'wins' ? 'Kumpulan kecil kemenangan dan hal-hal yang patut disyukuri.' : 'Refleksi singkat membantu menjaga kejernihan pikiran setiap hari.'}</p>
             </div>
             <div class="flex flex-wrap items-center gap-1 p-1 rounded-full border" style="background: var(--surface); border-color: var(--border);">
               <button class="jr-subtab px-3 py-1.5 rounded-full text-xs font-bold transition" data-tab="structured" style="${journalSubTab==='structured'?'background: #263038; color: #F5F2EB;':'color: var(--text-2);'}">📝 Refleksi</button>
@@ -6831,12 +7833,17 @@
               <button class="jr-subtab px-3 py-1.5 rounded-full text-xs font-bold transition" data-tab="capsule" style="${journalSubTab==='capsule'?'background: #263038; color: #F3C66E;':'color: var(--text-2);'}">⏳ Kapsul Waktu</button>
               <button class="jr-subtab px-3 py-1.5 rounded-full text-xs font-bold transition" data-tab="wins" style="${journalSubTab==='wins'?'background: #263038; color: #F3C66E;':'color: var(--text-2);'}">🏆 Wins & Syukur</button>
               <button class="jr-subtab px-3 py-1.5 rounded-full text-xs font-bold transition" data-tab="silent" style="${journalSubTab==='silent'?'background: #263038; color: #fff;':'color: var(--text-2);'}">✉️ Surat Senyap</button>
+              <button class="jr-subtab px-3 py-1.5 rounded-full text-xs font-bold transition" data-tab="hug" style="${journalSubTab==='hug'?'background: #A96528; color: #FFFBF5;':'color: var(--text-2);'}">🤍 Peluk Diri</button>
             </div>
           </div>
         `;
 
         if (journalSubTab === 'silent') {
           return renderSuratSenyap(tabHeader);
+        }
+
+        if (journalSubTab === 'hug') {
+          return renderPelukDiri(tabHeader);
         }
 
         if (journalSubTab === 'wins') {
@@ -9155,6 +10162,7 @@
             renderCurrentView();
           }));
           if (journalSubTab === 'silent') bindSuratSenyapEvents();
+          if (journalSubTab === 'hug') bindPelukDiriEvents();
 
           // Wins & Syukur bindings
           document.getElementById('addWinForm')?.addEventListener('submit', e => {

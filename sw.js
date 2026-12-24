@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arunika-diri-v1';
+const CACHE_NAME = 'arunika-diri-v2';
 const APP_SHELL = [
   './',
   './index.html',

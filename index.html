@@ -1070,14 +1070,60 @@
 
 
     /* === Peluk Diri (Ruang Diri) === */
+    .pd-wrap { max-width: 920px; margin: 0 auto; }
     .pd-hero {
       position: relative;
       overflow: hidden;
-      border-radius: 22px;
-      padding: 28px;
-      background: linear-gradient(135deg, #FFF6E8 0%, #FBEBD6 52%, #F6E2CA 100%);
-      border: 1px solid rgba(196, 146, 86, 0.25);
-      box-shadow: 0 10px 30px rgba(138, 96, 48, 0.08);
+      border-radius: 26px;
+      padding: 36px 32px 30px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(244, 198, 128, 0.34), transparent 46%),
+        radial-gradient(circle at 12% 88%, rgba(235, 198, 152, 0.22), transparent 52%),
+        linear-gradient(155deg, #FFFBF4 0%, #FBF1E2 55%, #F6E7D1 100%);
+      border: 1px solid rgba(190, 142, 86, 0.24);
+      box-shadow: 0 14px 40px rgba(118, 82, 42, 0.09);
+    }
+    @media (max-width: 639px) { .pd-hero { padding: 26px 20px 22px; border-radius: 22px; } }
+    .pd-chapter {
+      border-radius: 18px;
+      padding: 15px 16px;
+      background: rgba(255, 252, 246, 0.72);
+      border: 1px solid rgba(190, 142, 86, 0.18);
+      backdrop-filter: blur(6px);
+    }
+    .dark .pd-chapter {
+      background: rgba(255, 246, 232, 0.04);
+      border-color: rgba(235, 190, 120, 0.14);
+    }
+    .pd-archive-card {
+      border-radius: 24px;
+      padding: 24px 26px;
+      background: var(--surface);
+      border: 1px solid rgba(190, 142, 86, 0.20);
+      box-shadow: 0 8px 26px rgba(38, 48, 56, 0.05);
+    }
+    @media (max-width: 639px) { .pd-archive-card { padding: 18px; border-radius: 20px; } }
+    .pd-empty {
+      border-radius: 18px;
+      padding: 36px 20px;
+      background: linear-gradient(180deg, rgba(251, 243, 230, 0.55), rgba(255, 252, 247, 0.35));
+      border: 1px dashed rgba(190, 142, 86, 0.32);
+    }
+    .dark .pd-empty {
+      background: rgba(255, 246, 232, 0.03);
+      border-color: rgba(235, 190, 120, 0.20);
+    }
+    .pd-letter-row {
+      border-radius: 18px;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF2E6 100%);
+      border: 1px solid rgba(190, 142, 86, 0.22);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .pd-letter-row:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(138, 96, 48, 0.10); }
+    .dark .pd-letter-row {
+      background: linear-gradient(180deg, #24201B 0%, #1D1A16 100%);
+      border-color: rgba(235, 190, 120, 0.18);
     }
     .dark .pd-hero {
       background: linear-gradient(135deg, #221E1A 0%, #2B241C 52%, #1E2024 100%);
@@ -2707,12 +2753,20 @@
       ];
 
       const LIFE_AREAS = {
+        ibadah: { label: 'Ibadah', emoji: '🤲', bg: 'var(--mint-bg)', color: '#2E7D5B' },
         karier: { label: 'Karier', emoji: '💼', bg: 'var(--sky-bg)', color: 'var(--sky-solid)' },
         belajar: { label: 'Pembelajaran', emoji: '📖', bg: 'var(--lav-bg)', color: 'var(--lav-solid)' },
         kesehatan: { label: 'Kesehatan', emoji: '❤️', bg: 'var(--coral-bg)', color: 'var(--coral-solid)' },
         kreatif: { label: 'Kreatif', emoji: '🎨', bg: 'var(--peach-bg)', color: 'var(--peach-solid)' },
         gaya_hidup: { label: 'Gaya Hidup', emoji: '🌿', bg: 'var(--mint-bg)', color: 'var(--mint-solid)' }
       };
+
+      function resolveLifeArea(g) {
+        if (g && g.area === 'custom' && (g.customArea || '').trim()) {
+          return { label: g.customArea.trim(), emoji: '🏷️', bg: 'var(--peach-bg)', color: 'var(--peach-solid)' };
+        }
+        return (g && LIFE_AREAS[g.area]) || LIFE_AREAS.gaya_hidup;
+      }
 
       const DEFAULT_CATEGORIES = {
         ibadah: { label: 'Ibadah', emoji: '🤲', bg: 'var(--mint-bg)', color: '#2E7D5B', solid: '#52B788' },
@@ -2868,7 +2922,7 @@
           silentPrivacyBlur: false,
           pelukLetters: [],
           pelukDraft: null,
-          pelukWorkerUrl: '',
+          pelukWorkerUrl: 'https://peluk-diri-arunika.aaliefnbm.workers.dev',
           weeklyReviews: {},
           monthlyReviews: {},
           shutdownLogs: {},
@@ -2924,7 +2978,7 @@
           silentLetters: Array.isArray(parsed.silentLetters) ? parsed.silentLetters : [],
           pelukLetters: Array.isArray(parsed.pelukLetters) ? parsed.pelukLetters : [],
           pelukDraft: (parsed.pelukDraft && typeof parsed.pelukDraft === 'object') ? parsed.pelukDraft : null,
-          pelukWorkerUrl: String(parsed.pelukWorkerUrl || ''),
+          pelukWorkerUrl: String(parsed.pelukWorkerUrl || 'https://peluk-diri-arunika.aaliefnbm.workers.dev'),
           silentLetterDraft: (parsed.silentLetterDraft && typeof parsed.silentLetterDraft === 'object') ? {
             id: String(parsed.silentLetterDraft.id || ''),
             title: String(parsed.silentLetterDraft.title || ''),
@@ -3685,10 +3739,12 @@
                   <span class="badge" style="background: var(--peach-bg); color: var(--peach-solid);">${qb.label}</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                  <div class="sm:col-span-3">
+                  <div class="sm:col-span-3 space-y-1.5">
                     <select id="qgArea" class="input-base w-full">
                       ${Object.entries(LIFE_AREAS).map(([k, v]) => `<option value="${k}">${v.emoji} ${v.label}</option>`).join('')}
+                      <option value="custom">✏️ Isi Manual...</option>
                     </select>
+                    <input id="qgCustomArea" type="text" class="input-base w-full !text-xs hidden" placeholder="Nama kategori manual..." maxlength="30" />
                   </div>
                   <div class="sm:col-span-6">
                     <input id="qgTitle" type="text" class="input-base w-full" placeholder="Contoh: Bangun portofolio & dapatkan promosi..." required />
@@ -3722,6 +3778,12 @@
                   const act = qAreaFilter === k;
                   return `<button type="button" class="q-area-filter px-3 py-1.5 rounded-full text-xs font-bold border transition" data-area="${k}" style="${act?`background: ${v.bg}; color: ${v.color}; border-color: ${v.color};`:'background: var(--surface); border-color: var(--border); color: var(--text-2);'}">${v.emoji} ${v.label} (${cnt})</button>`;
                 }).join('')}
+                ${(() => {
+                  const cnt = allGoals.filter(g => g.area === 'custom').length;
+                  if (cnt === 0 && qAreaFilter !== 'custom') return '';
+                  const act = qAreaFilter === 'custom';
+                  return `<button type="button" class="q-area-filter px-3 py-1.5 rounded-full text-xs font-bold border transition" data-area="custom" style="${act?'background: var(--peach-bg); color: var(--peach-solid); border-color: var(--peach-solid);':'background: var(--surface); border-color: var(--border); color: var(--text-2);'}">🏷️ Kustom (${cnt})</button>`;
+                })()}
               </div>
             ` : ''}
 
@@ -3734,7 +3796,7 @@
                   <div class="text-xs mt-1">${allGoals.length === 0 ? 'Tambahkan 1–3 target utama agar rencana harianmu tetap terarah.' : 'Coba pilih filter "Semua" untuk melihat target lainnya.'}</div>
                 </div>
               ` : goals.map(g => {
-                const area = LIFE_AREAS[g.area] || LIFE_AREAS.gaya_hidup;
+                const area = resolveLifeArea(g);
                 const pct = calcGoalProgress(g);
                 const gPace = calcQuarterPace(qb, pct);
                 const linkedTodos = state.todos.filter(t => t.goalId === g.id);
@@ -3973,11 +4035,14 @@
                     </div>
                   `;
                 })()}
-                <div class="grid grid-cols-2 md:flex items-center gap-2 w-full md:w-auto shrink-0 pt-2.5 border-t md:pt-0 md:border-t-0" style="border-color: var(--border);">
-                  <button type="button" id="homeFreeJournalBtn" class="h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: #263038; color: #F3C66E;">
+                <div class="flex flex-wrap items-center gap-2 w-full md:w-auto shrink-0 pt-2.5 border-t md:pt-0 md:border-t-0" style="border-color: var(--border);">
+                  <button type="button" id="homePelukDiriBtn" class="flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: linear-gradient(135deg, #C7823B, #A96528); color: #FFFBF5; box-shadow: 0 4px 12px rgba(169,101,40,0.22);" title="Peluk Diri • refleksi 15 langkah + surat Cahaya Arunika">
+                    <span>🤍</span><span>Peluk Diri</span>
+                  </button>
+                  <button type="button" id="homeFreeJournalBtn" class="flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: #263038; color: #F3C66E;">
                     <span>🪶</span><span>Tulis Bebas</span>
                   </button>
-                  <button type="button" id="homeBreathBtn" class="h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap border transition hover:opacity-90" style="background: var(--surface); color: var(--text); border-color: var(--border);" title="Ruang Bernapas • panduan napas tenang 1 menit">
+                  <button type="button" id="homeBreathBtn" class="w-full sm:w-auto sm:flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap border transition hover:opacity-90" style="background: var(--surface); color: var(--text); border-color: var(--border);" title="Ruang Bernapas • panduan napas tenang 1 menit">
                     <span>🌬️</span><span>Ruang Bernapas</span>
                   </button>
                 </div>
@@ -7087,7 +7152,7 @@
                 </div>
                 <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--surface-2); border-color: var(--border);">
                   <div class="font-bold text-sm" style="color: var(--text);">📖 Ruang Diri</div>
-                  <p>Berisi 5 ruang pribadi: <strong>Refleksi</strong>, <strong>Bebas</strong> (kertas tulis + dikte suara), <strong>Kapsul Waktu</strong>, <strong>Wins &amp; Syukur</strong>, dan <strong>Surat Senyap</strong> untuk menulis lalu melepaskan kata secara simbolik.</p>
+                  <p>Berisi 6 ruang pribadi: <strong>Refleksi</strong>, <strong>Bebas</strong> (kertas tulis + dikte suara), <strong>Kapsul Waktu</strong>, <strong>Wins &amp; Syukur</strong>, <strong>Surat Senyap</strong>, dan <strong>Peluk Diri</strong> (refleksi 15 langkah dalam ruang redup + surat <em>Cahaya Arunika</em> yang dirangkai AI).</p>
                 </div>
                 <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--surface-2); border-color: var(--border);">
                   <div class="font-bold text-sm" style="color: var(--text);">⚙️ Pengaturan</div>
@@ -7111,6 +7176,10 @@
                 <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
                   <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Apakah tulisan di Ruang Diri dan Surat Senyap benar-benar privat?</summary>
                   <p class="mt-2" style="color: var(--text-2);">Ya. Semua catatan, refleksi, dan surat terikat hanya ke akunmu sendiri. Fitur <strong>Lepaskan</strong> di Surat Senyap murni animasi simbolik — tidak pernah mengirim surat ke siapa pun. Kamu juga bisa mengaktifkan <strong>Mode Privat</strong> untuk mengaburkan pratinjau surat di layar atau memasang PIN 4 digit di Pengaturan.</p>
+                </details>
+                <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
+                  <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Apa itu fitur Peluk Diri &amp; apakah aman digunakan?</summary>
+                  <p class="mt-2" style="color: var(--text-2);"><strong>Peluk Diri</strong> adalah sesi refleksi 15 langkah di <strong>Ruang Diri</strong> (tersedia juga pintasannya di Beranda). Ruangan meredup agar kamu fokus pada satu kartu tiap langkah, dilengkapi 2 jeda quotes kontekstual dan instrumen <em>Teduh</em> opsional. Di akhir sesi, AI <strong>Cahaya Arunika</strong> merangkai surat pelukan dari jawabanmu dan bisa disimpan ke arsip. Surat ini berfungsi sebagai teman refleksi, bukan pengganti pendampingan profesional. Pada <strong>Planning 3 Bulan</strong>, kini juga tersedia kategori <strong>Ibadah</strong> serta opsi <strong>Isi Manual</strong> untuk kategori pribadi lainnya.</p>
                 </details>
                 <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
                   <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Kenapa tugas selesai di To Do List hilang setelah 24 jam?</summary>
@@ -7297,69 +7366,107 @@
         const workerSet = Boolean((state.pelukWorkerUrl || '').trim());
 
         return `
-          <div class="space-y-5">
+          <div class="space-y-6">
             ${tabHeader}
 
-            <div class="pd-hero space-y-4">
-              <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                <div class="space-y-2 max-w-xl">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full" style="background: rgba(199,130,59,0.14); color: #A96528;">🤍 Alur Peluk Diri · 15 Langkah</span>
-                  <h2 class="text-xl sm:text-2xl font-extrabold" style="color: var(--text);">Peluk Diri</h2>
-                  <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-2);">Ruangan akan meredup dan berfokus pada satu kartu setiap langkah. Di akhir perjalanan, <strong>Cahaya Arunika</strong> merangkai seluruh jawabanmu menjadi satu surat pelukan yang hangat.</p>
+            <div class="pd-wrap space-y-6">
+              <!-- Warm Sanctuary Hero -->
+              <section class="pd-hero space-y-6">
+                <div class="relative z-10 text-center max-w-2xl mx-auto space-y-3.5">
+                  <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center shadow-sm" style="background: rgba(255, 250, 240, 0.85); border: 1px solid rgba(199,130,59,0.24);">
+                    <img src="${PELUK_LOGO_SRC}" alt="Arunika Diri" style="width:28px;height:28px;object-fit:contain;">
+                  </div>
+                  <div class="text-[11px] font-extrabold uppercase tracking-[0.2em]" style="color: #B06F30;">Ruang Teduh · Alur Peluk Diri</div>
+                  <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="font-family: Georgia, 'Times New Roman', serif; color: var(--text);">Peluk Diri</h2>
+                  <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-2);">
+                    Ada hari ketika kamu tidak perlu buru-buru memperbaiki apa pun—cukup duduk sebentar, dengarkan apa yang hatimu rasakan, dan biarkan <em>Cahaya Arunika</em> merangkai satu surat pelukan dari ceritamu sendiri.
+                  </p>
+                  <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                    <button type="button" id="pdStartBtn" class="pd-primary-btn">🤍 Mulai Peluk Diri</button>
+                    ${hasDraft ? `<button type="button" id="pdResumeBtn" class="px-4 py-2.5 rounded-full text-xs font-bold border transition hover:opacity-85" style="background: rgba(255,252,246,0.85); border-color: rgba(190,142,86,0.32); color: #8A5422;">Lanjutkan draf (#${String(draftStep).padStart(2,'0')})</button>` : ''}
+                  </div>
+                  <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-1 text-[11px]" style="color: var(--text-3);">
+                    <span>15 langkah perlahan</span>
+                    <span>•</span>
+                    <span>2 jeda quotes kontekstual</span>
+                    <span>•</span>
+                    <span>Instrumen Teduh opsional</span>
+                    <span>•</span>
+                    <span>${workerSet ? 'Cahaya Arunika AI siap' : 'Mode pratinjau lokal'}</span>
+                  </div>
                 </div>
-                <div class="flex flex-wrap gap-2.5 shrink-0">
-                  ${hasDraft ? `<button type="button" id="pdResumeBtn" class="btn-secondary text-xs font-bold px-4 py-2.5 rounded-full">Lanjutkan (#${String(draftStep).padStart(2,'0')})</button>` : ''}
-                  <button type="button" id="pdStartBtn" class="pd-primary-btn">🤍 Mulai Peluk Diri</button>
-                </div>
-              </div>
-              <div class="relative z-10 flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-[11.5px]" style="color: var(--text-2);">
-                <span>✨ 2 jeda quotes sesuai perasaanmu</span>
-                <span>🎵 Instrumen lembut opsional</span>
-                <span>${workerSet ? '🤖 AI Cahaya Arunika aktif' : '🧪 Mode pratinjau lokal (atur URL Worker di bawah untuk AI asli)'}</span>
-              </div>
-            </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              <div class="lg:col-span-2 card space-y-3">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-sm font-extrabold">Arsip Surat Cahaya Arunika</h3>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background: var(--surface-2); color: var(--text-2);">${letters.length} surat</span>
+                <!-- 3-Babak Perjalanan -->
+                <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div class="pd-chapter space-y-1">
+                    <div class="text-[10.5px] font-extrabold uppercase tracking-wider" style="color: #B47231;">Babak I · #01–#06</div>
+                    <div class="text-xs font-bold" style="color: var(--text);">Mengakui &amp; Meletakkan</div>
+                    <p class="text-[11px] leading-relaxed" style="color: var(--text-2);">Menyapa rasa, mengecek raga, dan menaruh beban di luar kendali.</p>
+                  </div>
+                  <div class="pd-chapter space-y-1">
+                    <div class="text-[10.5px] font-extrabold uppercase tracking-wider" style="color: #B47231;">Babak II · #07–#12</div>
+                    <div class="text-xs font-bold" style="color: var(--text);">Mereda &amp; Berpijak</div>
+                    <p class="text-[11px] leading-relaxed" style="color: var(--text-2);">Mencari langkah kecil, ruang aman, dan menarik napas hangat.</p>
+                  </div>
+                  <div class="pd-chapter space-y-1">
+                    <div class="text-[10.5px] font-extrabold uppercase tracking-wider" style="color: #B47231;">Babak III · #13–#15</div>
+                    <div class="text-xs font-bold" style="color: var(--text);">Tumbuh &amp; Dipeluk</div>
+                    <p class="text-[11px] leading-relaxed" style="color: var(--text-2);">Menggenggam janji penerimaan dan menerima surat <em>Cahaya Arunika</em>.</p>
+                  </div>
                 </div>
+              </section>
+
+              <!-- Arsip Surat Cahaya Arunika -->
+              <section class="pd-archive-card space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-base font-bold" style="font-family: Georgia, 'Times New Roman', serif; color: var(--text);">Arsip Surat Cahaya Arunika</h3>
+                    <p class="text-[11.5px]" style="color: var(--text-3);">Setiap surat yang kamu simpan bisa dibuka kembali kapan pun kamu butuh pelukan.</p>
+                  </div>
+                  <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full shrink-0" style="background: rgba(199,130,59,0.12); color: #A96528;">${letters.length} surat</span>
+                </div>
+
                 ${letters.length === 0 ? `
-                  <div class="text-center py-8 space-y-1.5 rounded-2xl border border-dashed" style="border-color: var(--border);">
-                    <p class="text-2xl">🌅</p>
+                  <div class="pd-empty text-center space-y-2.5">
+                    <div class="w-11 h-11 mx-auto rounded-full flex items-center justify-center opacity-85" style="background: rgba(199,130,59,0.12);">
+                      <img src="${PELUK_LOGO_SRC}" alt="Arunika Diri" style="width:24px;height:24px;object-fit:contain;">
+                    </div>
                     <p class="text-sm font-bold" style="color: var(--text);">Belum ada surat pelukan tersimpan</p>
-                    <p class="text-xs" style="color: var(--text-2);">Klik <strong>Mulai Peluk Diri</strong> saat kamu butuh ruang tenang untuk mendengarkan diri sendiri.</p>
+                    <p class="text-xs max-w-md mx-auto leading-relaxed" style="color: var(--text-2);">Saat kamu siap, klik <strong>Mulai Peluk Diri</strong> di atas. Ruangan akan meredup pelan supaya kamu bisa ditemani satu pertanyaan pada satu waktu.</p>
                   </div>
                 ` : `
-                  <div class="space-y-2.5">
+                  <div class="space-y-3">
                     ${letters.map(l => `
-                      <div class="p-3.5 rounded-2xl border flex items-start justify-between gap-3 transition" style="background: var(--surface); border-color: var(--border);">
-                        <button type="button" class="pd-open-letter text-left flex-1 min-w-0" data-id="${escapeHtml(l.id)}">
-                          <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="text-[11px] font-extrabold" style="color: #B47231;">${escapeHtml(l.dateLabel || l.date || '')}</span>
-                            ${(l.emotions || []).slice(0, 3).map(em => `<span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style="background: rgba(199,130,59,0.12); color: #A96528;">${escapeHtml(em)}</span>`).join('')}
-                            ${l.usedFallback ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded" style="background: var(--surface-2); color: var(--text-2);">Pratinjau</span>` : ''}
+                      <div class="pd-letter-row flex items-start justify-between gap-3">
+                        <button type="button" class="pd-open-letter text-left flex-1 min-w-0 space-y-1.5" data-id="${escapeHtml(l.id)}">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[11.5px] font-extrabold" style="color: #A96528;">${escapeHtml(l.dateLabel || l.date || '')}</span>
+                            ${(l.emotions || []).slice(0, 3).map(em => `<span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style="background: rgba(199,130,59,0.12); color: #9A5B22;">${escapeHtml(em)}</span>`).join('')}
+                            ${l.usedFallback ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded" style="background: var(--surface-2); color: var(--text-3);">Pratinjau</span>` : ''}
                           </div>
-                          <p class="text-xs line-clamp-2 leading-relaxed" style="color: var(--text-2);">${escapeHtml((l.letter || '').replace(/\s+/g, ' ').slice(0, 150))}</p>
+                          <p class="text-xs leading-relaxed line-clamp-2" style="font-family: Georgia, serif; color: var(--text-2);">${escapeHtml((l.letter || '').replace(/\s+/g, ' ').slice(0, 170))}</p>
                         </button>
-                        <button type="button" class="pd-del-letter text-xs px-2 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-2);" data-id="${escapeHtml(l.id)}" title="Hapus surat">🗑️</button>
+                        <button type="button" class="pd-del-letter text-xs px-2 py-1.5 rounded-lg opacity-60 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10 transition" style="color: var(--text-2);" data-id="${escapeHtml(l.id)}" title="Hapus surat">🗑️</button>
                       </div>
                     `).join('')}
                   </div>
                 `}
-              </div>
+              </section>
 
-              <div class="card space-y-3 h-fit">
-                <h3 class="text-sm font-extrabold">Sambungan AI (Cloudflare Worker)</h3>
-                <p class="text-[11.5px] leading-relaxed" style="color: var(--text-2);">Tempel URL Cloudflare Worker untuk mengaktifkan balasan <strong>Gemini Flash</strong> asli di surat <em>Cahaya Arunika</em>. Jika dikosongkan, aplikasi memakai mode pratinjau lokal.</p>
-                <input id="pdWorkerUrlInput" type="url" class="input-field text-xs w-full" placeholder="https://peluk-diri.namakamu.workers.dev" value="${escapeHtml(state.pelukWorkerUrl || '')}">
-                <div class="flex gap-2">
-                  <button type="button" id="pdSaveWorkerBtn" class="btn-primary text-xs flex-1">Simpan URL AI</button>
-                  ${workerSet ? `<button type="button" id="pdClearWorkerBtn" class="btn-secondary text-xs">Reset</button>` : ''}
+              <!-- Pengaturan AI disembunyikan rapi agar halaman tetap tenang -->
+              <details class="rounded-2xl border px-4 py-3 text-xs" style="background: var(--surface); border-color: var(--border); color: var(--text-2);">
+                <summary class="cursor-pointer select-none font-bold flex items-center justify-between" style="color: var(--text-3);">
+                  <span>⚙️ Pengaturan sambungan AI ${workerSet ? '(sudah terhubung)' : '(opsional)'}</span>
+                </summary>
+                <div class="pt-3 mt-3 border-t space-y-2.5" style="border-color: var(--border);">
+                  <p class="text-[11.5px] leading-relaxed">AI <em>Cahaya Arunika</em> sudah tersambung secara otomatis melalui Cloudflare Worker. Ubah kolom ini hanya jika kamu memindahkan URL Worker.</p>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="pdWorkerUrlInput" type="url" class="input-base text-xs flex-1" placeholder="https://peluk-diri-arunika.aaliefnbm.workers.dev" value="${escapeHtml(state.pelukWorkerUrl || '')}">
+                    <button type="button" id="pdSaveWorkerBtn" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap" style="background: #A96528; color: #FFFBF5;">Simpan</button>
+                    ${workerSet ? `<button type="button" id="pdClearWorkerBtn" class="btn-secondary text-xs">Reset</button>` : ''}
+                  </div>
                 </div>
-                <p class="text-[10.5px]" style="color: var(--text-2);">API key disimpan aman sebagai Secret di Cloudflare Worker, bukan di browser.</p>
-              </div>
+              </details>
             </div>
           </div>
         `;
@@ -9343,6 +9450,12 @@
           document.getElementById('qNextBtn')?.addEventListener('click', () => { selectedQuarter = shiftQuarterKey(selectedQuarter, 1); qAreaFilter = 'all'; qEditingMs = null; qAddingMsForGoal = null; renderCurrentView(); });
           document.getElementById('qNowBtn')?.addEventListener('click', () => { selectedQuarter = getQuarterKey(new Date()); qAreaFilter = 'all'; qEditingMs = null; qAddingMsForGoal = null; renderCurrentView(); });
           document.getElementById('qToggleFormBtn')?.addEventListener('click', () => { qFormOpen = !qFormOpen; renderCurrentView(); });
+          document.getElementById('qgArea')?.addEventListener('change', (ev) => {
+            const ci = document.getElementById('qgCustomArea');
+            if (!ci) return;
+            if (ev.target.value === 'custom') { ci.classList.remove('hidden'); ci.focus(); }
+            else { ci.classList.add('hidden'); }
+          });
           document.getElementById('qgCancelFormBtn')?.addEventListener('click', () => { qFormOpen = false; renderCurrentView(); });
           document.querySelectorAll('.q-area-filter').forEach(btn => btn.addEventListener('click', () => { qAreaFilter = btn.dataset.area; renderCurrentView(); }));
 
@@ -9360,6 +9473,7 @@
               id: uid(),
               quarter: selectedQuarter,
               area: document.getElementById('qgArea').value,
+              customArea: document.getElementById('qgArea').value === 'custom' ? (document.getElementById('qgCustomArea')?.value.trim() || 'Lainnya') : '',
               title,
               note: document.getElementById('qgNote').value.trim(),
               reflection: '',
@@ -9469,7 +9583,7 @@
             const g = (state.quarterlyPlans || []).find(x => x.id === btn.dataset.id);
             if (!g) return;
             if (state.countdowns.some(c => c.sourceGoalId === g.id)) return showToast('Sudah ada di Countdown.');
-            const area = LIFE_AREAS[g.area] || LIFE_AREAS.gaya_hidup;
+            const area = resolveLifeArea(g);
             state.countdowns.push({ id: uid(), emoji: area.emoji, title: g.title, date: g.targetDate, color: 'peach', created: toDateKey(), sourceGoalId: g.id });
             saveState(); showToast('Disinkronkan ke Countdown!'); renderCurrentView();
           }));
@@ -9494,6 +9608,10 @@
           // Free Journal shortcut
           document.getElementById('homeFreeJournalBtn')?.addEventListener('click', () => {
             journalSubTab = 'free';
+            navigate('journal');
+          });
+          document.getElementById('homePelukDiriBtn')?.addEventListener('click', () => {
+            journalSubTab = 'hug';
             navigate('journal');
           });
 

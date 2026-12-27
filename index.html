@@ -1797,6 +1797,22 @@
     .text-\[9px\],.text-\[9\.5px\],.text-\[10px\]{font-size:11px !important}
     /* Beranda lapisan + Jar ringkas */
     .v2-jar-compact{cursor:pointer}
+    /* === v2.1 === */
+    #mainContent .btn-primary,#mainContent .btn-secondary{min-height:44px}
+    .btn-soft{min-height:44px;padding:9px 16px;border-radius:999px;background:var(--mint-bg);color:var(--mint-solid);font-weight:750;border:1px solid transparent}
+    .btn-outline{min-height:44px;padding:9px 16px;border-radius:999px;background:transparent;color:var(--text);font-weight:750;border:1.5px solid var(--border-strong)}
+    .btn-danger{min-height:44px;padding:9px 16px;border-radius:999px;background:rgba(180,35,24,.08);color:#B42318;font-weight:800;border:1.5px solid rgba(180,35,24,.45)}
+    .mb-btn{color:rgba(245,242,235,.78);font-size:11px}
+    .mb-btn.active{background:rgba(243,198,110,.18);color:#F3C66E}
+    .v2-jar-strip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:20px;padding:10px 14px;background:linear-gradient(135deg,rgba(250,246,238,.95),rgba(238,243,237,.92));border:1px solid var(--border);min-height:56px}
+    html.dark .v2-jar-strip{background:var(--surface-2)}
+    .v2-jar-strip .jar-ico{font-size:26px;line-height:1}
+    .glass-kpi[tabindex],.card[tabindex]{outline:none}
+    .glass-kpi[tabindex]:focus-visible,.card[tabindex]:focus-visible{outline:3px solid var(--v2-gold);outline-offset:2px}
+    .custom-check{min-width:24px;min-height:24px}
+    .quick-habit-row{min-height:46px}
+    .jar-mood-dot{min-height:40px}
+    @media (min-width:640px) and (max-width:767px){#sidebar{width:72px !important}#sidebar .sb-hide-collapsed{display:none !important}#sidebar .nav-item{justify-content:center;padding:9px 0}}
     /* Pemberitahuan pembaruan */
     .v2-update-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:190;display:flex;gap:10px;align-items:center;background:#263038;color:#F5F2EB;border-radius:999px;padding:9px 10px 9px 18px;box-shadow:0 16px 38px rgba(0,0,0,.3);font-size:13px;font-weight:700}
     .v2-update-bar button{min-height:40px;padding:6px 15px;border-radius:999px;background:#F3C66E;color:#2B1C00;font-weight:850}
@@ -1860,25 +1876,25 @@
         <div>
           <div class="sb-hide-collapsed sb-group-label font-bold uppercase" style="color: rgba(242,238,230,0.42);">Rencanakan</div>
           <div class="space-y-0.5">
-            <button class="nav-item" data-view="quarterly"><i data-lucide="compass" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Planning 3 Bulan</span></button>
+            <button class="nav-item" data-view="quarterly"><i data-lucide="compass" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Rencana 3 Bulan</span></button>
             <button class="nav-item" data-view="schedule"><i data-lucide="calendar-clock" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Jadwal Harian</span></button>
             <button class="nav-item" data-view="routines"><i data-lucide="repeat" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Rutin</span></button>
-            <button class="nav-item" data-view="todos"><i data-lucide="check-square" class="w-4 h-4"></i> <span class="sb-hide-collapsed">To Do List</span></button>
+            <button class="nav-item" data-view="todos"><i data-lucide="check-square" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Daftar Tugas</span></button>
           </div>
         </div>
         <div>
           <div class="sb-hide-collapsed sb-group-label font-bold uppercase" style="color: rgba(242,238,230,0.42);">Kerjakan</div>
           <div class="space-y-0.5">
-            <button class="nav-item" data-view="matrix"><i data-lucide="layout-grid" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Eisenhower Matrix</span></button>
+            <button class="nav-item" data-view="matrix"><i data-lucide="layout-grid" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Matriks Eisenhower</span></button>
             <button class="nav-item" data-view="pomodoro"><i data-lucide="timer" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Pomodoro</span></button>
-            <button class="nav-item" data-view="countdown"><i data-lucide="hourglass" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Countdown</span></button>
+            <button class="nav-item" data-view="countdown"><i data-lucide="hourglass" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Hitung Mundur</span></button>
           </div>
         </div>
         <div>
           <div class="sb-hide-collapsed sb-group-label font-bold uppercase" style="color: rgba(242,238,230,0.42);">Lihat</div>
           <div class="space-y-0.5">
             <button class="nav-item" data-view="calendar"><i data-lucide="calendar-days" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Kalender</span></button>
-            <button class="nav-item" data-view="yearly"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Overview Tahunan</span></button>
+            <button class="nav-item" data-view="yearly"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Ringkasan Tahunan</span></button>
             <button class="nav-item" data-view="weekly"><i data-lucide="calendar-range" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Evaluasi Mingguan</span></button>
             <button class="nav-item" data-view="monthly"><i data-lucide="calendar-check-2" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Evaluasi Bulanan</span></button>
           </div>
@@ -1937,7 +1953,7 @@
 
       <footer class="px-6 py-4 border-t text-xs flex flex-wrap items-center justify-between gap-2 pb-20 lg:pb-4" style="border-color: var(--border); color: var(--text-3);">
         <span id="footerBrandText">© ARUNIKA DIRI • Ruang Kelola Diri, Tumbuh Lebih Utuh</span>
-        <span>Data tersimpan lokal di browser ini</span>
+        <span>Data tersimpan di perangkat ini dan tersinkron ke akunmu</span>
       </footer>
     </div>
   </div>
@@ -2105,7 +2121,7 @@
       <div class="flex items-center justify-between mb-3">
         <div>
           <h3 class="font-extrabold text-base">Tarik ke Prioritas Utama</h3>
-          <p class="text-[11px]" style="color: var(--text-3);">Pilih dari To Do List atau target 90 hari aktif.</p>
+          <p class="text-[11px]" style="color: var(--text-3);">Pilih dari Daftar Tugas atau target 90 hari aktif.</p>
         </div>
         <button class="modal-close p-1.5 rounded-lg" data-close="mitPickerModal" style="color: var(--text-2);"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
@@ -2829,8 +2845,9 @@
         ];
       }
 
-      function hashPin(pin) {
-        const s = 'arunika_diri_pin_v1::' + String(pin || '');
+      function hashPin(pin, salt) {
+        let s = 'arunika_diri_pin_v1::' + (salt ? salt + '::' : '') + String(pin || '');
+        if (salt) { for (let r = 0; r < 4000; r++) { let x = 0; for (let i = 0; i < s.length; i++) x = (Math.imul(x ^ s.charCodeAt(i), 2654435761) >>> 0); s = x.toString(36) + ':' + salt; } }
         let h1 = 0xdeadbeef ^ s.length, h2 = 0x41c6ce57 ^ s.length;
         for (let i = 0, ch; i < s.length; i++) {
           ch = s.charCodeAt(i);
@@ -2925,12 +2942,15 @@
         const custom = (typeof state !== 'undefined' && state && Array.isArray(state.customCategories)) ? state.customCategories : [];
         custom.forEach(c => {
           if (c && c.id) {
-            merged[c.id] = {
-              label: c.label || 'Kategori',
-              emoji: c.emoji || '🏷️',
-              bg: c.bg || 'var(--peach-bg)',
-              color: c.color || 'var(--peach-solid)',
-              solid: c.solid || c.color || '#F3C66E',
+            const safeId = String(c.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+            if (!safeId) return;
+            const safeCol = (v, fb) => (typeof v2SafeColor === 'function' ? v2SafeColor(v, fb) : fb);
+            merged[safeId] = {
+              label: String(c.label || 'Kategori').slice(0, 40),
+              emoji: String(c.emoji || '🏷️').replace(/[<>"'&]/g, '').slice(0, 8),
+              bg: safeCol(c.bg, 'var(--peach-bg)'),
+              color: safeCol(c.color, 'var(--peach-solid)'),
+              solid: safeCol(c.solid || c.color, '#F3C66E'),
               custom: true
             };
           }
@@ -3127,7 +3147,7 @@
           weeklyReviews: (parsed.weeklyReviews && typeof parsed.weeklyReviews === 'object') ? parsed.weeklyReviews : {},
           monthlyReviews: (parsed.monthlyReviews && typeof parsed.monthlyReviews === 'object') ? parsed.monthlyReviews : {},
           scheduleTemplates: Array.isArray(parsed.scheduleTemplates) ? parsed.scheduleTemplates : buildDefaultScheduleTemplates(),
-          security: (parsed.security && typeof parsed.security === 'object') ? { pinEnabled: !!parsed.security.pinEnabled, pinHash: String(parsed.security.pinHash || '') } : { pinEnabled: false, pinHash: '' },
+          security: (parsed.security && typeof parsed.security === 'object') ? { pinEnabled: !!parsed.security.pinEnabled, pinHash: String(parsed.security.pinHash || ''), pinSalt: String(parsed.security.pinSalt || '') } : { pinEnabled: false, pinHash: '', pinSalt: '' },
           customQuotes: (Array.isArray(parsed.customQuotes) && parsed.customQuotes.length) ? parsed.customQuotes : buildDefaultCustomQuotes(),
           jarScrolls: (() => {
             const defs = buildDefaultJarScrolls();
@@ -3277,9 +3297,10 @@
                   ]
                 });
                 if (!sameUser()) return false;
+                if (!choice) { cloudSyncStatus = 'error'; showToast('Sinkronisasi ditunda. Kedua versi tetap aman, pilih versi saat kamu siap ya.', 'error'); return false; }
                 if (choice === 'cloud') {
-                  addSyncBackup(key, state, 'perangkat');
-                  state = cloudState;
+                  if (!addSyncBackup(key, state, 'perangkat')) { cloudSyncStatus = 'error'; showToast('Cadangan versi perangkat ini gagal dibuat, jadi tidak ada yang ditimpa.', 'error'); return false; }
+                  cloudState.security = state.security; state = cloudState;
                   writeLocalState(key);
                   writeSyncMeta(key, { base: row.updated_at, dirty: false, rev: meta.rev || 0, cloudVersion: row.version ?? null });
                   lastCloudSyncAt = row.updated_at;
@@ -3288,14 +3309,14 @@
                   showToast('Memakai versi cloud. Versi perangkat ini dicadangkan di Pengaturan.');
                   return true;
                 }
-                addSyncBackup(key, row.data, 'cloud');
+                if (!addSyncBackup(key, row.data, 'cloud')) { cloudSyncStatus = 'error'; showToast('Cadangan versi cloud gagal dibuat, jadi tidak ada yang ditimpa.', 'error'); return false; }
                 writeSyncMeta(key, { ...meta, base: row.updated_at, cloudVersion: row.version ?? null, dirty: true });
                 needPush = true;
               } else if (!meta.dirty || !cloudChanged) {
                 if (differs && hadCache && meta.dirty && !addSyncBackup(key, state, 'perangkat')) {
                   throw new Error('Penyimpanan penuh, cadangan gagal dibuat');
                 }
-                state = cloudState;
+                cloudState.security = state.security; state = cloudState;
                 writeLocalState(key);
                 writeSyncMeta(key, { base: row.updated_at, dirty: false, rev: meta.rev || 0, cloudVersion: row.version ?? null });
                 lastCloudSyncAt = row.updated_at;
@@ -3314,8 +3335,10 @@
             const rev = readSyncMeta(key).rev || 0;
             const payload = JSON.parse(JSON.stringify(state));
             delete payload.pelukWorkerUrl;
+            if (payload.security) { delete payload.security.pinHash; delete payload.security.pinSalt; delete payload.security.loginPasswordHash; }
             let data = null, error = null;
-            if (head.data && hasVersion && readSyncMeta(key).cloudVersion != null) {
+            if (head.data && hasVersion && (readSyncMeta(key).cloudVersion != null || head.data.version != null)) {
+              if (readSyncMeta(key).cloudVersion == null) writeSyncMeta(key, { ...readSyncMeta(key), cloudVersion: head.data.version });
               // Update bersyarat (CAS): hanya bila versi cloud belum berubah sejak dibaca
               const res = await supa.from(SUPABASE_TABLE)
                 .update({ data: payload })
@@ -3329,6 +3352,11 @@
                 setTimeout(() => pushStateToCloud(), 600);
                 return false;
               } else data = res.data[0];
+            } else if (head.data) {
+              // Baris cloud ada tetapi tanpa versi: jangan timpa diam-diam.
+              cloudSyncStatus = 'error';
+              showToast('Versi cloud tidak bisa dipastikan. Data perangkat ini tidak ditimpa; coba sinkron lagi sebentar.', 'error');
+              return false;
             } else {
               const res = await supa.from(SUPABASE_TABLE)
                 .upsert({ user_id: uid, data: payload }, { onConflict: 'user_id' })
@@ -3653,9 +3681,9 @@
       }
 
       const VIEW_TITLES = {
-        home: 'Beranda', quarterly: 'Planning 3 Bulan', schedule: 'Jadwal Harian', routines: 'Rutin', todos: 'To Do List',
-        matrix: 'Eisenhower Matrix', pomodoro: 'Pomodoro', countdown: 'Countdown',
-        calendar: 'Kalender', yearly: 'Overview Tahunan', weekly: 'Evaluasi Mingguan', monthly: 'Evaluasi Bulanan', habits: 'Habit Tracker',
+        home: 'Beranda', quarterly: 'Rencana 3 Bulan', schedule: 'Jadwal Harian', routines: 'Rutin', todos: 'Daftar Tugas',
+        matrix: 'Matriks Eisenhower', pomodoro: 'Pomodoro', countdown: 'Hitung Mundur',
+        calendar: 'Kalender', yearly: 'Ringkasan Tahunan', weekly: 'Evaluasi Mingguan', monthly: 'Evaluasi Bulanan', habits: 'Habit Tracker',
         journal: 'Ruang Diri', guide: 'Panduan', settings: 'Pengaturan'
       };
 
@@ -3888,8 +3916,8 @@
             <!-- Header & Quarter Switcher -->
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold">Planning 3 Bulan (90 Hari)</h1>
-                <p class="text-xs sm:text-sm" style="color: var(--text-2);">Tersinkron otomatis dengan <strong>To Do List</strong>, <strong>Eisenhower Matrix</strong>, <strong>Jadwal Harian</strong>, <strong>Habit Tracker</strong>, <strong>Countdown</strong>, dan <strong>Overview Tahunan</strong>.</p>
+                <h1 class="text-xl sm:text-2xl font-extrabold">Rencana 3 Bulan (90 Hari)</h1>
+                <p class="text-xs sm:text-sm" style="color: var(--text-2);">Tersinkron otomatis dengan <strong>Daftar Tugas</strong>, <strong>Matriks Eisenhower</strong>, <strong>Jadwal Harian</strong>, <strong>Habit Tracker</strong>, <strong>Hitung Mundur</strong>, dan <strong>Ringkasan Tahunan</strong>.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button id="qPrevBtn" class="btn-secondary !px-3 !py-1.5">‹</button>
@@ -3931,7 +3959,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                   <div class="sm:col-span-3 space-y-1.5">
                     <select id="qgArea" class="input-base w-full">
-                      ${Object.entries(LIFE_AREAS).map(([k, v]) => `<option value="${k}">${v.emoji} ${v.label}</option>`).join('')}
+                      ${Object.entries(LIFE_AREAS).map(([k, v]) => `<option value="${escapeHtml(String(k))}">${v.emoji} ${v.label}</option>`).join('')}
                       <option value="custom">✏️ Isi Manual...</option>
                     </select>
                     <input id="qgCustomArea" type="text" class="input-base w-full !text-xs hidden" placeholder="Nama kategori manual..." maxlength="30" />
@@ -4007,8 +4035,8 @@
                         ${g.note ? `<p class="text-xs mt-0.5" style="color: var(--text-2);">${escapeHtml(g.note)}</p>` : ''}
                       </div>
                       <div class="flex items-center gap-1.5">
-                        <button class="qg-sync-countdown btn-secondary !py-1 !px-2.5 !text-[11px]" data-id="${g.id}" ${inCountdown?'disabled':''}>${inCountdown?'✓ Di Countdown':'⏳ Ke Countdown'}</button>
-                        <button class="qg-del p-1.5 opacity-60 hover:opacity-100" data-id="${g.id}" style="color: var(--text-3);" title="Hapus target"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        <button class="qg-sync-countdown btn-secondary !py-1 !px-2.5 !text-[11px]" data-id="${escapeHtml(String(g.id))}" ${inCountdown?'disabled':''}>${inCountdown?'✓ Di Hitung Mundur':'⏳ Ke Hitung Mundur'}</button>
+                        <button class="qg-del p-1.5 opacity-60 hover:opacity-100" data-id="${escapeHtml(String(g.id))}" style="color: var(--text-3);" title="Hapus target"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                       </div>
                     </div>
 
@@ -4083,7 +4111,7 @@
                         <span class="text-[11px] font-bold mr-1" style="color: var(--text-3);">Habit terkait:</span>
                         ${state.habits.length === 0 ? `<span class="text-[11px]" style="color: var(--text-3);">Belum ada habit.</span>` : state.habits.map(h => {
                           const active = linkedHabits.includes(h.id);
-                          return `<button class="qg-habit-link px-2.5 py-1 rounded-full text-[10.5px] font-semibold border transition" data-gid="${g.id}" data-hid="${h.id}" style="${active?'background: var(--mint-bg); border-color: #2E7D5B; color: var(--mint-solid);':'background: var(--surface-2); border-color: var(--border); color: var(--text-2);'}">${escapeHtml(h.emoji)} ${escapeHtml(h.name)}</button>`;
+                          return `<button class="qg-habit-link px-2.5 py-1 rounded-full text-[10.5px] font-semibold border transition" data-gid="${g.id}" data-hid="${escapeHtml(String(h.id))}" style="${active?'background: var(--mint-bg); border-color: #2E7D5B; color: var(--mint-solid);':'background: var(--surface-2); border-color: var(--border); color: var(--text-2);'}">${escapeHtml(h.emoji)} ${escapeHtml(h.name)}</button>`;
                         }).join('')}
                       </div>
                       <span class="text-[11px] font-semibold" style="color: var(--text-3);">To-Do terhubung: <strong>${linkedTodos.filter(t=>t.done).length}/${linkedTodos.length}</strong> selesai</span>
@@ -4247,7 +4275,7 @@
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="todos">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--mint-bg); color: var(--mint-solid);"><i data-lucide="check-square" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="text-[11px] font-semibold truncate" style="color: var(--text-2);">Task Selesai</div><div class="text-2xl font-extrabold leading-tight">${todosDone}</div><div class="text-[11px]" style="color: var(--text-3);">dari ${todosTotal} task</div></div>
+                <div class="min-w-0"><div class="text-[11px] font-semibold truncate" style="color: var(--text-2);">Tugas Selesai</div><div class="text-2xl font-extrabold leading-tight">${todosDone}</div><div class="text-[11px]" style="color: var(--text-3);">dari ${todosTotal} tugas</div></div>
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="yearly">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--sky-bg); color: var(--sky-solid);"><i data-lucide="bar-chart-2" class="w-5 h-5"></i></div>
@@ -4255,7 +4283,7 @@
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="habits">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--coral-bg); color: var(--coral-solid);"><i data-lucide="flame" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="text-[11px] font-semibold truncate" style="color: var(--text-2);">Streak</div><div class="text-2xl font-extrabold leading-tight">${streak}</div><div class="text-[11px]" style="color: var(--text-3);">hari berturut-turut</div></div>
+                <div class="min-w-0"><div class="text-[11px] font-semibold truncate" style="color: var(--text-2);">Streak</div><div class="text-2xl font-extrabold leading-tight">${streak > 0 ? streak : '—'}</div><div class="text-[11px]" style="color: var(--text-3);">${streak > 0 ? 'hari berturut-turut' : 'mulai lagi hari ini, tidak apa-apa'}</div></div>
               </div>
             </div>
 
@@ -4267,10 +4295,10 @@
               <span class="text-xs hidden md:inline" style="color: var(--text-3);">atau tekan N</span>
             </div>
 
-            <!-- Main Trio Row: Rencana Hari Ini (with Torii Quote + MIT) + Mini Dark Kalender + Progress Habit Donut -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Main Trio Row: Rencana Hari Ini (with Torii Quote + MIT) + Mini Dark Kalender + Kemajuan Habit Donut -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
               <!-- Rencana Hari Ini / MIT -->
-              <div class="lg:col-span-6 card p-5 flex flex-col sm:flex-row gap-4">
+              <div class="xl:col-span-6 card p-5 flex flex-col sm:flex-row gap-4 min-w-0">
                 <div class="hidden sm:flex relative torii-quote-card ${QUOTE_BG_CLASSES[sessionQuoteBgIndex] || ''} w-36 rounded-2xl p-3.5 pb-9 flex-shrink-0 items-start justify-center text-center border" style="border-color: rgba(30,37,43,0.06);">
                   <p class="text-[11px] font-semibold italic leading-snug">“${escapeHtml(quote)}”</p>
                   <button type="button" id="nextQuoteBtn" class="absolute bottom-2.5 right-2.5 w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center transition hover:opacity-90" style="background: rgba(255,255,255,0.78); color: #1E252B; border: 1px solid rgba(30,37,43,0.12);" title="Ganti kutipan">↻</button>
@@ -4280,13 +4308,13 @@
                     <h2 class="font-bold text-base">🎯 Top 3 Prioritas</h2>
                     <span class="badge" style="background: var(--peach-bg); color: var(--peach-solid);">${mitDoneCount}/3</span>
                   </div>
-                  <p class="text-xs mb-3" style="color: var(--text-3);">Most Important Tasks per hari.</p>
+                  <p class="text-xs mb-3" style="color: var(--text-3);">Tugas terpentingmu hari ini.</p>
                   <div class="space-y-2.5">
                     ${mits.map((m, idx) => `
                       <div class="flex items-center gap-1.5 p-2 rounded-xl border" style="background: var(--surface-2); border-color: var(--border);">
                         <span class="w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center flex-shrink-0" style="background: #2E7D5B; color: #FFFFFF;">${idx + 1}</span>
-                        <input type="text" class="mit-input flex-1 min-w-0 bg-transparent border-none outline-none text-xs sm:text-sm ${m.done ? 'line-through opacity-60' : ''}" data-idx="${idx}" value="${escapeHtml(m.text)}" placeholder="Task paling penting #${idx + 1}..." style="color: var(--text);" />
-                        ${m.text.trim() ? `<button type="button" class="mit-focus-btn p-1 rounded-lg opacity-65 hover:opacity-100" data-idx="${idx}" title="Mulai Pomodoro untuk tugas ini" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>` : `<button type="button" class="mit-pull-btn p-1 rounded-lg opacity-65 hover:opacity-100" data-idx="${idx}" title="Tarik dari To Do List / Target 90 Hari" style="color: var(--text-2);"><i data-lucide="list-plus" class="w-3.5 h-3.5"></i></button>`}
+                        <input type="text" class="mit-input flex-1 min-w-0 bg-transparent border-none outline-none text-xs sm:text-sm ${m.done ? 'line-through opacity-60' : ''}" data-idx="${idx}" value="${escapeHtml(m.text)}" placeholder="Tugas paling penting #${idx + 1}..." style="color: var(--text);" />
+                        ${m.text.trim() ? `<button type="button" class="mit-focus-btn p-1 rounded-lg opacity-65 hover:opacity-100" data-idx="${idx}" title="Mulai Pomodoro untuk tugas ini" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>` : `<button type="button" class="mit-pull-btn p-1 rounded-lg opacity-65 hover:opacity-100" data-idx="${idx}" title="Tarik dari Daftar Tugas / Target 90 Hari" style="color: var(--text-2);"><i data-lucide="list-plus" class="w-3.5 h-3.5"></i></button>`}
                         <button class="mit-toggle custom-check !w-5 !h-5 ${m.done ? 'checked' : ''}" data-idx="${idx}" aria-label="Tandai selesai">
                           ${m.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
                         </button>
@@ -4297,7 +4325,7 @@
               </div>
 
               <!-- Dark Slate Mini Kalender -->
-              <div class="lg:col-span-3 dark-calendar-card p-4">
+              <div class="xl:col-span-3 dark-calendar-card p-4 min-w-0 overflow-hidden">
                 <div class="flex items-center justify-between mb-2.5">
                   <span class="font-bold text-xs flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5" style="color: #F3C66E;"></i> ${MONTHS_ID[calM].slice(0,3)} ${calY}</span>
                   <div class="flex gap-1">
@@ -4316,7 +4344,7 @@
                     const hasAct = getHabitDoneCount(key) > 0 || (state.schedules[key] || []).length > 0;
                     const jrObj = state.journals[key];
                     const hasJr = (jrObj && (jrObj.mood || jrObj.gratitude || jrObj.highlight || jrObj.note || jrObj.plan)) || freeJournalDates.has(key);
-                    return `<button class="mini-cal-day h-6 w-6 mx-auto rounded-full flex items-center justify-center relative transition ${isToday?'font-extrabold':'hover:bg-white/10'}" data-key="${key}" style="${isToday?'background: #F3C66E; color: #263038;':''}">${dNum}${!isToday && (hasAct || hasJr) ? `<span class="flex gap-0.5 absolute bottom-0.5">${hasAct?'<span class="w-1 h-1 rounded-full" style="background: #F3C66E;"></span>':''}${hasJr?'<span class="w-1 h-1 rounded-full" style="background: #F2A391;"></span>':''}</span>` : ''}</button>`;
+                    return `<button class="mini-cal-day h-6 w-6 mx-auto rounded-full flex items-center justify-center relative transition ${isToday?'font-extrabold':'hover:bg-white/10'}" data-key="${escapeHtml(String(key))}" style="${isToday?'background: #F3C66E; color: #263038;':''}">${dNum}${!isToday && (hasAct || hasJr) ? `<span class="flex gap-0.5 absolute bottom-0.5">${hasAct?'<span class="w-1 h-1 rounded-full" style="background: #F3C66E;"></span>':''}${hasJr?'<span class="w-1 h-1 rounded-full" style="background: #F2A391;"></span>':''}</span>` : ''}</button>`;
                   }).join('')}
                 </div>
                 <div class="flex items-center justify-center gap-3 mt-2.5 text-[9px] opacity-65">
@@ -4325,11 +4353,11 @@
                 </div>
               </div>
 
-              <!-- Progress Habit Donut Ring -->
-              <div class="lg:col-span-3 flex flex-col">
+              <!-- Kemajuan Habit Donut Ring -->
+              <div class="xl:col-span-3 flex flex-col min-w-0">
                 <div class="card p-5 flex flex-col justify-between gap-4 flex-1 cursor-pointer" data-goto="habits">
                   <div class="flex items-center justify-between gap-2">
-                    <h2 class="font-bold text-sm whitespace-nowrap">Progress Habit</h2>
+                    <h2 class="font-bold text-sm whitespace-nowrap">Kemajuan Habit</h2>
                     <span class="badge" style="background: var(--mint-bg); color: var(--mint-solid);">${Math.round(habitRatio * 100)}%</span>
                   </div>
                   <div class="flex items-center justify-center flex-1">
@@ -4358,18 +4386,18 @@
               </div>
             </div>
 
-            <!-- Quick Habit Check + Today Schedule -->
+            <!-- Cek Habit Cepat + Today Schedule -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div class="card p-5">
                 <div class="flex items-center justify-between mb-3">
-                  <h2 class="font-bold text-base">🌱 Quick Habit Check</h2>
+                  <h2 class="font-bold text-base">🌱 Cek Habit Cepat</h2>
                   <button class="text-xs font-bold" style="color: var(--mint-solid);" data-goto="habits">Kelola semua →</button>
                 </div>
                 ${state.habits.length === 0 ? `<div class="text-center py-6"><div class="text-3xl mb-2">🌿</div><p class="text-xs mb-3" style="color: var(--text-3);">Belum ada habit aktif.</p><button class="btn-primary text-xs" data-goto="habits">Tambah Habit Pertama</button></div>` : `
                   <div class="space-y-1.5">
                     ${state.habits.slice(0, 6).map(h => {
                       const checked = !!todayLog[h.id];
-                      return `<button class="quick-habit-row w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left border transition hover:opacity-90" data-hid="${h.id}" style="background: ${checked ? 'var(--mint-soft)' : 'var(--surface-2)'}; border-color: ${checked ? '#2E7D5B' : 'var(--border)'};"><span class="custom-check ${checked ? 'checked check-pop' : ''}">${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</span><span class="text-sm flex-1 truncate ${checked ? 'line-through opacity-65' : 'font-medium'}">${escapeHtml(h.emoji)} ${escapeHtml(h.name)}</span></button>`;
+                      return `<button class="quick-habit-row w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left border transition hover:opacity-90" data-hid="${escapeHtml(String(h.id))}" style="background: ${checked ? 'var(--mint-soft)' : 'var(--surface-2)'}; border-color: ${checked ? '#2E7D5B' : 'var(--border)'};"><span class="custom-check ${checked ? 'checked check-pop' : ''}">${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</span><span class="text-sm flex-1 truncate ${checked ? 'line-through opacity-65' : 'font-medium'}">${escapeHtml(h.emoji)} ${escapeHtml(h.name)}</span></button>`;
                     }).join('')}
                     ${extraHabits > 0 ? `<button type="button" class="w-full text-center text-[11px] font-bold pt-1.5 hover:underline" style="color: var(--text-2);" data-goto="habits">+${extraHabits} habit lainnya →</button>` : ''}
                   </div>
@@ -4389,7 +4417,7 @@
                     ${todaySched.slice(0, 5).map(it => {
                       const cat = getCat(it.category);
                       const isConf = conflicts.has(it.id);
-                      return `<div class="p-3 rounded-xl border flex items-center gap-2.5" style="background: var(--surface-2); border-color: ${isConf ? 'var(--danger-solid)' : 'var(--border)'};"><button type="button" class="home-sched-toggle custom-check !w-5 !h-5 flex-shrink-0 ${it.done ? 'checked' : ''}" data-id="${it.id}" aria-label="Tandai agenda selesai">${it.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button><div class="min-w-0 flex-1"><div class="text-xs font-bold" style="color: ${isConf?'var(--danger-solid)':'var(--text-2)'};">${escapeHtml(it.start)} – ${escapeHtml(it.end)}</div><div class="text-sm font-semibold truncate ${it.done?'line-through opacity-60':''}">${escapeHtml(it.title)}</div></div><span class="badge !text-[10px] flex-shrink-0" style="background: ${cat.bg}; color: ${cat.color};">${cat.label}</span></div>`;
+                      return `<div class="p-3 rounded-xl border flex items-center gap-2.5" style="background: var(--surface-2); border-color: ${isConf ? 'var(--danger-solid)' : 'var(--border)'};"><button type="button" class="home-sched-toggle custom-check !w-5 !h-5 flex-shrink-0 ${it.done ? 'checked' : ''}" data-id="${escapeHtml(String(it.id))}" aria-label="Tandai agenda selesai">${it.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button><div class="min-w-0 flex-1"><div class="text-xs font-bold" style="color: ${isConf?'var(--danger-solid)':'var(--text-2)'};">${escapeHtml(it.start)} – ${escapeHtml(it.end)}</div><div class="text-sm font-semibold truncate ${it.done?'line-through opacity-60':''}">${escapeHtml(it.title)}</div></div><span class="badge !text-[10px] flex-shrink-0" style="background: ${cat.bg}; color: ${cat.color};">${cat.label}</span></div>`;
                     }).join('')}
                     ${extraSched > 0 ? `<button type="button" class="w-full text-center text-[11px] font-bold pt-1.5 hover:underline" style="color: var(--text-2);" data-goto="schedule">+${extraSched} agenda lainnya →</button>` : ''}
                   </div>
@@ -4407,7 +4435,7 @@
                   <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-3);">Momen Terdekat</div>
                   ${upcomingCd
                     ? `<div class="text-xs font-extrabold truncate">${upcomingCd.diff === 0 ? 'Hari H' : `H-${upcomingCd.diff}`} • ${escapeHtml(upcomingCd.title)}</div>`
-                    : `<div class="text-xs font-medium" style="color: var(--text-2);">Belum ada target countdown</div>`}
+                    : `<div class="text-xs font-medium" style="color: var(--text-2);">Belum ada target hitung mundur</div>`}
                 </div>
               </button>
 
@@ -4449,7 +4477,7 @@
                 <div class="w-28 h-2 rounded-full overflow-hidden hidden sm:block" style="background: var(--surface-3);">
                   <div class="h-full rounded-full" style="width: ${calcQuarterOverall(getQuarterKey(new Date())).pct}%; background: #2E7D5B;"></div>
                 </div>
-                <span class="text-xs font-bold" style="color: var(--mint-solid);">Buka Planning →</span>
+                <span class="text-xs font-bold" style="color: var(--mint-solid);">Buka Rencana →</span>
               </div>
             </div>
 
@@ -4527,7 +4555,7 @@
                 <button id="schedPullTodoBtn" class="btn-secondary text-xs">☑ Tarik To-Do</button>
                 <button id="applyRoutineTodayBtn" class="btn-secondary text-xs">🔁 Muat Rutin</button>
                 <button id="copyScheduleBtn" class="btn-secondary text-xs">📋 Salin ke Besok</button>
-                <button id="exportIcsBtn" class="btn-primary text-xs">📆 Export .ics</button>
+                <button id="exportIcsBtn" class="btn-primary text-xs">📆 Ekspor .ics</button>
               </div>
             </div>
 
@@ -4581,7 +4609,7 @@
                   const cat = getCat(it.category);
                   const dur = Math.max(0, timeToMin(it.end) - timeToMin(it.start));
                   const isConf = conflicts.has(it.id);
-                  return `<button type="button" class="density-block" data-id="${it.id}" title="${escapeHtml(it.title)} (${it.start}–${it.end}, ${formatDurLabel(dur)})" style="left: ${left}%; width: ${width}%; background: ${isConf ? 'var(--danger-solid)' : cat.color}; opacity: ${it.done ? 0.42 : 0.94};"></button>`;
+                  return `<button type="button" class="density-block" data-id="${escapeHtml(String(it.id))}" title="${escapeHtml(it.title)} (${it.start}–${it.end}, ${formatDurLabel(dur)})" style="left: ${left}%; width: ${width}%; background: ${isConf ? 'var(--danger-solid)' : cat.color}; opacity: ${it.done ? 0.42 : 0.94};"></button>`;
                 }).join('')}
 
                 ${isViewingToday && nowMin >= winStart && nowMin <= winEnd ? `<div class="density-now-pin" style="left: ${((nowMin - winStart) / winSpan) * 100}%;" title="Waktu sekarang"></div>` : ''}
@@ -4631,7 +4659,7 @@
               <div class="sm:col-span-2"><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Mulai</label><input id="sfStart" type="time" class="input-base w-full" value="08:00" required /></div>
               <div class="sm:col-span-2"><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Selesai</label><input id="sfEnd" type="time" class="input-base w-full" value="09:00" required /></div>
               <div class="sm:col-span-4"><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Aktivitas</label><input id="sfTitle" type="text" class="input-base w-full" placeholder="Contoh: Meeting tim mingguan" required /></div>
-              <div class="sm:col-span-2"><div class="flex items-center justify-between mb-1"><label class="text-[11px] font-bold" style="color: var(--text-3);">Kategori</label><button type="button" class="open-cat-mgr text-[10px] font-bold hover:underline" style="color: var(--mint-solid);">+ Baru</button></div><select id="sfCat" class="input-base w-full">${Object.entries(getCategories()).map(([k, v]) => `<option value="${k}">${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select></div>
+              <div class="sm:col-span-2"><div class="flex items-center justify-between mb-1"><label class="text-[11px] font-bold" style="color: var(--text-3);">Kategori</label><button type="button" class="open-cat-mgr text-[10px] font-bold hover:underline" style="color: var(--mint-solid);">+ Baru</button></div><select id="sfCat" class="input-base w-full">${Object.entries(getCategories()).map(([k, v]) => `<option value="${escapeHtml(String(k))}">${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select></div>
               <div class="sm:col-span-2 flex items-center gap-1.5">
                 <input type="hidden" id="sfGCal" value="0" />
                 <button type="button" id="sfGCalBtn" aria-pressed="false" title="Tandai untuk pengingat Google Kalender" class="shrink-0 w-[38px] h-[38px] rounded-xl border flex items-center justify-center transition hover:opacity-90" style="background: var(--surface-2); border-color: var(--border); color: var(--text-3);"><i data-lucide="calendar-plus" class="w-4 h-4"></i></button>
@@ -4651,12 +4679,12 @@
 
                 if (isEditing) {
                   return `
-                    <form class="sched-edit-form card p-4 space-y-2.5" data-id="${it.id}" style="border-color: var(--mint-solid);">
+                    <form class="sched-edit-form card p-4 space-y-2.5" data-id="${escapeHtml(String(it.id))}" style="border-color: var(--mint-solid);">
                       <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                         <div class="sm:col-span-2"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Mulai</label><input type="time" class="se-start input-base w-full !text-xs" value="${escapeHtml(it.start)}" required /></div>
                         <div class="sm:col-span-2"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Selesai</label><input type="time" class="se-end input-base w-full !text-xs" value="${escapeHtml(it.end)}" required /></div>
                         <div class="sm:col-span-5"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Aktivitas</label><input type="text" class="se-title input-base w-full !text-xs" value="${escapeHtml(it.title)}" required /></div>
-                        <div class="sm:col-span-3"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Kategori</label><select class="se-cat input-base w-full !text-xs">${Object.entries(getCategories()).map(([k, v]) => `<option value="${k}" ${it.category===k?'selected':''}>${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select></div>
+                        <div class="sm:col-span-3"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Kategori</label><select class="se-cat input-base w-full !text-xs">${Object.entries(getCategories()).map(([k, v]) => `<option value="${escapeHtml(String(k))}" ${it.category===k?'selected':''}>${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select></div>
                       </div>
                       <input type="text" class="se-note input-base w-full !text-xs" value="${escapeHtml(it.note || '')}" placeholder="Catatan singkat (opsional)..." />
                       <div class="flex justify-end gap-2">
@@ -4669,7 +4697,7 @@
 
                 return `
                   <div id="sched-card-${it.id}" class="card p-4 flex items-start gap-3 transition" style="${isConf ? 'border-color: var(--danger-solid);' : isLive ? 'border-color: #2E7D5B; box-shadow: 0 0 0 2px rgba(46,125,91,0.14);' : ''}">
-                    <button class="sched-toggle custom-check mt-0.5 flex-shrink-0 ${it.done ? 'checked' : ''}" data-id="${it.id}">${it.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</button>
+                    <button class="sched-toggle custom-check mt-0.5 flex-shrink-0 ${it.done ? 'checked' : ''}" data-id="${escapeHtml(String(it.id))}">${it.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</button>
                     <div class="min-w-[78px] text-xs font-bold pt-0.5" style="color: ${isConf ? 'var(--danger-solid)' : isLive ? 'var(--mint-solid)' : 'var(--text-2)'};">
                       <div>${escapeHtml(it.start)}</div>
                       <div class="opacity-65">${escapeHtml(it.end)}</div>
@@ -4685,10 +4713,10 @@
                       ${it.note ? `<p class="text-xs mt-1" style="color: var(--text-3);">${escapeHtml(it.note)}</p>` : ''}
                     </div>
                     <div class="flex items-center gap-0.5 flex-shrink-0">
-                      ${!it.done ? `<button type="button" class="sched-focus p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${it.id}" title="Mulai Pomodoro" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>` : ''}
-                      <button type="button" class="sched-edit p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${it.id}" title="Edit agenda" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                      ${!it.done ? `<button type="button" class="sched-defer p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${it.id}" title="Tunda ke besok" style="color: var(--peach-solid);"><i data-lucide="arrow-right-circle" class="w-3.5 h-3.5"></i></button>` : ''}
-                      <button type="button" class="sched-del p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${it.id}" title="Hapus agenda" style="color: var(--text-3);"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                      ${!it.done ? `<button type="button" class="sched-focus p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${escapeHtml(String(it.id))}" title="Mulai Pomodoro" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>` : ''}
+                      <button type="button" class="sched-edit p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${escapeHtml(String(it.id))}" title="Edit agenda" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                      ${!it.done ? `<button type="button" class="sched-defer p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${escapeHtml(String(it.id))}" title="Tunda ke besok" style="color: var(--peach-solid);"><i data-lucide="arrow-right-circle" class="w-3.5 h-3.5"></i></button>` : ''}
+                      <button type="button" class="sched-del p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${escapeHtml(String(it.id))}" title="Hapus agenda" style="color: var(--text-3);"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     </div>
                   </div>
                 `;
@@ -4737,7 +4765,7 @@
                   <label class="text-[11px] font-bold" style="color: var(--text-3);">Kategori</label>
                   <button type="button" class="open-cat-mgr text-[10px] font-bold hover:underline" style="color: var(--mint-solid);">+ Baru</button>
                 </div>
-                <select id="rfCat" class="input-base w-full">${Object.entries(getCategories()).map(([k, v]) => `<option value="${k}">${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select>
+                <select id="rfCat" class="input-base w-full">${Object.entries(getCategories()).map(([k, v]) => `<option value="${escapeHtml(String(k))}">${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select>
               </div>
               <div class="sm:col-span-2"><button type="submit" class="btn-primary w-full">+ Simpan</button></div>
               <div class="sm:col-span-12 flex flex-wrap gap-1.5 pt-1">${[1,2,3,4,5,6,0].map(d => `<label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border cursor-pointer" style="background: var(--surface-2); border-color: var(--border);"><input type="checkbox" class="rf-day" value="${d}" checked /> ${DAYS_SHORT[d]}</label>`).join('')}</div>
@@ -4777,12 +4805,12 @@
 
                     if (isEditing) {
                       return `
-                        <form class="rt-edit-form card p-4 space-y-2.5 md:col-span-2" data-id="${r.id}" style="border-color: var(--mint-solid);">
+                        <form class="rt-edit-form card p-4 space-y-2.5 md:col-span-2" data-id="${escapeHtml(String(r.id))}" style="border-color: var(--mint-solid);">
                           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                             <div class="sm:col-span-2"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Mulai</label><input type="time" class="re-start input-base w-full !text-xs" value="${escapeHtml(r.start)}" required /></div>
                             <div class="sm:col-span-2"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Selesai</label><input type="time" class="re-end input-base w-full !text-xs" value="${escapeHtml(r.end)}" required /></div>
                             <div class="sm:col-span-5"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Nama Rutinitas</label><input type="text" class="re-title input-base w-full !text-xs" value="${escapeHtml(r.title)}" required /></div>
-                            <div class="sm:col-span-3"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Kategori</label><select class="re-cat input-base w-full !text-xs">${Object.entries(getCategories()).map(([k, v]) => `<option value="${k}" ${r.category===k?'selected':''}>${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select></div>
+                            <div class="sm:col-span-3"><label class="block text-[10px] font-bold mb-1" style="color: var(--text-3);">Kategori</label><select class="re-cat input-base w-full !text-xs">${Object.entries(getCategories()).map(([k, v]) => `<option value="${escapeHtml(String(k))}" ${r.category===k?'selected':''}>${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select></div>
                           </div>
                           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                             <div class="flex flex-wrap gap-1.5">${[1,2,3,4,5,6,0].map(d => `<label class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] border cursor-pointer" style="background: var(--surface-2); border-color: var(--border);"><input type="checkbox" class="re-day" value="${d}" ${r.days.includes(d)?'checked':''} /> ${DAYS_SHORT[d]}</label>`).join('')}</div>
@@ -4808,14 +4836,14 @@
                             <div class="font-bold text-sm ${r.paused ? 'line-through' : ''}">${escapeHtml(r.title)}</div>
                           </div>
                           <div class="flex items-center gap-0.5 flex-shrink-0">
-                            <button type="button" class="rt-pause p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${r.id}" title="${r.paused ? 'Aktifkan kembali' : 'Jeda sementara'}" style="color: ${r.paused ? 'var(--mint-solid)' : 'var(--peach-solid)'};"><i data-lucide="${r.paused ? 'play-circle' : 'pause-circle'}" class="w-4 h-4"></i></button>
-                            <button type="button" class="rt-edit p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${r.id}" title="Edit rutinitas" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                            <button type="button" class="routine-del p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${r.id}" title="Hapus rutinitas" style="color: var(--text-3);"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            <button type="button" class="rt-pause p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${escapeHtml(String(r.id))}" title="${r.paused ? 'Aktifkan kembali' : 'Jeda sementara'}" style="color: ${r.paused ? 'var(--mint-solid)' : 'var(--peach-solid)'};"><i data-lucide="${r.paused ? 'play-circle' : 'pause-circle'}" class="w-4 h-4"></i></button>
+                            <button type="button" class="rt-edit p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${escapeHtml(String(r.id))}" title="Edit rutinitas" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                            <button type="button" class="routine-del p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${escapeHtml(String(r.id))}" title="Hapus rutinitas" style="color: var(--text-3);"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                           </div>
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border);">
                           <div class="flex flex-wrap gap-1">${[1,2,3,4,5,6,0].map(d => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="${r.days.includes(d)?'background: var(--mint-bg); color: var(--mint-solid);':'background: var(--surface-2); color: var(--text-3); opacity: 0.55;'}">${DAYS_SHORT[d]}</span>`).join('')}</div>
-                          <button type="button" class="rt-load-one text-[10.5px] font-bold px-2.5 py-1 rounded-full border transition hover:opacity-85" data-id="${r.id}" ${r.paused ? 'disabled' : ''} style="background: var(--surface-2); border-color: var(--border); color: var(--mint-solid);">+ Hari Ini</button>
+                          <button type="button" class="rt-load-one text-[10.5px] font-bold px-2.5 py-1 rounded-full border transition hover:opacity-85" data-id="${escapeHtml(String(r.id))}" ${r.paused ? 'disabled' : ''} style="background: var(--surface-2); border-color: var(--border); color: var(--mint-solid);">+ Hari Ini</button>
                         </div>
                       </div>
                     `;
@@ -4915,7 +4943,7 @@
           <div class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold">To Do List</h1>
+                <h1 class="text-xl sm:text-2xl font-extrabold">Daftar Tugas</h1>
                 <p class="text-xs sm:text-sm" style="color: var(--text-2);">Kelola tugas harian mandiri, tugas berulang, maupun target 90 hari dalam satu daftar yang rapi.</p>
               </div>
               ${doneCount > 0 ? `<button type="button" id="clearDoneTodosBtn" class="btn-secondary text-xs" style="color: var(--text-2);">🧹 Bersihkan Selesai (${doneCount})</button>` : ''}
@@ -4934,7 +4962,7 @@
                       <option value="low">Prioritas: Rendah</option>
                     </select>
                     <input id="tdDue" type="date" class="input-base !text-xs" value="${todayKey}" title="Tanggal tenggat" />
-                    <select id="tdLinkGoal" class="input-base !text-xs" title="Tipe tugas: Mandiri atau terhubung Planning 3 Bulan">
+                    <select id="tdLinkGoal" class="input-base !text-xs" title="Tipe tugas: Mandiri atau terhubung Rencana 3 Bulan">
                       <option value="" selected>📝 Tugas Mandiri</option>
                       ${(state.quarterlyPlans || []).map(g => `<option value="${g.id}">🧭 ${escapeHtml(g.title)}</option>`).join('')}
                     </select>
@@ -5000,7 +5028,7 @@
 
                     if (isEditing) {
                       return `
-                        <form class="todo-edit-form card p-3.5 space-y-2.5" data-id="${t.id}" style="border-color: var(--mint-solid);">
+                        <form class="todo-edit-form card p-3.5 space-y-2.5" data-id="${escapeHtml(String(t.id))}" style="border-color: var(--mint-solid);">
                           <input type="text" class="te-text input-base w-full !text-sm" value="${escapeHtml(t.text)}" required />
                           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             <select class="te-prio input-base !text-xs">
@@ -5031,28 +5059,28 @@
                     return `
                       <div class="card p-3.5 space-y-2.5" style="${overdue ? 'border-color: var(--danger-solid);' : ''}">
                         <div class="flex items-start gap-3">
-                          <button class="todo-toggle custom-check mt-0.5 flex-shrink-0 ${t.done ? 'checked' : ''}" data-id="${t.id}">${t.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</button>
+                          <button class="todo-toggle custom-check mt-0.5 flex-shrink-0 ${t.done ? 'checked' : ''}" data-id="${escapeHtml(String(t.id))}">${t.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</button>
                           <div class="flex-1 min-w-0">
                             <div class="text-sm font-semibold ${t.done ? 'line-through opacity-55' : ''}">${escapeHtml(t.text)}</div>
                             <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                               <span class="badge !text-[10px]" style="background: ${bg}; color: ${col};">${lbl}</span>
                               ${t.quadrant ? `<span class="badge !text-[10px]" style="background: var(--surface-2); color: var(--text-2);">${({ q1: 'Lakukan Sekarang', q2: 'Jadwalkan', q3: 'Delegasikan', q4: 'Kurangi / Nanti' })[t.quadrant] || ''}</span>` : ''}
                               ${t.goalId
-                                ? `<button type="button" class="todo-unlink badge !text-[10px] cursor-pointer" data-id="${t.id}" title="Klik untuk lepas dari Planning 90 Hari (jadi tugas mandiri)" style="background: var(--peach-bg); color: var(--peach-solid);">🧭 90 Hari ×</button>`
+                                ? `<button type="button" class="todo-unlink badge !text-[10px] cursor-pointer" data-id="${escapeHtml(String(t.id))}" title="Klik untuk lepas dari Planning 90 Hari (jadi tugas mandiri)" style="background: var(--peach-bg); color: var(--peach-solid);">🧭 90 Hari ×</button>`
                                 : `<span class="badge !text-[10px]" style="background: var(--surface-2); color: var(--text-3);">Mandiri</span>`}
                               ${t.recurring ? `<span class="badge !text-[10px]" style="background: var(--mint-bg); color: var(--mint-solid);">🔁 Berulang</span>` : ''}
                               ${todoAutoDeleteBadge(t)}
                               ${overdue ? `<span class="badge !text-[10px]" style="background: var(--danger-bg); color: var(--danger-solid);">🌤️ Lewat dari rencana</span>` : dueToday ? `<span class="badge !text-[10px]" style="background: var(--peach-bg); color: var(--peach-solid);">☀ Hari Ini</span>` : dueWeek ? `<span class="badge !text-[10px]" style="background: var(--sky-bg); color: var(--sky-solid);">Minggu Ini</span>` : ''}
                               ${t.due ? `<span class="text-[11px]" style="color: ${overdue?'var(--danger-solid)':'var(--text-3)'};">📅 ${t.due}</span>` : ''}
-                              ${subs.length > 0 ? `<button type="button" class="todo-sub-toggle badge !text-[10px] cursor-pointer" data-id="${t.id}" style="background: ${subDone===subs.length?'var(--mint-bg)':'var(--surface-2)'}; color: ${subDone===subs.length?'var(--mint-solid)':'var(--text-2)'};">☑ ${subDone}/${subs.length}</button>` : ''}
+                              ${subs.length > 0 ? `<button type="button" class="todo-sub-toggle badge !text-[10px] cursor-pointer" data-id="${escapeHtml(String(t.id))}" style="background: ${subDone===subs.length?'var(--mint-bg)':'var(--surface-2)'}; color: ${subDone===subs.length?'var(--mint-solid)':'var(--text-2)'};">☑ ${subDone}/${subs.length}</button>` : ''}
                             </div>
                           </div>
                           <div class="flex items-center gap-0.5 flex-shrink-0">
-                            ${!t.done ? `<button type="button" class="todo-focus p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${t.id}" title="Mulai Pomodoro" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>` : ''}
-                            ${!t.done ? `<button type="button" class="todo-to-sched p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${t.id}" title="Jadwalkan hari ini" style="color: var(--sky-solid);"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></button>` : ''}
-                            <button type="button" class="todo-sub-toggle p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${t.id}" title="Langkah kecil / Sub-task" style="color: ${isExpanded?'var(--mint-solid)':'var(--text-2)'};"><i data-lucide="list-checks" class="w-3.5 h-3.5"></i></button>
-                            <button type="button" class="todo-edit p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${t.id}" title="Edit tugas" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                            <button type="button" class="todo-del p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${t.id}" title="Hapus tugas" style="color: var(--text-3);"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            ${!t.done ? `<button type="button" class="todo-focus p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${escapeHtml(String(t.id))}" title="Mulai Pomodoro" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>` : ''}
+                            ${!t.done ? `<button type="button" class="todo-to-sched p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${escapeHtml(String(t.id))}" title="Jadwalkan hari ini" style="color: var(--sky-solid);"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></button>` : ''}
+                            <button type="button" class="todo-sub-toggle p-1.5 rounded-lg opacity-65 hover:opacity-100" data-id="${escapeHtml(String(t.id))}" title="Langkah kecil / Sub-task" style="color: ${isExpanded?'var(--mint-solid)':'var(--text-2)'};"><i data-lucide="list-checks" class="w-3.5 h-3.5"></i></button>
+                            <button type="button" class="todo-edit p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${escapeHtml(String(t.id))}" title="Edit tugas" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                            <button type="button" class="todo-del p-1.5 rounded-lg opacity-60 hover:opacity-100" data-id="${escapeHtml(String(t.id))}" title="Hapus tugas" style="color: var(--text-3);"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                           </div>
                         </div>
 
@@ -5116,7 +5144,7 @@
           <div class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold">Eisenhower Matrix</h1>
+                <h1 class="text-xl sm:text-2xl font-extrabold">Matriks Eisenhower</h1>
                 <p class="text-xs sm:text-sm" style="color: var(--text-2);">Kelompokkan tugas berdasarkan tingkat penting dan mendesak. Di laptop bisa seret &amp; lepas; di ponsel pakai pilihan kuadran pada tiap tugas.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -5175,14 +5203,14 @@
                       ${list.length === 0 ? `<div class="text-xs py-5 text-center border border-dashed rounded-xl" style="color: var(--text-3); border-color: var(--border-strong);">Lepas tugas di sini</div>` : list.map(t => {
                         const overdue = !t.done && t.due && t.due < todayKey;
                         return `
-                          <div class="drag-item p-2.5 rounded-xl border flex items-center gap-2" draggable="true" data-id="${t.id}" style="background: var(--surface-2); border-color: ${overdue ? 'var(--danger-solid)' : 'var(--border)'};">
-                            <button class="todo-toggle custom-check !w-5 !h-5 flex-shrink-0 ${t.done ? 'checked' : ''}" data-id="${t.id}">${t.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button>
+                          <div class="drag-item p-2.5 rounded-xl border flex items-center gap-2" draggable="true" data-id="${escapeHtml(String(t.id))}" style="background: var(--surface-2); border-color: ${overdue ? 'var(--danger-solid)' : 'var(--border)'};">
+                            <button class="todo-toggle custom-check !w-5 !h-5 flex-shrink-0 ${t.done ? 'checked' : ''}" data-id="${escapeHtml(String(t.id))}">${t.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button>
                             <div class="flex-1 min-w-0">
                               <div class="text-xs font-medium truncate ${t.done ? 'line-through opacity-55' : ''}">${t.goalId ? '🧭 ' : ''}${escapeHtml(t.text)}</div>
-                              ${t.due ? `<div class="text-[9.5px] font-semibold mt-0.5" style="color: ${overdue ? 'var(--danger-solid)' : 'var(--text-3)'};">📅 ${t.due}${overdue ? ' • Terlambat' : ''}</div>` : ''}
+                              ${t.due ? `<div class="text-[9.5px] font-semibold mt-0.5" style="color: ${overdue ? 'var(--danger-solid)' : 'var(--text-3)'};">📅 ${t.due}${overdue ? ' • Lewat dari rencana' : ''}</div>` : ''}
                             </div>
-                            ${!t.done ? `<button type="button" class="matrix-focus p-1 rounded-lg opacity-60 hover:opacity-100 flex-shrink-0" data-id="${t.id}" title="Mulai Pomodoro" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3 h-3"></i></button>` : ''}
-                            <button type="button" class="matrix-unassign px-1.5 py-0.5 rounded-lg text-xs opacity-50 hover:opacity-100 flex-shrink-0" data-id="${t.id}" title="Lepas dari ${q.title} ke Tanpa Prioritas" style="color: var(--text-3);">×</button>
+                            ${!t.done ? `<button type="button" class="matrix-focus p-1 rounded-lg opacity-60 hover:opacity-100 flex-shrink-0" data-id="${escapeHtml(String(t.id))}" title="Mulai Pomodoro" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3 h-3"></i></button>` : ''}
+                            <button type="button" class="matrix-unassign px-1.5 py-0.5 rounded-lg text-xs opacity-50 hover:opacity-100 flex-shrink-0" data-id="${escapeHtml(String(t.id))}" title="Lepas dari ${q.title} ke Tanpa Prioritas" style="color: var(--text-3);">×</button>
                           </div>
                         `;
                       }).join('')}
@@ -5206,7 +5234,7 @@
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     ${unassigned.map(t => `
-                      <div class="drag-item p-2.5 rounded-xl border flex items-center gap-2" draggable="true" data-id="${t.id}" style="background: var(--surface-2); border-color: var(--border);">
+                      <div class="drag-item p-2.5 rounded-xl border flex items-center gap-2" draggable="true" data-id="${escapeHtml(String(t.id))}" style="background: var(--surface-2); border-color: var(--border);">
                         <span class="text-xs font-medium flex-1 min-w-0 truncate">${t.goalId ? '🧭 ' : '📝 '}${escapeHtml(t.text)}</span>
                         <span class="text-[10px] font-semibold opacity-55 flex-shrink-0" title="Seret ke kuadran bila ingin mengelompokkan">⋮⋮</span>
                       </div>
@@ -5350,7 +5378,7 @@
         pomo.intervalId = setInterval(() => {
           pomo.secondsLeft--;
           if (pomo.secondsLeft <= 0) {
-            stopPomo(); playChime(); v2PlaySound('pomodoro');
+            stopPomo(); if (pomo.mode === 'focus') v2PlaySound('pomodoro'); else playChime();
             if (pomo.mode === 'focus') {
               const k = toDateKey();
               const now = new Date();
@@ -5407,7 +5435,7 @@
 
           if (isEditing) {
             return `
-              <form class="cd-edit-form card p-4 space-y-2.5" data-id="${cd.id}" style="border-color: var(--mint-solid);">
+              <form class="cd-edit-form card p-4 space-y-2.5" data-id="${escapeHtml(String(cd.id))}" style="border-color: var(--mint-solid);">
                 <div class="flex gap-2">
                   <input type="text" class="ce-emoji input-base w-14 text-center !text-sm" value="${escapeHtml(cd.emoji || '🎯')}" maxlength="4" />
                   <input type="text" class="ce-title input-base flex-1 !text-xs" value="${escapeHtml(cd.title)}" required />
@@ -5415,7 +5443,7 @@
                 <div class="grid grid-cols-2 gap-2">
                   <input type="date" class="ce-date input-base w-full !text-xs" value="${escapeHtml(cd.date)}" required />
                   <select class="ce-color input-base w-full !text-xs">
-                    ${[['mint','Hijau'],['lav','Ungu'],['coral','Coral'],['peach','Emas'],['sky','Biru'],['pink','Mawar']].map(([k,lbl]) => `<option value="${k}" ${cd.color===k?'selected':''}>${lbl}</option>`).join('')}
+                    ${[['mint','Hijau'],['lav','Ungu'],['coral','Coral'],['peach','Emas'],['sky','Biru'],['pink','Mawar']].map(([k,lbl]) => `<option value="${escapeHtml(String(k))}" ${cd.color===k?'selected':''}>${lbl}</option>`).join('')}
                   </select>
                 </div>
                 <input type="text" class="ce-note input-base w-full !text-xs" value="${escapeHtml(cd.note || '')}" placeholder="Catatan singkat (opsional)..." />
@@ -5430,8 +5458,8 @@
           return `
             <div class="card p-5 space-y-3 relative transition" style="${cd.diff < 0 ? 'opacity: 0.72;' : ''}">
               <div class="absolute top-3.5 right-3.5 flex items-center gap-0.5">
-                <button type="button" class="cd-edit p-1 opacity-55 hover:opacity-100" data-id="${cd.id}" title="Edit countdown" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                <button type="button" class="cd-del p-1 opacity-55 hover:opacity-100" data-id="${cd.id}" title="Hapus countdown" style="color: var(--text-3);"><i data-lucide="x" class="w-4 h-4"></i></button>
+                <button type="button" class="cd-edit p-1 opacity-55 hover:opacity-100" data-id="${escapeHtml(String(cd.id))}" title="Edit countdown" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" class="cd-del p-1 opacity-55 hover:opacity-100" data-id="${escapeHtml(String(cd.id))}" title="Hapus countdown" style="color: var(--text-3);"><i data-lucide="x" class="w-4 h-4"></i></button>
               </div>
               <div class="flex items-center gap-3 pr-12">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl flex-shrink-0" style="background: ${bg};">${escapeHtml(cd.emoji || '🎯')}</div>
@@ -5462,7 +5490,7 @@
 
         return `
           <div class="space-y-5">
-            <div><h1 class="text-xl sm:text-2xl font-extrabold">Countdown Target</h1><p class="text-xs sm:text-sm" style="color: var(--text-2);">Otomatis diurutkan dari momen terdekat agar target pentingmu selalu terlihat.</p></div>
+            <div><h1 class="text-xl sm:text-2xl font-extrabold">Hitung Mundur Target</h1><p class="text-xs sm:text-sm" style="color: var(--text-2);">Otomatis diurutkan dari momen terdekat agar target pentingmu selalu terlihat.</p></div>
 
             <form id="addCountdownForm" class="card p-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
               <div class="sm:col-span-1"><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Ikon</label><input id="cdEmoji" type="text" class="input-base w-full text-center" value="🎯" maxlength="4" /></div>
@@ -5483,7 +5511,7 @@
                 <h2 class="font-extrabold text-sm">⏳ Mendatang</h2>
                 <span class="badge !text-[10px]" style="background: var(--mint-bg); color: var(--mint-solid);">${upcoming.length} momen</span>
               </div>
-              ${upcoming.length === 0 ? `<div class="card p-8 text-center text-xs" style="color: var(--text-3);">Belum ada countdown mendatang. Tambahkan 1 momen penting di atas!</div>` : `
+              ${upcoming.length === 0 ? `<div class="card p-8 text-center text-xs" style="color: var(--text-3);">Belum ada hitung mundur mendatang. Tambahkan 1 momen penting di atas!</div>` : `
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${upcoming.map(renderCard).join('')}</div>
               `}
             </section>
@@ -5684,7 +5712,7 @@
                     const isCuti = idHol && idHol.type === 'cuti';
                     const numColor = isRedDay ? '#C84B31' : isCuti ? '#C97A2E' : 'inherit';
                     return `
-                      <button class="cal-day-btn h-14 rounded-xl border p-1.5 flex flex-col items-start justify-between text-left transition hover:opacity-90" data-key="${key}" title="${idHol ? escapeHtml(idHol.name) : ''}" style="background: ${isSel?'var(--mint-bg)':isRedDay?'rgba(200,75,49,0.06)':isCuti?'rgba(201,122,46,0.08)':'var(--surface-2)'}; border-color: ${isSel?'#2E7D5B':isToday?'#F3C66E':isRedDay?'rgba(200,75,49,0.28)':'var(--border)'};">
+                      <button class="cal-day-btn h-14 rounded-xl border p-1.5 flex flex-col items-start justify-between text-left transition hover:opacity-90" data-key="${escapeHtml(String(key))}" title="${idHol ? escapeHtml(idHol.name) : ''}" style="background: ${isSel?'var(--mint-bg)':isRedDay?'rgba(200,75,49,0.06)':isCuti?'rgba(201,122,46,0.08)':'var(--surface-2)'}; border-color: ${isSel?'#2E7D5B':isToday?'#F3C66E':isRedDay?'rgba(200,75,49,0.28)':'var(--border)'};">
                         <div class="w-full flex items-center justify-between">
                           <span class="text-xs font-bold" style="color: ${numColor};">${dNum}</span>
                           <span class="flex items-center gap-0.5">
@@ -5710,7 +5738,7 @@
                   <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background: #255E91;"></span>Jadwal</span>
                   <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background: #B8543A;"></span>Jurnal / Memori</span>
                   <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background: #7A54B5;"></span>To-Do</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background: #E0A030;"></span>Countdown</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background: #E0A030;"></span>Hitung Mundur</span>
                   <span class="inline-flex items-center gap-1">🔔 Pengingat GCal</span>
                 </div>
               </div>
@@ -5819,7 +5847,7 @@
                     ${monthHols.map(h => {
                       const dot = h.type === 'libur' ? '#C84B31' : h.type === 'cuti' ? '#C97A2E' : '#E5A93B';
                       const badge = h.type === 'libur' ? 'Libur Nasional' : h.type === 'cuti' ? 'Cuti Bersama' : 'Perayaan';
-                      return `<button type="button" class="cal-day-btn p-2.5 rounded-xl border text-left flex items-start gap-2.5 transition hover:opacity-90" data-key="${h.key}" style="background: var(--surface-2); border-color: var(--border);">
+                      return `<button type="button" class="cal-day-btn p-2.5 rounded-xl border text-left flex items-start gap-2.5 transition hover:opacity-90" data-key="${escapeHtml(String(h.key))}" style="background: var(--surface-2); border-color: var(--border);">
                         <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0" style="background: ${dot}20; color: ${dot};">${h.d}</span>
                         <div class="min-w-0">
                           <div class="text-xs font-bold leading-snug truncate">${escapeHtml(h.name)}</div>
@@ -5904,7 +5932,7 @@
           <div class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold">Overview Tahunan</h1>
+                <h1 class="text-xl sm:text-2xl font-extrabold">Ringkasan Tahunan</h1>
                 <p class="text-xs sm:text-sm" style="color: var(--text-2);">Rata-rata bulan aktif: <strong>${avg}%</strong></p>
               </div>
               <div class="flex items-center gap-2">
@@ -5942,7 +5970,7 @@
             <div class="card p-5"><h2 class="font-bold text-sm mb-3">Grafik Konsistensi Habit (${yearlyYear})</h2><div class="relative h-64"><canvas id="yearlyHabitChart"></canvas></div></div>
 
             <div class="card p-5">
-              <h2 class="font-bold text-sm mb-3">Ringkasan Planning 3 Bulan (${yearlyYear})</h2>
+              <h2 class="font-bold text-sm mb-3">Ringkasan Rencana 3 Bulan (${yearlyYear})</h2>
               <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 ${[1,2,3,4].map(q => {
                   const qk = `${yearlyYear}-Q${q}`, ov = calcQuarterOverall(qk);
@@ -6106,7 +6134,7 @@
                       return `
                         <tr class="border-b" style="border-color: var(--border); background: var(--surface-2);">
                           <td colspan="${dates.length + 4}" class="p-3">
-                            <form class="habit-edit-form flex flex-wrap items-center gap-2" data-id="${h.id}">
+                            <form class="habit-edit-form flex flex-wrap items-center gap-2" data-id="${escapeHtml(String(h.id))}">
                               <input type="text" class="he-emoji input-base w-14 text-center !py-1 !text-sm" value="${escapeHtml(h.emoji || '✨')}" maxlength="4" />
                               <input type="text" class="he-name input-base flex-1 min-w-[160px] !py-1 !text-xs" value="${escapeHtml(h.name)}" required />
                               <select class="he-target input-base !py-1 !text-xs">
@@ -6128,13 +6156,13 @@
                         </td>
                         ${dates.map(d => {
                           const c = !!(state.habitLogs[d.key]||{})[h.id];
-                          return `<td class="p-1.5 text-center"><button class="habit-cell-btn custom-check !w-7 !h-7 !rounded-lg mx-auto ${c?'checked check-pop':''}" data-hid="${h.id}" data-key="${d.key}">${c?'<i data-lucide="check" class="w-4 h-4"></i>':''}</button></td>`;
+                          return `<td class="p-1.5 text-center"><button class="habit-cell-btn custom-check !w-7 !h-7 !rounded-lg mx-auto ${c?'checked check-pop':''}" data-hid="${escapeHtml(String(h.id))}" data-key="${escapeHtml(String(d.key))}">${c?'<i data-lucide="check" class="w-4 h-4"></i>':''}</button></td>`;
                         }).join('')}
                         <td class="p-2 text-center text-xs font-bold" style="color: ${hStreak>0?'var(--coral-solid)':'var(--text-3)'};">${hStreak > 0 ? hStreak : '—'}</td>
                         <td class="p-3 text-center text-xs font-extrabold" style="color: ${pct>=100?'var(--mint-solid)':'var(--text)'};" title="${done}/${expected} tercapai">${pct}%</td>
                         <td class="p-2 text-right whitespace-nowrap">
-                          <button type="button" class="habit-edit p-1.5 opacity-60 hover:opacity-100" data-id="${h.id}" title="Edit habit" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                          <button type="button" class="habit-del p-1.5 opacity-60 hover:opacity-100" data-id="${h.id}" title="Hapus habit" style="color: var(--text-3);"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                          <button type="button" class="habit-edit p-1.5 opacity-60 hover:opacity-100" data-id="${escapeHtml(String(h.id))}" title="Edit habit" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                          <button type="button" class="habit-del p-1.5 opacity-60 hover:opacity-100" data-id="${escapeHtml(String(h.id))}" title="Hapus habit" style="color: var(--text-3);"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                         </td>
                       </tr>
                     `;
@@ -6598,7 +6626,7 @@
                   const st = ssStatusBadge(l.status);
                   const dk = (l.createdAt || '').slice(0, 10);
                   return `
-                    <article class="ss-env-card ss-open-letter" data-id="${l.id}">
+                    <article class="ss-env-card ss-open-letter" data-id="${escapeHtml(String(l.id))}">
                       <div class="ss-env-flap" style="background: ${env.bg};">
                         <span class="ss-seal">${seal.icon}</span>
                       </div>
@@ -6697,7 +6725,7 @@
                           </div>
                         </div>
                       </div>
-                      <button type="button" class="btn-primary !py-1.5 !px-3 text-xs flex-shrink-0 ss-start-release" data-id="${l.id}">Lepaskan</button>
+                      <button type="button" class="btn-primary !py-1.5 !px-3 text-xs flex-shrink-0 ss-start-release" data-id="${escapeHtml(String(l.id))}">Lepaskan</button>
                     </div>
                   `;
                 }).join('')}
@@ -7243,10 +7271,10 @@
               <div class="space-y-4 text-xs leading-relaxed" style="color: var(--text-2);">
                 <div class="p-4 rounded-2xl border space-y-2.5" style="background: var(--surface-2); border-color: var(--border);">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="font-bold text-sm" style="color: var(--text);">🧭 Planning 3 Bulan</h3>
+                    <h3 class="font-bold text-sm" style="color: var(--text);">🧭 Rencana 3 Bulan</h3>
                     <button type="button" class="text-[11px] font-bold hover:underline" style="color: var(--mint-solid);" data-goto="quarterly">Buka →</button>
                   </div>
-                  <p>Atur target besar per kuartal kalender (3 bulan) lalu pecah menjadi beberapa <em>milestone</em>. Setiap milestone bisa langsung dikirim ke <strong>To Do List</strong> atau <strong>Jadwal Harian</strong>.</p>
+                  <p>Atur target besar per kuartal kalender (3 bulan) lalu pecah menjadi beberapa <em>milestone</em>. Setiap milestone bisa langsung dikirim ke <strong>Daftar Tugas</strong> atau <strong>Jadwal Harian</strong>.</p>
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center pt-1">
                     <div class="p-2 rounded-xl border" style="background: var(--surface); border-color: var(--border);"><div class="font-extrabold" style="color: var(--mint-solid);">Q1</div><div class="text-[10.5px]">Januari – Maret</div></div>
                     <div class="p-2 rounded-xl border" style="background: var(--surface); border-color: var(--border);"><div class="font-extrabold" style="color: var(--sky-solid);">Q2</div><div class="text-[10.5px]">April – Juni</div></div>
@@ -7267,14 +7295,14 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--surface-2); border-color: var(--border);">
                     <div class="font-bold text-sm" style="color: var(--text);">📅 Jadwal Harian</div>
-                    <p>Susun blok waktu per jam, lihat kepadatan hari pada timeline, tarik tugas dari To Do List, muat rutinitas otomatis, salin ke esok hari, atau ekspor ke kalender ponsel (<code>.ics</code>).</p>
+                    <p>Susun blok waktu per jam, lihat kepadatan hari pada timeline, tarik tugas dari Daftar Tugas, muat rutinitas otomatis, salin ke esok hari, atau ekspor ke kalender ponsel (<code>.ics</code>).</p>
                   </div>
                   <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--surface-2); border-color: var(--border);">
                     <div class="font-bold text-sm" style="color: var(--text);">🔁 Rutin</div>
                     <p>Simpan aktivitas berulang harian atau mingguan (misalnya olahraga pagi atau baca malam) sekali saja, lalu terapkan ke Jadwal Harian dalam satu klik.</p>
                   </div>
                   <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--surface-2); border-color: var(--border);">
-                    <div class="font-bold text-sm" style="color: var(--text);">☑️ To Do List</div>
+                    <div class="font-bold text-sm" style="color: var(--text);">☑️ Daftar Tugas</div>
                     <p>Catat tugas mandiri, tandai <strong>Tugas Berulang</strong> bila diperlukan, tambahkan sub-tugas, dan gunakan filter atau pencarian. Tugas selesai bertipe mandiri otomatis terhapus setelah 24 jam agar daftar tetap bersih.</p>
                   </div>
                 </div>
@@ -7286,7 +7314,7 @@
               <div class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--text-3);">Kerjakan</div>
               <div class="p-4 rounded-2xl border space-y-3" style="background: var(--surface-2); border-color: var(--border);">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-bold text-sm">🧩 Eisenhower Matrix</h3>
+                  <h3 class="font-bold text-sm">🧩 Matriks Eisenhower</h3>
                   <button type="button" class="text-[11px] font-bold hover:underline" style="color: var(--mint-solid);" data-goto="matrix">Buka Matrix →</button>
                 </div>
                 <p class="text-xs leading-relaxed" style="color: var(--text-2);">Membantu memilih urutan kerja saat daftar tugas sedang ramai lewat empat kotak prioritas. Seret &amp; lepas tugas ke kotak yang sesuai, atau biarkan di <strong>Tanpa Prioritas</strong>.</p>
@@ -7318,7 +7346,7 @@
                   <p>Lihat agenda, momen penting, dan penanda hari libur nasional Indonesia dalam satu tampilan bulanan.</p>
                 </div>
                 <div class="p-4 rounded-2xl border space-y-1" style="background: var(--surface-2); border-color: var(--border);">
-                  <div class="font-bold text-sm" style="color: var(--text);">📈 Overview Tahunan</div>
+                  <div class="font-bold text-sm" style="color: var(--text);">📈 Ringkasan Tahunan</div>
                   <p>Gambaran besar perjalanan setahun: ringkasan habit, sesi fokus, jurnal, dan capaian tiap bulan.</p>
                 </div>
                 <div class="p-4 rounded-2xl border space-y-1" style="background: var(--surface-2); border-color: var(--border);">
@@ -7357,7 +7385,7 @@
               <div class="space-y-2 text-xs leading-relaxed">
                 <details class="rounded-xl border p-3.5 group" style="background: var(--surface-2); border-color: var(--border);">
                   <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Harus mulai dari mana kalau baru pertama kali pakai?</summary>
-                  <p class="mt-2" style="color: var(--text-2);">Mulai dari yang paling ringan saja: isi <strong>Daily Emotional Check-in</strong>, tulis maksimal <strong>3 prioritas</strong> di Beranda, dan tambahkan 1–2 habit sederhana. Setelah nyaman seminggu, baru coba Planning 3 Bulan atau Ruang Diri.</p>
+                  <p class="mt-2" style="color: var(--text-2);">Mulai dari yang paling ringan saja: isi <strong>Daily Emotional Check-in</strong>, tulis maksimal <strong>3 prioritas</strong> di Beranda, dan tambahkan 1–2 habit sederhana. Setelah nyaman seminggu, baru coba Rencana 3 Bulan atau Ruang Diri.</p>
                 </details>
                 <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
                   <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Apakah semua fitur harus diisi setiap hari?</summary>
@@ -7369,11 +7397,11 @@
                 </details>
                 <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
                   <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Apa itu fitur Peluk Diri &amp; apakah aman digunakan?</summary>
-                  <p class="mt-2" style="color: var(--text-2);"><strong>Peluk Diri</strong> adalah sesi refleksi 15 langkah di <strong>Ruang Diri</strong> (tersedia juga pintasannya di Beranda). Ruangan meredup agar kamu fokus pada satu kartu tiap langkah, dilengkapi 2 jeda quotes kontekstual dan instrumen <em>Teduh</em> opsional. Di akhir sesi, AI <strong>Cahaya Arunika</strong> merangkai surat pelukan dari jawabanmu dan bisa disimpan ke arsip. Surat ini berfungsi sebagai teman refleksi, bukan pengganti pendampingan profesional. Pada <strong>Planning 3 Bulan</strong>, kini juga tersedia kategori <strong>Ibadah</strong> serta opsi <strong>Isi Manual</strong> untuk kategori pribadi lainnya.</p>
+                  <p class="mt-2" style="color: var(--text-2);"><strong>Peluk Diri</strong> adalah sesi refleksi 15 langkah di <strong>Ruang Diri</strong> (tersedia juga pintasannya di Beranda). Ruangan meredup agar kamu fokus pada satu kartu tiap langkah, dilengkapi 2 jeda quotes kontekstual dan instrumen <em>Teduh</em> opsional. Di akhir sesi, AI <strong>Cahaya Arunika</strong> merangkai surat pelukan dari jawabanmu dan bisa disimpan ke arsip. Surat ini berfungsi sebagai teman refleksi, bukan pengganti pendampingan profesional. Pada <strong>Rencana 3 Bulan</strong>, kini juga tersedia kategori <strong>Ibadah</strong> serta opsi <strong>Isi Manual</strong> untuk kategori pribadi lainnya.</p>
                 </details>
                 <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
-                  <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Kenapa tugas selesai di To Do List hilang setelah 24 jam?</summary>
-                  <p class="mt-2" style="color: var(--text-2);">Itu otomatis untuk tugas harian bertipe mandiri agar daftar tetap bersih dan tidak menumpuk. Kalau tugasmu perlu disimpan permanen, centang <strong>Tugas Berulang</strong> atau hubungkan ke target di <strong>Planning 3 Bulan</strong>.</p>
+                  <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Kenapa tugas selesai di Daftar Tugas hilang setelah 24 jam?</summary>
+                  <p class="mt-2" style="color: var(--text-2);">Itu otomatis untuk tugas harian bertipe mandiri agar daftar tetap bersih dan tidak menumpuk. Kalau tugasmu perlu disimpan permanen, centang <strong>Tugas Berulang</strong> atau hubungkan ke target di <strong>Rencana 3 Bulan</strong>.</p>
                 </details>
                 <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
                   <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Bisa ubah mood check-in hari ini kalau perasaan berubah?</summary>
@@ -7749,6 +7777,7 @@
         }
 
         try {
+          if (typeof v2DetectCrisis === 'function' && v2DetectCrisis(pdSession.answers)) { pdSession.crisis = true; v2ShowCrisisCard(); }
           if (!currentUser?.id || currentUser.localOnly) throw new Error('Masuk ke akun dulu ya, Peluk Diri hanya untuk pengguna yang masuk.');
           const { data: sessData } = await supa.auth.getSession();
           const accessToken = sessData?.session?.access_token;
@@ -7766,6 +7795,7 @@
             });
           } finally { clearTimeout(timeoutId); }
           const data = await res.json().catch(() => ({}));
+          if (data.crisis) { pdSession.crisis = true; v2ShowCrisisCard(); }
           if (!res.ok || !data.letter) {
             throw new Error(data.error || 'Gagal merangkai surat. Coba sebentar lagi ya.');
           }
@@ -7789,11 +7819,13 @@
           pdSession.errorMsg = err?.message || 'Koneksi terputus sementara. Jawabanmu tetap aman.';
           pdSession.phase = 'error';
           pdRenderOverlay();
+          if (pdSession.crisis || (typeof v2DetectCrisis === 'function' && v2DetectCrisis(pdSession.answers))) { pdSession.crisis = true; v2ShowCrisisCard(); }
         }
       }
 
       function pdRenderOverlay() {
         if (!pdSession) return;
+        const _crisisPending = !!pdSession.crisis;
         const overlay = pdEnsureOverlay();
         document.body.style.overflow = 'hidden';
 
@@ -7944,6 +7976,7 @@
                 <h2 class="text-lg sm:text-xl font-extrabold leading-snug">${escapeHtml(step.question)}</h2>
               </div>
               ${contentHtml}
+              ${step.num === 1 || step.num === 14 ? '<p class="text-[11px] opacity-60 text-center">Jawabanmu nanti dirangkai oleh AI melalui server sebagai teman refleksi, bukan pengganti pendampingan profesional.</p>' : ''}
               <div class="flex items-center justify-between gap-2 pt-2">
                 ${pdSession.stepIdx > 0
                   ? `<button type="button" id="pdBackBtn" class="btn-secondary text-xs rounded-full px-4">← Kembali</button>`
@@ -8213,7 +8246,7 @@
                         </div>
                         <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text);">${escapeHtml(it.text)}</p>
                       </div>
-                      ${it.manual ? `<button type="button" class="win-del-btn p-1.5 rounded-lg hover:opacity-75 shrink-0" data-id="${it.id}" style="color: var(--text-3);" title="Hapus">✕</button>` : ''}
+                      ${it.manual ? `<button type="button" class="win-del-btn p-1.5 rounded-lg hover:opacity-75 shrink-0" data-id="${escapeHtml(String(it.id))}" style="color: var(--text-3);" title="Hapus">✕</button>` : ''}
                     </div>
                   `).join('')}
                 </div>
@@ -8277,7 +8310,7 @@
                           <div>
                             <div class="flex items-center justify-between gap-2 mb-2.5">
                               <span class="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="${unlocked ? 'background: var(--mint-bg); color: var(--mint-solid);' : 'background: rgba(38,48,56,0.10); color: var(--text-2);'}">${unlocked ? '✨ Siap Dibuka' : `🔒 ${daysLeft} hari lagi`}</span>
-                              <button type="button" class="cap-del p-1 rounded-full opacity-55 hover:opacity-100" data-id="${c.id}" title="Hapus kapsul"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                              <button type="button" class="cap-del p-1 rounded-full opacity-55 hover:opacity-100" data-id="${escapeHtml(String(c.id))}" title="Hapus kapsul"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                             </div>
                             <h3 class="font-bold text-sm" style="font-family: 'Lora', Georgia, serif;">${escapeHtml(c.title || 'Surat Masa Depan')}</h3>
                             <p class="text-[11.5px] mt-1.5 italic" style="color: var(--text-3);">${unlocked ? 'Segel telah terbuka! Klik kartu ini untuk membaca surat dari dirimu di masa lalu.' : `Disegel pada ${escapeHtml(c.createdDate || '')} • Terbuka ${formatLongDate(c.unlockDate)}`}</p>
@@ -8370,7 +8403,7 @@
                           <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
                               <span class="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background: ${th.badgeBg}; color: ${th.accent};">${escapeHtml(m.dateLabel || m.date)}</span>
-                              <button type="button" class="fj-del p-1 rounded-full opacity-55 hover:opacity-100" data-id="${m.id}" title="Hapus memori" style="color: ${th.text};"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                              <button type="button" class="fj-del p-1 rounded-full opacity-55 hover:opacity-100" data-id="${escapeHtml(String(m.id))}" title="Hapus memori" style="color: ${th.text};"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                             </div>
                             ${m.title ? `<h3 class="font-bold text-sm mb-1.5" style="font-family: 'Lora', Georgia, serif;">${escapeHtml(m.title)}</h3>` : ''}
                             <p class="text-[13px] leading-relaxed italic opacity-90" style="font-family: 'Lora', Georgia, serif;">“${escapeHtml(snippet)}”</p>
@@ -8483,7 +8516,7 @@
                       const active = k === selectedJournalDate;
                       const preview = j.highlight || j.note || j.gratitude || j.plan || 'Belum ada ringkasan tulisan.';
                       return `
-                        <button type="button" class="jr-history-btn w-full text-left p-3.5 rounded-2xl border transition hover:-translate-y-0.5" data-key="${k}" style="background: ${active ? 'var(--mint-soft)' : 'var(--surface-2)'}; border-color: ${active ? '#2E7D5B' : 'var(--border)'}; ${active ? 'box-shadow: 0 4px 12px rgba(46,125,91,0.12);' : ''}">
+                        <button type="button" class="jr-history-btn w-full text-left p-3.5 rounded-2xl border transition hover:-translate-y-0.5" data-key="${escapeHtml(String(k))}" style="background: ${active ? 'var(--mint-soft)' : 'var(--surface-2)'}; border-color: ${active ? '#2E7D5B' : 'var(--border)'}; ${active ? 'box-shadow: 0 4px 12px rgba(46,125,91,0.12);' : ''}">
                           <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-bold truncate" style="color: ${active ? 'var(--mint-solid)' : 'var(--text)'};">${formatLongDate(k)}</span>
                             <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold" style="${m ? `background: ${m.bg}; color: ${m.color};` : 'background: var(--surface); color: var(--text-3);'}">${m ? `${m.emoji}` : '📝'}</span>
@@ -8766,7 +8799,7 @@
         // Sync Countdowns in this month
         const monthCountdowns = (state.countdowns || []).filter(c => c.date && String(c.date).startsWith(monthKey));
 
-        // Sync Planning 3 Bulan (Quarter matching viewed month)
+        // Sync Rencana 3 Bulan (Quarter matching viewed month)
         const qKey = getQuarterKey(target);
         const qPlans = (state.quarterlyPlans || []).filter(p => p.quarter === qKey);
 
@@ -8918,11 +8951,11 @@
               </div>
             </div>
 
-            <!-- Sinkron Planning 90 Hari + Countdown & Kalender Indonesia -->
+            <!-- Sinkron Rencana 90 Hari + Countdown & Kalender Indonesia -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div class="card p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                  <h2 class="font-bold text-sm">🧭 Sinkron Planning 3 Bulan (${qKey})</h2>
+                  <h2 class="font-bold text-sm">🧭 Sinkron Rencana 3 Bulan (${qKey})</h2>
                   <button type="button" data-mo-goto="quarterly" class="text-[11px] font-semibold no-print" style="color: var(--peach-solid);">Kelola →</button>
                 </div>
                 ${qPlans.length === 0 ? `<p class="text-xs" style="color: var(--text-3);">Belum ada target 90 hari untuk kuartal ${qKey}.</p>` : `
@@ -9440,7 +9473,7 @@
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
                       <button type="button" class="q-use-btn px-2 py-0.5 rounded text-[10.5px] font-bold" data-idx="${idx}" style="background: var(--mint-bg); color: var(--mint-solid);">Pakai</button>
-                      <button type="button" class="q-del-btn p-1 rounded opacity-55 hover:opacity-100" data-id="${q.id}" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      <button type="button" class="q-del-btn p-1 rounded opacity-55 hover:opacity-100" data-id="${escapeHtml(String(q.id))}" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
                   </div>
                 `).join('')}
@@ -9488,7 +9521,7 @@
                       <span class="italic" style="font-family: 'Lora', Georgia, serif;">“${escapeHtml(s.text)}”</span>
                       ${s.source ? `<div class="text-[10.5px] opacity-70 mt-0.5">— ${escapeHtml(s.source)}</div>` : ''}
                     </div>
-                    <button type="button" class="jar-del-btn p-1 rounded opacity-55 hover:opacity-100 shrink-0" data-id="${s.id}" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" class="jar-del-btn p-1 rounded opacity-55 hover:opacity-100 shrink-0" data-id="${escapeHtml(String(s.id))}" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                   </div>
                 `).join('')}
               </div>
@@ -9515,12 +9548,12 @@
             <!-- Backup & Restore -->
             <div class="card p-5 space-y-3">
               <div>
-                <h2 class="font-bold text-sm">Backup & Restore Data</h2>
+                <h2 class="font-bold text-sm">Cadangan & Pemulihan Data</h2>
                 <p class="text-xs mt-0.5" style="color: var(--text-3);">Simpan seluruh data sebagai file JSON untuk cadangan atau dipindahkan ke perangkat lain.</p>
               </div>
               <div class="flex flex-wrap gap-2.5">
-                <button type="button" id="exportJsonBtn" class="btn-primary text-xs">⬇ Export Backup JSON</button>
-                <label class="btn-secondary text-xs cursor-pointer inline-flex items-center gap-1.5">⬆ Import Backup JSON<input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" /></label>
+                <button type="button" id="exportJsonBtn" class="btn-primary text-xs">⬇ Export Cadangan JSON</button>
+                <label class="btn-secondary text-xs cursor-pointer inline-flex items-center gap-1.5">⬆ Impor Cadangan JSON<input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" /></label>
                 ${readSyncBackups(getActiveStorageKey()).length ? `<button type="button" id="exportSyncBackupBtn" class="btn-secondary text-xs">⬇ Unduh Cadangan Sinkron</button>` : ''}
               </div>
             </div>
@@ -9758,9 +9791,9 @@
             const g = (state.quarterlyPlans || []).find(x => x.id === btn.dataset.gid);
             const m = g && (g.milestones || []).find(x => x.id === btn.dataset.mid);
             if (!m) return;
-            if (state.todos.some(t => t.milestoneId === m.id)) return showToast('Milestone ini sudah ada di To Do List.');
+            if (state.todos.some(t => t.milestoneId === m.id)) return showToast('Milestone ini sudah ada di Daftar Tugas.');
             state.todos.unshift({ id: uid(), text: m.text, priority: 'high', due: g.targetDate, quadrant: 'q2', done: m.done, goalId: g.id, milestoneId: m.id });
-            saveState(); showToast('Disinkronkan ke To Do List & Eisenhower Matrix!'); renderCurrentView();
+            saveState(); showToast('Disinkronkan ke Daftar Tugas & Matriks Eisenhower!'); renderCurrentView();
           }));
 
           document.querySelectorAll('.ms-to-sched').forEach(btn => btn.addEventListener('click', () => {
@@ -9862,7 +9895,7 @@
             const activeMs = [];
             qGoals.forEach(g => (g.milestones || []).filter(ms => !ms.done).forEach(ms => activeMs.push({ text: ms.text, tag: `🧭 ${g.title}` })));
             const candidates = [
-              ...activeTodos.map(t => ({ text: t.text, tag: 'To Do List' })),
+              ...activeTodos.map(t => ({ text: t.text, tag: 'Daftar Tugas' })),
               ...activeMs.slice(0, 8)
             ];
             const box = document.getElementById('mitPickerList');
@@ -9888,7 +9921,7 @@
             if (window.lucide) lucide.createIcons();
           }));
 
-          // Quick Habit Check
+          // Cek Habit Cepat
           document.querySelectorAll('.quick-habit-row').forEach(btn => btn.addEventListener('click', () => {
             const hid = btn.dataset.hid;
             if (!state.habitLogs[today]) state.habitLogs[today] = {};
@@ -9986,7 +10019,7 @@
             }
           }));
 
-          // Pull from To Do List modal
+          // Pull from Daftar Tugas modal
           document.getElementById('openCatManagerBtn')?.addEventListener('click', openCatManager);
           document.querySelectorAll('.open-cat-mgr').forEach(btn => btn.addEventListener('click', openCatManager));
           document.getElementById('schedPullTodoBtn')?.addEventListener('click', () => {
@@ -10007,7 +10040,7 @@
                 if (timeToMin(end) <= timeToMin(start)) return showToast('Jam selesai harus setelah jam mulai.', 'error');
                 const t = activeTodos[Number(opt.dataset.i)];
                 if (!state.schedules[selectedScheduleDate]) state.schedules[selectedScheduleDate] = [];
-                state.schedules[selectedScheduleDate].push({ id: uid(), start, end, title: t.text, category: 'kerja', note: 'Ditarik dari To Do List', done: false });
+                state.schedules[selectedScheduleDate].push({ id: uid(), start, end, title: t.text, category: 'kerja', note: 'Ditarik dari Daftar Tugas', done: false });
                 saveState();
                 document.getElementById('schedTodoModal').classList.add('hidden');
                 showToast('Tugas dijadwalkan!');
@@ -10155,7 +10188,7 @@
           document.querySelectorAll('.todo-unlink').forEach(btn => btn.addEventListener('click', () => {
             const t = state.todos.find(x => x.id === btn.dataset.id);
             if (!t) return;
-            askConfirm('Lepas dari Planning 90 Hari', 'Tugas ini tetap tersimpan sebagai tugas mandiri di To Do List tanpa terhubung ke target 90 hari.', () => {
+            askConfirm('Lepas dari Planning 90 Hari', 'Tugas ini tetap tersimpan sebagai tugas mandiri di Daftar Tugas tanpa terhubung ke target 90 hari.', () => {
               delete t.goalId; delete t.milestoneId;
               saveState(); showToast('Tugas dilepas menjadi tugas mandiri.'); renderCurrentView();
             });
@@ -10183,7 +10216,7 @@
             t.text = newText;
             t.priority = form.querySelector('.te-prio').value;
             t.due = form.querySelector('.te-due').value;
-            // Q1-Q4 dikelola opsional via drag-and-drop di Eisenhower Matrix
+            // Q1-Q4 dikelola opsional via drag-and-drop di Matriks Eisenhower
             const recEl = form.querySelector('.te-recurring');
             if (recEl) { if (recEl.checked) t.recurring = true; else delete t.recurring; }
             const newGoalId = form.querySelector('.te-goal').value || '';
@@ -10213,7 +10246,7 @@
             if (!t) return;
             const today = toDateKey();
             if (!state.schedules[today]) state.schedules[today] = [];
-            state.schedules[today].push({ id: uid(), start: '10:00', end: '11:00', title: t.text, category: 'kerja', note: 'Dari To Do List', done: false });
+            state.schedules[today].push({ id: uid(), start: '10:00', end: '11:00', title: t.text, category: 'kerja', note: 'Dari Daftar Tugas', done: false });
             saveState(); showToast(`"${t.text}" dijadwalkan hari ini (10:00–11:00)!`);
           }));
           document.querySelectorAll('.todo-sub-toggle').forEach(btn => btn.addEventListener('click', () => {
@@ -10771,7 +10804,7 @@
             e.preventDefault();
             const raw = (document.getElementById('newPinInput')?.value || '').trim();
             if (!/^\d{4}$/.test(raw)) { showToast('PIN harus tepat 4 digit angka.', 'error'); return; }
-            state.security = { pinEnabled: true, pinHash: hashPin(raw) };
+            const _salt = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); state.security = { pinEnabled: true, pinHash: hashPin(raw, _salt), pinSalt: _salt };
             saveState();
             renderCurrentView();
             celebrate('PIN privasi aktif! 🔒');
@@ -10883,7 +10916,7 @@
             a.href = URL.createObjectURL(new Blob([JSON.stringify(v2ExportableState(), null, 2)], { type: 'application/json' }));
             a.download = `arunika-diri-backup-${toDateKey()}.json`; a.click();
             renderCurrentView();
-            showToast('Backup JSON berhasil diunduh!');
+            showToast('Cadangan JSON berhasil diunduh!');
           });
           document.getElementById('exportSyncBackupBtn')?.addEventListener('click', () => {
             const latest = readSyncBackups(getActiveStorageKey())[0];
@@ -10892,7 +10925,7 @@
             a.href = URL.createObjectURL(new Blob([JSON.stringify(latest.data, null, 2)], { type: 'application/json' }));
             a.download = `arunika-diri-cadangan-${latest.source}-${latest.at.slice(0, 19).replace(/:/g, '-')}.json`;
             a.click();
-            showToast('Cadangan diunduh. Bisa dipulihkan lewat Import Backup JSON.');
+            showToast('Cadangan diunduh. Bisa dipulihkan lewat Impor Cadangan JSON.');
           });
           document.getElementById('importJsonInput')?.addEventListener('change', e => {
             const file = e.target.files[0]; if (!file) return;
@@ -10917,7 +10950,7 @@
                 ]
               });
               if (choice !== 'ok') return;
-              v2BackupCurrent('impor');
+              if (!v2BackupCurrent('impor')) { showToast('Cadangan data sekarang gagal dibuat, jadi tidak ada yang diubah. Kosongkan penyimpanan perangkat lalu coba lagi.', 'error'); return; }
               const keepSecurity = state.security;
               state = incoming;
               state.security = keepSecurity;
@@ -10933,7 +10966,7 @@
               actions: [{ label: 'Batal', value: null }, { label: 'Ya, kosongkan', value: 'ok' }, { label: 'Tahan untuk mengosongkan', value: 'ok', danger: true, hold: true }]
             });
             if (choice !== 'ok') return;
-            v2BackupCurrent('kosong');
+            if (!v2BackupCurrent('kosong')) { showToast('Cadangan data sekarang gagal dibuat, jadi tidak ada yang diubah. Kosongkan penyimpanan perangkat lalu coba lagi.', 'error'); return; }
             (() => {
               const savedProfile = { ...state.profile };
               const savedCats = Array.isArray(state.customCategories) ? [...state.customCategories] : [];
@@ -10964,11 +10997,11 @@
           document.getElementById('resetAllBtn')?.addEventListener('click', async () => {
             const choice = await v2Dialog({
               title: 'Reset Semua Data?',
-              bodyHtml: '<p>Semua data saat ini akan diganti data contoh awal dan tersinkron ke cloud. Cadangan data sekarang otomatis diunduh dulu.</p>',
+              bodyHtml: '<p>Semua data saat ini akan diganti data contoh awal dan tersinkron ke cloud. Cadangan data sekarang otomatis diunduh dulu.</p><p><strong>Perhatian:</strong> PIN privasi juga akan terhapus dan perlu dibuat ulang.</p>',
               actions: [{ label: 'Batal', value: null }, { label: 'Ya, reset', value: 'ok' }, { label: 'Tahan untuk reset', value: 'ok', danger: true, hold: true }]
             });
             if (choice !== 'ok') return;
-            v2BackupCurrent('reset');
+            if (!v2BackupCurrent('reset')) { showToast('Cadangan data sekarang gagal dibuat, jadi tidak ada yang diubah. Kosongkan penyimpanan perangkat lalu coba lagi.', 'error'); return; }
             state = createDefaultState(); saveState(); applyTheme(); updateShellMeta(); renderCurrentView(); showToast('Data direset ke contoh awal. Cadangan sebelumnya sudah diunduh.');
           });
         }
@@ -10984,7 +11017,7 @@
         });
         const body = document.getElementById('quickAddBody');
         if (quickAddTab === 'schedule') {
-          body.innerHTML = `<form id="qaSchedForm" class="space-y-3"><div class="grid grid-cols-2 gap-2"><div><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Tanggal</label><input id="qaSDate" type="date" class="input-base w-full" value="${toDateKey()}" required /></div><div><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Kategori</label><select id="qaSCat" class="input-base w-full">${Object.entries(getCategories()).map(([k,v])=>`<option value="${k}">${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select></div></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Mulai</label><input id="qaSStart" type="time" class="input-base w-full" value="10:00" required /></div><div><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Selesai</label><input id="qaSEnd" type="time" class="input-base w-full" value="11:00" required /></div></div><input id="qaSTitle" type="text" class="input-base w-full" placeholder="Tulis nama agenda..." required /><button type="submit" class="btn-primary w-full py-2.5">Simpan Jadwal</button></form>`;
+          body.innerHTML = `<form id="qaSchedForm" class="space-y-3"><div class="grid grid-cols-2 gap-2"><div><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Tanggal</label><input id="qaSDate" type="date" class="input-base w-full" value="${toDateKey()}" required /></div><div><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Kategori</label><select id="qaSCat" class="input-base w-full">${Object.entries(getCategories()).map(([k,v])=>`<option value="${escapeHtml(String(k))}">${v.emoji ? v.emoji + ' ' : ''}${escapeHtml(v.label)}</option>`).join('')}</select></div></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Mulai</label><input id="qaSStart" type="time" class="input-base w-full" value="10:00" required /></div><div><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Selesai</label><input id="qaSEnd" type="time" class="input-base w-full" value="11:00" required /></div></div><input id="qaSTitle" type="text" class="input-base w-full" placeholder="Tulis nama agenda..." required /><button type="submit" class="btn-primary w-full py-2.5">Simpan Jadwal</button></form>`;
           document.getElementById('qaSchedForm').addEventListener('submit', e => {
             e.preventDefault();
             const dKey = document.getElementById('qaSDate').value, s = document.getElementById('qaSStart').value, en = document.getElementById('qaSEnd').value, title = document.getElementById('qaSTitle').value.trim();
@@ -11021,7 +11054,7 @@
         a.href = URL.createObjectURL(new Blob([JSON.stringify(v2ExportableState(), null, 2)], { type: 'application/json' }));
         a.download = `arunika-diri-backup-${toDateKey()}.json`;
         a.click();
-        celebrate('Backup JSON berhasil diunduh! 🛡️');
+        celebrate('Cadangan JSON berhasil diunduh! 🛡️');
       }
 
       const BREATH_PATTERNS = {
@@ -11122,10 +11155,10 @@
             : open.map(t => `
               <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs" style="background: var(--surface-2); border-color: var(--border);">
                 <label class="flex items-center gap-2 min-w-0 cursor-pointer flex-1">
-                  <input type="checkbox" class="sd-todo-chk rounded" data-id="${t.id}" />
+                  <input type="checkbox" class="sd-todo-chk rounded" data-id="${escapeHtml(String(t.id))}" />
                   <span class="truncate">${escapeHtml(t.text)}</span>
                 </label>
-                <button type="button" class="sd-defer-one text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0 border" data-id="${t.id}" style="background: var(--surface); border-color: var(--border); color: var(--text-2);">→ Besok</button>
+                <button type="button" class="sd-defer-one text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0 border" data-id="${escapeHtml(String(t.id))}" style="background: var(--surface); border-color: var(--border); color: var(--text-2);">→ Besok</button>
               </div>
             `).join('');
           listEl.querySelectorAll('.sd-todo-chk').forEach(chk => chk.addEventListener('change', () => {
@@ -11180,7 +11213,7 @@
         const mits = (state.mitByDate && state.mitByDate[today]) || [];
         if (!mits.length) { el.innerHTML = `<div class="text-xs opacity-60">Belum ada Top 3 Prioritas hari ini.</div>`; return; }
         el.innerHTML = mits.map(m => `
-          <button type="button" class="kiosk-mit-toggle w-full text-left px-4 py-2.5 rounded-xl flex items-center gap-3 text-sm transition hover:opacity-90" data-id="${m.id}" style="background: rgba(255,255,255,${m.done?'0.05':'0.10'}); border: 1px solid rgba(255,255,255,0.12);">
+          <button type="button" class="kiosk-mit-toggle w-full text-left px-4 py-2.5 rounded-xl flex items-center gap-3 text-sm transition hover:opacity-90" data-id="${escapeHtml(String(m.id))}" style="background: rgba(255,255,255,${m.done?'0.05':'0.10'}); border: 1px solid rgba(255,255,255,0.12);">
             <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px]" style="border: 1.5px solid ${m.done?'#7BD3AE':'rgba(255,255,255,0.5)'}; background: ${m.done?'#7BD3AE':'transparent'}; color: #16221D;">${m.done?'✓':''}</span>
             <span class="${m.done?'line-through opacity-50':''}">${escapeHtml(m.text)}</span>
           </button>
@@ -11501,7 +11534,19 @@
           pushStateToCloud();
         }
       });
-      window.addEventListener('online', () => { if (currentUser?.id && !isLoggingOut) pushStateToCloud(); });
+      window.addEventListener('online', async () => {
+        if (!currentUser?.id || isLoggingOut) return;
+        if (currentUser.localOnly && supa) {
+          try {
+            const { data } = await supa.auth.getSession();
+            if (data?.session?.user && data.session.user.id === currentUser.id) {
+              currentUser = { ...currentUser, email: data.session.user.email || '', localOnly: false };
+              showToast('Internet kembali. Menyinkronkan data lokalmu… 🌤️');
+            }
+          } catch (e) {}
+        }
+        pushStateToCloud();
+      });
       document.getElementById('sidebarLogoutBtn')?.addEventListener('click', performLogout);
       document.getElementById('mobileLogoutBtn')?.addEventListener('click', performLogout);
       document.getElementById('loginTogglePwdBtn')?.addEventListener('click', () => {
@@ -11593,7 +11638,7 @@
         pinBuffer += d;
         updatePinDots();
         if (pinBuffer.length === 4) {
-          if (hashPin(pinBuffer) === state.security.pinHash) {
+          if (hashPin(pinBuffer, state.security.pinSalt || '') === state.security.pinHash) {
             pinBuffer = '';
             document.getElementById('pinLockOverlay')?.classList.add('hidden');
             showToast('Selamat datang kembali di ARUNIKA DIRI.');
@@ -11635,12 +11680,12 @@
               dataItems.push({ label: `${t.done ? '✓ ' : '☐ '}${t.text}`, meta: 'To-Do', action: () => navigate('todos') });
             }
           });
-          (state.freeJournals || []).forEach(fj => {
+          if (!(state.security && state.security.pinEnabled)) (state.freeJournals || []).forEach(fj => {
             if (((fj.title || '') + ' ' + (fj.body || '')).toLowerCase().includes(ql)) {
               dataItems.push({ label: `🪶 ${fj.title || (fj.body || '').slice(0, 42)}`, meta: 'Jurnal', action: () => { journalSubTab = 'free'; navigate('journal'); } });
             }
           });
-          Object.entries(state.journals || {}).forEach(([dk, jr]) => {
+          if (!(state.security && state.security.pinEnabled)) Object.entries(state.journals || {}).forEach(([dk, jr]) => {
             if ((jr.highlight || '').toLowerCase().includes(ql)) {
               dataItems.push({ label: `✨ ${jr.highlight.slice(0, 48)}`, meta: dk, action: () => { selectedJournalDate = dk; journalSubTab = 'structured'; navigate('journal'); } });
             }
@@ -11655,7 +11700,7 @@
               dataItems.push({ label: `🧭 ${p.title}`, meta: '90 Hari', action: () => navigate('quarterly') });
             }
           });
-          (state.timeCapsules || []).forEach(cap => {
+          if (!(state.security && state.security.pinEnabled)) (state.timeCapsules || []).forEach(cap => {
             if ((cap.title || '').toLowerCase().includes(ql)) {
               dataItems.push({ label: `⏳ ${cap.title}`, meta: 'Kapsul', action: () => { journalSubTab = 'capsule'; navigate('journal'); } });
             }
@@ -11702,7 +11747,7 @@
                 <span class="text-sm font-semibold truncate">${c.emoji ? c.emoji + ' ' : ''}${escapeHtml(c.label)}</span>
                 ${c.custom ? `<span class="badge !text-[9.5px]" style="background: var(--peach-bg); color: var(--peach-solid);">Kustom</span>` : `<span class="text-[10px]" style="color: var(--text-3);">Bawaan</span>`}
               </div>
-              ${c.custom ? `<button type="button" class="cc-del p-1 opacity-60 hover:opacity-100" data-id="${id}" style="color: var(--danger-solid);" title="Hapus kategori"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+              ${c.custom ? `<button type="button" class="cc-del p-1 opacity-60 hover:opacity-100" data-id="${escapeHtml(String(id))}" style="color: var(--danger-solid);" title="Hapus kategori"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
             </div>
           `).join('');
           box.querySelectorAll('.cc-del').forEach(btn => btn.addEventListener('click', () => {
@@ -11823,7 +11868,7 @@
         if (e.key === 'Escape') { closeBreathingModal(); closeShutdownModal(); closeKioskOverlay(); stopVoiceDictation(); ['quickAddModal','cmdModal','confirmModal','zenOverlay','memoryReaderModal','mitPickerModal','schedTodoModal','catManagerModal','jarScrollModal'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
       });
 
-      document.getElementById('collapseSidebarBtn')?.addEventListener('click', () => {
+      document.getElementById('collapseSidebarBtn')?.addEventListener('click', () => { setTimeout(() => { try { localStorage.setItem('arunika_sidebar_collapsed', document.getElementById('sidebar')?.classList.contains('collapsed') ? '1' : '0'); } catch (e) {} }, 50);
         const sb = document.getElementById('sidebar');
         const collapsed = sb.classList.toggle('collapsed');
         const icon = document.getElementById('collapseSidebarIcon');
@@ -11946,7 +11991,7 @@
       const PELUK_WORKER_URL = 'https://peluk-diri-arunika.aaliefnbm.workers.dev';
       const V2_REDUCED = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       const v2Esc = escapeHtml;
-      const v2SafeColor = c => /^#[0-9a-fA-F]{3,8}$/.test(String(c || '')) ? c : '#2E7D5B';
+      const v2SafeColor = (c, fb) => { const v = String(c || '').trim(); return (/^#[0-9a-fA-F]{3,8}$/.test(v) || /^rgba?\(\s*[0-9.,\s%]+\)$/.test(v) || /^var\(--[a-z0-9-]+\)$/i.test(v)) ? v : (fb || '#2E7D5B'); };
       const v2IsObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 
       /* --- Suara notifikasi pengguna --- */
@@ -11975,6 +12020,8 @@
         const known = [...V2_ARRAY_KEYS, ...V2_OBJECT_KEYS, 'profile', 'pomodoro', 'security', 'brainDump'];
         const present = known.filter(k => k in parsed);
         if (present.length < 3) errors.push('File tidak dikenali sebagai cadangan Arunika Diri.');
+        if (parsed.__arunika && parsed.__arunika.app !== 'arunika-diri') errors.push('Penanda file bukan Arunika Diri.');
+        V2_ARRAY_KEYS.forEach(k => { if (Array.isArray(parsed[k]) && parsed[k].some(x => !v2IsObj(x))) errors.push(`Isi bagian "${k}" tidak valid.`); });
         V2_ARRAY_KEYS.forEach(k => { if (k in parsed && !Array.isArray(parsed[k])) errors.push(`Bagian "${k}" rusak (bukan daftar).`); });
         V2_OBJECT_KEYS.forEach(k => { if (k in parsed && !v2IsObj(parsed[k])) errors.push(`Bagian "${k}" rusak.`); });
         if ('profile' in parsed && !v2IsObj(parsed.profile)) errors.push('Bagian profil rusak.');
@@ -12001,8 +12048,10 @@
         if (!v2IsObj(out.pomodoro.sessionsByDate)) out.pomodoro.sessionsByDate = {};
         // Kategori kustom: warna whitelist, emoji & nama dibatasi panjang
         out.customCategories = out.customCategories.filter(v2IsObj).map(c => ({
-          ...c, id: String(c.id || uid()).slice(0, 40), label: String(c.label || c.name || 'Kategori').slice(0, 40),
-          emoji: String(c.emoji || '✨').slice(0, 8), color: v2SafeColor(c.color)
+          ...c, id: String(c.id || uid()).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || uid(),
+          label: String(c.label || c.name || 'Kategori').slice(0, 40),
+          emoji: String(c.emoji || '✨').replace(/[<>"'&]/g, '').slice(0, 8),
+          color: v2SafeColor(c.color), bg: v2SafeColor(c.bg, 'var(--peach-bg)'), solid: v2SafeColor(c.solid || c.color, '#F3C66E')
         }));
         out.countdowns = out.countdowns.filter(v2IsObj).map(c => ({ ...c, emoji: String(c.emoji || '📌').slice(0, 8) }));
         out.habits = out.habits.filter(v2IsObj).map(h => ({ ...h, emoji: String(h.emoji || '🌱').slice(0, 8) }));
@@ -12024,8 +12073,10 @@
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       }
       function v2BackupCurrent(reason) {
-        try { addSyncBackup(getActiveStorageKey(), JSON.parse(JSON.stringify(state)), reason); } catch (e) {}
-        v2DownloadJson(v2ExportableState(), `arunika-diri-cadangan-sebelum-${reason}-${toDateKey()}.json`);
+        let ok = false;
+        try { ok = addSyncBackup(getActiveStorageKey(), JSON.parse(JSON.stringify(state)), reason); } catch (e) { ok = false; }
+        try { v2DownloadJson(v2ExportableState(), `arunika-diri-cadangan-sebelum-${reason}-${toDateKey()}.json`); } catch (e) { return false; }
+        return ok;
       }
 
       /* --- Dialog umum v2 (lembar bawah di ponsel) --- */
@@ -12051,11 +12102,21 @@
             if (act.danger) b.style.cssText = 'color:#B42318;border-color:rgba(180,35,24,.45)';
             b.textContent = act.label;
             if (act.hold) v2HoldButton(b, () => done(act.value));
-            else b.addEventListener('click', () => done(act.value));
+            else b.addEventListener('click', () => done(typeof act.value === 'function' ? act.value() : act.value));
             box.appendChild(b);
           });
           ov.addEventListener('click', e => { if (e.target === ov) done(null); });
-          ov.querySelector('button')?.focus();
+          ov.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { e.stopPropagation(); done(null); }
+            if (e.key === 'Tab') {
+              const f = [...ov.querySelectorAll('button,input,select,textarea,a[href]')].filter(x => !x.disabled);
+              if (!f.length) return;
+              const first = f[0], last = f[f.length - 1];
+              if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+              else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+          });
+          (ov.querySelector('input') || ov.querySelector('button'))?.focus();
         });
       }
       function v2HoldButton(btn, onDone) {
@@ -12076,17 +12137,32 @@
         { id: 'home', label: 'Beranda', icon: 'home', views: ['home'] },
         { id: 'jadwal-tugas', label: 'Jadwal & Tugas', icon: 'calendar-clock', views: ['schedule', 'todos', 'matrix', 'routines'] },
         { id: 'fokus', label: 'Fokus', icon: 'timer', views: ['pomodoro'] },
-        { id: 'planning', label: 'Planning & Target', icon: 'compass', views: ['quarterly', 'countdown'] },
+        { id: 'planning', label: 'Rencana & Target', icon: 'compass', views: ['quarterly', 'countdown'] },
         { id: 'habits', label: 'Habit Tracker', icon: 'sprout', views: ['habits'] },
         { id: 'kalender-evaluasi', label: 'Kalender & Evaluasi', icon: 'calendar-days', views: ['calendar', 'weekly', 'monthly', 'yearly'] },
         { id: 'journal', label: 'Ruang Diri', icon: 'book-open', views: ['journal'] },
         { id: 'guide', label: 'Panduan', icon: 'help-circle', views: ['guide'] },
         { id: 'settings', label: 'Pengaturan', icon: 'settings', views: ['settings'] }
       ];
-      const V2_TAB_LABELS = { schedule: 'Jadwal Harian', todos: 'To-Do', matrix: 'Eisenhower', routines: 'Rutin', quarterly: 'Planning 3 Bulan', countdown: 'Countdown', calendar: 'Kalender', weekly: 'Evaluasi Mingguan', monthly: 'Evaluasi Bulanan', yearly: 'Overview Tahunan' };
+      const V2_TAB_LABELS = { schedule: 'Jadwal Harian', todos: 'To-Do', matrix: 'Eisenhower', routines: 'Rutin', quarterly: 'Rencana 3 Bulan', countdown: 'Hitung Mundur', calendar: 'Kalender', weekly: 'Evaluasi Mingguan', monthly: 'Evaluasi Bulanan', yearly: 'Ringkasan Tahunan' };
       const v2GroupOf = view => V2_GROUPS.find(g => g.views.includes(view)) || V2_GROUPS[0];
       const v2LastViewInGroup = {};
       let v2NavFromHistory = false;
+      const _v21Navigate = navigate;
+      navigate = function (view, ...rest) {
+        const main = document.getElementById('mainContent');
+        const activeTab = document.activeElement?.classList?.contains('v2-tab');
+        if (main && view !== currentView) {
+          const sk = document.createElement('div');
+          sk.className = 'v2-skeleton'; sk.setAttribute('aria-hidden', 'true');
+          main.prepend(sk); setTimeout(() => sk.remove(), 260);
+        }
+        const r = _v21Navigate(view, ...rest);
+        if (main) main.scrollTop = 0;
+        window.scrollTo({ top: 0 });
+        if (activeTab) setTimeout(() => document.querySelector('.v2-tab[aria-selected="true"]')?.focus(), 60);
+        return r;
+      };
 
       function v2BuildSidebar() {
         const nav = document.getElementById('sidebarNav');
@@ -12110,16 +12186,14 @@
           <button class="mb-btn" data-view="schedule"><i data-lucide="calendar-clock" class="w-5 h-5"></i><span>Jadwal &amp; Tugas</span></button>
           <button id="mobileFabBtn" class="mb-fab" aria-label="Tambah cepat"><i data-lucide="plus" class="w-6 h-6"></i></button>
           <button class="mb-btn" data-view="habits"><i data-lucide="sprout" class="w-5 h-5"></i><span>Habit</span></button>
-          <button class="mb-btn" data-view="journal"><i data-lucide="book-open" class="w-5 h-5"></i><span>Ruang Diri</span></button>
-          <button id="v2MoreBtn" class="mb-btn" aria-label="Menu lainnya"><i data-lucide="grid" class="w-5 h-5"></i><span>Lainnya</span></button>`;
+          <button class="mb-btn" data-view="journal"><i data-lucide="book-open" class="w-5 h-5"></i><span>Ruang Diri</span></button>`;
         bar.querySelectorAll('.mb-btn[data-view]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.view)));
         document.getElementById('mobileFabBtn')?.addEventListener('click', openQuickAdd);
-        document.getElementById('v2MoreBtn')?.addEventListener('click', v2OpenMoreSheet);
         if (window.lucide) lucide.createIcons();
       }
       function v2OpenMoreSheet() {
         const items = [
-          ['pomodoro', 'Fokus (Pomodoro)', 'timer'], ['quarterly', 'Planning & Target', 'compass'],
+          ['pomodoro', 'Fokus (Pomodoro)', 'timer'], ['quarterly', 'Rencana & Target', 'compass'],
           ['calendar', 'Kalender & Evaluasi', 'calendar-days'], ['guide', 'Panduan', 'help-circle'],
           ['settings', 'Pengaturan', 'settings']
         ];
@@ -12331,7 +12405,7 @@
         });
         // Geser baris tugas di ponsel: kanan selesai, kiri menu aksi
         if (window.innerWidth > 768) return;
-        main.querySelectorAll('.todo-row, [data-todo-row]').forEach(row => {
+        main.querySelectorAll('.todo-toggle')?.forEach(tgl => { const row = tgl.closest('.card'); if (!row) return; [row].forEach(row => {
           if (row.dataset.v2Swipe) return;
           row.dataset.v2Swipe = '1';
           let startX = null, dx = 0;
@@ -12343,12 +12417,12 @@
           });
           row.addEventListener('pointerup', () => {
             row.style.transform = '';
-            if (dx > 70) row.querySelector('input[type="checkbox"], [class*="check"]')?.click();
+            if (dx > 70) row.querySelector('.todo-toggle')?.click();
             else if (dx < -70) row.querySelector('.v2-item-menu-btn')?.click();
             startX = null;
           });
           row.addEventListener('pointercancel', () => { row.style.transform = ''; startX = null; });
-        });
+        }); });
       }
 
       /* --- Flip countdown detail --- */
@@ -12386,33 +12460,47 @@
       function v2EnhanceView() {
         const main = document.getElementById('mainContent');
         if (!main) return;
+        main.querySelectorAll('label:not([for])').forEach(lab => {
+          const inp = lab.parentElement?.querySelector('input[id],select[id],textarea[id]');
+          if (inp) lab.setAttribute('for', inp.id);
+        });
         // Label aksesibel untuk tombol ikon
         main.querySelectorAll('button:not([aria-label])').forEach(b => {
           if (b.title) b.setAttribute('aria-label', b.title);
         });
         if (currentView === 'home') {
-          // Jar ringkas naik ke lapisan atas (setelah kartu sapaan/fokus pertama)
-          const jarBtn = main.querySelector('#homeJarBtn');
-          const jarCard = jarBtn?.closest('.card');
-          const wrap = main.firstElementChild;
-          if (jarCard && wrap && !jarCard.dataset.v2Moved) {
-            jarCard.dataset.v2Moved = '1';
-            jarCard.classList.add('v2-jar-compact');
-            const firstCard = wrap.querySelector(':scope > .card, :scope > div > .card');
-            if (firstCard && firstCard !== jarCard) firstCard.after(jarCard);
+          const wrap = main.querySelector('.glass-kpi')?.parentElement?.parentElement || main.firstElementChild;
+          // Kartu klik bisa difokus keyboard
+          main.querySelectorAll('[data-goto].glass-kpi, [data-goto].card').forEach(el => {
+            if (el.tagName === 'BUTTON' || el.dataset.v2Kb) return;
+            el.dataset.v2Kb = '1'; el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+            el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+          });
+          // Lapis 3: KPI angka turun ke bawah (sebelum "Sekilas lainnya")
+          const kpi = main.querySelector('.glass-kpi')?.parentElement;
+          const sekilas = [...main.querySelectorAll('h2')].find(h => /Sekilas lainnya/i.test(h.textContent));
+          if (kpi && sekilas && wrap && kpi.parentElement === wrap && !kpi.dataset.v2Moved) {
+            kpi.dataset.v2Moved = '1';
+            const label = document.createElement('h2');
+            label.className = 'home-label'; label.textContent = 'Perkembanganmu';
+            sekilas.before(label); label.after(kpi);
           }
-          // Cincin kemajuan habit hari ini
-          const habitHead = [...main.querySelectorAll('h2,h3')].find(h => /Progress Habit/i.test(h.textContent));
-          if (habitHead && !main.querySelector('.v2-home-ring')) {
-            const today = toDateKey();
-            const total = state.habits.length;
-            const done = total ? state.habits.filter(h => (state.habitLogs[today] || {})[h.id]).length : 0;
-            const pct = total ? Math.round(done / total * 100) : 0;
-            const holder = document.createElement('div');
-            holder.className = 'v2-home-ring flex items-center gap-3 mt-2';
-            holder.innerHTML = v2Ring(pct, 74, '#2E7D5B', `Habit hari ini ${done} dari ${total}`) +
-              `<div class="text-[12.5px]" style="color:var(--text-2)"><strong style="color:var(--text)">${done} dari ${total} habit</strong> hari ini.<br>${pct === 100 ? 'Luar biasa, tuntas semua. 🌱' : 'Pelan-pelan saja, yang penting bertumbuh.'}</div>`;
-            habitHead.after(holder);
+          // Jar ringkas di lapisan atas, dekat sapaan/check-in; ketuk membuka isi lengkap
+          const heroBar = main.querySelector('.home-hero-bar');
+          if (heroBar && !main.querySelector('.v2-jar-strip')) {
+            const total = Object.values(state.jarScrolls || {}).reduce((a, arr) => a + (Array.isArray(arr) ? arr.length : 0), 0);
+            const strip = document.createElement('button');
+            strip.type = 'button'; strip.className = 'v2-jar-strip';
+            strip.setAttribute('aria-label', 'Buka Jar of Happiness');
+            strip.innerHTML = `<span class="jar-ico" aria-hidden="true">🫙</span>
+              <span class="flex-1 min-w-0"><span class="block text-[13.5px] font-extrabold" style="color:var(--text);font-family:'Lora',Georgia,serif">Jar of Happiness</span>
+              <span class="block text-[12px]" style="color:var(--text-2)">${total} momen baik tersimpan. Ketuk untuk membuka isinya.</span></span>
+              <span class="text-[12px] font-extrabold shrink-0" style="color:var(--mint-solid)">Buka →</span>`;
+            strip.addEventListener('click', () => {
+              const full = main.querySelector('#homeJarBtn')?.closest('.card');
+              if (full) { full.scrollIntoView({ behavior: 'smooth', block: 'center' }); full.style.outline = '3px solid var(--v2-gold)'; setTimeout(() => full.style.outline = '', 1600); }
+            });
+            heroBar.after(strip);
           }
         }
         if (currentView === 'countdown') {
@@ -12456,8 +12544,7 @@
         });
       }
       function v2EnhanceSettings(main) {
-        if (main.dataset.v2Settings) return;
-        main.dataset.v2Settings = '1';
+        if (main.querySelector('#v2SoundMaster')) return;
         const prefs = v2SoundPrefs();
         const soundCard = document.createElement('section');
         soundCard.className = 'card p-4 sm:p-5 space-y-1';
@@ -12471,11 +12558,9 @@
           <input id="v2SoundVolume" type="range" min="0" max="100" value="${Math.round(prefs.volume * 100)}" class="w-full" aria-label="Volume suara">
           <div class="pt-3 border-t space-y-2" style="border-color:var(--border)">
             ${v2SwitchHtml('v2PushSwitch', 'Notifikasi di ponsel', 'Pengingat tetap muncul walau Arunika tertutup. Perlu Arunika terpasang di layar utama dan izin notifikasi.', localStorage.getItem('arunika_push_on') === '1')}
-            <label class="block text-[12.5px] font-bold" style="color:var(--text-2)" for="v2VapidInput">Kunci publik VAPID (dari panduan pemasangan)</label>
-            <input id="v2VapidInput" type="text" class="input-base w-full text-xs" placeholder="Tempel kunci publik VAPID di sini" value="${v2Esc(localStorage.getItem('arunika_vapid_public') || '')}">
             <p class="text-[11.5px]" style="color:var(--text-3)">Judul dan isi pengingat tersimpan di server agar bisa dikirim saat aplikasi tertutup. Hindari menulis hal yang sangat sensitif di judul pengingat. Suara notifikasi layar kunci memakai suara bawaan ponsel.</p>
           </div>`;
-        const anchor = [...main.querySelectorAll('h3')].find(h => /Target Fokus|Notifikasi/i.test(h.textContent))?.closest('.card, section, div');
+        const anchor = [...main.querySelectorAll('h2,h3')].find(h => /Target Fokus|Notifikasi/i.test(h.textContent))?.closest('.card, section, form');
         if (anchor?.parentElement) anchor.parentElement.insertBefore(soundCard, anchor.nextSibling);
         else main.firstElementChild?.appendChild(soundCard);
         const setSound = (key, val) => {
@@ -12490,11 +12575,8 @@
         v2BindSwitch('v2SoundReminder', null, v => setSound('reminder', v));
         document.getElementById('v2SoundVolume')?.addEventListener('change', e => {
           state.profile.sounds = { ...v2SoundPrefs(), volume: Number(e.target.value) / 100 };
-          saveState(); v2PlaySound('done');
-        });
-        document.getElementById('v2VapidInput')?.addEventListener('change', e => {
-          localStorage.setItem('arunika_vapid_public', e.target.value.trim());
-          showToast('Kunci VAPID disimpan di perangkat ini.');
+          saveState();
+          try { const a = new Audio(V2_SOUNDS.done); a.volume = Math.max(0, Math.min(1, Number(e.target.value) / 100)); a.play().catch(() => {}); } catch (err) {}
         });
         v2BindSwitch('v2PushSwitch', null, async on => {
           const el = document.getElementById('v2PushSwitch');
@@ -12506,18 +12588,21 @@
             await v2DisablePush();
           }
         });
-        // Zona Hati-hati: tandai kartu reset/impor
+        // Zona Hati-hati paling bawah: kartu reset dipindah ke akhir
         const resetBtn = main.querySelector('#resetAllBtn, #startBlankBtn');
         const zone = resetBtn?.closest('.card, section');
         if (zone) {
           zone.classList.add('v2-danger-zone');
           if (!zone.querySelector('.v2-zone-label')) {
-            zone.insertAdjacentHTML('afterbegin', '<div class="v2-zone-label text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2" style="color:#B42318">⚠️ Zona Hati-hati — tindakan besar di sini meminta tahan tombol</div>');
+            zone.insertAdjacentHTML('afterbegin', '<div class="v2-zone-label text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2" style="color:#B42318">⚠️ Zona Hati-hati</div>');
           }
+          const wrapEl = zone.parentElement;
+          if (wrapEl) wrapEl.appendChild(zone);
         }
       }
 
       /* --- Web Push (client) --- */
+      const V2_VAPID_PUBLIC_KEY = 'BEQ9TBje1M0Na3cCASsHZt6tL2mHw2-EOgng6FALe75eBaQM6tcvW9ED37YJz_h6Qdrr2ZZUxsa2Q-qY492QUbE';
       function v2UrlBase64ToUint8(base64) {
         const padding = '='.repeat((4 - base64.length % 4) % 4);
         const b64 = (base64 + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -12530,11 +12615,12 @@
             showToast('Peramban ini belum mendukung notifikasi dorong. Pasang Arunika ke layar utama dulu ya.', 'error'); return false;
           }
           if (!currentUser?.id) { showToast('Masuk ke akun dulu agar pengingat bisa dikirim ke ponselmu.', 'error'); return false; }
-          const vapid = (localStorage.getItem('arunika_vapid_public') || '').trim();
-          if (!vapid) { showToast('Tempel kunci publik VAPID dulu (lihat panduan pemasangan).', 'error'); return false; }
+          const vapid = V2_VAPID_PUBLIC_KEY;
           const perm = await Notification.requestPermission();
           if (perm !== 'granted') { showToast('Izin notifikasi belum diberikan.', 'error'); return false; }
           const reg = await navigator.serviceWorker.ready;
+          const existing = await reg.pushManager.getSubscription();
+          if (existing) { try { await existing.unsubscribe(); } catch (e) {} }
           const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: v2UrlBase64ToUint8(vapid) });
           const json = sub.toJSON();
           const { error } = await supa.from('push_subscriptions').upsert({
@@ -12594,8 +12680,12 @@
                 isi: 'Satu langkah kecil saja dulu, kamu bisa.', kirim_pada: at.toISOString(), sumber: `tugas:${t.id}:${t.due}`
               });
             });
-            await supa.from('push_reminders').delete().eq('user_id', currentUser.id).eq('terkirim', false);
-            if (rows.length) await supa.from('push_reminders').insert(rows.slice(0, 200));
+            const del = await supa.from('push_reminders').delete().eq('user_id', currentUser.id).eq('terkirim', false);
+            if (del.error) throw del.error;
+            if (rows.length) {
+              const ins = await supa.from('push_reminders').insert(rows.slice(0, 200));
+              if (ins.error) throw ins.error;
+            }
           } catch (e) { console.warn('Push reminder sync:', e); }
         }, 2500);
       }
@@ -12616,7 +12706,8 @@
             g.linkedHabitIds = (g.linkedHabitIds || []).filter(id => habitIds.has(id));
             if (g.linkedHabitIds.length !== before) changed = true;
           });
-          (state.countdowns || []).forEach(c => { if (c.goalId && !goalIds.has(c.goalId)) { c.goalId = ''; changed = true; } });
+          (state.countdowns || []).forEach(c => { if (c.goalId && !goalIds.has(c.goalId)) { c.goalId = ''; changed = true; } if (c.sourceGoalId && !goalIds.has(c.sourceGoalId)) { c.sourceGoalId = ''; changed = true; } });
+          Object.keys(state.habitLogs || {}).forEach(day => { Object.keys(state.habitLogs[day] || {}).forEach(hid => { if (!habitIds.has(hid)) { delete state.habitLogs[day][hid]; changed = true; } }); });
           if (changed) { try { localStorage.setItem(getActiveStorageKey(), JSON.stringify(state)); } catch (e) {} }
         }, 1200);
       }
@@ -12624,27 +12715,38 @@
 
       /* --- Judul kelompok Pengaturan --- */
       function v2SettingsGroupTitles(main) {
-        if (main.dataset.v2Groups) return;
-        main.dataset.v2Groups = '1';
+        const wrap = main.querySelector('#resetAllBtn')?.closest('.card, section')?.parentElement || main.firstElementChild;
+        if (!wrap || wrap.querySelector('.v2-group-title')) return;
         const groups = [
           [/Identitas/i, 'Profil & Tampilan'],
           [/Target Fokus|Suara & Notifikasi/i, 'Notifikasi'],
-          [/Backup|Ringkasan Data|Ekspor|Jar of Happiness|Kategori|Kutipan/i, 'Data & Cadangan'],
-          [/Kunci Privasi|Akun & Sinkronisasi/i, 'Privasi & Keamanan']
+          [/Ringkasan Data|Koleksi Kutipan|Isi Jar|Kategori Kustom|Ekspor|Cadangan|Backup/i, 'Data & Cadangan'],
+          [/Akun & Sinkronisasi|Kunci Privasi/i, 'Privasi & Keamanan']
         ];
+        // Urutkan kartu per kelompok: Profil, Notifikasi, Data, Privasi, Zona terakhir
+        const rank = card => {
+          const h = card.querySelector?.('h2,h3')?.textContent || '';
+          if (/Identitas/i.test(h)) return 0;
+          if (/Target Fokus|Suara & Notifikasi/i.test(h)) return 1;
+          if (/Ringkasan Data|Koleksi Kutipan|Isi Jar|Kategori Kustom|Ekspor|Cadangan/i.test(h)) return 2;
+          if (/Akun & Sinkronisasi|Kunci Privasi/i.test(h)) return 3;
+          if (/Reset Data/i.test(h) || card.classList?.contains('v2-danger-zone')) return 5;
+          return 4;
+        };
+        [...wrap.children].sort((a, b) => rank(a) - rank(b)).forEach(c => wrap.appendChild(c));
         const seen = new Set();
-        main.querySelectorAll('h3').forEach(h => {
+        [...wrap.children].forEach(card => {
+          const h = card.querySelector?.('h2,h3');
+          if (!h) return;
           for (const [re, label] of groups) {
             if (re.test(h.textContent) && !seen.has(label)) {
               seen.add(label);
-              const card = h.closest('.card, section');
-              if (card && !card.previousElementSibling?.classList?.contains('v2-group-title')) {
-                const t = document.createElement('h2');
-                t.className = 'v2-group-title text-[12px] font-extrabold uppercase tracking-[0.16em] mt-5 mb-2';
-                t.style.color = 'var(--text-3)';
-                t.textContent = label;
-                card.parentElement?.insertBefore(t, card);
-              }
+              const t = document.createElement('h2');
+              t.className = 'v2-group-title text-[12px] font-extrabold uppercase tracking-[0.16em] mt-5 mb-2';
+              t.style.color = 'var(--text-3)';
+              t.textContent = label;
+              wrap.insertBefore(t, card);
+              break;
             }
           }
         });
@@ -12673,23 +12775,61 @@
           <p class="text-[15px] leading-relaxed" style="color:var(--text);font-family:'Lora',Georgia,serif">
           ${mood ? `Perasaan yang paling sering menemanimu: <strong>${mood.emoji} ${v2Esc(mood.label)}</strong>.` : 'Belum banyak check-in perasaan tercatat — tidak apa-apa, mulai lagi hari ini.'}
           ${wins ? ` Ada <strong>${wins} keberhasilan</strong> yang kamu catat.` : ''}
-          ${jarCount ? ` Jar of Happiness-mu menyimpan <strong>${jarCount} momen</strong> untuk dibuka kapan pun kamu butuh pengingat baik.` : ''}
+          ${jarCount ? ` Jar of Happiness-mu menyimpan <strong>${jarCount} momen</strong> terkumpul untuk dibuka kapan pun kamu butuh pengingat baik.` : ''}
           </p>
           <p class="text-[12.5px]" style="color:var(--text-2)">Refleksi di bawah ini satu per satu saja, tidak perlu sempurna. Angka-angkanya menyusul sebagai pendukung.</p>`;
         const tabs = wrap.querySelector('.v2-tabs');
         if (tabs) tabs.after(card); else wrap.prepend(card);
+        // Refleksi satu per satu: pertanyaan berikutnya dibuka bertahap
+        const form = main.querySelector('#weeklyReviewForm, #monthlyReviewForm');
+        if (form && !form.dataset.v2Step) {
+          form.dataset.v2Step = '1';
+          const qs = [...form.children].filter(el => el.querySelector?.('textarea'));
+          qs.forEach((q, i) => { if (i > 0 && !q.querySelector('textarea').value.trim()) q.style.display = 'none'; });
+          let shown = qs.filter(q => q.style.display !== 'none').length;
+          if (shown < qs.length) {
+            const btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'btn-secondary text-xs'; btn.textContent = 'Pertanyaan berikutnya →';
+            btn.addEventListener('click', () => {
+              const next = qs.find(q => q.style.display === 'none');
+              if (next) { next.style.display = ''; next.querySelector('textarea')?.focus(); }
+              if (!qs.some(q => q.style.display === 'none')) btn.remove();
+            });
+            form.querySelector('button[type="submit"]')?.parentElement?.before(btn);
+          }
+        }
       }
 
       /* --- Pola keadaan kosong seragam --- */
       function v2EmptyStates(main) {
-        main.querySelectorAll('.border-dashed').forEach(el => {
-          if (el.dataset.v2Empty || el.querySelector('input, form')) return;
-          if (!/belum ada|kosong|tidak ada/i.test(el.textContent)) return;
+        const ART = { habits: ['🌱', 'Belum ada habit', 'Mulai dari satu kebiasaan kecil yang terasa ringan.', 'Tambah habit pertama'],
+          todos: ['☑️', 'Belum ada tugas', 'Tulis satu tugas kecil saja dulu, tidak perlu semuanya.', 'Tambah tugas'],
+          schedule: ['🗓️', 'Harimu masih lapang', 'Tambahkan satu agenda kecil untuk memberi ritme pada hari ini.', 'Tambah agenda'],
+          countdown: ['⏳', 'Belum ada momen ditunggu', 'Tandai satu tanggal penting agar terasa lebih dekat.', 'Tambah hitung mundur'],
+          journal: ['✉️', 'Ruang ini masih tenang', 'Tulis satu kalimat saja untuk dirimu hari ini.', 'Mulai menulis'],
+          home: ['🌿', 'Masih lapang', 'Satu langkah kecil hari ini sudah cukup.', 'Tambah cepat'] };
+        const conf = ART[currentView] || ['🌿', 'Masih kosong', 'Tidak apa-apa, mulai pelan-pelan saja.', 'Mulai'];
+        main.querySelectorAll('.card, td, .border-dashed, div.text-center').forEach(el => {
+          if (el.classList.contains('card') && el.querySelector('h2') && el.querySelector('div.text-center')) return;
+          if (el.dataset.v2Empty || el.querySelector('input, form, textarea, select')) return;
+          const txt = (el.textContent || '').trim();
+          if (!/belum ada|masih lapang|tidak ada (tugas|agenda|catatan|surat|kapsul|kartu|refleksi|target|habit)/i.test(txt)) return;
+          if (txt.length > 220) return;
           el.dataset.v2Empty = '1';
           el.classList.add('v2-empty');
           if (!el.querySelector('.v2-empty-art')) {
-            const art = currentView === 'journal' ? '✉️' : currentView === 'habits' ? '🌱' : currentView === 'schedule' || currentView === 'calendar' ? '🗓️' : '🫙';
-            el.insertAdjacentHTML('afterbegin', `<div class="v2-empty-art" aria-hidden="true">${art}</div>`);
+            const hasBtn = !!el.querySelector('button');
+            el.insertAdjacentHTML('afterbegin', `<div class="v2-empty-art" aria-hidden="true">${conf[0]}</div><h3>${conf[1]}</h3><p>${conf[2]}</p>`);
+            if (!hasBtn) {
+              const b = document.createElement('button');
+              b.type = 'button'; b.className = 'btn-primary text-xs mt-1'; b.textContent = conf[3];
+              b.addEventListener('click', () => {
+                const formInput = main.querySelector('form input[type="text"], form input:not([type])');
+                if (formInput) { formInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); formInput.focus(); }
+                else if (typeof openQuickAdd === 'function') openQuickAdd();
+              });
+              el.appendChild(b);
+            }
           }
         });
       }
@@ -12705,15 +12845,8 @@
         const pinLocked = !!(state.security?.pinEnabled);
         const hits = [];
         const add = (label, meta, view) => { if (label && label.toLowerCase().includes(ql)) hits.push({ label, meta, view }); };
-        (state.todos || []).forEach(t => add(t.text, 'Tugas', 'todos'));
         (state.habits || []).forEach(h => add(h.name, 'Habit', 'habits'));
         Object.entries(state.schedules || {}).forEach(([day, items]) => (items || []).forEach(it => add(it.title, 'Jadwal ' + day, 'schedule')));
-        (state.countdowns || []).forEach(c => add(c.title, 'Countdown', 'countdown'));
-        (state.quarterlyPlans || []).forEach(g => add(g.title, 'Target 90 hari', 'quarterly'));
-        if (!pinLocked) {
-          (state.freeJournals || []).forEach(j => add(j.title || (j.body || '').slice(0, 60), 'Catatan', 'journal'));
-          Object.entries(state.journals || {}).forEach(([day, j]) => add(j.highlight || j.note || j.gratitude, 'Refleksi ' + day, 'journal'));
-        }
         if (!hits.length) return;
         const hl = text => v2Esc(text).replace(new RegExp('(' + ql.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark class="v2-hl">$1</mark>');
         const section = document.createElement('div');
@@ -12728,11 +12861,26 @@
 
       /* --- Keselamatan Peluk Diri (deterministik, tidak bergantung AI) --- */
       const V2_CRISIS_PATTERNS = [
-        /bunuh diri/i, /mengakhiri (hidup|nyawa|semuanya)/i, /ingin mati/i, /pengin mati/i, /pengen mati/i,
-        /tidak mau hidup/i, /nggak mau hidup/i, /gak mau hidup/i, /capek hidup/i, /lelah hidup/i,
-        /menyakiti diri/i, /sakiti diri/i, /melukai diri/i, /ingin menghilang/i, /lebih baik (aku )?mati/i,
-        /tidak ada gunanya hidup/i, /hidupku tidak berarti/i, /ingin menyerah selamanya/i, /akhiri saja/i,
-        /self[- ]?harm/i, /suicid/i, /kill myself/i, /end my life/i
+        /\b(pengin|pengen|pingin|kepengen|ingin|mau|hendak|rasanya\s+(pengin|pengen|ingin|mau))\s+(banget\s+|bgt\s+)?(mati|bunuh\s+diri|menyakiti\s+diri|nyakitin\s+diri|melukai\s+diri|gantung\s+diri)\b/i,
+        /\b(pengin|pengen|pingin|ingin|mau)\s+mengakhiri\b(?!\s+(tugas|bab|kerjaan|pekerjaan|proyek|kuliah|sekolah|materi|presentasi|rapat|meeting|cerita|buku|novel|hubungan\s+kerja)\b)/i,
+        /\b(mengakhiri|akhiri|sudahi)\s+(hidup|hidupku|semuanya|nyawa|nyawaku|ini\s+semua|diriku)\b/i,
+        /\b(bunuh\s+diri|gantung\s+diri|self[\s-]?harm|suicidal|kill\s+myself|end\s+my\s+life|want\s+to\s+die|hurt\s+myself)\b/i,
+        /\b(tidak|nggak|ngga|gak|ga|enggak|udah\s+nggak|sudah\s+tidak)\s+(mau|pengin|pengen|ingin|pingin)\s+hidup(\s+lagi)?\b/i,
+        /\b(capek|cape|lelah|bosan|muak|jenuh)\s+(banget\s+|bgt\s+)?(hidup|dengan\s+hidup|menjalani\s+hidup)\b/i,
+        /\b(tidak|nggak|gak|enggak)\s+(kuat|sanggup|mampu)\s+(lagi\s+)?(hidup|menjalani\s+hidup|bertahan\s+hidup)\b/i,
+        /\b(percuma|sia[\s-]?sia)\s+(hidup|aku\s+hidup|menjalani\s+hidup)\b/i,
+        /\b(tidak|nggak|gak)\s+pantas\s+hidup\b/i,
+        /\b(menyakiti|nyakitin|melukai|lukai|sakitin)\s+(diriku|diri\s+sendiri|diri|tanganku|pergelangan)/i,
+        /\b(menyayat|silet|sayat)\s+(tangan|pergelangan|diri|kulit)/i,
+        /\b(potong|memotong)\s+urat\b/i,
+        /\b(mau|pengin|pengen|ingin)\s+(lompat|terjun)\s+(dari|ke)\b/i,
+        /\b(lebih\s+baik|mending|mendingan)\s+(aku\s+)?(mati|tiada|tidak\s+ada|menghilang\s+selamanya)\b/i,
+        /\b(pengin|pengen|ingin|mau)\s+(menghilang|hilang|lenyap)\s+(aja\s+|saja\s+)?selamanya\b/i,
+        /\b(tidur\s+selamanya|tidur\s+dan\s+tidak\s+bangun\s+lagi|tidak\s+bangun\s+lagi\s+selamanya)\b/i,
+        /\bseandainya\s+(aku\s+)?(tidak\s+ada|tiada|mati)\b/i,
+        /\bdunia\s+(akan\s+)?lebih\s+baik\s+tanpa\s+(aku|diriku)\b/i,
+        /\b(merasa\s+tidak\s+aman|dalam\s+bahaya|diancam|kekerasan\s+fisik|dipukuli|dianiaya)\b/i,
+        /ingin menyerah selamanya/i, /hidupku tidak berarti/i, /tidak ada gunanya hidup/i
       ];
       function v2DetectCrisis(answers) {
         const text = JSON.stringify(answers || {}).toLowerCase();
@@ -12759,6 +12907,8 @@
 
       /* --- PIN: jeda percobaan gagal + kunci otomatis --- */
       let v2PinFails = 0, v2PinLockedUntil = 0, v2PinIdleTimer = null;
+      try { const _pl = JSON.parse(localStorage.getItem('arunika_pin_lock') || '{}'); v2PinFails = _pl.fails || 0; v2PinLockedUntil = _pl.until || 0; } catch (e) {}
+      const v2PinSaveLock = () => { try { localStorage.setItem('arunika_pin_lock', JSON.stringify({ fails: v2PinFails, until: v2PinLockedUntil })); } catch (e) {} };
       const _origSubmitPin = submitPinDigit;
       submitPinDigit = function (d) {
         const msg = document.getElementById('pinLockMsg');
@@ -12767,30 +12917,20 @@
           if (msg) msg.textContent = `Terlalu banyak percobaan. Tunggu ${sisa} detik ya.`;
           return;
         }
-        const before = document.getElementById('pinLockOverlay')?.classList.contains('hidden');
+        const wasHidden = document.getElementById('pinLockOverlay')?.classList.contains('hidden');
+        const bufBefore = (typeof pinBuffer !== 'undefined' ? pinBuffer.length : 0);
         _origSubmitPin(d);
-        const after = document.getElementById('pinLockOverlay')?.classList.contains('hidden');
-        if (!before && after) { v2PinFails = 0; v2ArmPinAutoLock(); }
-        else if (!before && !after && typeof pinBuffer !== 'undefined' && pinBuffer.length === 0) {
-          // buffer dikosongkan setelah PIN salah
+        const nowHidden = document.getElementById('pinLockOverlay')?.classList.contains('hidden');
+        if (!wasHidden && nowHidden) { v2PinFails = 0; v2PinLockedUntil = 0; v2PinSaveLock(); v2ArmPinAutoLock(); }
+        else if (!wasHidden && !nowHidden && bufBefore === 3) {
+          v2PinFails++;
+          if (v2PinFails >= 5) {
+            v2PinLockedUntil = Date.now() + Math.min(300, 30 * Math.pow(2, v2PinFails - 5)) * 1000;
+            if (msg) msg.textContent = 'Terlalu banyak percobaan. PIN dikunci sebentar demi keamananmu.';
+          }
+          v2PinSaveLock();
         }
       };
-      document.addEventListener('click', e => {
-        if (!e.target.closest?.('[data-pin-num]')) return;
-        setTimeout(() => {
-          const ov = document.getElementById('pinLockOverlay');
-          const msg = document.getElementById('pinLockMsg');
-          if (ov && !ov.classList.contains('hidden') && msg && /salah/i.test(msg.textContent) && !msg.dataset.v2Counted) {
-            msg.dataset.v2Counted = '1';
-            v2PinFails++;
-            if (v2PinFails >= 5) {
-              v2PinLockedUntil = Date.now() + Math.min(300, 30 * Math.pow(2, v2PinFails - 5)) * 1000;
-              msg.textContent = 'Terlalu banyak percobaan. PIN dikunci sebentar demi keamananmu.';
-            }
-            setTimeout(() => delete msg.dataset.v2Counted, 600);
-          }
-        }, 380);
-      }, true);
       function v2ArmPinAutoLock() {
         clearTimeout(v2PinIdleTimer);
         if (!state.security?.pinEnabled) return;
@@ -12808,17 +12948,19 @@
       /* --- Pemilih tanggal cepat (lembar bawah ponsel) --- */
       document.addEventListener('focusin', e => {
         const input = e.target;
-        if (window.innerWidth > 640 || input.tagName !== 'INPUT' || input.type !== 'date' || input.dataset.v2Picker) return;
+        if (window.innerWidth > 640 || input.tagName !== 'INPUT' || (input.type !== 'date' && input.type !== 'time') || input.dataset.v2Picker) return;
         input.dataset.v2Picker = '1';
         const today = toDateKey();
         v2Dialog({
-          title: 'Pilih tanggal',
-          bodyHtml: `<div class="grid grid-cols-3 gap-2">
+          title: input.type === 'time' ? 'Pilih jam' : 'Pilih tanggal',
+          bodyHtml: input.type === 'time'
+            ? `<div class="grid grid-cols-3 gap-2">${['06:00','08:00','10:00','12:00','15:00','17:00','19:00','20:00','21:00'].map(t => `<button type="button" class="btn-secondary !py-3 text-[13px] v2-date-chip" data-d="${t}">${t.replace(':', '.')}</button>`).join('')}</div>`
+            : `<div class="grid grid-cols-3 gap-2">
             <button type="button" class="btn-secondary !py-3 text-[13px] v2-date-chip" data-d="${today}">Hari ini</button>
             <button type="button" class="btn-secondary !py-3 text-[13px] v2-date-chip" data-d="${shiftDateKey(today, 1)}">Besok</button>
             <button type="button" class="btn-secondary !py-3 text-[13px] v2-date-chip" data-d="${shiftDateKey(today, 7)}">Minggu depan</button>
           </div>`,
-          actions: [{ label: 'Tanggal lain…', value: 'native' }, { label: 'Batal', value: null }]
+          actions: [{ label: input.type === 'time' ? 'Jam lain…' : 'Tanggal lain…', value: 'native' }, { label: 'Batal', value: null }]
         }).then(choice => {
           delete input.dataset.v2Picker;
           if (choice === 'native') { try { input.showPicker?.(); } catch (err) {} }
@@ -12870,7 +13012,7 @@
         document.getElementById('v2SignupBtn')?.addEventListener('click', async e => {
           const email = document.getElementById('loginEmailInput')?.value.trim();
           const password = document.getElementById('loginPasswordInput')?.value || '';
-          if (!email || password.length < 6) return showErr('Isi email dan kata sandi (minimal 6 karakter) dulu, lalu tekan Daftar lagi.');
+          if (!email || password.length < 8) return showErr('Isi email dan kata sandi (minimal 8 karakter) dulu, lalu tekan Daftar lagi.');
           if (!supa) return showErr('Koneksi belum tersedia. Periksa internetmu lalu coba lagi.');
           busy(e.currentTarget, true);
           try {
@@ -12901,7 +13043,8 @@
           finally { busy(e.currentTarget, false); }
         });
         // Mode lokal: pernah masuk di perangkat ini -> boleh masuk data lokal saat luring
-        const hasCachedUser = Object.keys(localStorage).some(k => k.startsWith(STORAGE_KEY + '_') && !k.endsWith('_sync') && !k.endsWith('_backup'));
+        const v2LocalKeys = () => Object.keys(localStorage).filter(k => k.startsWith(STORAGE_KEY + '_') && !k.endsWith('_sync') && !k.endsWith('_backup') && !k.includes('_korup_'));
+        const hasCachedUser = v2LocalKeys().length > 0;
         if (hasCachedUser && !document.getElementById('v2LocalBtn')) {
           const btn = document.createElement('button');
           btn.type = 'button'; btn.id = 'v2LocalBtn';
@@ -12909,8 +13052,21 @@
           btn.style.color = '#6B4A1E';
           btn.textContent = 'Sedang luring? Masuk ke data lokal di perangkat ini →';
           links.after(btn);
-          btn.addEventListener('click', () => {
-            const key = Object.keys(localStorage).find(k => k.startsWith(STORAGE_KEY + '_') && !k.endsWith('_sync') && !k.endsWith('_backup'));
+          btn.addEventListener('click', async () => {
+            let key = v2LocalKeys()[0];
+            const keys = v2LocalKeys();
+            if (keys.length > 1) {
+              key = await v2Dialog({
+                title: 'Pilih data lokal',
+                bodyHtml: '<p>Ada data lokal dari lebih dari satu akun di perangkat ini. Pilih yang mau dibuka:</p>',
+                actions: keys.map((k, i) => {
+                  let ringkas = '';
+                  try { ringkas = v2StateSummary(mergeStateWithDefault(JSON.parse(localStorage.getItem(k)))); } catch (e) {}
+                  return { label: `Akun ${i + 1}: ${ringkas}`, value: k };
+                })
+              });
+              if (!key) return;
+            }
             try {
               const cached = JSON.parse(localStorage.getItem(key));
               state = mergeStateWithDefault(cached);
@@ -12928,18 +13084,23 @@
         for (let i = 0; i < 10; i++) {
           const { data } = await supa.auth.getSession();
           if (data?.session?.user) {
-            const choice = await v2Dialog({
-              title: 'Buat kata sandi baru',
-              bodyHtml: `<label class="block text-[12.5px] font-bold" for="v2NewPwd">Kata sandi baru (minimal 6 karakter)</label>
-                <input id="v2NewPwd" type="password" class="input-base w-full" autocomplete="new-password">`,
-              actions: [{ label: 'Simpan kata sandi baru', value: 'save', primary: true }]
-            });
-            if (choice === 'save') {
-              const pwd = document.getElementById('v2NewPwd')?.value || '';
-              if (pwd.length >= 6) {
-                const { error } = await supa.auth.updateUser({ password: pwd });
-                showToast(error ? 'Kata sandi belum bisa diganti. Coba lagi ya.' : 'Kata sandi baru tersimpan. Selamat datang kembali! 🌱', error ? 'error' : 'success');
-              }
+            let pwd = '';
+            for (let attempt = 0; attempt < 3; attempt++) {
+              pwd = await v2Dialog({
+                title: 'Buat kata sandi baru',
+                bodyHtml: `<label class="block text-[12.5px] font-bold" for="v2NewPwd">Kata sandi baru (minimal 8 karakter)</label>
+                  <input id="v2NewPwd" type="password" class="input-base w-full" autocomplete="new-password">
+                  ${attempt ? '<p style="color:#B42318">Kata sandi tadi terlalu pendek, minimal 8 karakter ya.</p>' : ''}`,
+                actions: [{ label: 'Simpan kata sandi baru', value: () => document.getElementById('v2NewPwd')?.value || '', primary: true }]
+              });
+              if (pwd && pwd.length >= 8) break;
+              if (!pwd) break;
+            }
+            if (pwd && pwd.length >= 8) {
+              const { error } = await supa.auth.updateUser({ password: pwd });
+              showToast(error ? 'Kata sandi belum bisa diganti. Minta tautan baru dari Lupa kata sandi lalu coba lagi ya.' : 'Kata sandi baru tersimpan. Selamat datang kembali! 🌱', error ? 'error' : 'success');
+            } else if (pwd) {
+              showToast('Kata sandi belum diganti karena terlalu pendek. Minta tautan baru lalu coba lagi ya.', 'error');
             }
             history.replaceState(null, '', location.pathname);
             await loadUserCloudState(data.session.user);
@@ -12974,7 +13135,15 @@
               const ids = new Set((state[key] || []).map(x => x.id));
               (g[key] || []).forEach(item => { if (item && !ids.has(item.id)) state[key].push(item); });
             };
-            ['habits', 'todos', 'countdowns', 'routines', 'freeJournals', 'silentLetters', 'pelukLetters', 'quarterlyPlans', 'timeCapsules'].forEach(mergeArr);
+            ['habits', 'todos', 'countdowns', 'routines', 'freeJournals', 'silentLetters', 'pelukLetters', 'quarterlyPlans', 'timeCapsules', 'customCategories', 'customQuotes', 'scheduleTemplates', 'silentCustomCategories', 'winLog'].forEach(mergeArr);
+            ['habitLogs', 'mits', 'weeklyReviews', 'monthlyReviews', 'shutdownLogs'].forEach(k => {
+              Object.entries(g[k] || {}).forEach(([day, v]) => { if (!state[k][day]) state[k][day] = v; });
+            });
+            Object.entries(g.jarScrolls || {}).forEach(([mood, arr]) => {
+              state.jarScrolls[mood] = state.jarScrolls[mood] || [];
+              (arr || []).forEach(t => { if (!state.jarScrolls[mood].includes(t)) state.jarScrolls[mood].push(t); });
+            });
+            if (g.brainDump && !String(state.brainDump || '').includes(g.brainDump)) state.brainDump = [state.brainDump, g.brainDump].filter(Boolean).join('\n');
             Object.entries(g.schedules || {}).forEach(([day, items]) => {
               state.schedules[day] = state.schedules[day] || [];
               const ids = new Set(state.schedules[day].map(x => x.id));
@@ -12983,8 +13152,8 @@
             Object.entries(g.journals || {}).forEach(([day, j]) => { if (!state.journals[day]) state.journals[day] = j; });
             saveState(); renderCurrentView();
             showToast('Data sebelum masuk sudah digabungkan ke akunmu. 🌱');
+            localStorage.removeItem(STORAGE_KEY);
           }
-          localStorage.removeItem(STORAGE_KEY);
         } catch (e) { console.warn('Guest merge:', e); }
       }
       const _origLogout = performLogout;
@@ -13006,6 +13175,7 @@
             if (!ok) { showToast('Sinkronisasi belum berhasil. Kamu masih di dalam akun agar datamu aman.', 'error'); return; }
           }
         }
+        try { if (localStorage.getItem('arunika_push_on') === '1') await v2DisablePush(); } catch (e) {}
         await _origLogout();
       };
 
@@ -13041,6 +13211,7 @@
       (function v2Init() {
         document.getElementById('v2BootSkeleton')?.remove();
         v2BuildSidebar();
+        try { if (localStorage.getItem('arunika_sidebar_collapsed') === '1') document.getElementById('sidebar')?.classList.add('collapsed'); } catch (e) {}
         v2BuildBottomNav();
         renderCurrentView();
         // Shell aplikasi tidak terbaca pembaca layar selama gerbang login terbuka
@@ -13077,8 +13248,16 @@
       /* Suara selesai tugas/habit + pengingat (delegate) */
       document.addEventListener('change', e => {
         const cb = e.target;
-        if (cb && cb.type === 'checkbox' && cb.checked) v2PlaySound('done');
+        if (cb && cb.type === 'checkbox' && cb.checked && cb.closest('#mainContent')) v2PlaySound('done');
       });
+      document.addEventListener('click', e => {
+        const row = e.target.closest?.('.quick-habit-row');
+        const chk = e.target.closest?.('.custom-check');
+        const target = row || chk;
+        if (!target) return;
+        const wasChecked = row ? !!row.querySelector('.custom-check.checked') : chk.classList.contains('checked');
+        if (!wasChecked) setTimeout(() => v2PlaySound('done'), 30);
+      }, true);
       const _origReminderPopup = showReminderPopup;
       showReminderPopup = function (...args) { v2PlaySound('reminder'); return _origReminderPopup(...args); };
 

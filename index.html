@@ -1739,7 +1739,7 @@
     .v2-tip.on{opacity:1;transform:none}
     /* Keadaan kosong */
     .v2-empty{display:grid;justify-items:center;text-align:center;gap:4px;padding:34px 18px;border:1.5px dashed var(--border-strong);border-radius:24px;color:var(--text-2)}
-    .v2-empty .v2-empty-art{font-size:42px;line-height:1;animation:v2-peek 2.2s ease-in-out}
+    .v2-empty .v2-empty-art{font-size:42px;line-height:1;animation:v2-peek 2.8s ease-in-out infinite}
     .v2-empty h3{font-weight:800;color:var(--text);font-size:15px}
     .v2-empty p{font-size:12.5px;max-width:340px}
     @keyframes v2-peek{0%,100%{transform:none}40%{transform:translateY(-6px) rotate(-3deg)}}
@@ -12744,14 +12744,13 @@
             el.dataset.v2Kb = '1'; el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
             el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
           });
-          // Lapis 3: KPI angka turun ke bawah (sebelum "Sekilas lainnya")
+          // v2.3: Perkembangan (streak, tugas, progres bulan, habit) tepat
+          // setelah sapaan + check-in hari ini, karena penting dilihat pertama.
           const kpi = main.querySelector('.glass-kpi')?.parentElement;
-          const sekilas = [...main.querySelectorAll('h2')].find(h => /Sekilas lainnya/i.test(h.textContent));
-          if (kpi && sekilas && wrap && kpi.parentElement === wrap && !kpi.dataset.v2Moved) {
-            kpi.dataset.v2Moved = '1';
+          if (kpi && wrap && kpi.parentElement === wrap && !wrap.querySelector('.v2-perkembangan-label')) {
             const label = document.createElement('h2');
-            label.className = 'home-label'; label.textContent = 'Perkembanganmu';
-            sekilas.before(label); label.after(kpi);
+            label.className = 'home-label v2-perkembangan-label'; label.textContent = 'Perkembanganmu';
+            kpi.before(label);
           }
           // v2.2: ikon Jar of Happiness di samping jam real-time dekat sapaan;
           // klik menggulir ke kartu Jar lengkap di bawah Beranda (tanpa kartu tambahan)
@@ -13074,38 +13073,79 @@
         }
       }
 
-      /* --- Pola keadaan kosong seragam --- */
+      /* --- Keadaan kosong tunggal (v2.3) ---
+         Satu ikon animasi + satu judul + satu kalimat spesifik + satu tombol.
+         Judul/kalimat/tombol asli fitur dipertahankan; ikon statis asli dibuang,
+         tidak ada lagi judul/kalimat generik yang menumpuk di atasnya. */
       function v2EmptyStates(main) {
-        const ART = { habits: ['🌱', 'Belum ada habit', 'Mulai dari satu kebiasaan kecil yang terasa ringan.', 'Tambah habit pertama'],
-          todos: ['☑️', 'Belum ada tugas', 'Tulis satu tugas kecil saja dulu, tidak perlu semuanya.', 'Tambah tugas'],
-          schedule: ['🗓️', 'Harimu masih lapang', 'Tambahkan satu agenda kecil untuk memberi ritme pada hari ini.', 'Tambah agenda'],
-          countdown: ['⏳', 'Belum ada momen ditunggu', 'Tandai satu tanggal penting agar terasa lebih dekat.', 'Tambah hitung mundur'],
-          journal: ['✉️', 'Ruang ini masih tenang', 'Tulis satu kalimat saja untuk dirimu hari ini.', 'Mulai menulis'],
-          home: ['🌿', 'Masih lapang', 'Satu langkah kecil hari ini sudah cukup.', 'Tambah cepat'] };
-        const conf = ART[currentView] || ['🌿', 'Masih kosong', 'Tidak apa-apa, mulai pelan-pelan saja.', 'Mulai'];
-        main.querySelectorAll('.card, td, .border-dashed, div.text-center').forEach(el => {
-          if (el.classList.contains('card') && el.querySelector('h2') && el.querySelector('div.text-center')) return;
-          if (el.tagName === 'BUTTON' || el.closest('button')) return; // kartu tombol strip Beranda bukan empty state
-          if (el.dataset.v2Empty || el.querySelector('input, form, textarea, select')) return;
-          const txt = (el.textContent || '').trim();
-          if (!/belum ada|masih lapang|tidak ada (tugas|agenda|catatan|surat|kapsul|kartu|refleksi|target|habit)/i.test(txt)) return;
-          if (txt.length > 220) return;
+        const RULES = [
+          [/surat pelukan/i, '✉️', 'Saat kamu siap, mulai Peluk Diri dan temani dirimu satu pertanyaan pada satu waktu.', 'Mulai Peluk Diri', '#pdStartBtn'],
+          [/kapsul waktu/i, '💌', 'Tulis surat pertamamu untuk dibuka di masa depan.', 'Tulis kapsul', '#capTitle'],
+          [/kartu memori/i, '📄', 'Setiap sesi journaling yang kamu simpan akan berubah menjadi kartu memori di sini.', 'Mulai menulis', '#fjBody'],
+          [/refleksi tersimpan/i, '🌱', 'Tulisan pertamamu akan muncul rapi di sini.', 'Mulai menulis', '#jrGratitude'],
+          [/catatan pada filter|kemenangan kecil/i, '🏆', 'Mulai catat kemenangan kecilmu hari ini!', 'Catat kemenangan', '#winTextInput'],
+          [/surat yang tersimpan|surat yang cocok/i, '✉️', 'Mulai tulis satu surat senyap untuk dirimu sendiri, seseorang, atau masa lalu yang ingin kamu peluk.', 'Tulis surat pertama', null],
+          [/target 90 hari|target di area/i, '🧭', 'Tambahkan 1–3 target utama agar rencana harianmu tetap terarah.', 'Tambah target', '#qgTitle'],
+          [/jadwal di tanggal|agenda pada kategori|harimu masih lapang/i, '🗓️', 'Tambahkan satu agenda kecil untuk memberi ritme pada hari ini.', 'Tambah agenda', '#sfTitle'],
+          [/rutinitas/i, '🔁', 'Tambahkan rutinitas baru atau pilih filter "Semua".', 'Tambah rutin', '#rfTitle'],
+          [/tugas yang cocok|belum ada tugas/i, '☑️', 'Tulis satu tugas kecil saja dulu, tidak perlu semuanya.', 'Tambah tugas', '#tdText'],
+          [/hitung mundur|momen ditunggu/i, '⏳', 'Tandai satu tanggal penting agar terasa lebih dekat.', 'Tambah hitung mundur', '#cdTitle'],
+          [/habit/i, '🌱', 'Mulai dari satu kebiasaan kecil yang terasa ringan.', 'Tambah habit pertama', '#hfName']
+        ];
+        const VIEW_RULE = { habits: 11, todos: 9, schedule: 7, routines: 8, countdown: 10, quarterly: 6, journal: 3, home: 11 };
+        const isEmptyText = t => /belum ada|tidak ada (tugas|agenda|catatan|surat|kapsul|kartu|refleksi|target|habit|rutinitas)|masih lapang|masih kosong/i.test(t);
+        const qualifies = el => {
+          if (el.dataset.v2Empty || el.tagName === 'BUTTON' || el.closest('button')) return false;
+          if (el.querySelector('input, form, textarea, select, canvas, h1, h2')) return false;
+          if (el.querySelectorAll('button').length > 1) return false;
+          const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          if (!txt || txt.length > 280 || !isEmptyText(txt)) return false;
+          // Judul harus kalimat kosongnya sendiri, bukan kartu statistik yang
+          // kebetulan memuat "Belum ada data" (mis. Bulan Terbaik di Tahunan).
+          if (!/^[^\p{L}]*(belum ada|tidak ada|harimu masih|masih lapang|masih kosong)/iu.test(txt)) return false;
+          if (/Konsistensi Habit|Total Fokus|Refleksi & Memori|To-Do Selesai/.test(txt)) return false;
+          return true;
+        };
+        const candidates = [...main.querySelectorAll('.card, td, .border-dashed, div.text-center, .pd-empty')].filter(qualifies);
+        // Hanya wadah terdalam: kartu luar yang memuat empty state tidak ikut diolah.
+        const targets = candidates.filter(el => !candidates.some(o => o !== el && el.contains(o)));
+        targets.forEach(el => {
+          const origBtn = el.querySelector('button');
+          const btnClone = origBtn ? origBtn.cloneNode(true) : null;
+          // Blok teks daun: buang ikon statis (tanpa huruf), ambil judul + kalimat asli.
+          const blocks = [...el.querySelectorAll('div, p, h3, h4, span')]
+            .filter(b => !b.querySelector('div, p, h3, h4, button, input, img'))
+            .map(b => (b.textContent || '').replace(/\s+/g, ' ').trim())
+            .filter(t => /[\p{L}]/u.test(t));
+          let title = '', sentence = '';
+          if (blocks.length) { title = blocks[0]; sentence = blocks.slice(1).join(' '); }
+          else {
+            const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+            const m = txt.match(/^(.+?[.!])\s+(.+)$/);
+            if (m) { title = m[1]; sentence = m[2]; } else title = txt;
+          }
+          if (!sentence) {
+            const m = title.match(/^(.+?[.!])\s+(.+)$/);
+            if (m) { title = m[1]; sentence = m[2]; }
+          }
+          title = title.replace(/\.+$/, '').trim();
+          const rule = RULES.find(r => r[0].test(title)) || RULES[VIEW_RULE[currentView]] || ['x', '🌿', 'Tidak apa-apa, mulai pelan-pelan saja.', 'Mulai', null];
+          if (!sentence) sentence = rule[2];
           el.dataset.v2Empty = '1';
           el.classList.add('v2-empty');
-          if (!el.querySelector('.v2-empty-art')) {
-            const hasBtn = !!el.querySelector('button');
-            el.insertAdjacentHTML('afterbegin', `<div class="v2-empty-art" aria-hidden="true">${conf[0]}</div><h3>${conf[1]}</h3><p>${conf[2]}</p>`);
-            if (!hasBtn) {
-              const b = document.createElement('button');
-              b.type = 'button'; b.className = 'btn-primary text-xs mt-1'; b.textContent = conf[3];
-              b.addEventListener('click', () => {
-                const formInput = main.querySelector('form input[type="text"], form input:not([type])');
-                if (formInput) { formInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); formInput.focus(); }
-                else if (typeof openQuickAdd === 'function') openQuickAdd();
-              });
-              el.appendChild(b);
-            }
-          }
+          el.innerHTML = `<div class="v2-empty-art" aria-hidden="true">${rule[1]}</div><h3>${v2Esc(title)}</h3><p>${v2Esc(sentence)}</p>`;
+          if (btnClone) { el.appendChild(btnClone); return; }
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'btn-primary text-xs mt-1'; b.textContent = rule[3];
+          b.addEventListener('click', () => {
+            const sel = rule[4];
+            const target = sel ? main.querySelector(sel) : null;
+            if (target) {
+              if (target.offsetParent === null) main.querySelector('#qToggleFormBtn')?.click();
+              setTimeout(() => { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); target.focus?.(); if (target.tagName === 'BUTTON') target.click(); }, 60);
+            } else if (typeof openQuickAdd === 'function') openQuickAdd();
+          });
+          el.appendChild(b);
         });
       }
 
@@ -13776,9 +13816,13 @@
             section.appendChild(head);
             if (!state.habits.length) {
               const empty = document.createElement('div');
-              empty.className = 'card p-6 text-center text-sm';
-              empty.style.color = 'var(--text-3)';
-              empty.textContent = 'Belum ada habit. Tambahkan kebiasaan pertamamu lewat tombol di atas. 🌱';
+              empty.className = 'card v2-empty';
+              empty.dataset.v2Empty = '1';
+              empty.innerHTML = '<div class="v2-empty-art" aria-hidden="true">🌱</div><h3>Belum ada habit</h3><p>Mulai dari satu kebiasaan kecil yang terasa ringan.</p>';
+              const emptyBtn = document.createElement('button');
+              emptyBtn.type = 'button'; emptyBtn.className = 'btn-primary text-xs mt-1'; emptyBtn.textContent = 'Tambah habit pertama';
+              emptyBtn.addEventListener('click', () => main.querySelector('.hp-add-btn')?.click());
+              empty.appendChild(emptyBtn);
               section.appendChild(empty);
             }
             state.habits.forEach(h => {

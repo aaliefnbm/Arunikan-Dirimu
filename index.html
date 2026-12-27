@@ -2058,6 +2058,74 @@
       .hp-top3 .space-y-2\\.5>*+*{margin-top:6px !important}
     }
 
+    /* ============================================================
+       v2.4 — Beranda HP, keyboard, Pomodoro, flip sungguhan.
+       Butir HP hanya <=640px; flip berlaku semua perangkat.
+       ============================================================ */
+    .kpi-bar{display:none}
+    /* Split-flap sungguhan: dua belahan statis + daun yang jatuh membalik */
+    .v2-flip-card{padding:0 !important;height:76px;perspective:420px}
+    .v2-flip-half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:linear-gradient(180deg,#3A4A56,#2C3943)}
+    .v2-flip-half.top{top:0;border-radius:18px 18px 0 0}
+    .v2-flip-half.bottom{bottom:0;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#263038,#1F2A31)}
+    .v2-flip-half>span{position:absolute;left:0;right:0;height:76px;line-height:76px;text-align:center}
+    .v2-flip-half.top>span{top:0}
+    .v2-flip-half.bottom>span{bottom:0}
+    .v2-flip-leaf{position:absolute;left:0;right:0;height:50%;overflow:hidden;z-index:3;backface-visibility:hidden;background:linear-gradient(180deg,#3A4A56,#2C3943)}
+    .v2-flip-leaf>span{position:absolute;left:0;right:0;height:76px;line-height:76px;text-align:center}
+    .v2-flip-leaf.leaf-top{top:0;border-radius:18px 18px 0 0;transform-origin:50% 100%;animation:v24-flip-top .28s ease-in forwards}
+    .v2-flip-leaf.leaf-top>span{top:0}
+    .v2-flip-leaf.leaf-bottom{bottom:0;border-radius:0 0 18px 18px;transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(180deg,#263038,#1F2A31);animation:v24-flip-bottom .28s ease-out .28s forwards}
+    .v2-flip-leaf.leaf-bottom>span{bottom:0}
+    @keyframes v24-flip-top{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+    @keyframes v24-flip-bottom{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+    .v2-flip-card::after{z-index:4}
+    @media (max-width:420px){.v2-flip-card{height:64px;min-width:56px}.v2-flip-half>span,.v2-flip-leaf>span{height:64px;line-height:64px}}
+    @media (prefers-reduced-motion:reduce){.v2-flip-leaf{display:none !important}}
+    @media (max-width:640px){
+      /* 1) Perkembanganmu: grid 2x2, judul utuh, angka besar, garis kemajuan */
+      .hp-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+      .hp-kpi-grid .glass-kpi{padding:12px !important;flex-direction:row !important;align-items:center !important;gap:10px !important;min-height:80px;border-radius:20px}
+      .hp-kpi-grid .glass-kpi>div:first-child{display:flex !important;width:42px;height:42px;border-radius:14px}
+      .hp-kpi-grid .glass-kpi>div:last-child{width:auto;flex:1;min-width:0}
+      .hp-kpi-grid .glass-kpi>div:last-child>div{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+      .hp-kpi-grid .glass-kpi .kpi-title{font-size:12.5px !important;font-weight:800;line-height:1.25}
+      .hp-kpi-grid .glass-kpi .text-2xl{font-size:27px !important;line-height:1.1}
+      .hp-kpi-grid .glass-kpi .kpi-sub{font-size:11.5px;line-height:1.3}
+      .hp-kpi-grid .kpi-bar{display:block;height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin-top:7px}
+      .hp-kpi-grid .kpi-bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2E7D5B,#F3C66E);transition:width .5s ease}
+      .hp-kpi-grid .glass-kpi:active{transform:scale(.98)}
+      #mainContent .hp-home .space-y-5>*+*{margin-top:9px !important}
+      .hp-home .home-hero-bar{padding:10px !important}
+      .hp-home .card{padding:12px}
+      .hp-strip>button{min-height:48px !important}
+      .hp-jar svg{width:72px !important;height:72px !important}
+      .hp-kpi-grid .glass-kpi>div:first-child{width:38px;height:38px}
+      /* 2) Bar check-in: 3 tombol utuh, ikon di atas label, >=44px */
+      .hp-home .home-hero-bar>div:last-child{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px !important;flex-wrap:wrap !important}
+       .hp-home .home-hero-bar>div:last-child button{flex:none !important;width:100%;min-width:0;min-height:50px;height:auto !important;
+        flex-direction:column;gap:2px !important;padding:7px 4px !important;font-size:11.5px !important;line-height:1.2;
+        white-space:normal !important;overflow:visible !important;text-overflow:clip !important;text-align:center;border-radius:16px}
+      .hp-home .home-hero-bar>div:last-child button span{white-space:normal;overflow-wrap:break-word}
+      /* 3) Top 3 Prioritas: teks utuh membungkus baris */
+      .hp-top3 .mit-input{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;resize:none;overflow:hidden;line-height:1.4;padding:8px 2px;font-size:14px}
+      .hp-top3 .space-y-2\.5>div{align-items:flex-start !important}
+      /* 4) Formulir naik ke atas keyboard (visualViewport) */
+      .modal-backdrop{height:var(--v24-vvh,100dvh) !important;top:var(--v24-vvtop,0px) !important;bottom:auto !important}
+      .modal-backdrop>*{max-height:calc(var(--v24-vvh,100dvh) - 6px) !important;scroll-padding-bottom:96px}
+      .hp-sheet-backdrop{height:var(--v24-vvh,100dvh);top:var(--v24-vvtop,0px);bottom:auto}
+      .hp-sheet{max-height:calc(var(--v24-vvh,100dvh) - 6px) !important;scroll-padding-bottom:96px}
+      .modal-backdrop form button[type="submit"],.hp-sheet form button[type="submit"],
+      .modal-backdrop .v24-sticky-save,.hp-sheet .v24-sticky-save{
+        position:sticky;bottom:8px;z-index:6;box-shadow:0 8px 22px rgba(20,28,24,.28)}
+      body.v24-kb-open #mainContent{padding-bottom:calc(var(--v24-kb,0px) + 24px) !important}
+      body.v24-kb-open .mobile-bottom-bar,body.v24-kb-open #fabAddBtn{visibility:hidden}
+      /* 5) Pomodoro: 3 pilihan muat rapi di dalam kartu */
+      .pomo-card{padding:20px 14px !important}
+      .pomo-mode-row{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:100%}
+      .pomo-mode-btn{min-width:0;padding:8px 4px !important;font-size:11.5px !important;line-height:1.25;white-space:normal;text-align:center;border-radius:999px}
+    }
+
   </style>
   <script src="./vendor/supabase.js"></script>
 </head>
@@ -3402,7 +3470,7 @@
             });
             return merged;
           })(),
-          profile: { ...def.profile, ...(parsed.profile || {}), brandName: parsed.profile?.brandName || 'ARUNIKA DIRI', tagline: parsed.profile?.tagline || 'Ruang Kelola Diri' },
+          profile: { ...def.profile, ...(parsed.profile || {}), brandName: 'ARUNIKA DIRI', tagline: 'Ruang Kelola Diri' }, // v2.4: merek tetap, nilai kustom lama diabaikan
           pomodoro: { ...def.pomodoro, ...(parsed.pomodoro || {}) }
         };
       }
@@ -3999,16 +4067,16 @@
 
       function updateShellMeta() {
         const now = new Date();
-        document.getElementById('brandNameDisplay').textContent = state.profile.brandName || 'ARUNIKA DIRI';
-        document.getElementById('brandTaglineDisplay').textContent = state.profile.tagline || 'Ruang Kelola Diri';
-        document.getElementById('footerBrandText').textContent = `© ${state.profile.brandName || 'ARUNIKA DIRI'} • Ruang Kelola Diri, Tumbuh Lebih Utuh`;
-        document.title = `${state.profile.brandName || 'ARUNIKA DIRI'} — Ruang Kelola Diri, Tumbuh Lebih Utuh`;
+        document.getElementById('brandNameDisplay').textContent = 'ARUNIKA DIRI';
+        document.getElementById('brandTaglineDisplay').textContent = 'Ruang Kelola Diri';
+        document.getElementById('footerBrandText').textContent = '© ARUNIKA DIRI • Ruang Kelola Diri, Tumbuh Lebih Utuh';
+        document.title = 'ARUNIKA DIRI — Ruang Kelola Diri, Tumbuh Lebih Utuh';
         document.getElementById('sidebarDateDay').textContent = now.getDate();
         document.getElementById('sidebarDateWeekday').textContent = DAYS_ID[now.getDay()];
         document.getElementById('sidebarDateMonthYear').textContent = `${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}`;
         const nameInput = document.getElementById('sidebarNameInput');
         if (document.activeElement !== nameInput) nameInput.value = state.profile.name || '';
-        document.getElementById('mobileHeaderTitle').textContent = currentView === 'home' ? (state.profile.brandName || 'ARUNIKA DIRI') : (VIEW_TITLES[currentView] || 'ARUNIKA DIRI');
+        document.getElementById('mobileHeaderTitle').textContent = currentView === 'home' ? 'ARUNIKA DIRI' : (VIEW_TITLES[currentView] || 'ARUNIKA DIRI');
         document.querySelectorAll('.nav-item, .mb-btn[data-view]').forEach(btn => btn.classList.toggle('active', btn.dataset.view === currentView));
       }
 
@@ -4512,19 +4580,19 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="habits">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--mint-bg); color: var(--mint-solid);"><i data-lucide="leaf" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="text-[11px] font-semibold truncate" style="color: var(--text-2);">Habit Hari Ini</div><div class="text-2xl font-extrabold leading-tight">${habitsDone}</div><div class="text-[11px]" style="color: var(--text-3);">dari ${habitsTotal} habit</div></div>
+                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Habit Hari Ini</div><div class="text-2xl font-extrabold leading-tight">${habitsDone}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">dari ${habitsTotal} habit</div><div class="kpi-bar" aria-hidden="true"><i style="width:${habitsTotal ? Math.round(habitsDone/habitsTotal*100) : 0}%"></i></div></div>
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="todos">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--mint-bg); color: var(--mint-solid);"><i data-lucide="check-square" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="text-[11px] font-semibold truncate" style="color: var(--text-2);">Tugas Selesai</div><div class="text-2xl font-extrabold leading-tight">${todosDone}</div><div class="text-[11px]" style="color: var(--text-3);">dari ${todosTotal} tugas</div></div>
+                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Tugas Selesai</div><div class="text-2xl font-extrabold leading-tight">${todosDone}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">dari ${todosTotal} tugas</div><div class="kpi-bar" aria-hidden="true"><i style="width:${todosTotal ? Math.round(todosDone/todosTotal*100) : 0}%"></i></div></div>
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="yearly">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--sky-bg); color: var(--sky-solid);"><i data-lucide="bar-chart-2" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="text-[11px] font-semibold truncate" style="color: var(--text-2);">Progres Bulan</div><div class="text-2xl font-extrabold leading-tight">${monthPct}%</div><div class="text-[11px]" style="color: var(--text-3);">${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}</div></div>
+                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Progres Bulan</div><div class="text-2xl font-extrabold leading-tight">${monthPct}%</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}</div><div class="kpi-bar" aria-hidden="true"><i style="width:${monthPct}%"></i></div></div>
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="habits">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--coral-bg); color: var(--coral-solid);"><i data-lucide="flame" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="text-[11px] font-semibold truncate" style="color: var(--text-2);">Streak</div><div class="text-2xl font-extrabold leading-tight">${streak > 0 ? streak : '—'}</div><div class="text-[11px]" style="color: var(--text-3);">${streak > 0 ? 'hari berturut-turut' : 'mulai lagi hari ini, tidak apa-apa'}</div></div>
+                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Streak</div><div class="text-2xl font-extrabold leading-tight">${streak > 0 ? streak : '—'}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">${streak > 0 ? 'hari berturut-turut' : 'mulai lagi hari ini, tidak apa-apa'}</div><div class="kpi-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(streak/7*100))}%"></i></div></div>
               </div>
             </div>
 
@@ -4555,7 +4623,7 @@
                     ${mits.map((m, idx) => `
                       <div class="flex items-center gap-1.5 p-2 rounded-xl border" style="background: var(--surface-2); border-color: var(--border);">
                         <span class="w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center flex-shrink-0" style="background: #2E7D5B; color: #FFFFFF;">${idx + 1}</span>
-                        <input type="text" class="mit-input flex-1 min-w-0 bg-transparent border-none outline-none text-xs sm:text-sm ${m.done ? 'line-through opacity-60' : ''}" data-idx="${idx}" value="${escapeHtml(m.text)}" placeholder="Tugas paling penting #${idx + 1}..." style="color: var(--text);" />
+                        <textarea rows="1" class="mit-input flex-1 min-w-0 bg-transparent border-none outline-none text-xs sm:text-sm ${m.done ? 'line-through opacity-60' : ''}" data-idx="${idx}" placeholder="Tugas paling penting #${idx + 1}..." style="color: var(--text);" aria-label="Prioritas ${idx + 1}">${escapeHtml(m.text)}</textarea>
                         ${m.text.trim() ? `<button type="button" class="mit-focus-btn p-1 rounded-lg opacity-65 hover:opacity-100" data-idx="${idx}" title="Mulai Pomodoro untuk tugas ini" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3.5 h-3.5"></i></button>` : `<button type="button" class="mit-pull-btn p-1 rounded-lg opacity-65 hover:opacity-100" data-idx="${idx}" title="Tarik dari Daftar Tugas / Target 90 Hari" style="color: var(--text-2);"><i data-lucide="list-plus" class="w-3.5 h-3.5"></i></button>`}
                         <button class="mit-toggle custom-check !w-5 !h-5 ${m.done ? 'checked' : ''}" data-idx="${idx}" aria-label="Tandai selesai">
                           ${m.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
@@ -5525,8 +5593,8 @@
               </div>
             </div>
 
-            <div class="card p-6 sm:p-8 flex flex-col items-center">
-              <div class="flex gap-1.5 p-1 rounded-full mb-6" style="background: var(--surface-2);">
+            <div class="card pomo-card p-6 sm:p-8 flex flex-col items-center">
+              <div class="pomo-mode-row flex gap-1.5 p-1 rounded-full mb-6" style="background: var(--surface-2);">
                 ${[['focus','Fokus'],['short','Istirahat Pendek'],['long','Istirahat Panjang']].map(([m, lbl]) => `<button class="pomo-mode-btn px-3.5 py-1.5 rounded-full text-xs font-bold" data-mode="${m}" style="${pomo.mode===m?'background: var(--surface); box-shadow: var(--shadow-sm);':'color: var(--text-2);'}">${lbl}</button>`).join('')}
               </div>
               <div class="relative w-60 h-60 flex items-center justify-center mb-6">
@@ -5620,9 +5688,9 @@
         const b1 = document.getElementById('pomoStartBtn'), b2 = document.getElementById('zenStartBtn');
         if (b1) b1.textContent = pomo.running ? '⏸ Jeda' : '▶ Mulai';
         if (b2) b2.textContent = pomo.running ? '⏸ Jeda' : '▶ Mulai';
-        document.title = pomo.running ? `${str} • ${pomo.mode === 'focus' ? 'Fokus' : 'Jeda'} — ARUNIKA DIRI` : `${state.profile.brandName || 'ARUNIKA DIRI'} — Ruang Kelola Diri`;
+        document.title = pomo.running ? `${str} • ${pomo.mode === 'focus' ? 'Fokus' : 'Jeda'} — ARUNIKA DIRI` : 'ARUNIKA DIRI — Ruang Kelola Diri';
       }
-      function stopPomo() { if (pomo.intervalId) { clearInterval(pomo.intervalId); pomo.intervalId = null; } pomo.running = false; document.title = `${state.profile.brandName || 'ARUNIKA DIRI'} — Ruang Kelola Diri`; }
+      function stopPomo() { if (pomo.intervalId) { clearInterval(pomo.intervalId); pomo.intervalId = null; } pomo.running = false; document.title = 'ARUNIKA DIRI — Ruang Kelola Diri'; }
       function togglePomoRun() {
         if (pomo.running) { stopPomo(); syncPomoClocks(); return; }
         pomo.running = true; syncPomoClocks();
@@ -9602,10 +9670,6 @@
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div><label class="block text-xs font-bold mb-1" style="color: var(--text-3);">Nama Kamu</label><input id="setUserName" type="text" class="input-base w-full" value="${escapeHtml(state.profile.name)}" placeholder="Contoh: Raka" /></div>
-                <div><label class="block text-xs font-bold mb-1" style="color: var(--text-3);">Nama Aplikasi</label><input id="setBrandName" type="text" class="input-base w-full" value="${escapeHtml(state.profile.brandName)}" /></div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="sm:col-span-1"><label class="block text-xs font-bold mb-1" style="color: var(--text-3);">Tagline</label><input id="setTagline" type="text" class="input-base w-full" value="${escapeHtml(state.profile.tagline)}" /></div>
                 <div>
                   <label class="block text-xs font-bold mb-1" style="color: var(--text-3);">Mode Tampilan</label>
                   <select id="setTheme" class="input-base w-full">
@@ -11158,8 +11222,8 @@
           document.getElementById('settingsForm')?.addEventListener('submit', e => {
             e.preventDefault();
             state.profile.name = document.getElementById('setUserName').value.trim();
-            state.profile.brandName = document.getElementById('setBrandName').value.trim() || 'ARUNIKA DIRI';
-            state.profile.tagline = document.getElementById('setTagline').value.trim() || 'Ruang Kelola Diri';
+            state.profile.brandName = 'ARUNIKA DIRI'; // v2.4: nama aplikasi tetap
+            state.profile.tagline = 'Ruang Kelola Diri';
             state.profile.theme = document.getElementById('setTheme').value === 'dark' ? 'dark' : 'light';
             state.profile.ambientMood = document.getElementById('setAmbientMood').value;
             saveState(); applyTheme(); updateShellMeta(); renderCurrentView(); showToast('Pengaturan disimpan!');
@@ -12697,6 +12761,9 @@
       let v2FlipTimer = null;
       function v2OpenCountdownDetail(cd) {
         const target = new Date(cd.date + 'T' + (cd.time || '00:00') + ':00');
+        const prevVals = {};
+        const reducedFlip = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const cardHtml = v => `<div class="v2-flip-half top"><span>${v}</span></div><div class="v2-flip-half bottom"><span>${v}</span></div>`;
         const render = () => {
           const diff = Math.max(0, target - new Date());
           const days = Math.floor(diff / 86400000);
@@ -12704,12 +12771,31 @@
           const mins = Math.floor(diff / 60000) % 60;
           const secs = Math.floor(diff / 1000) % 60;
           const units = days >= 1
-            ? [[days, 'Hari'], [hours, 'Jam'], [mins, 'Menit']]
+            ? [[days, 'Hari'], [hours, 'Jam'], [mins, 'Menit'], [secs, 'Detik']]
             : [[hours, 'Jam'], [mins, 'Menit'], [secs, 'Detik']];
           const el = document.getElementById('v2FlipUnits');
           if (!el) { clearInterval(v2FlipTimer); return; }
-          el.innerHTML = units.map(([v, l]) =>
-            `<div class="v2-flip-unit"><div class="v2-flip-card tick">${String(v).padStart(2, '0')}</div><div class="v2-flip-label">${l}</div></div>`).join('');
+          // Bangun ulang hanya bila susunan satuan berubah; selain itu daun membalik
+          if (el.dataset.units !== units.map(u => u[1]).join(',')) {
+            el.dataset.units = units.map(u => u[1]).join(',');
+            el.innerHTML = units.map(([v, l]) =>
+              `<div class="v2-flip-unit"><div class="v2-flip-card" data-unit="${l}" aria-hidden="true">${cardHtml(String(v).padStart(2, '0'))}</div><div class="v2-flip-label">${l}</div></div>`).join('');
+            units.forEach(([v, l]) => { prevVals[l] = String(v).padStart(2, '0'); });
+          } else {
+            units.forEach(([v, l]) => {
+              const val = String(v).padStart(2, '0');
+              const card = el.querySelector(`[data-unit="${l}"]`);
+              if (!card || prevVals[l] === val) return;
+              const old = prevVals[l]; prevVals[l] = val;
+              if (reducedFlip()) { card.innerHTML = cardHtml(val); return; }
+              // Daun atas (nilai lama) jatuh membalik, daun bawah (nilai baru) terbuka
+              card.innerHTML = `<div class="v2-flip-half top"><span>${val}</span></div><div class="v2-flip-half bottom"><span>${old}</span></div>`
+                + `<div class="v2-flip-leaf leaf-top" aria-hidden="true"><span>${old}</span></div>`
+                + `<div class="v2-flip-leaf leaf-bottom" aria-hidden="true"><span>${val}</span></div>`;
+              setTimeout(() => { if (card.isConnected && prevVals[l] === val) card.innerHTML = cardHtml(val); }, 620);
+            });
+          }
+          el.setAttribute('aria-label', 'Sisa waktu: ' + units.map(([v, l]) => v + ' ' + l.toLowerCase()).join(', '));
           const note = document.getElementById('v2FlipNote');
           if (note) note.textContent = diff === 0 ? 'Waktunya sudah tiba. Selamat menyambutnya. 🌱' : `Menuju ${cd.title} — pelan-pelan, satu hari sekali jalan.`;
         };
@@ -14086,6 +14172,78 @@
         navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
     }
-  </script>
+  
+      /* === v2.4: semua formulir HP naik ke atas keyboard ===
+         visualViewport memberi tinggi area yang benar-benar terlihat;
+         modal/lembar bawah dibatasi setinggi itu dan digeser mengikuti
+         offset, isian aktif digulir ke tengah, tombol simpan sticky. */
+      (function v24Keyboard() {
+        const root = document.documentElement;
+        const isPhone = () => window.matchMedia && matchMedia('(max-width: 640px)').matches;
+        const vv = window.visualViewport;
+        let focusedField = null;
+        function syncViewport() {
+          if (!vv) return;
+          root.style.setProperty('--v24-vvh', Math.round(vv.height) + 'px');
+          root.style.setProperty('--v24-vvtop', Math.round(vv.offsetTop || 0) + 'px');
+          const kb = Math.max(0, Math.round(window.innerHeight - vv.height - (vv.offsetTop || 0)));
+          root.style.setProperty('--v24-kb', kb + 'px');
+          document.body.classList.toggle('v24-kb-open', isPhone() && !!focusedField && kb > 80);
+        }
+        function revealField() {
+          if (!focusedField || !isPhone() || !document.contains(focusedField)) return;
+          syncViewport();
+          try { focusedField.scrollIntoView({ block: 'center', behavior: 'auto' }); } catch (e) {}
+        }
+        if (vv) {
+          vv.addEventListener('resize', () => { syncViewport(); setTimeout(revealField, 60); });
+          vv.addEventListener('scroll', syncViewport);
+        }
+        window.addEventListener('resize', syncViewport);
+        document.addEventListener('focusin', e => {
+          const f = e.target;
+          if (!f || !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) return;
+          if (f.type === 'hidden' || f.type === 'checkbox' || f.type === 'radio' || f.type === 'range' || f.type === 'file') return;
+          focusedField = f;
+          syncViewport();
+          setTimeout(revealField, 90);
+          setTimeout(revealField, 340);
+        });
+        document.addEventListener('focusout', () => {
+          setTimeout(() => {
+            const a = document.activeElement;
+            if (!a || !/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) {
+              focusedField = null;
+              document.body.classList.remove('v24-kb-open');
+              syncViewport();
+            }
+          }, 120);
+        });
+        syncViewport();
+      })();
+      /* v2.4: Top 3 Prioritas membungkus + tinggi menyesuaikan isi */
+      document.addEventListener('input', e => {
+        const t = e.target;
+        if (t && t.classList && t.classList.contains('mit-input')) {
+          t.style.height = 'auto';
+          t.style.height = Math.max(44, t.scrollHeight) + 'px';
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.target && e.target.classList && e.target.classList.contains('mit-input') && e.key === 'Enter') {
+          e.preventDefault(); e.target.blur();
+        }
+      });
+      const v24MitObserver = new MutationObserver(() => {
+        document.querySelectorAll('.mit-input').forEach(t => {
+          if (!t.dataset.v24Sized) {
+            t.dataset.v24Sized = '1';
+            t.style.height = 'auto';
+            t.style.height = Math.max(44, t.scrollHeight) + 'px';
+          }
+        });
+      });
+      v24MitObserver.observe(document.documentElement, { childList: true, subtree: true });
+</script>
 </body>
 </html>

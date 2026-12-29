@@ -763,19 +763,108 @@
     .login-gate-card {
       position: relative;
       width: 100%;
-      max-width: 340px;
+      max-width: 880px;
       margin: auto;
-      border-radius: 22px;
-      padding: 16px 20px 14px;
-      background: linear-gradient(180deg, rgba(252,248,240,0.96) 0%, rgba(248,241,229,0.94) 100%);
-      border: 1px solid rgba(139,108,66,0.18);
-      box-shadow: 0 26px 64px rgba(42,36,28,0.16), inset 0 1px 0 rgba(255,255,255,0.82);
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      border-radius: 28px;
+      padding: 0;
+      background: #FDFBF6;
+      border: 1px solid rgba(139,108,66,0.16);
+      box-shadow: 0 30px 70px rgba(42,36,28,0.18);
       color: #2B241C;
-      text-align: center;
+      text-align: left;
       overflow: hidden;
     }
-    @media (max-width: 420px) {
-      .login-gate-card { padding: 28px 20px 22px; border-radius: 24px; }
+    .login-brand-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: 48px 44px;
+      color: #FAF6EE;
+      background:
+        radial-gradient(ellipse 340px 220px at 50% 108%, rgba(246,198,119,0.55) 0%, rgba(246,198,119,0) 70%),
+        linear-gradient(165deg, #2E4046 0%, #24363C 55%, #3A3B2E 130%);
+    }
+    .login-brand-logo {
+      width: 76px; height: 76px;
+      border-radius: 20px;
+      object-fit: contain;
+      padding: 6px;
+      background: #FDF8F2;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    }
+    .login-brand-panel h1 {
+      font-size: 34px;
+      line-height: 1.16;
+      font-weight: 600;
+      color: #FAF6EE;
+      margin: 0;
+    }
+    .login-brand-panel p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(250,246,238,0.82);
+      margin: 0;
+      max-width: 34ch;
+    }
+    .login-form-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 44px 42px 36px;
+    }
+    .login-form-panel h2 {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 600;
+      color: #261E15;
+      margin: 0 0 6px;
+    }
+    .login-form-sub {
+      font-size: 14.5px;
+      color: #6B5B46;
+      margin: 0 0 26px;
+    }
+    .login-field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #3D3328;
+      margin: 0 0 7px;
+    }
+    .login-device-note {
+      margin: 20px 0 0;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #8A7A63;
+    }
+    #v2AuthLinks {
+      justify-content: space-between !important;
+      padding-top: 14px !important;
+    }
+    #v2AuthLinks button, #v2LocalBtn { min-height: 40px; }
+    #v2AuthLinks button:focus-visible, #v2LocalBtn:focus-visible,
+    #loginTogglePwdBtn:focus-visible, .login-sunrise-btn:focus-visible {
+      outline: 2px solid #B98A45;
+      outline-offset: 2px;
+    }
+    @media (max-width: 719px) {
+      .login-gate-card { grid-template-columns: 1fr; max-width: 440px; border-radius: 24px; }
+      .login-brand-panel { align-items: center; text-align: center; gap: 12px; padding: 28px 24px 24px; }
+      .login-brand-logo { width: 60px; height: 60px; border-radius: 16px; }
+      .login-brand-panel h1 { font-size: 24px; }
+      .login-brand-panel p { display: none; }
+      .login-form-panel { padding: 26px 24px 24px; }
+      .login-form-panel h2 { font-size: 24px; }
+      .login-form-sub { margin-bottom: 20px; }
+    }
+    @media (min-width: 720px) and (max-width: 900px) {
+      .login-brand-panel { padding: 40px 32px; }
+      .login-brand-panel h1 { font-size: 29px; }
+      .login-form-panel { padding: 38px 32px 30px; }
     }
     .login-serif {
       font-family: Georgia, 'Times New Roman', serif;
@@ -806,14 +895,14 @@
     }
     .login-input {
       width: 100%;
-      height: 38px;
-      padding: 0 36px 0 36px;
-      border-radius: 13px;
-      background: rgba(255,253,248,0.82);
-      border: 1.4px solid rgba(121,95,58,0.45);
+      height: 52px;
+      padding: 0 46px 0 16px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1.4px solid rgba(121,95,58,0.38);
       color: #2B241C;
-      font-size: 12.5px;
-      letter-spacing: 0.05em;
+      font-size: 16px;
+      letter-spacing: 0.01em;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -825,13 +914,13 @@
     .login-input::placeholder { color: #9C8E7A; letter-spacing: 0.02em; }
     .login-sunrise-btn {
       width: 100%;
-      height: 38px;
-      border-radius: 12px;
+      height: 54px;
+      border-radius: 14px;
       border: 1px solid rgba(255,255,255,0.14);
       color: #FAF6EE;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1633,6 +1722,18 @@
       border-color: #F3C66E;
     }
     html.dark .login-input::placeholder { color: rgba(242, 238, 230, 0.45); }
+    html.dark .login-form-panel { background: linear-gradient(180deg, rgba(16,30,26,0.4), rgba(11,22,20,0.4)); }
+    html.dark .login-form-panel h2 { color: #F5EFE2; }
+    html.dark .login-field-label { color: #E7E2D5; }
+    html.dark .login-form-sub { color: #C4C9C4; }
+    html.dark .login-device-note { color: rgba(242,238,230,0.55); }
+    html.dark .login-brand-panel {
+      background:
+        radial-gradient(ellipse 340px 220px at 50% 108%, rgba(235,148,72,0.32) 0%, rgba(235,148,72,0) 70%),
+        linear-gradient(165deg, #16262B 0%, #101E22 55%, #1E2016 130%);
+    }
+    html.dark #v2AuthLinks button, html.dark #v2LocalBtn { color: #F3C66E !important; }
+    html.dark #loginTogglePwdBtn { color: rgba(242,238,230,0.7) !important; }
     /* Keep brand-logo-light crisp on light login card */
     #loginGateCard .brand-logo-light {
       background: transparent;
@@ -2645,104 +2746,48 @@
       <path d="M0,825 Q310,760 660,815 T1220,785 T1440,810 L1440,900 L0,900 Z" fill="#6F8086" opacity="0.62"/>
     </svg>
 
-    <div id="loginGateCard" class="login-gate-card space-y-2.5">
-      <!-- Golden leaf corners -->
-      <svg class="pointer-events-none absolute -top-2 -left-2 w-24 h-24 opacity-45" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-        <path d="M0,0 C30,18 52,40 70,74" stroke="#7E5F34" stroke-width="1.6"/>
-        <path d="M22,12 C18,26 24,38 38,42 C36,26 30,16 22,12 Z" fill="#9A7844"/>
-        <path d="M40,28 C26,32 18,42 20,56 C34,52 44,42 40,28 Z" fill="#826234"/>
-        <path d="M48,14 C50,28 58,36 72,36 C68,24 60,16 48,14 Z" fill="#A58550"/>
-        <path d="M12,38 C4,48 4,62 14,72 C24,60 22,46 12,38 Z" fill="#8F6E3D"/>
-      </svg>
-      <svg class="pointer-events-none absolute -bottom-2 -right-2 w-24 h-24 opacity-40 rotate-180" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-        <path d="M0,0 C30,18 52,40 70,74" stroke="#7E5F34" stroke-width="1.6"/>
-        <path d="M22,12 C18,26 24,38 38,42 C36,26 30,16 22,12 Z" fill="#9A7844"/>
-        <path d="M40,28 C26,32 18,42 20,56 C34,52 44,42 40,28 Z" fill="#826234"/>
-        <path d="M48,14 C50,28 58,36 72,36 C68,24 60,16 48,14 Z" fill="#A58550"/>
-      </svg>
-
-      <!-- Logo & Brand Title -->
-      <div class="relative z-10">
-        <img decoding="async" src="./assets/img-3ae38fa177f4.webp" alt="ARUNIKA DIRI — Ruang Bertumbuh, Mengenal Diri" class="brand-logo-light w-full max-w-[132px] mx-auto h-auto object-contain" />
-        <img decoding="async" src="./assets/img-0da7d92875fd.webp" alt="ARUNIKA DIRI — Ruang Bertumbuh, Mengenal Diri" class="brand-logo-dark w-full max-w-[230px] mx-auto h-auto rounded-xl object-cover shadow-lg border border-white/10" />
+    <div id="loginGateCard" class="login-gate-card">
+      <!-- Panel brand (Varian B: belah dua) -->
+      <div class="login-brand-panel">
+        <img decoding="async" src="./assets/img-7da9cb938bce.webp" alt="Logo ARUNIKA DIRI" class="login-brand-logo" />
+        <h1 id="loginGateHeading" class="login-serif">Selamat datang<br/>di Arunika Diri</h1>
+        <p>Ruang digital untuk menata hidup, menumbuhkan diri, dan berjalan menuju versi terbaikmu.</p>
       </div>
 
-      <!-- Greeting -->
-      <div class="relative z-10 space-y-1.5">
-        <h1 id="loginGateHeading" class="login-serif text-[19px] sm:text-[20px] leading-[1.18] font-semibold" style="color: #261E15;">
-          <span class="inline-flex items-start justify-center gap-1">
-            <span>Selamat Datang di</span>
-            <svg class="w-4 h-4 -mt-0.5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="#E0A13D" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M5 13 L10 4"/>
-              <path d="M9 15 L16 10"/>
-              <path d="M10 18 L17 17"/>
-            </svg>
-          </span><br/>
-          <span class="login-highlight font-semibold !px-4" style="color: #2B2218;">Arunika Diri!</span>
-        </h1>
-        <p class="login-serif text-[11.5px] leading-snug px-1" style="color: #3D3328;">
-          Ruang digital untuk menata hidup,<br/>
-          menumbuhkan diri, dan berjalan menuju <span class="login-highlight !px-2 !py-0 font-semibold" style="color: #2B2218;">versi terbaikmu.</span>
-        </p>
-      </div>
+      <!-- Panel form -->
+      <div class="login-form-panel">
+        <h2 class="login-serif">Masuk</h2>
+        <p class="login-form-sub">Lanjutkan perjalananmu hari ini.</p>
 
-      <!-- Best Experience Info Box -->
-      <div class="relative z-10 login-info-pill !py-2 !px-3 !gap-2.5">
-        <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#9A723A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="12" rx="2"/>
-          <path d="M2 18h20"/>
-        </svg>
-        <div class="w-px h-8 shrink-0" style="background: rgba(154,114,58,0.28);"></div>
-        <div class="text-[10.5px] leading-snug flex-1">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold" style="color: #6B4A1E;">Akses Lebih Optimal</span>
-            <span class="text-xs opacity-85" aria-hidden="true">✨</span>
+        <!-- Email & Password Form (Supabase Auth) -->
+        <form id="loginGateForm" class="relative z-10 space-y-4" autocomplete="on">
+          <div>
+            <label class="login-field-label" for="loginEmailInput">Email</label>
+            <div class="login-input-wrap">
+              <input type="email" id="loginEmailInput" class="login-input !pr-4" placeholder="nama@email.com" autocomplete="email" required />
+            </div>
           </div>
-          <div style="color: #463A2B;">Gunakan Google Chrome di Laptop / Tablet agar seluruh fitur <em class="font-medium pr-0.5">Arunika Diri</em> berjalan dengan optimal.</div>
-        </div>
-      </div>
-
-      <!-- Email & Password Form (Supabase Auth) -->
-      <form id="loginGateForm" class="relative z-10 space-y-3 pt-0.5" autocomplete="on">
-        <div class="login-input-wrap">
-          <svg class="w-[18px] h-[18px] absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="#5A4A36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m22 7-10 5L2 7"/>
-          </svg>
-          <label class="sr-only" for="loginEmailInput">Email</label><input type="email" id="loginEmailInput" class="login-input !pr-4" placeholder="Masukkan email..." autocomplete="email" required />
-        </div>
-        <div class="login-input-wrap">
-          <svg class="w-[18px] h-[18px] absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="#5A4A36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="4" y="11" width="16" height="10" rx="2"/>
-            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-          </svg>
-          <label class="sr-only" for="loginPasswordInput">Kata sandi</label><input type="password" id="loginPasswordInput" class="login-input" placeholder="Masukkan password..." autocomplete="current-password" required />
-          <button type="button" id="loginTogglePwdBtn" class="absolute right-2.5 p-2 rounded-lg transition hover:opacity-75" style="color: #6B5B46;" aria-label="Tampilkan password" title="Tampilkan / sembunyikan password">
-            <svg id="loginEyeIcon" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
+          <div>
+            <label class="login-field-label" for="loginPasswordInput">Kata sandi</label>
+            <div class="login-input-wrap">
+              <input type="password" id="loginPasswordInput" class="login-input" placeholder="Kata sandi kamu" autocomplete="current-password" required />
+              <button type="button" id="loginTogglePwdBtn" class="absolute right-1.5 p-2.5 rounded-lg transition hover:opacity-75" style="color: #6B5B46;" aria-label="Tampilkan password" title="Tampilkan / sembunyikan password">
+                <svg id="loginEyeIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p id="loginErrorMsg" class="hidden text-[13px] font-semibold" style="color: #B43D25;">Email atau password tidak sesuai. Silakan coba lagi.</p>
+          <button type="submit" id="loginSubmitBtn" class="login-sunrise-btn">
+            <span id="loginSubmitText">Masuk</span>
           </button>
-        </div>
-        <p id="loginErrorMsg" class="hidden text-xs font-semibold" style="color: #B43D25;">Email atau password tidak sesuai. Silakan coba lagi.</p>
-        <button type="submit" id="loginSubmitBtn" class="login-sunrise-btn login-serif">
-          <span id="loginSubmitText">Masuk ke Arunika Diri</span><span aria-hidden="true">→</span>
-        </button>
-      </form>
+        </form>
 
-      <!-- Subtle Divider & Tagline -->
-      <div class="relative z-10 pt-1 space-y-2.5">
-        <div class="flex items-center justify-center gap-3">
-          <span class="h-px flex-1" style="background: rgba(139,108,66,0.28);"></span>
-          <span class="text-xs" style="color: #9A723A;">✦</span>
-          <span class="h-px flex-1" style="background: rgba(139,108,66,0.28);"></span>
-        </div>
-        <p class="login-serif italic text-[11.5px] sm:text-[12px] tracking-[0.03em]" style="color: #4D3F2E;">
-          Atur • Tumbuh • Seimbang • Lebih Bermakna
-        </p>
+        <p class="login-device-note">Paling nyaman dibuka di laptop / tablet memakai Google Chrome.</p>
       </div>
     </div>
-  </div>
 
   <!-- Optional Privacy PIN Lock Overlay -->
   <div id="pinLockOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="Kunci Privasi ARUNIKA DIRI">
@@ -11988,7 +12033,7 @@
           if (card) { card.classList.remove('pin-shake'); void card.offsetWidth; card.classList.add('pin-shake'); }
         } finally {
           if (btn) btn.disabled = false;
-          if (btnText) btnText.textContent = 'Masuk ke Arunika Diri';
+          if (btnText) btnText.textContent = 'Masuk';
         }
       });
 

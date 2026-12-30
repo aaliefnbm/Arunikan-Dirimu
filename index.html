@@ -2624,6 +2624,185 @@
     }
     @media(prefers-reduced-motion:reduce){.bf-orb,.bf-detail{animation:none}.bf-fill{transition:none}}
 
+    /* ===== v2.23 Galeri Kenali Diri: kartu sama tinggi, CTA sejajar =====
+       Hanya galeri; ruang tes, data state.kenaliDiri, sinkron/cadangan,
+       tes ulang & hapus tidak berubah. Animasi murni CSS + event pointer,
+       tanpa MutationObserver. */
+    .kdg-kicker{font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#b03a6b}
+    html.dark .kdg-kicker{color:#f2a7bb}
+    .kdg-progress{margin:20px 0 22px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 28px -20px rgba(80,35,70,.35);min-width:0}
+    .kdg-ring{position:relative;width:56px;height:56px;flex:none}
+    .kdg-ring svg{transform:rotate(-90deg);display:block}
+    .kdg-ring .kdg-track{stroke:#f3e3e9}
+    html.dark .kdg-ring .kdg-track{stroke:rgba(242,167,187,.22)}
+    .kdg-ring .kdg-bar{stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+    .kdg-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
+    .kdg-progress-text{min-width:0}
+    .kdg-progress-text b{font-size:14.5px;display:block;color:var(--text);line-height:1.35}
+    .kdg-progress-text span{font-size:12.5px;color:var(--text-2);line-height:1.45;display:block;margin-top:2px}
+    .kdg-dots{display:flex;gap:6px;margin-left:auto;flex:none}
+    .kdg-dots i{width:11px;height:11px;border-radius:50%;background:#efd9e2;display:block}
+    html.dark .kdg-dots i{background:rgba(242,167,187,.25)}
+    .kdg-dots i.on{background:linear-gradient(135deg,#0d9488,#34d399);animation:kdgDotPop .5s cubic-bezier(.34,1.8,.64,1) both}
+    .kdg-dots i.on:nth-child(2){animation-delay:.12s}
+    .kdg-dots i.on:nth-child(3){animation-delay:.24s}
+    @keyframes kdgDotPop{0%{transform:scale(.4)}60%{transform:scale(1.45)}100%{transform:scale(1)}}
+    .kdg-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:stretch}
+    @media(min-width:720px){.kdg-grid{grid-template-columns:1fr 1fr;gap:18px}}
+    .kdg-card{--g1:#0d9488;--g2:#f59e0b;--soft:#e2f4ee;--accent:#0f766e;--ink:#33202e;--ink2:#23403a;
+      position:relative;display:flex;flex-direction:column;height:100%;min-width:0;
+      background:var(--surface);border:1px solid var(--border);border-radius:24px;
+      padding:22px 22px 20px;overflow:hidden;box-shadow:0 14px 34px -22px rgba(80,35,70,.35);
+      transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+      transition:transform .35s ease,box-shadow .35s ease;animation:kdIn .45s cubic-bezier(.2,.9,.25,1) both}
+    .kdg-card:nth-child(2){animation-delay:.05s}.kdg-card:nth-child(3){animation-delay:.1s}
+    .kdg-card:nth-child(4){animation-delay:.15s}.kdg-card:nth-child(5){animation-delay:.2s}
+    .kdg-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+    .kdg-card[data-kdg-open]{cursor:pointer}
+    @media(hover:hover){
+      .kdg-card:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 30px 56px -20px rgba(80,35,70,.38)}
+    }
+    .kdg-card:active{transform:perspective(900px) translateY(-2px) scale(.995)}
+    .kdg-ritme{--g1:#0d9488;--g2:#f59e0b;--soft:#e2f4ee;--accent:#0f766e;--ink2:#23403a}
+    .kdg-love{--g1:#ec4899;--g2:#fb7185;--soft:#fde7f0;--accent:#be185d;--ink2:#4d152b}
+    .kdg-bigfive{--g1:#6366f1;--g2:#a855f7;--soft:#e9e9fd;--accent:#5b4bc4;--ink2:#312e5f}
+    .kdg-who{--g1:#f59e0b;--g2:#fbbf24;--soft:#fdf0da;--accent:#92600a;--ink2:#5c3d05}
+    .kdg-welas{--g1:#5f9e7a;--g2:#a3c585;--soft:#e6f2e4;--accent:#3f7a55;--ink2:#274434}
+    html.dark .kdg-card{--ink:#f5eef2}
+    html.dark .kdg-ritme{--soft:rgba(13,148,136,.2);--accent:#5eead4;--ink2:#c9ece4}
+    html.dark .kdg-love{--soft:rgba(236,72,153,.18);--accent:#f6c3d2;--ink2:#f3d3de}
+    html.dark .kdg-bigfive{--soft:rgba(99,102,241,.24);--accent:#c4b5fd;--ink2:#ddd6fe}
+    html.dark .kdg-who{--soft:rgba(245,158,11,.18);--accent:#fcd34d;--ink2:#fde8bd}
+    html.dark .kdg-welas{--soft:rgba(95,158,122,.22);--accent:#a7d7b5;--ink2:#d3ecd9}
+    .kdg-head{display:flex;gap:14px;align-items:flex-start;min-width:0}
+    .kdg-ico{flex:none;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:27px;
+      background:linear-gradient(140deg,var(--soft),var(--surface) 130%);border:1px solid var(--border);
+      box-shadow:inset 0 -6px 12px rgba(255,255,255,.35),0 8px 16px -10px rgba(80,35,70,.4)}
+    @media(hover:hover){.kdg-card:hover .kdg-ico{animation:kdgIconBounce .65s cubic-bezier(.34,1.8,.64,1)}}
+    .kdg-card.kdg-tapped .kdg-ico{animation:kdgIconBounce .65s cubic-bezier(.34,1.8,.64,1)}
+    @keyframes kdgIconBounce{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-7px) rotate(-7deg) scale(1.08)}65%{transform:translateY(1px) rotate(4deg)}100%{transform:translateY(0) rotate(0)}}
+    .kdg-head h3{font-size:18.5px;font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text);margin:0;overflow-wrap:anywhere}
+    .kdg-sub{font-size:12.5px;font-weight:700;color:var(--accent);margin:3px 0 0;line-height:1.4}
+    .kdg-desc{font-size:13.5px;line-height:1.65;color:var(--ink2);font-weight:600;margin:13px 0 0}
+    @media(min-width:720px){.kdg-desc{min-height:67px}}
+    .kdg-visual{margin-top:16px;height:116px;flex:none;border-radius:18px;padding:12px;position:relative;overflow:hidden;
+      background:linear-gradient(150deg,var(--soft),var(--surface) 135%);
+      border:1px dashed color-mix(in srgb,var(--g1) 38%,transparent);
+      display:flex;align-items:center;justify-content:center}
+    .kdg-mascots{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:100%}
+    .kdg-mascots figure{margin:0;border-radius:15px;padding:6px 2px 6px;text-align:center;min-width:0;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+    .kdg-mascots svg{display:block;width:100%;height:56px;border-radius:10px}
+    .kdg-mascots figcaption{font-size:10.5px;font-weight:800;color:#33202e;display:block;margin-top:4px;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
+    .kdg-m1{background:linear-gradient(160deg,#ffe9c7,#ffd9a0)}
+    .kdg-m2{background:linear-gradient(160deg,#d8f3e8,#a9e6cf)}
+    .kdg-m3{background:linear-gradient(160deg,#e3e0ff,#c3bdf7)}
+    .kdg-m4{background:linear-gradient(160deg,#d6ecff,#a8d4f5)}
+    @media(hover:hover){
+      .kdg-card:hover .kdg-mascots figure{transform:translateY(-5px) rotate(-2.5deg)}
+      .kdg-card:hover .kdg-mascots figure:nth-child(2){transition-delay:.06s;transform:translateY(-7px) rotate(2deg)}
+      .kdg-card:hover .kdg-mascots figure:nth-child(3){transition-delay:.12s;transform:translateY(-5px) rotate(-2deg)}
+      .kdg-card:hover .kdg-mascots figure:nth-child(4){transition-delay:.18s;transform:translateY(-7px) rotate(2.5deg)}
+    }
+    .kdg-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:center;width:100%}
+    .kdg-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);
+      border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;color:#33202e;line-height:1.25;
+      box-shadow:0 5px 12px -8px rgba(80,35,70,.45);transition:transform .3s cubic-bezier(.34,1.8,.64,1)}
+    html.dark .kdg-chip{background:rgba(255,255,255,.92)}
+    .kdg-chip svg{width:14px;height:14px;flex:none}
+    .kdg-chip .kdg-dot{width:9px;height:9px;border-radius:50%;flex:none}
+    @media(hover:hover){
+      .kdg-card:hover .kdg-chip{transform:translateY(-3px) scale(1.04)}
+      .kdg-card:hover .kdg-chip:nth-child(2){transition-delay:.05s}
+      .kdg-card:hover .kdg-chip:nth-child(3){transition-delay:.1s}
+      .kdg-card:hover .kdg-chip:nth-child(4){transition-delay:.15s}
+      .kdg-card:hover .kdg-chip:nth-child(5){transition-delay:.2s}
+    }
+    .kdg-card.kdg-tapped .kdg-chip,.kdg-card.kdg-tapped .kdg-mascots figure,.kdg-card.kdg-tapped .kdg-mood span{animation:kdgHop .55s cubic-bezier(.34,1.8,.64,1)}
+    .kdg-card.kdg-tapped .kdg-chip:nth-child(2),.kdg-card.kdg-tapped .kdg-mascots figure:nth-child(2),.kdg-card.kdg-tapped .kdg-mood span:nth-child(2){animation-delay:.06s}
+    .kdg-card.kdg-tapped .kdg-chip:nth-child(3),.kdg-card.kdg-tapped .kdg-mascots figure:nth-child(3),.kdg-card.kdg-tapped .kdg-mood span:nth-child(3){animation-delay:.12s}
+    .kdg-card.kdg-tapped .kdg-chip:nth-child(4),.kdg-card.kdg-tapped .kdg-mascots figure:nth-child(4),.kdg-card.kdg-tapped .kdg-mood span:nth-child(4){animation-delay:.18s}
+    .kdg-card.kdg-tapped .kdg-chip:nth-child(5),.kdg-card.kdg-tapped .kdg-mood span:nth-child(5){animation-delay:.24s}
+    @keyframes kdgHop{0%{transform:translateY(0)}45%{transform:translateY(-6px) scale(1.05)}100%{transform:translateY(0)}}
+    .kdg-mood{display:flex;gap:8px;font-size:29px;line-height:1}
+    .kdg-mood span{transition:transform .3s cubic-bezier(.34,1.8,.64,1)}
+    @media(hover:hover){
+      .kdg-card:hover .kdg-mood span{transform:translateY(-5px) scale(1.12)}
+      .kdg-card:hover .kdg-mood span:nth-child(2){transition-delay:.06s}
+      .kdg-card:hover .kdg-mood span:nth-child(3){transition-delay:.12s}
+      .kdg-card:hover .kdg-mood span:nth-child(4){transition-delay:.18s}
+      .kdg-card:hover .kdg-mood span:nth-child(5){transition-delay:.24s}
+    }
+    .kdg-lock{position:absolute;top:9px;right:9px;background:#fff;border:1px solid var(--border);border-radius:999px;font-size:11px;font-weight:800;color:#5c4356;padding:4px 9px;z-index:2}
+    .kdg-soon .kdg-visual{filter:saturate(.8)}
+    .kdg-soon .kdg-visual::after,.kdg-soon .kdg-cta::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);
+      transform:translateX(-120%);animation:kdgShimmer 3.4s ease-in-out infinite}
+    .kdg-soon.kdg-welas .kdg-visual::after,.kdg-soon.kdg-welas .kdg-cta::after{animation-delay:1.4s}
+    @keyframes kdgShimmer{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+    .kdg-foot{margin-top:auto;padding-top:16px}
+    .kdg-result{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink);
+      background:var(--soft);border-radius:13px;padding:10px 13px;margin:0 0 12px;line-height:1.45;overflow-wrap:anywhere;
+      animation:kdgResultIn .55s cubic-bezier(.34,1.56,.64,1) both}
+    @keyframes kdgResultIn{0%{opacity:0;transform:translateY(8px) scale(.97)}100%{opacity:1;transform:none}}
+    .kdg-meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px;flex-wrap:wrap;min-width:0}
+    .kdg-status{font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px;background:#fdf0e3;color:#8a5a12;border:1px solid #f3ddba;transition:transform .3s;white-space:nowrap}
+    .kdg-status.done{background:#dcf5e9;color:#0b6b4f;border-color:#b6e8d2}
+    .kdg-soon .kdg-status{background:#f1e8f5;color:#6b4a7a;border-color:#e2d2ec}
+    html.dark .kdg-status{background:rgba(245,158,11,.16);color:#fcd34d;border-color:rgba(245,158,11,.4)}
+    html.dark .kdg-status.done{background:rgba(52,211,153,.16);color:#6ee7b7;border-color:rgba(52,211,153,.4)}
+    html.dark .kdg-soon .kdg-status{background:rgba(168,85,247,.18);color:#d8b4fe;border-color:rgba(168,85,247,.4)}
+    @media(hover:hover){.kdg-card:hover .kdg-status{transform:rotate(-2.5deg) scale(1.06)}}
+    .kdg-card.kdg-tapped .kdg-status{animation:kdgWiggle .5s ease}
+    @keyframes kdgWiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg) scale(1.07)}65%{transform:rotate(2deg) scale(1.04)}}
+    .kdg-meta{font-size:12px;font-weight:600;color:var(--ink2);text-align:right;min-width:0}
+    .kdg-cta{position:relative;overflow:hidden;width:100%;min-height:50px;border:none;cursor:pointer;
+      font-family:inherit;font-size:14.5px;font-weight:800;color:#fff;padding:14px 18px;border-radius:16px;
+      background:linear-gradient(95deg,var(--g1),var(--g2));
+      box-shadow:0 14px 26px -14px color-mix(in srgb,var(--g1) 75%,#000);
+      transition:transform .18s ease,filter .3s ease}
+    .kdg-cta::before{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 52%,transparent 64%);
+      transform:translateX(-130%);transition:transform .65s ease}
+    @media(hover:hover){.kdg-card:hover .kdg-cta::before{transform:translateX(130%)}.kdg-cta:hover{filter:brightness(1.06)}}
+    .kdg-card.kdg-tapped .kdg-cta::before{transform:translateX(130%)}
+    .kdg-cta:active{transform:scale(.97)}
+    .kdg-cta:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+    .kdg-soon .kdg-cta{background:linear-gradient(95deg,#cbb8c9,#b7a3ba);cursor:not-allowed;box-shadow:none}
+    @media(min-width:720px){
+      .kdg-card.kdg-wide{grid-column:1/-1;display:grid;grid-template-columns:1.05fr .95fr;column-gap:26px}
+      .kdg-card.kdg-wide .kdg-head{grid-column:1;grid-row:1}
+      .kdg-card.kdg-wide .kdg-desc{grid-column:1;grid-row:2;min-height:0}
+      .kdg-card.kdg-wide .kdg-visual{grid-column:2;grid-row:1/span 2;height:auto;min-height:118px;margin-top:0}
+      .kdg-card.kdg-wide .kdg-foot{grid-column:1/-1;grid-row:3;display:flex;align-items:center;gap:20px}
+      .kdg-card.kdg-wide .kdg-meta-row{margin-bottom:0;flex:1}
+      .kdg-card.kdg-wide .kdg-cta{width:240px;flex:none}
+      .kdg-card.kdg-wide .kdg-result{margin-bottom:0}
+    }
+    @media(max-width:719px){
+      .kdg-dots{display:none}
+      .kdg-progress{gap:13px;padding:13px 15px}
+      .kdg-card{padding:20px 18px 18px}
+      .kdg-head h3{font-size:17.5px}
+      .kdg-desc{font-size:13px}
+      .kdg-visual{height:112px;padding:10px}
+      .kdg-mascots{gap:7px}
+      .kdg-mascots svg{height:52px}
+      .kdg-mascots figcaption{font-size:9.5px}
+      .kdg-chip{font-size:11px;padding:5px 9px}
+      .kdg-mood{font-size:26px;gap:6px}
+      .kdg-lock{display:none}
+      .kdg-meta-row{flex-wrap:nowrap}
+      .kdg-status{font-size:11px;padding:5px 9px}
+      .kdg-meta{font-size:11px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .kdg-card,.kdg-dots i.on,.kdg-result{animation:none}
+      .kdg-card,.kdg-ico,.kdg-mascots figure,.kdg-chip,.kdg-mood span,.kdg-status,.kdg-cta,.kdg-cta::before,.kdg-ring .kdg-bar{transition:none}
+      .kdg-card:hover,.kdg-card:active{transform:none}
+      .kdg-soon .kdg-visual::after,.kdg-soon .kdg-cta::after{animation:none}
+      .kdg-card.kdg-tapped .kdg-ico,.kdg-card.kdg-tapped .kdg-chip,.kdg-card.kdg-tapped .kdg-mascots figure,.kdg-card.kdg-tapped .kdg-mood span,.kdg-card.kdg-tapped .kdg-status{animation:none}
+    }
+
   </style>
   <script src="./vendor/supabase.js"></script>
 </head>
@@ -15277,10 +15456,14 @@
         catch (e) { return ''; }
       }
       const KD_SOON = [
-        { ico: '🌤️', bg: 'rgba(243,198,110,.22)', title: 'Cek Kesejahteraan', sub: 'WHO-5 Well-Being Index',
-          desc: 'Lima pertanyaan singkat dari WHO untuk memotret rasa sejahtera dua minggu terakhir, supaya kamu tahu kapan perlu melambat.' },
-        { ico: '🤍', bg: 'rgba(226,142,174,.18)', title: 'Welas Asih pada Diri', sub: 'SCS-SF (Self-Compassion Scale)',
-          desc: 'Seberapa lembut kamu pada diri sendiri saat hari terasa berat? Tes singkat untuk melihat pola kritik dan kasih pada diri.' }
+        { ico: '🌤️', cls: 'kdg-who', title: 'Cek Kesejahteraan', sub: 'WHO-5 Well-Being Index',
+          desc: 'Lima pertanyaan singkat tentang perasaanmu dalam dua minggu terakhir — ceria, tenang, berenergi, segar saat bangun, dan tertarik pada keseharian.',
+          meta: '5 pernyataan · ± 1 menit',
+          visual: '<div class="kdg-mood" aria-hidden="true"><span>😞</span><span>😐</span><span>🙂</span><span>😊</span><span>🤩</span></div>' },
+        { ico: '🫂', cls: 'kdg-welas', title: 'Welas Asih pada Diri', sub: 'SCS-SF · Self-Compassion Scale',
+          desc: 'Seberapa lembut kamu memperlakukan diri sendiri saat sedang sulit? Tes ini memetakan kebaikan pada diri, rasa kemanusiaan bersama, dan kesadaran yang jernih.',
+          meta: '12 pernyataan · ± 2 menit',
+          visual: '<div class="kdg-chips" aria-hidden="true"><span class="kdg-chip">💚 Baik pada diri</span><span class="kdg-chip">🌍 Manusiawi</span><span class="kdg-chip">🧘 Mindful</span><span class="kdg-chip">🤗 Peluk diri</span></div>' }
       ];
 
       function renderKenaliDiri() {
@@ -15299,97 +15482,97 @@
       function kdGalleryHtml() {
         const saved = kdSaved();
         const res = kdResultOf(saved);
-        const mascots = ['singa', 'beruang', 'serigala', 'lumba'].map(k =>
-          `<figure>${RitmeHariku.mascotSvg(k, 'gal-' + k)}<figcaption>${RitmeHariku.ANIMALS[k].name}</figcaption></figure>`).join('');
-        const status = res
-          ? `<span class="kd-status done">✓ Sudah tes · ${escapeHtml(res.animal.name)} · skor ${res.score}</span>`
-          : `<span class="kd-status">Belum tes</span>`;
-        const meta = res
-          ? `Terakhir ${kdDateLabel(saved.completedAt)} · ${escapeHtml(res.band.name)}${saved.applied ? ' · saran diterapkan' : ''}`
-          : '19 + 3 pertanyaan · ± 5 menit';
+        const mascotCls = ['kdg-m1', 'kdg-m2', 'kdg-m3', 'kdg-m4'];
+        const mascots = ['singa', 'beruang', 'serigala', 'lumba'].map((k, i) =>
+          `<figure class="${mascotCls[i]}">${RitmeHariku.mascotSvg(k, 'gal-' + k)}<figcaption>${RitmeHariku.ANIMALS[k].name}</figcaption></figure>`).join('');
         const llSavedRes = llResultOf(llSaved());
-        const llStatus = llSavedRes
-          ? `<span class="kd-status done">✓ Sudah tes · ${escapeHtml(LL_DIMS[llSavedRes.rows[0].dim].name)} & ${escapeHtml(LL_DIMS[llSavedRes.rows[1].dim].name)}</span>`
-          : `<span class="kd-status">Belum tes</span>`;
-        const llMeta = llSavedRes
-          ? `Terakhir ${kdDateLabel(llSaved().completedAt)} · konteks ${escapeHtml(LL_CONTEXTS[llSavedRes.context].label)}${llSavedRes.legacy ? ' · versi lama, tes ulang untuk hasil rinci' : ''}`
-          : '30 pasangan pilihan · ± 3–4 menit';
-        const llMini = LL_ORDER.map(d => `<figure style="background:${LL_DIMS[d].bg};color:${LL_DIMS[d].color}">${LL_ICONS[d]}<figcaption>${escapeHtml(LL_DIMS[d].name)}</figcaption></figure>`).join('');
+        const llChips = LL_ORDER.map(d => `<span class="kdg-chip" style="color:#33202e"><span style="color:${LL_DIMS[d].color};display:inline-flex">${LL_ICONS[d]}</span>${escapeHtml(LL_DIMS[d].name)}</span>`).join('');
         const bfRes = bfResultOf(bfSaved());
         const bfTop = bfRes ? bfRes.rows.slice().sort((a, b) => b.pct - a.pct)[0] : null;
-        const bfStatus = bfRes
-          ? `<span class="kd-status done">✓ Sudah tes · ${escapeHtml(BF_DIMS[bfTop.dim].name)} ${bfTop.pct}%</span>`
-          : `<span class="kd-status">Belum tes</span>`;
-        const bfMeta = bfRes
-          ? `Terakhir ${kdDateLabel(bfSaved().completedAt)}${bfSaved().applied ? ' · saran diterapkan' : ''}`
-          : '20 pernyataan · ± 3 menit';
-        const bfMini = BF_ORDER.map(d => `<figure><i style="background:${BF_DIMS[d].color}"></i><figcaption>${escapeHtml(BF_DIMS[d].name)}</figcaption></figure>`).join('');
+        const bfChips = BF_ORDER.map(d => `<span class="kdg-chip"><i class="kdg-dot" style="background:${BF_DIMS[d].color}"></i>${escapeHtml(BF_DIMS[d].name)}</span>`).join('');
+        const doneCount = (res ? 1 : 0) + (llSavedRes ? 1 : 0) + (bfRes ? 1 : 0);
+        const ringCirc = 150.8;
+        const ringOff = (ringCirc * (1 - doneCount / 5)).toFixed(1);
+        const progTitle = doneCount === 0 ? 'Belum ada tes yang selesai'
+          : doneCount === 3 ? '3 dari 5 tes selesai 🎉'
+          : doneCount + ' dari 5 tes selesai';
+        const progSub = doneCount === 0 ? 'Mulai dari yang paling membuatmu penasaran.'
+          : doneCount === 3 ? 'Tinggal menunggu dua tes berikutnya hadir.'
+          : 'Pelan-pelan saja — lanjutkan yang paling membuatmu penasaran.';
+        const dots = [!!res, !!llSavedRes, !!bfRes, false, false].map(on => `<i class="${on ? 'on' : ''}"></i>`).join('');
+        const statusChip = done => done
+          ? '<span class="kdg-status done">✓ Sudah tes</span>'
+          : '<span class="kdg-status">🌱 Belum tes</span>';
         return `<div class="kd-wrap">
-          <div class="kd-kicker">Kenali Diri</div>
+          <div class="kdg-kicker">Kenali Diri</div>
           <h2 class="kd-title">Kenali pola dirimu, pelan-pelan</h2>
-          <p class="kd-sub">Tes-tes singkat untuk memahami ritme dan caramu bekerja. Setiap tes punya ruangnya sendiri — hasilnya tersimpan di akunmu dan bisa kamu ulang kapan saja.</p>
-          <div class="kd-grid">
-            <article class="kd-card kd-card-main">
-              <div class="kd-head-row">
-                <div class="kd-ico" style="background:rgba(243,198,110,.3)" aria-hidden="true">🌅</div>
-                <div style="min-width:0">
-                  <h3>Ritme Hariku</h3>
-                  <p style="margin-top:2px;font-weight:700">Maskot hewan ritme · MEQ</p>
-                </div>
+          <p class="kd-sub">Tes-tes kecil untuk memahami ritme, perasaan, dan kepribadianmu. Jawab sejujurnya, tanpa buru-buru — hasilnya untuk refleksi, bukan untuk melabeli.</p>
+          <div class="kdg-progress">
+            <div class="kdg-ring" role="img" aria-label="${doneCount} dari 5 tes selesai">
+              <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+                <defs><linearGradient id="kdgRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+                <circle class="kdg-track" cx="28" cy="28" r="24" fill="none" stroke-width="6"/>
+                <circle class="kdg-bar" cx="28" cy="28" r="24" fill="none" stroke="url(#kdgRingGrad)" stroke-width="6" stroke-dasharray="${ringCirc}" stroke-dashoffset="${ringOff}"/>
+              </svg>
+              <b>${doneCount}/5</b>
+            </div>
+            <div class="kdg-progress-text"><b>${progTitle}</b><span>${progSub}</span></div>
+            <div class="kdg-dots" aria-hidden="true">${dots}</div>
+          </div>
+          <div class="kdg-grid">
+            <article class="kdg-card kdg-ritme" data-kdg-open="ritme">
+              <div class="kdg-head">
+                <div class="kdg-ico" aria-hidden="true">🌅</div>
+                <div style="min-width:0"><h3>Ritme Hariku</h3><p class="kdg-sub">Maskot hewan ritme · MEQ</p></div>
               </div>
-              <p>Kamu hewan ritme yang mana — Singa, Beruang, Serigala, atau Lumba-lumba? Temukan jam biologismu, jendela fokus terbaik, dan jam Penutup Hari yang pas.</p>
-              <div class="kd-mascots" aria-hidden="true">${mascots}</div>
-              <div class="kd-card-foot">
-                <div>${status}<div class="kd-meta" style="margin-top:7px">${meta}</div></div>
-                <button type="button" class="kd-btn" data-kd="open-ritme">${res ? 'Lihat Hasil' : 'Mulai Tes'}</button>
-              </div>
-            </article>
-            <article class="kd-card kd-card-love">
-              <div class="kd-head-row">
-                <div class="kd-ico" style="background:linear-gradient(140deg,#f6b8c8,#e87a90 55%,#c2436b)" aria-hidden="true">💗</div>
-                <div style="min-width:0">
-                  <h3>Cara Aku Merasa Diperhatikan</h3>
-                  <p style="margin-top:2px;font-weight:700">Bahasa cinta · profil lima cara</p>
-                </div>
-              </div>
-              <p>Words of Affirmation, Quality Time, Receiving Gifts, Acts of Service, atau Physical Touch — cara mana saja yang paling membuatmu merasa diperhatikan?</p>
-              <div class="ll-ways-mini" aria-hidden="true">${llMini}</div>
-              <div class="kd-card-foot">
-                <div>${llStatus}<div class="kd-meta" style="margin-top:7px">${llMeta}</div></div>
-                <button type="button" class="kd-btn ll-btn" data-ll="open">${llSavedRes ? 'Lihat Hasil' : 'Mulai Tes'}</button>
+              <p class="kdg-desc">Kamu hewan ritme yang mana — Singa, Beruang, Serigala, atau Lumba-lumba? Temukan jam biologismu, jendela fokus terbaik, dan jam Penutup Hari yang pas.</p>
+              <div class="kdg-visual"><div class="kdg-mascots" aria-hidden="true">${mascots}</div></div>
+              <div class="kdg-foot">
+                ${res ? `<p class="kdg-result">${escapeHtml(res.animal.name)} · skor ${res.score} — ${escapeHtml(res.band.name)}</p>` : ''}
+                <div class="kdg-meta-row">${statusChip(!!res)}<span class="kdg-meta">🕐 ${res ? 'Terakhir ' + kdDateLabel(saved.completedAt) + (saved.applied ? ' · saran diterapkan' : '') : '19 + 3 pertanyaan · ± 5 menit'}</span></div>
+                <button type="button" class="kdg-cta" data-kd="open-ritme">${res ? 'Lihat Hasil →' : 'Mulai Tes →'}</button>
               </div>
             </article>
-            <article class="kd-card kd-card-bigfive">
-              <div class="kd-head-row">
-                <div class="kd-ico" style="background:linear-gradient(140deg,#818cf8,#4f46e5 55%,#9333ea)" aria-hidden="true">🧭</div>
-                <div style="min-width:0">
-                  <h3>Profil Kepribadian</h3>
-                  <p style="margin-top:2px;font-weight:700">Big Five · Mini-IPIP</p>
-                </div>
+            <article class="kdg-card kdg-love" data-kdg-open="love">
+              <div class="kdg-head">
+                <div class="kdg-ico" aria-hidden="true">💗</div>
+                <div style="min-width:0"><h3>Cara Aku Merasa Diperhatikan</h3><p class="kdg-sub">Bahasa cinta · profil lima cara</p></div>
               </div>
-              <p>Yuk kenali lima sisi kepribadianmu lewat 20 pernyataan sederhana. Bukan buat ngasih label, tapi buat paham cara paling pas merawat diri.</p>
-              <div class="bf-dims-mini" aria-hidden="true">${bfMini}</div>
-              <div class="kd-card-foot">
-                <div>${bfStatus}<div class="kd-meta" style="margin-top:7px">${bfMeta}</div></div>
-                <button type="button" class="kd-btn bf-btn" data-bf="open">${bfRes ? 'Lihat Hasil' : 'Mulai Tes'}</button>
+              <p class="kdg-desc">Setiap orang merasa disayang dengan caranya sendiri. Kenali urutan lima caramu: Words of Affirmation, Quality Time, Receiving Gifts, Acts of Service, dan Physical Touch.</p>
+              <div class="kdg-visual"><div class="kdg-chips" aria-hidden="true">${llChips}</div></div>
+              <div class="kdg-foot">
+                ${llSavedRes ? `<p class="kdg-result">${escapeHtml(LL_DIMS[llSavedRes.rows[0].dim].name)} &amp; ${escapeHtml(LL_DIMS[llSavedRes.rows[1].dim].name)} teratas</p>` : ''}
+                <div class="kdg-meta-row">${statusChip(!!llSavedRes)}<span class="kdg-meta">🕐 ${llSavedRes ? 'Terakhir ' + kdDateLabel(llSaved().completedAt) + ' · konteks ' + escapeHtml(LL_CONTEXTS[llSavedRes.context].label) + (llSavedRes.legacy ? ' · versi lama' : '') : '30 pasangan pilihan · ± 3–4 menit'}</span></div>
+                <button type="button" class="kdg-cta" data-ll="open">${llSavedRes ? 'Lihat Hasil →' : 'Mulai Tes →'}</button>
               </div>
             </article>
-            ${KD_SOON.map(t => `<article class="kd-card kd-soon" aria-disabled="true">
-              <div class="kd-head-row">
-                <div class="kd-ico" style="background:${t.bg}" aria-hidden="true">${t.ico}</div>
-                <div style="min-width:0">
-                  <h3>${t.title}</h3>
-                  <p style="margin-top:2px;font-weight:700">${t.sub}</p>
-                </div>
+            <article class="kdg-card kdg-bigfive" data-kdg-open="bigfive">
+              <div class="kdg-head">
+                <div class="kdg-ico" aria-hidden="true">🧭</div>
+                <div style="min-width:0"><h3>Profil Kepribadian</h3><p class="kdg-sub">Big Five · Mini-IPIP</p></div>
               </div>
-              <p>${t.desc}</p>
-              <div class="kd-card-foot">
-                <span class="kd-status soon">Segera</span>
-                <button type="button" class="kd-btn kd-btn-ghost" disabled aria-disabled="true">Segera Hadir</button>
+              <p class="kdg-desc">Lima sisi kepribadian yang membentuk caramu bersikap dan berelasi, digambarkan dengan bahasa yang sederhana dan ramah — tanpa menghakimi.</p>
+              <div class="kdg-visual"><div class="kdg-chips" aria-hidden="true">${bfChips}</div></div>
+              <div class="kdg-foot">
+                ${bfRes ? `<p class="kdg-result">🌟 ${escapeHtml(BF_DIMS[bfTop.dim].name)} ${bfTop.pct}% teratas</p>` : ''}
+                <div class="kdg-meta-row">${statusChip(!!bfRes)}<span class="kdg-meta">🕐 ${bfRes ? 'Terakhir ' + kdDateLabel(bfSaved().completedAt) + (bfSaved().applied ? ' · saran diterapkan' : '') : '20 pernyataan · ± 3 menit'}</span></div>
+                <button type="button" class="kdg-cta" data-bf="open">${bfRes ? 'Lihat Hasil →' : 'Mulai Tes →'}</button>
+              </div>
+            </article>
+            ${KD_SOON.map((t, i) => `<article class="kdg-card kdg-soon ${t.cls}${i === 1 ? ' kdg-wide' : ''}" aria-disabled="true">
+              <div class="kdg-head">
+                <div class="kdg-ico" aria-hidden="true">${t.ico}</div>
+                <div style="min-width:0"><h3>${t.title}</h3><p class="kdg-sub">${t.sub}</p></div>
+              </div>
+              <p class="kdg-desc">${t.desc}</p>
+              <div class="kdg-visual"><span class="kdg-lock">🔒 Segera</span>${t.visual}</div>
+              <div class="kdg-foot">
+                <div class="kdg-meta-row"><span class="kdg-status">🔒 Segera</span><span class="kdg-meta">🕐 ${t.meta}</span></div>
+                <button type="button" class="kdg-cta" disabled aria-disabled="true">Segera Hadir ✨</button>
               </div>
             </article>`).join('')}
           </div>
-          <p class="kd-meta" style="margin-top:16px;line-height:1.6">Tes di Kenali Diri bersifat refleksi diri, bukan diagnosis medis atau psikologis.</p>
+          <p class="kd-meta" style="margin-top:16px;line-height:1.6">Hasil tes hanya untuk refleksi diri — bukan label yang mengikat, bukan diagnosis medis atau psikologis. 🌿</p>
         </div>`;
       }
 
@@ -16528,6 +16711,41 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         if (!main) return;
         bindLoveLangEvents(main);
         bindBigFiveEvents(main);
+        if (kdScreen === 'gallery') {
+          const fine = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);
+          main.querySelectorAll('.kdg-card').forEach(card => {
+            if (card.dataset.kdgBound) return;
+            card.dataset.kdgBound = '1';
+            if (fine && !kdReduced()) {
+              card.addEventListener('pointermove', e => {
+                const r = card.getBoundingClientRect();
+                if (!r.width || !r.height) return;
+                card.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 5).toFixed(2) + 'deg');
+                card.style.setProperty('--rx', ((-(e.clientY - r.top) / r.height + .5) * 5).toFixed(2) + 'deg');
+              });
+              card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+              });
+            }
+            card.addEventListener('click', e => {
+              if (!kdReduced()) {
+                card.classList.remove('kdg-tapped');
+                void card.offsetWidth;
+                card.classList.add('kdg-tapped');
+                setTimeout(() => card.classList.remove('kdg-tapped'), 900);
+              }
+              const open = card.dataset.kdgOpen;
+              if (!open || e.target.closest('button')) return;
+              if (open === 'ritme') { kdScreen = kdResultOf(kdSaved()) ? 'result' : 'intro'; renderCurrentView(); }
+              else if (open === 'love') {
+                const r2 = llResultOf(llSaved());
+                if (r2) llOpenGuides = { [r2.rows[0].dim]: true, [r2.rows[1].dim]: true };
+                kdScreen = r2 ? 'll-result' : 'll-intro'; renderCurrentView();
+              } else if (open === 'bigfive') { kdScreen = bfResultOf(bfSaved()) ? 'bf-result' : 'bf-intro'; renderCurrentView(); }
+            });
+          });
+        }
         main.querySelectorAll('[data-kd]').forEach(el => el.addEventListener('click', () => {
           const act = el.dataset.kd;
           if (act === 'open-ritme') { kdScreen = kdResultOf(kdSaved()) ? 'result' : 'intro'; renderCurrentView(); }

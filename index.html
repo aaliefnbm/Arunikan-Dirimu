@@ -17863,5 +17863,299 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 })();
 </script>
 
+<!-- v2.33 Micro Animation Paket C — Pemanis (tanpa logo login terbit).
+     Aditif saja: tidak mengubah emotikon/animasi lama (mbEmptyBob, jarShake,
+     scrollUnroll, Peluk Diri, kopi, galeri Kenali, flip, PIN, mic, streak,
+     Paket A & B). Pegas lembut sekali jalan; reduced-motion mati total. -->
+<style>
+  @keyframes mcSealStamp{0%{transform:scale(2.1) rotate(-14deg);opacity:0}55%{transform:scale(.92) rotate(3deg);opacity:1}78%{transform:scale(1.06) rotate(-1deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+  @keyframes mcSealOut{to{transform:scale(.86);opacity:0}}
+  @keyframes mcLetterRise{0%{transform:translateY(16px) scale(.985);opacity:.4}60%{transform:translateY(-3px) scale(1.004);opacity:1}100%{transform:none;opacity:1}}
+  @keyframes mcDayHBounce{0%{transform:scale(.82)}55%{transform:scale(1.14)}78%{transform:scale(.97)}100%{transform:scale(1)}}
+  @keyframes mcRays{0%{transform:scale(.35) rotate(0deg);opacity:0}45%{opacity:.85}100%{transform:scale(1.25) rotate(24deg);opacity:0}}
+  @keyframes mcRingPop{0%{transform:scale(.92)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+  @keyframes mcDotPop{0%{transform:scale(.4);opacity:.3}60%{transform:scale(1.5);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes mcLidPop{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-7px) rotate(-4deg)}75%{transform:translateY(1px) rotate(2deg)}100%{transform:translateY(0) rotate(0)}}
+  @keyframes mcSparkle{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:0}35%{opacity:1}100%{transform:translate(var(--mc-x,0),var(--mc-y,-26px)) scale(1.15) rotate(70deg);opacity:0}}
+  @keyframes mcBellSway{0%{transform:rotate(0)}25%{transform:rotate(16deg)}55%{transform:rotate(-11deg)}80%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+  @keyframes mcConfettiFall{0%{transform:translateY(-8px) rotate(0);opacity:0}18%{opacity:1}100%{transform:translateY(120px) rotate(340deg);opacity:0}}
+  @keyframes mcWave{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}55%{transform:rotate(-10deg)}80%{transform:rotate(8deg)}}
+  @keyframes mcStaggerIn{0%{transform:translateY(12px);opacity:0}60%{transform:translateY(-2px);opacity:1}100%{transform:none;opacity:1}}
+
+  .mc-seal-stamp{position:fixed;left:50%;top:42%;width:74px;height:74px;margin:-37px 0 0 -37px;z-index:120;
+    display:grid;place-items:center;border-radius:50%;pointer-events:none;font-size:30px;color:#F9EFEA;
+    background:radial-gradient(circle at 35% 30%,#B65448,#8F3B33 68%,#7F2F28);
+    box-shadow:0 14px 34px rgba(127,47,40,.42),inset 0 0 0 3px rgba(249,239,234,.35);
+    animation:mcSealStamp .62s cubic-bezier(.34,1.45,.64,1) both}
+  .mc-seal-stamp.mc-out{animation:mcSealOut .32s ease both}
+  .mc-reader-rise{animation:mcLetterRise .55s cubic-bezier(.34,1.4,.64,1) both}
+  .mc-reader-seal{display:inline-grid;animation:mcSealStamp .62s cubic-bezier(.34,1.45,.64,1) both}
+
+  .mc-dayh{position:relative;overflow:hidden}
+  .mc-dayh .mc-dayh-num{display:inline-block;transform-origin:0 60%;animation:mcDayHBounce .8s cubic-bezier(.34,1.6,.64,1) both}
+  .mc-dayh-rays{position:absolute;right:-26px;top:-26px;width:110px;height:110px;border-radius:50%;pointer-events:none;
+    background:repeating-conic-gradient(from 0deg,rgba(243,198,110,.5) 0 8deg,transparent 8deg 24deg);
+    -webkit-mask-image:radial-gradient(circle,#000 0 38%,transparent 72%);mask-image:radial-gradient(circle,#000 0 38%,transparent 72%);
+    animation:mcRays 1.15s cubic-bezier(.22,.9,.36,1) both}
+
+  .mc-ring-fill{animation:mcRingPop .7s cubic-bezier(.34,1.55,.64,1) both}
+  .kdg-dots i.mc-dot-pop{animation:mcDotPop .5s cubic-bezier(.34,1.7,.64,1) both}
+
+  .mc-lid-pop{transform-box:fill-box;transform-origin:50% 100%;animation:mcLidPop .62s cubic-bezier(.34,1.6,.64,1) both}
+  .mc-jar-host{position:relative}
+  .mc-sparkle{position:absolute;z-index:6;pointer-events:none;font-size:15px;line-height:1;color:#D6A655;
+    text-shadow:0 2px 8px rgba(214,166,85,.55);animation:mcSparkle .85s cubic-bezier(.22,.9,.36,1) both}
+  .mc-jar-head-pop{display:inline-block;animation:mcLidPop .62s cubic-bezier(.34,1.6,.64,1) both}
+
+  .mc-pomo-bell{position:fixed;left:50%;top:34%;z-index:120;pointer-events:none;font-size:52px;line-height:1;
+    transform-origin:50% 12%;filter:drop-shadow(0 12px 26px rgba(23,107,87,.35));
+    animation:mcBellSway 1.15s cubic-bezier(.34,1.35,.64,1) both}
+  .mc-pomo-done-ring{transform-origin:50% 50%;animation:mcRingPop .8s cubic-bezier(.34,1.5,.64,1) both}
+
+  .mc-confetti-box{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5;border-radius:inherit}
+  .mc-confetti-box i{position:absolute;top:-12px;width:7px;height:11px;border-radius:2px;opacity:0;
+    animation:mcConfettiFall 1.5s cubic-bezier(.22,.85,.36,1) both}
+
+  .mc-welcome-hand{display:inline-block;margin-left:6px;font-size:20px;transform-origin:70% 80%;
+    animation:mcWave .9s cubic-bezier(.34,1.4,.64,1) both}
+  .mc-welcome .modal-box>*{animation:mcStaggerIn .55s cubic-bezier(.34,1.4,.64,1) both}
+  .mc-welcome .modal-box>*:nth-child(2){animation-delay:.07s}
+  .mc-welcome .modal-box>*:nth-child(3){animation-delay:.14s}
+
+  @media(prefers-reduced-motion:reduce){
+    .mc-seal-stamp,.mc-seal-stamp.mc-out,.mc-reader-rise,.mc-reader-seal,
+    .mc-dayh .mc-dayh-num,.mc-dayh-rays,.mc-ring-fill,.kdg-dots i.mc-dot-pop,
+    .mc-lid-pop,.mc-sparkle,.mc-jar-head-pop,.mc-pomo-bell,.mc-pomo-done-ring,
+    .mc-confetti-box i,.mc-welcome-hand,.mc-welcome .modal-box>*{animation:none !important}
+    .mc-dayh-rays,.mc-sparkle,.mc-confetti-box{display:none !important}
+  }
+</style>
+<script>
+(function(){
+  var reduced=function(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;};
+  var msPending=null, jarPending=false, kenaliPrev={view:'',count:-1}, dayhSeen={};
+
+  function sparkles(host,n){
+    if(reduced()||!host) return;
+    if(getComputedStyle(host).position==='static') host.classList.add('mc-jar-host');
+    for(var i=0;i<(n||5);i++){
+      var sp=document.createElement('span');
+      sp.className='mc-sparkle'; sp.textContent='✦'; sp.setAttribute('aria-hidden','true');
+      sp.style.left=(18+Math.random()*64)+'%';
+      sp.style.top=(2+Math.random()*22)+'%';
+      sp.style.setProperty('--mc-x',((Math.random()*56)-28)+'px');
+      sp.style.setProperty('--mc-y',(-18-Math.random()*26)+'px');
+      sp.style.animationDelay=(i*70)+'ms';
+      host.appendChild(sp);
+      (function(el){setTimeout(function(){el.remove();},1250);})(sp);
+    }
+  }
+
+  /* --- Segel Surat Senyap: cap saat menyimpan/melepas, naik saat dibuka.
+         Animasi Peluk Diri tidak disentuh. --- */
+  function sealStamp(icon){
+    if(reduced()) return;
+    var old=document.querySelector('.mc-seal-stamp'); if(old) old.remove();
+    var el=document.createElement('div');
+    el.className='mc-seal-stamp'; el.setAttribute('aria-hidden','true');
+    el.textContent=icon||'♥';
+    document.body.appendChild(el);
+    setTimeout(function(){el.classList.add('mc-out');setTimeout(function(){el.remove();},340);},950);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t.closest) return;
+    var save=t.closest('#ssSaveLetterBtn,#ssSealReleaseBtn');
+    if(save){
+      var body=(document.getElementById('ssBody')||{}).value||'';
+      var title=(document.getElementById('ssTitle')||{}).value||'';
+      if(body.trim()||title.trim()){
+        var sealEl=document.querySelector('.ss-paper .ss-seal');
+        sealStamp(sealEl?sealEl.textContent.trim():'♥');
+      }
+      return;
+    }
+    if(t.closest('.ss-open-letter')){
+      setTimeout(function(){
+        var modal=document.getElementById('ssReaderModal'); if(!modal||reduced()) return;
+        var paper=modal.firstElementChild;
+        if(paper) paper.classList.add('mc-reader-rise');
+        var seal=modal.querySelector('.ss-seal');
+        if(seal) seal.classList.add('mc-reader-seal');
+      },60);
+      return;
+    }
+    /* --- Tutup Jar: lid pop + kilau, aditif di samping jarShake lama --- */
+    if(t.closest('#homeJarBtn,#homeJarCard,.jar-mood-dot')&&!reduced()){
+      var btn=document.getElementById('homeJarBtn');
+      if(btn){
+        var rects=btn.querySelectorAll('svg rect');
+        [rects[0],rects[1]].forEach(function(r){
+          if(!r) return;
+          r.classList.remove('mc-lid-pop'); void r.getBoundingClientRect();
+          r.classList.add('mc-lid-pop');
+          setTimeout(function(){r.classList.remove('mc-lid-pop');},700);
+        });
+        sparkles(btn,5);
+      }
+      return;
+    }
+    /* --- Milestone: confetti terbatas di dalam kartu --- */
+    var ms=t.closest('.ms-toggle');
+    if(ms&&!ms.classList.contains('checked')){
+      msPending={gid:ms.dataset.gid,mid:ms.dataset.mid,at:Date.now()};
+    }
+  },true);
+  document.addEventListener('submit',function(e){
+    if(e.target&&e.target.id==='addJarScrollForm'){
+      var txt=(document.getElementById('newJarText')||{}).value||'';
+      if(txt.trim()) jarPending=true;
+    }
+  },true);
+
+  /* --- Pomodoro selesai: lonceng bergoyang lembut sekali.
+         Fungsi aplikasi berada di closure, jadi momen dikenali dari toast
+         yang tampil (cek berkala ringan, tanpa MutationObserver).
+         Morph play-pause Paket B tidak disentuh. --- */
+  function pomoBell(){
+    if(reduced()) return;
+    var old=document.querySelector('.mc-pomo-bell'); if(old) old.remove();
+    var el=document.createElement('div');
+    el.className='mc-pomo-bell'; el.setAttribute('aria-hidden','true'); el.textContent='🔔';
+    el.style.marginLeft='-26px';
+    document.body.appendChild(el);
+    var ring=document.getElementById('pomoRingCircle');
+    var svg=ring&&ring.closest('svg');
+    if(svg){svg.classList.add('mc-pomo-done-ring');setTimeout(function(){svg.classList.remove('mc-pomo-done-ring');},900);}
+    setTimeout(function(){el.remove();},1250);
+  }
+  var pomoToastSeen=false;
+  function checkPomoToast(){
+    var box=document.getElementById('toastContainer');
+    var hit=!!(box&&/Sesi fokus selesai|Istirahat selesai/.test(box.textContent||''));
+    if(hit&&!pomoToastSeen) pomoBell();
+    pomoToastSeen=hit;
+  }
+
+  /* --- Sambutan onboarding: tangan melambai + isi masuk bertahap --- */
+  function welcomeOnboarding(){
+    var modal=document.getElementById('onboardingModal');
+    if(!modal||modal.classList.contains('hidden')){ if(modal) modal.dataset.mcWelcomed=''; return; }
+    if(reduced()||modal.dataset.mcWelcomed==='1') return;
+    modal.dataset.mcWelcomed='1';
+    modal.classList.remove('mc-welcome'); void modal.offsetWidth;
+    modal.classList.add('mc-welcome');
+    var h=modal.querySelector('h2');
+    if(h&&!h.querySelector('.mc-welcome-hand')){
+      var hand=document.createElement('span');
+      hand.className='mc-welcome-hand'; hand.setAttribute('aria-hidden','true');
+      hand.textContent='👋';
+      h.appendChild(hand);
+    }
+  }
+  setInterval(function(){ checkPomoToast(); welcomeOnboarding(); },450);
+
+  function confettiIn(host){
+    if(reduced()||!host) return;
+    if(getComputedStyle(host).position==='static') host.style.position='relative';
+    var box=document.createElement('div');
+    box.className='mc-confetti-box'; box.setAttribute('aria-hidden','true');
+    var colors=['#2E7D5B','#F3C66E','#7CE0B4','#D49576','#9D85A8'];
+    for(var i=0;i<14;i++){
+      var piece=document.createElement('i');
+      piece.style.left=(4+Math.random()*92)+'%';
+      piece.style.background=colors[i%colors.length];
+      piece.style.animationDelay=(Math.random()*0.35)+'s';
+      box.appendChild(piece);
+    }
+    host.appendChild(box);
+    setTimeout(function(){box.remove();},2100);
+  }
+
+  function afterRender(){
+    var activeNav=document.querySelector('#sidebar .nav-item.active');
+    var view=activeNav?activeNav.dataset.view:'';
+
+    /* Hari-H Hitung Mundur: pantulan angka + sinar di dalam kartu, sekali
+       per kartu per sesi. Flip angka lama tidak disentuh. */
+    if(document.getElementById('addCountdownForm')&&!reduced()){
+      document.querySelectorAll('#mainContent .card').forEach(function(card){
+        var num=null;
+        card.querySelectorAll('div').forEach(function(d){
+          if(d.children.length===0&&d.textContent.trim()==='HARI H') num=d;
+        });
+        if(!num) return;
+        var titleEl=card.querySelector('.font-bold.text-sm.truncate');
+        var key=titleEl?titleEl.textContent.trim():'hari-h';
+        if(dayhSeen[key]) return;
+        dayhSeen[key]=true;
+        card.classList.add('mc-dayh');
+        num.classList.add('mc-dayh-num');
+        var rays=document.createElement('span');
+        rays.className='mc-dayh-rays'; rays.setAttribute('aria-hidden','true');
+        card.appendChild(rays);
+        setTimeout(function(){rays.remove();},1300);
+      });
+    }
+
+    /* Ring Kenali Diri mengisi saat masuk galeri / jumlah selesai berubah.
+       Gerak galeri lama tidak disentuh. */
+    var ring=document.querySelector('.kdg-ring');
+    if(ring){
+      var label=ring.querySelector('b');
+      var count=label?parseInt(label.textContent,10):0;
+      if(!reduced()&&(kenaliPrev.view!=='kenali'||kenaliPrev.count!==count)){
+        var bar=ring.querySelector('.kdg-bar');
+        if(bar){
+          var target=bar.getAttribute('stroke-dashoffset');
+          bar.style.transition='none';
+          bar.setAttribute('stroke-dashoffset','150.8');
+          ring.classList.add('mc-ring-fill');
+          requestAnimationFrame(function(){requestAnimationFrame(function(){
+            bar.style.transition='';
+            bar.setAttribute('stroke-dashoffset',target);
+          });});
+          setTimeout(function(){ring.classList.remove('mc-ring-fill');},800);
+        }
+        document.querySelectorAll('.kdg-dots i.on').forEach(function(dot,i){
+          dot.classList.add('mc-dot-pop');
+          dot.style.animationDelay=(i*110)+'ms';
+          setTimeout(function(){dot.classList.remove('mc-dot-pop');dot.style.animationDelay='';},900+i*110);
+        });
+      }
+      kenaliPrev={view:'kenali',count:count};
+    }else if(view!=='kenali'){
+      kenaliPrev.view=view;
+    }
+
+    /* Gulungan baru masuk Jar (Pengaturan): kepala Jar pop + kilau */
+    if(jarPending){
+      jarPending=false;
+      if(!reduced()){
+        var heads=document.querySelectorAll('#mainContent h2');
+        heads.forEach(function(h){
+          if(/Isi Jar of Happiness/.test(h.textContent)){
+            h.classList.add('mc-jar-head-pop');
+            sparkles(h.closest('.card')||h,5);
+            setTimeout(function(){h.classList.remove('mc-jar-head-pop');},700);
+          }
+        });
+      }
+    }
+
+    /* Milestone tercapai: confetti 14 keping di dalam kartu */
+    if(msPending&&Date.now()-msPending.at<4000){
+      var sel='.ms-toggle[data-gid="'+String(msPending.gid).replace(/["\\]/g,'\\$&')+'"][data-mid="'+String(msPending.mid).replace(/["\\]/g,'\\$&')+'"]';
+      var el=document.querySelector(sel);
+      msPending=null;
+      if(el&&el.classList.contains('checked')){
+        confettiIn(el.closest('.card')||el.parentElement);
+      }
+    }else msPending=null;
+  }
+  var prevAfter=window.__maAfterRender;
+  window.__maAfterRender=function(){ if(prevAfter)prevAfter(); afterRender(); };
+})();
+</script>
+
 </body>
 </html>

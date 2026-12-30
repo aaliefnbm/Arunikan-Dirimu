@@ -2982,13 +2982,40 @@
     @media(prefers-reduced-motion:reduce){.pb-score-num{animation:none}.pb-fill{transition:none}.pb-copy:active{transform:none}}
 
 
-    /* ===== ANIMASI SIDEBAR v2.40 (kunang-kunang terang / lampion gelap) — blok ini + blok JS senama di akhir body mudah dicabut utuh =====
+    /* ===== ANIMASI SIDEBAR v2.41 (kunang-kunang terang / lampion gelap + pengaturan) — blok ini + blok JS senama di akhir body mudah dicabut utuh =====
        Warna latar sidebar TIDAK diubah: tetap warna asli/gelapnya di kedua mode (koreksi Alif 2026-12-30).
-       Yang berganti mengikuti mode hanya lapisan animasinya, menyilang halus ~1,15 detik. */
+       Yang berganti mengikuti mode hanya lapisan animasinya, menyilang halus ~1,15 detik.
+       Pengaturan user (Pengaturan → Animasi Sidebar): aktif/nonaktif, kecerahan, blur, jeda, kecepatan. */
     #sidebar { isolation: isolate; overflow: hidden; }
     #sidebarAmbience { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     #sidebar > *:not(#sidebarAmbience) { position: relative; z-index: 1; }
-    /* ===== akhir ANIMASI SIDEBAR v2.40 (CSS) ===== */
+    .sb-anim-row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:15px 16px;cursor:pointer;font-family:inherit;min-height:56px;color:var(--text)}
+    .sb-anim-row .sb-anim-ic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:rgba(243,198,110,.18)}
+    .sb-anim-row b{display:block;font-size:14px;line-height:1.3}
+    .sb-anim-row small{display:block;font-size:11.5px;color:var(--text-3);font-weight:600;margin-top:1px}
+    .sb-anim-sum{margin-left:auto;font-size:12px;font-weight:800;color:var(--text-2);white-space:nowrap}
+    .sb-anim-chev{flex:none;color:var(--text-3);transition:transform .35s ease;font-size:15px}
+    .sb-anim-wrap.open .sb-anim-chev{transform:rotate(180deg)}
+    .sb-anim-panel{overflow:hidden;max-height:0;opacity:0;transition:max-height .45s ease,opacity .35s ease}
+    .sb-anim-wrap.open .sb-anim-panel{max-height:640px;opacity:1}
+    .sb-anim-inner{margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;display:grid;gap:14px}
+    .sb-anim-prev{position:relative;height:86px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#253038,#2D373D 55%,#3F3C32)}
+    .sb-anim-prev canvas{position:absolute;inset:0;width:100%;height:100%}
+    .sb-anim-prev span{position:absolute;left:12px;bottom:9px;font-size:11px;font-weight:800;color:rgba(242,238,230,.85);letter-spacing:.02em}
+    .sb-anim-line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+    .sb-anim-line b{font-size:13px}
+    .sb-anim-line small{display:block;font-size:11px;color:var(--text-3);font-weight:600}
+    .sb-anim-seg{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px;flex:none}
+    .sb-anim-seg button{border:0;background:transparent;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--text-3);padding:7px 11px;border-radius:999px;cursor:pointer;min-height:32px}
+    .sb-anim-seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 5px rgba(0,0,0,.14)}
+    .sb-anim-switch{flex:none;width:52px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);position:relative;cursor:pointer;padding:0}
+    .sb-anim-switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .25s ease}
+    .sb-anim-switch[aria-checked="true"]{background:#2E7D5B;border-color:#2E7D5B}
+    .sb-anim-switch[aria-checked="true"]::after{left:25px}
+    .sb-anim-dim{opacity:.45;pointer-events:none}
+    @media(max-width:479px){.sb-anim-line{flex-wrap:wrap}.sb-anim-seg{margin-left:auto}}
+    @media(prefers-reduced-motion:reduce){.sb-anim-panel,.sb-anim-chev,.sb-anim-switch::after{transition:none}}
+    /* ===== akhir ANIMASI SIDEBAR v2.41 (CSS) ===== */
   </style>
   <script src="./vendor/supabase.js"></script>
 </head>
@@ -19283,7 +19310,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 </script>
 
 <script>
-/* ===== ANIMASI SIDEBAR v2.40 (kunang-kunang terang / lampion gelap) — blok ini + blok CSS senama mudah dicabut utuh ===== */
+/* ===== ANIMASI SIDEBAR v2.41 (kunang-kunang terang / lampion gelap + pengaturan) — blok ini + blok CSS senama mudah dicabut utuh ===== */
 (function () {
   var sidebar = document.getElementById('sidebar');
   if (!sidebar || document.getElementById('sidebarAmbience')) return;
@@ -19293,9 +19320,26 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
   sidebar.insertBefore(canvas, sidebar.firstChild);
   var ctx = canvas.getContext('2d');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var W = 0, H = 0, raf = 0, running = false, last = 0;
+  var W = 0, H = 0, raf = 0, running = false, last = 0, animT = 0;
   var mix = document.documentElement.classList.contains('dark') ? 1 : 0; /* 0=kunang-kunang, 1=lampion */
   var target = mix;
+  /* --- pengaturan user (per perangkat) --- */
+  var KEY = 'arunika_sidebar_anim_v1';
+  var BRIGHT = { samar: 1, sedang: 1.7, terang: 2.6 };
+  var BLUR = { lembut: 1.7, sedang: 1, tajam: 0.5 };
+  var SPEED = { pelan: 0.5, normal: 1 };
+  var pref = { enabled: true, bright: 'samar', blur: 'sedang', paused: false, speed: 'normal' };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved) {
+      if (typeof saved.enabled === 'boolean') pref.enabled = saved.enabled;
+      if (BRIGHT[saved.bright]) pref.bright = saved.bright;
+      if (BLUR[saved.blur]) pref.blur = saved.blur;
+      if (typeof saved.paused === 'boolean') pref.paused = saved.paused;
+      if (SPEED[saved.speed]) pref.speed = saved.speed;
+    }
+  } catch (e) {}
+  function savePref() { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) {} }
   function rnd(a, b) { return a + Math.random() * (b - a); }
   var flies = [], lanterns = [];
   for (var i = 0; i < 26; i++) flies.push({ x: Math.random(), y: Math.random(), r: rnd(1.1, 2.2), p: rnd(0, 6.28), s: rnd(0.5, 1), dx: rnd(-0.008, 0.008), dy: rnd(-0.006, 0.006) });
@@ -19306,64 +19350,185 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
     W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (reduced.matches) draw(0);
+    if (!running) drawScene(ctx, W, H, animT, 1);
   }
-  function glow(x, y, r, inner, outer) {
-    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  function glow(c, x, y, r, inner, outer) {
+    var g = c.createRadialGradient(x, y, 0, x, y, Math.max(0.1, r));
     g.addColorStop(0, inner); g.addColorStop(1, outer);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, Math.max(0.1, r), 0, 6.2832); c.fill();
   }
-  function draw(t) {
-    ctx.clearRect(0, 0, W, H);
+  function a01(v) { return Math.min(1, v).toFixed(3); }
+  function drawScene(c, w, h, t, scale) {
+    c.clearRect(0, 0, w, h);
+    if (!pref.enabled) return;
     var fa = 1 - mix, la = mix, k, o, tw;
+    var B = BRIGHT[pref.bright], BL = BLUR[pref.blur];
     if (fa > 0.01) for (k = 0; k < flies.length; k++) {
       o = flies[k]; tw = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * 0.0011 * o.s + o.p), 2);
-      glow(o.x * W, o.y * H, o.r * 5, 'rgba(255,214,120,' + (0.22 * tw * fa).toFixed(3) + ')', 'rgba(190,205,110,0)');
-      ctx.fillStyle = 'rgba(255,226,150,' + (0.75 * tw * fa).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(o.x * W, o.y * H, o.r, 0, 6.2832); ctx.fill();
+      glow(c, o.x * w, o.y * h, o.r * 5 * BL * scale, 'rgba(255,214,120,' + a01(0.22 * tw * fa * B) + ')', 'rgba(190,205,110,0)');
+      c.fillStyle = 'rgba(255,226,150,' + a01(0.75 * tw * fa * B) + ')';
+      c.beginPath(); c.arc(o.x * w, o.y * h, Math.max(0.4, o.r * scale * (pref.blur === 'tajam' ? 0.8 : 1)), 0, 6.2832); c.fill();
     }
     if (la > 0.01) for (k = 0; k < lanterns.length; k++) {
       o = lanterns[k]; tw = 0.75 + 0.25 * Math.sin(t * 0.0009 + o.p);
-      var lx = (o.x + Math.sin(t * 0.0004 + o.p) * o.sway) * W, ly = o.y * H;
-      glow(lx, ly, o.r * 2.6, 'rgba(243,198,110,' + (0.16 * tw * la).toFixed(3) + ')', 'rgba(232,150,70,0)');
-      glow(lx, ly, o.r, 'rgba(255,214,140,' + (0.28 * tw * la).toFixed(3) + ')', 'rgba(240,160,80,0.02)');
+      var lx = (o.x + Math.sin(t * 0.0004 + o.p) * o.sway) * w, ly = o.y * h;
+      glow(c, lx, ly, o.r * 2.6 * BL * scale, 'rgba(243,198,110,' + a01(0.16 * tw * la * B) + ')', 'rgba(232,150,70,0)');
+      glow(c, lx, ly, o.r * BL * scale, 'rgba(255,214,140,' + a01(0.28 * tw * la * B) + ')', 'rgba(240,160,80,0.02)');
     }
   }
   function step(t) {
     if (!running) return;
     var dt = Math.min(50, t - last || 16); last = t;
+    var sdt = dt * SPEED[pref.speed];
+    animT += sdt;
     if (mix !== target) {
       var d = dt / 1150; /* silang halus ~1,15 detik */
       mix = target > mix ? Math.min(target, mix + d) : Math.max(target, mix - d);
     }
     flies.forEach(function (o) {
-      o.x += o.dx * dt / 1000 + Math.sin(t * 0.0006 + o.p) * 0.00012;
-      o.y += o.dy * dt / 1000 + Math.cos(t * 0.0005 + o.p) * 0.00010;
+      o.x += o.dx * sdt / 1000 + Math.sin(animT * 0.0006 + o.p) * 0.00012 * SPEED[pref.speed];
+      o.y += o.dy * sdt / 1000 + Math.cos(animT * 0.0005 + o.p) * 0.00010 * SPEED[pref.speed];
       if (o.x < -0.03) o.x = 1.03; if (o.x > 1.03) o.x = -0.03;
       if (o.y < -0.03) o.y = 1.03; if (o.y > 1.03) o.y = -0.03;
     });
     lanterns.forEach(function (o) {
-      o.y -= o.v * dt / 1000;
+      o.y -= o.v * sdt / 1000;
       if (o.y < -0.06) { o.y = 1.06; o.x = Math.random(); }
     });
-    draw(t);
+    drawScene(ctx, W, H, animT, 1);
+    drawPreview();
     raf = requestAnimationFrame(step);
   }
-  function start() { if (!running && !reduced.matches && !document.hidden) { running = true; last = 0; raf = requestAnimationFrame(step); } }
+  function canRun() { return pref.enabled && !pref.paused && !reduced.matches && !document.hidden; }
+  function start() { if (!running && canRun()) { running = true; last = 0; raf = requestAnimationFrame(step); } }
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); }
+  function applyPref() {
+    canvas.style.display = pref.enabled ? '' : 'none';
+    if (!pref.enabled) { stop(); ctx.clearRect(0, 0, W, H); }
+    else if (canRun()) start();
+    else { stop(); drawScene(ctx, W, H, animT, 1); }
+    drawPreview();
+    syncSettingsUI();
+  }
   new MutationObserver(function () {
     target = document.documentElement.classList.contains('dark') ? 1 : 0;
-    if (reduced.matches) { mix = target; draw(0); } else start();
+    if (!pref.enabled) return;
+    if (reduced.matches || pref.paused) { mix = target; drawScene(ctx, W, H, animT, 1); drawPreview(); }
+    else start();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   if (window.ResizeObserver) new ResizeObserver(resize).observe(sidebar);
   window.addEventListener('resize', resize);
-  if (reduced.addEventListener) reduced.addEventListener('change', function () { reduced.matches ? (stop(), mix = target, draw(0)) : start(); });
-  resize(); start();
+  if (reduced.addEventListener) reduced.addEventListener('change', function () {
+    if (reduced.matches) { stop(); mix = target; drawScene(ctx, W, H, animT, 1); drawPreview(); } else start();
+  });
+
+  /* --- pratinjau mini di panel pengaturan --- */
+  var prevCanvas = null, prevCtx = null;
+  function drawPreview() {
+    if (!prevCanvas || !prevCanvas.isConnected) return;
+    var r = prevCanvas.getBoundingClientRect();
+    if (r.width < 10) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(r.width), h = Math.round(r.height);
+    if (prevCanvas.width !== w * dpr || prevCanvas.height !== h * dpr) {
+      prevCanvas.width = w * dpr; prevCanvas.height = h * dpr;
+    }
+    prevCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawScene(prevCtx, w, h, animT, 0.75);
+    var lbl = prevCanvas.parentNode && prevCanvas.parentNode.querySelector('span');
+    if (lbl) lbl.textContent = !pref.enabled ? 'Animasi nonaktif' : (target ? '🌙 Lampion · mode gelap' : '✨ Kunang-kunang · mode terang');
+  }
+
+  /* --- panel pengaturan: satu baris ringkas, diklik baru terbuka --- */
+  var panelOpen = false;
+  function summaryText() {
+    if (!pref.enabled) return 'Nonaktif';
+    var b = { samar: 'Samar', sedang: 'Sedang', terang: 'Terang' }[pref.bright];
+    return 'Aktif · ' + b + (pref.paused ? ' · Jeda' : '');
+  }
+  function segHTML(group, opts, val) {
+    return '<div class="sb-anim-seg" role="group">' + opts.map(function (o) {
+      return '<button type="button" data-sb-group="' + group + '" data-sb-val="' + o[0] + '" aria-pressed="' + (val === o[0]) + '">' + o[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  function buildSettings() {
+    var wrap = document.createElement('div');
+    wrap.className = 'sb-anim-wrap' + (panelOpen ? ' open' : '');
+    wrap.id = 'sbAnimSettings';
+    wrap.innerHTML =
+      '<button type="button" class="sb-anim-row" id="sbAnimToggle" aria-expanded="' + panelOpen + '">' +
+        '<span class="sb-anim-ic">✨</span>' +
+        '<span><b>Animasi Sidebar</b><small>Kunang-kunang &amp; lampion di belakang menu</small></span>' +
+        '<span class="sb-anim-sum" id="sbAnimSummary">' + summaryText() + '</span>' +
+        '<span class="sb-anim-chev">▾</span>' +
+      '</button>' +
+      '<div class="sb-anim-panel"><div class="sb-anim-inner">' +
+        '<div class="sb-anim-prev"><canvas id="sbAnimPreview" aria-hidden="true"></canvas><span></span></div>' +
+        '<div class="sb-anim-line"><span><b>Pakai animasi sidebar</b><small>Mau memakai animasi di sidebar atau tidak</small></span>' +
+          '<button type="button" class="sb-anim-switch" id="sbAnimEnabled" role="switch" aria-checked="' + pref.enabled + '" aria-label="Pakai animasi sidebar"></button></div>' +
+        '<div class="sb-anim-opts' + (pref.enabled ? '' : ' sb-anim-dim') + '" style="display:grid;gap:14px">' +
+        '<div class="sb-anim-line"><span><b>Kecerahan</b><small>Seberapa terang cahayanya</small></span>' +
+          segHTML('bright', [['samar', 'Samar'], ['sedang', 'Sedang'], ['terang', 'Terang']], pref.bright) + '</div>' +
+        '<div class="sb-anim-line"><span><b>Blur cahaya</b><small>Lembut menyebar atau tajam titiknya</small></span>' +
+          segHTML('blur', [['lembut', 'Lembut'], ['sedang', 'Sedang'], ['tajam', 'Tajam']], pref.blur) + '</div>' +
+        '<div class="sb-anim-line"><span><b>Kecepatan</b><small>Gerak melayangnya</small></span>' +
+          segHTML('speed', [['pelan', 'Pelan'], ['normal', 'Normal']], pref.speed) + '</div>' +
+        '<div class="sb-anim-line"><span><b>Jeda gerakan</b><small>Cahaya tetap terlihat, geraknya berhenti</small></span>' +
+          '<button type="button" class="sb-anim-switch" id="sbAnimPaused" role="switch" aria-checked="' + pref.paused + '" aria-label="Jeda gerakan"></button></div>' +
+        '</div>' +
+      '</div></div>';
+    wrap.querySelector('#sbAnimToggle').addEventListener('click', function () {
+      panelOpen = !panelOpen;
+      wrap.classList.toggle('open', panelOpen);
+      this.setAttribute('aria-expanded', panelOpen);
+      if (panelOpen) requestAnimationFrame(drawPreview);
+    });
+    wrap.querySelector('#sbAnimEnabled').addEventListener('click', function () {
+      pref.enabled = !pref.enabled; savePref(); applyPref();
+    });
+    wrap.querySelector('#sbAnimPaused').addEventListener('click', function () {
+      pref.paused = !pref.paused; savePref(); applyPref();
+    });
+    wrap.querySelectorAll('[data-sb-group]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        pref[btn.dataset.sbGroup] = btn.dataset.sbVal; savePref(); applyPref();
+      });
+    });
+    prevCanvas = wrap.querySelector('#sbAnimPreview');
+    prevCtx = prevCanvas.getContext('2d');
+    return wrap;
+  }
+  function syncSettingsUI() {
+    var wrap = document.getElementById('sbAnimSettings');
+    if (!wrap) return;
+    var sum = wrap.querySelector('#sbAnimSummary'); if (sum) sum.textContent = summaryText();
+    var en = wrap.querySelector('#sbAnimEnabled'); if (en) en.setAttribute('aria-checked', pref.enabled);
+    var pa = wrap.querySelector('#sbAnimPaused'); if (pa) pa.setAttribute('aria-checked', pref.paused);
+    var opts = wrap.querySelector('.sb-anim-opts'); if (opts) opts.classList.toggle('sb-anim-dim', !pref.enabled);
+    wrap.querySelectorAll('[data-sb-group]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', pref[btn.dataset.sbGroup] === btn.dataset.sbVal);
+    });
+  }
+  function injectSettings() {
+    if (document.getElementById('sbAnimSettings')) return;
+    var form = document.getElementById('settingsForm');
+    if (!form || !form.parentNode) return;
+    form.parentNode.insertBefore(buildSettings(), form.nextSibling);
+    if (panelOpen) requestAnimationFrame(drawPreview);
+  }
+  var injectTimer = 0;
+  new MutationObserver(function () {
+    if (document.getElementById('sbAnimSettings') || !document.getElementById('settingsForm')) return;
+    clearTimeout(injectTimer); injectTimer = setTimeout(injectSettings, 60);
+  }).observe(document.body, { childList: true, subtree: true });
+
+  resize(); applyPref(); injectSettings();
 })();
-/* ===== akhir ANIMASI SIDEBAR v2.40 (JS) ===== */
+/* ===== akhir ANIMASI SIDEBAR v2.41 (JS) ===== */
 </script>
 
+<!-- v2.41 Pengaturan Animasi Sidebar di Pengaturan: satu baris ringkas, diklik baru terbuka; user memilih pakai animasi atau tidak, tingkat kecerahan (Samar/Sedang/Terang), blur cahaya (Lembut/Sedang/Tajam), kecepatan, dan jeda gerakan, dengan pratinjau mini; pilihan tersimpan per perangkat; bawaan Aktif · Samar seperti v2.40; sidebar tetap warna asli di kedua mode; reduced-motion dihormati; Supabase/akun/data tidak diubah. -->
 <!-- v2.40 Koreksi animasi sidebar: warna latar sidebar dikembalikan ke warna asli/gelapnya di kedua mode (mode terang tidak lagi sage, teks menu kembali terang seperti aslinya); kunang-kunang mode terang dan lampion mode gelap tetap samar di belakang menu dengan transisi silang halus ~1,15 detik; reduced-motion dihormati; Supabase/akun/data tidak diubah. -->
 <!-- v2.39 Animasi sidebar: kunang-kunang samar di mode terang, lampion samar di mode gelap, transisi silang halus ~1,15 detik; menu tetap terbaca, reduced-motion dihormati, blok CSS/JS senama mudah dicabut; Supabase/akun/data tidak diubah. -->
 <!-- v2.38 Harmonisasi bahasa Kenali Diri dengan suara ARUNIKA DIRI: kami menjadi aku, label dan atribusi seragam, pertanyaan Ritme dan butir Self-Compassion lebih sederhana, panduan bahasa cinta memakai dia; istilah/kategori asli dan redaksi tervalidasi WHO-5 dipertahankan persis; skor, data, fitur, dan animasi terlindung tidak diubah. -->

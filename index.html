@@ -8883,7 +8883,7 @@
         `;
       }
 
-      // ======================== PANDUAN PENGGUNAAN (v2.36) ========================
+      // ======================== PANDUAN PENGGUNAAN (v2.37) ========================
       window.guideSearch = function (q) {
         q = (q || '').trim().toLowerCase();
         let shown = 0;
@@ -8915,9 +8915,9 @@
         return `
           <style>.gd-sec summary::-webkit-details-marker{display:none}.gd-sec summary{list-style:none}</style><div class="max-w-4xl mx-auto space-y-4">
             <div class="card p-6 space-y-3" style="background: linear-gradient(135deg, rgba(252,248,241,0.95), rgba(232,244,238,0.88)); border-color: rgba(46,125,91,0.16);">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold" style="background: var(--mint-bg); color: var(--mint-solid);">✨ Panduan Pengguna ARUNIKA DIRI</div>
-              <h1 class="text-xl sm:text-2xl font-extrabold" style="font-family: 'Lora', Georgia, serif; color: #263038;">Kenali Setiap Ruang di ARUNIKA DIRI</h1>
-              <p class="text-xs sm:text-sm leading-relaxed" style="color: #4A555E;">Sepuluh menu, enam tes Kenali Diri, dan banyak ruang kecil untuk merawat harimu. Pakai yang kamu butuhkan hari ini saja — pelan-pelan, sesuai ritmemu. Ketik kata kunci untuk mencari, atau ketuk judul bagian untuk membuka dan menutupnya.</p>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold" style="background: var(--mint-bg); color: var(--mint-solid);">🌅 Panduan ARUNIKA DIRI</div>
+              <h1 class="text-xl sm:text-2xl font-extrabold" style="font-family: 'Lora', Georgia, serif; color: #263038;">Hai, ini ruangmu. Aku temani mengenalnya, pelan-pelan.</h1>
+              <p class="text-xs sm:text-sm leading-relaxed" style="color: #4A555E;">Di sini ada sepuluh menu, enam tes Kenali Diri, dan banyak ruang kecil untuk merawat harimu. Kamu tidak perlu memakai semuanya sekaligus — cukup pilih yang paling kamu butuhkan hari ini, sesuai ritmemu. Kalau sedang mencari sesuatu, ketik saja kata kuncinya di bawah ini, atau ketuk judul bagiannya untuk membuka dan menutup.</p>
               <div class="flex items-center gap-2">
                 <input type="search" placeholder="🔎 Cari di panduan… mis. habit, password, cadangan" aria-label="Cari di panduan"
                   class="flex-1 min-w-0 px-4 py-2.5 rounded-full text-xs border outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text);"
@@ -8925,157 +8925,160 @@
                 <span id="gdCount" class="text-[11px] font-bold shrink-0" style="color: var(--text-3);"></span>
               </div>
             </div>
-            <div id="gdEmpty" class="card p-5 text-center text-xs" style="display:none; color: var(--text-2);">🌿 Tidak ada bagian yang cocok. Coba kata lain, misalnya “habit”, “surat”, atau “sinkron”.</div>
+            <div id="gdEmpty" class="card p-5 text-center text-xs" style="display:none; color: var(--text-2);">🌿 Hmm, belum ada bagian yang cocok. Coba kata lain ya, misalnya “habit”, “surat”, atau “sinkron”.</div>
 
-            ${sec('🌅', 'Mulai & Masuk Akun', `
-              <p>Di layar masuk kamu bisa <strong>Masuk</strong> dengan email dan kata sandi, <strong>Daftar</strong> akun baru, atau memakai <strong>Lupa kata sandi?</strong> untuk menerima tautan pemulihan lewat email. Ada juga pilihan memakai aplikasi <strong>tanpa akun (mode lokal)</strong>: data hanya tersimpan di perangkat itu dan tidak tersinkron — masuk akun bila ingin data yang sama di HP dan laptop.</p>
+            ${sec('🌅', 'Mulai & Masuk Akun — pelan-pelan saja', `
+              <p>Selamat datang. Di layar masuk, kamu bisa <strong>Masuk</strong> dengan email dan kata sandi, <strong>Daftar</strong> akun baru, atau ketuk <strong>Lupa kata sandi?</strong> kalau kamu butuh tautan pemulihan lewat email. Kamu juga boleh mulai <strong>tanpa akun (mode lokal)</strong> dulu — hanya saja, datamu akan tinggal di perangkat itu saja dan belum tersinkron. Nanti kalau kamu ingin ruang yang sama di HP dan laptop, masuk akun ya.</p>
               ${grid2([
-                ['Panduan awal:', 'pengguna baru disambut panduan singkat dan diminta nama panggilan. Bisa diulang kapan saja lewat Pengaturan → Ulangi Panduan Awal.'],
-                ['Paling nyaman:', 'ARUNIKA DIRI paling lapang dibuka di laptop/tablet memakai Google Chrome, tapi semua fitur tetap bisa dipakai di HP.'],
-                ['Pasang di layar utama:', 'lewat menu browser “Tambahkan ke Layar Utama”, ARUNIKA terbuka seperti aplikasi dan bisa dipakai offline setelah pernah dimuat.'],
-                ['Tema terang/gelap:', 'tombol bulan/matahari di sidebar (desktop) atau pojok kanan atas (HP). Pilihanmu diingat di perangkat.']
+                ['Panduan awal:', 'saat pertama datang, kamu akan disambut panduan singkat dan ditanya nama panggilan. Kalau ingin mengulanginya, buka Pengaturan → Ulangi Panduan Awal.'],
+                ['Paling nyaman:', 'ARUNIKA DIRI terasa paling lapang di laptop/tablet memakai Google Chrome, tapi tenang — semua fiturnya tetap bisa kamu pakai di HP.'],
+                ['Pasang di layar utama:', 'lewat menu browser “Tambahkan ke Layar Utama”, ARUNIKA bisa terbuka seperti aplikasi dan tetap bisa dipakai offline setelah pernah dimuat.'],
+                ['Tema terang/gelap:', 'ketuk tombol bulan/matahari di sidebar (desktop) atau pojok kanan atas (HP). Pilihanmu akan kuingat di perangkat ini.']
               ])}`, true)}
 
-            ${sec('🧭', 'Sepuluh Menu Utama', `
-              <p>Menu utama ada <strong>sepuluh</strong>. Beberapa menu berisi tab pil yang meluncur di bagian atas halaman:</p>
+            ${sec('🧭', 'Sepuluh Menu Utama — kenalan dulu, yuk', `
+              <p>Ada <strong>sepuluh menu</strong> yang menemanimu di sini. Beberapa menu punya tab pil kecil yang meluncur di bagian atas halaman:</p>
               ${grid2([
-                ['🏠 Beranda', '— titik awal harian: check-in perasaan, Top 3, habit dan agenda hari ini.'],
-                ['📅 Jadwal & Tugas', '— tab Jadwal Harian, To-Do, Eisenhower, dan Rutin.'],
-                ['⏱️ Fokus', '— Pomodoro dengan suara latar, Mode Zen, dan Kiosk.'],
-                ['🧭 Rencana & Target', '— tab Rencana 3 Bulan dan Hitung Mundur.'],
-                ['🌱 Habit Tracker', '— kebiasaan, streak yang memaafkan, dan Kartu Bagikan.'],
-                ['🗓️ Kalender & Evaluasi', '— tab Kalender, Evaluasi Mingguan, Evaluasi Bulanan, Ringkasan Tahunan.'],
-                ['📖 Ruang Diri', '— Refleksi, Bebas, Kapsul Waktu, Wins & Syukur, Surat Senyap, Peluk Diri.'],
-                ['🪞 Kenali Diri', '— enam tes kecil untuk mengenali pola dirimu.'],
-                ['❓ Panduan', '— halaman yang sedang kamu baca ini.'],
+                ['🏠 Beranda', '— tempat harimu dimulai: check-in perasaan, Top 3, habit, dan agenda hari ini.'],
+                ['📅 Jadwal & Tugas', '— tab Jadwal Harian, To-Do, Eisenhower, dan Rutin untuk menata langkahmu.'],
+                ['⏱️ Fokus', '— Pomodoro dengan suara latar, Mode Zen, dan Kiosk untuk menemani fokusmu.'],
+                ['🧭 Rencana & Target', '— tab Rencana 3 Bulan dan Hitung Mundur untuk melihat arahmu.'],
+                ['🌱 Habit Tracker', '— kebiasaan kecilmu, streak yang memaafkan, dan Kartu Bagikan.'],
+                ['🗓️ Kalender & Evaluasi', '— tab Kalender, Evaluasi Mingguan, Evaluasi Bulanan, dan Ringkasan Tahunan.'],
+                ['📖 Ruang Diri', '— Refleksi, Bebas, Kapsul Waktu, Wins & Syukur, Surat Senyap, dan Peluk Diri.'],
+                ['🪞 Kenali Diri', '— enam tes kecil untuk mengenali pola dirimu, pelan-pelan.'],
+                ['❓ Panduan', '— halaman ini, tempat kamu bertanya saat butuh ditemani.'],
                 ['⚙️ Pengaturan', '— profil, notifikasi, cadangan, akun, PIN, dan Traktir Kopi.']
               ])}
-              <p>Di <strong>HP</strong>, bilah bawah berisi Beranda, Jadwal, tombol <strong>+</strong> (Tambah Cepat), Habit, dan Ruang Diri. Menu lainnya dibuka lewat tombol garis tiga di pojok kiri atas. Di desktop/tablet semua menu ada di sidebar kiri.</p>`)}
+              <p>Kalau kamu membuka dari <strong>HP</strong>, bilah bawah berisi Beranda, Jadwal, tombol <strong>+</strong> (Tambah Cepat), Habit, dan Ruang Diri. Menu lainnya bisa kamu buka lewat tombol garis tiga di pojok kiri atas. Di desktop/tablet, semua menu menunggu di sidebar kiri.</p>`)}
 
-            ${sec('🏠', 'Beranda', `
+            ${sec('🏠', 'Beranda — tempat harimu dimulai', `
               <div class="flex flex-wrap gap-2">${goto('home', 'Buka Beranda')}</div>
-              <p>Saat pertama membuka aplikasi di tanggal baru, <strong>Daily Emotional Check-in</strong> menyapamu untuk mengenali perasaan hari ini (bisa diubah lagi lewat kartu Suasana hati). Di Beranda juga ada:</p>
+              <p>Saat kamu pertama membuka aplikasi di tanggal baru, <strong>Daily Emotional Check-in</strong> akan menyapamu sebentar: bagaimana perasaanmu hari ini? Jawabanmu bisa kamu ubah lagi lewat kartu Suasana hati. Di Beranda, kamu juga akan menemukan:</p>
               ${grid2([
-                ['Top 3 Prioritas:', 'maksimal 3 hal terpenting hari ini. Centang selesai bisa dibatalkan lewat tombol Urungkan yang muncul sesaat.'],
-                ['Cek Habit Cepat:', 'hanya habit yang terjadwal hari ini yang tampil; hari istirahat habit tidak dihitung bolos.'],
-                ['Agenda Hari Ini:', 'jadwal hari ini beserta yang sedang berlangsung.'],
-                ['Chip pintasan:', 'Jar of Happiness, Penutup Hari, Kiosk, dan Kartu Bagikan di baris atas.'],
-                ['Jar of Happiness:', 'ketuk chip atau kartunya dan gulungan pesan langsung terbuka. Ketuk Ambil Lagi untuk pesan lain; tema yang kosong otomatis diganti tema yang terisi.'],
-                ['Penutup Hari:', 'refleksi malam singkat untuk menutup hari dengan tenang.'],
-                ['Ruang Bernapas & Tulis Bebas:', 'jeda napas 1 menit dan kertas tulis cepat saat pikiran penuh.'],
-                ['Kartu Bagikan:', 'kartu story 9:16 (Minggu ini, Streak, Fokus, Wins) dari datamu; bagikan langsung atau simpan sebagai PNG.']
+                ['Top 3 Prioritas:', 'cukup maksimal 3 hal terpenting hari ini, tidak perlu semuanya. Kalau tidak sengaja tercentang, tekan Urungkan yang muncul sesaat.'],
+                ['Cek Habit Cepat:', 'hanya habit yang terjadwal hari ini yang tampil. Hari istirahat habitmu tidak akan dihitung bolos, tenang saja.'],
+                ['Agenda Hari Ini:', 'jadwalmu hari ini, termasuk yang sedang berlangsung.'],
+                ['Chip pintasan:', 'Jar of Happiness, Penutup Hari, Kiosk, dan Kartu Bagikan di baris atas, siap kamu ketuk.'],
+                ['Jar of Happiness:', 'ketuk chip atau kartunya, gulungan pesannya langsung terbuka untukmu. Ketuk Ambil Lagi kalau ingin pesan lain; tema yang kosong akan otomatis diganti tema yang terisi.'],
+                ['Penutup Hari:', 'refleksi malam singkat untuk menutup harimu dengan tenang.'],
+                ['Ruang Bernapas & Tulis Bebas:', 'jeda napas 1 menit dan kertas tulis cepat, untuk saat pikiranmu terasa penuh.'],
+                ['Kartu Bagikan:', 'kartu story 9:16 (Minggu ini, Streak, Fokus, Wins) dari datamu sendiri; bagikan langsung atau simpan sebagai PNG.']
               ])}
-              <p><strong>Kartu agenda berikutnya</strong> melayang di pojok bawah bila ada agenda yang sedang berlangsung atau mulai dalam 60 menit: ada tombol Buka Agenda, Tunda 5 mnt, dan Tutup. Ia tidak muncul di menu Jadwal dan tidak menggeser isi halaman.</p>
-              <p><strong>Pengingat cadangan</strong> di Beranda hanya muncul bila belum ada cadangan JSON atau cadangan terakhir sudah 30 hari; setelah muncul sekali atau kamu menekan Nanti, ia diam 30 hari. Cadangan selalu bisa dibuat kapan saja di Pengaturan.</p>`)}
+              <p><strong>Kartu agenda berikutnya</strong> akan melayang lembut di pojok bawah kalau ada agenda yang sedang berlangsung atau mulai dalam 60 menit. Ada tombol Buka Agenda, Tunda 5 mnt, dan Tutup. Ia tidak muncul di menu Jadwal dan tidak akan menggeser isi halamanmu.</p>
+              <p><strong>Pengingat cadangan</strong> di Beranda hanya menyapa bila belum ada cadangan JSON atau cadangan terakhirmu sudah 30 hari. Setelah muncul sekali atau kamu menekan Nanti, ia akan diam 30 hari. Kamu tetap bisa membuat cadangan kapan saja di Pengaturan.</p>`)}
 
-            ${sec('📅', 'Jadwal & Tugas', `
+            ${sec('📅', 'Jadwal & Tugas — menata langkahmu', `
               <div class="flex flex-wrap gap-2">${goto('schedule', 'Jadwal Harian')}${goto('todos', 'To-Do')}${goto('matrix', 'Eisenhower')}${goto('routines', 'Rutin')}</div>
+              <p>Empat ruang untuk membantumu menata hari, tanpa harus terasa kaku:</p>
               ${grid2([
-                ['Jadwal Harian:', 'blok waktu per jam, tarik tugas dari To-Do, muat rutinitas, salin ke esok hari, ekspor .ics ke kalender ponsel. Hari libur nasional dan cuti bersama Indonesia ditandai.'],
-                ['To-Do:', 'tugas mandiri dengan sub-tugas, filter, pencarian, dan Tugas Berulang. Tugas mandiri yang selesai otomatis dibersihkan setelah 24 jam; yang berulang atau terhubung target tetap tersimpan.'],
-                ['Matriks Eisenhower:', 'empat kotak prioritas — Lakukan Sekarang, Jadwalkan, Delegasikan, Kurangi/Nanti. Seret tugas ke kotak yang sesuai.'],
-                ['Rutin:', 'aktivitas berulang harian/mingguan yang disimpan sekali lalu diterapkan ke Jadwal Harian dalam satu klik.']
+                ['Jadwal Harian:', 'blok waktu per jam untuk harimu. Kamu bisa menarik tugas dari To-Do, memuat rutinitas, menyalin ke esok hari, dan mengekspor .ics ke kalender ponsel. Hari libur nasional dan cuti bersama Indonesia juga ditandai.'],
+                ['To-Do:', 'tugas mandiri dengan sub-tugas, filter, pencarian, dan Tugas Berulang. Tugas mandiri yang selesai akan otomatis dibersihkan setelah 24 jam supaya daftarmu tetap ringan; yang berulang atau terhubung target tetap tersimpan.'],
+                ['Matriks Eisenhower:', 'empat kotak prioritas — Lakukan Sekarang, Jadwalkan, Delegasikan, Kurangi/Nanti. Seret tugasmu ke kotak yang terasa paling pas.'],
+                ['Rutin:', 'aktivitas berulang harian/mingguan yang kamu simpan sekali, lalu bisa diterapkan ke Jadwal Harian dalam satu klik.']
               ])}
-              <p><strong>Lonceng “Ingatkan saya”</strong> ada di tiap agenda dan tugas, dan secara bawaan <strong>mati</strong> — nyalakan hanya untuk yang benar-benar perlu diingatkan. Pengingat dalam aplikasi muncul saat ARUNIKA terbuka; untuk pengingat saat aplikasi tertutup, aktifkan Notifikasi di ponsel di Pengaturan (lihat bagian Pengaturan).</p>
-              <p>Menambah cepat: tombol <strong>+</strong> di bilah bawah HP, atau tekan <strong>N</strong> di keyboard (di luar kotak ketik) untuk tugas, jadwal, atau habit baru.</p>`)}
+              <p><strong>Lonceng “Ingatkan saya”</strong> ada di tiap agenda dan tugas, dan secara bawaan <strong>mati</strong> — nyalakan hanya untuk yang benar-benar perlu mengingatkanmu, supaya harimu tidak terasa berisik. Pengingat dalam aplikasi muncul saat ARUNIKA terbuka; untuk pengingat saat aplikasi tertutup, aktifkan Notifikasi di ponsel di Pengaturan (lihat bagian Pengaturan).</p>
+              <p>Kalau ingin menambah cepat: ketuk tombol <strong>+</strong> di bilah bawah HP, atau tekan <strong>N</strong> di keyboard (di luar kotak ketik) untuk tugas, jadwal, atau habit baru.</p>`)}
 
-            ${sec('⏱️', 'Fokus & Rencana', `
+            ${sec('⏱️', 'Fokus & Rencana — satu langkah pada satu waktu', `
               <div class="flex flex-wrap gap-2">${goto('pomodoro', 'Pomodoro')}${goto('quarterly', 'Rencana 3 Bulan')}${goto('countdown', 'Hitung Mundur')}</div>
               ${grid2([
-                ['Pomodoro:', 'sesi fokus dan istirahat yang bisa dihubungkan ke tugas, suara latar (hujan, ombak, noise, teduh), Mode Zen, dan Kiosk layar penuh. Saat sesi tuntas ada bunyi dan lonceng lembut.'],
-                ['Rencana 3 Bulan:', 'target besar per kuartal (Q1 Jan–Mar, Q2 Apr–Jun, Q3 Jul–Sep, Q4 Okt–Des) dipecah jadi milestone; milestone bisa dikirim ke To-Do, Jadwal Harian, atau Hitung Mundur. Ada kategori Ibadah dan Isi Manual.'],
-                ['Hitung Mundur:', 'hari menuju tanggal penting; pada hari-H kartunya merayakan sebentar.'],
-                ['Kenapa 90 hari?', 'cukup dekat untuk menjaga fokus, cukup panjang untuk membentuk kebiasaan (rata-rata ±66 hari menurut penelitian Lally dkk.), dan cepat ditinjau ulang.']
+                ['Pomodoro:', 'sesi fokus dan istirahat yang bisa kamu hubungkan ke tugas, lengkap dengan suara latar (hujan, ombak, noise, teduh), Mode Zen, dan Kiosk layar penuh. Saat sesimu tuntas, ada bunyi dan lonceng lembut yang menyambutmu.'],
+                ['Rencana 3 Bulan:', 'target besarmu per kuartal (Q1 Jan–Mar, Q2 Apr–Jun, Q3 Jul–Sep, Q4 Okt–Des) dipecah jadi milestone kecil. Milestone bisa kamu kirim ke To-Do, Jadwal Harian, atau Hitung Mundur. Ada kategori Ibadah dan Isi Manual juga.'],
+                ['Hitung Mundur:', 'hari menuju tanggal pentingmu; pada hari-H, kartunya akan merayakannya sebentar bersamamu.'],
+                ['Kenapa 90 hari?', 'cukup dekat untuk menjaga fokusmu, cukup panjang untuk membentuk kebiasaan (rata-rata ±66 hari menurut penelitian Lally dkk.), dan cukup cepat untuk ditinjau ulang.']
               ])}`)}
 
-            ${sec('🗓️', 'Kalender & Evaluasi', `
+            ${sec('🗓️', 'Kalender & Evaluasi — melihat perjalananmu', `
               <div class="flex flex-wrap gap-2">${goto('calendar', 'Kalender')}${goto('weekly', 'Mingguan')}${goto('monthly', 'Bulanan')}${goto('yearly', 'Tahunan')}</div>
+              <p>Sesekali, menoleh ke belakang juga bagian dari bertumbuh. Di sini kamu bisa melihatnya dengan lembut:</p>
               ${grid2([
-                ['Kalender:', 'agenda, momen penting, dan hari libur nasional/cuti bersama dalam tampilan bulanan. Ganti bulan dengan panah; kalender bergeser searah panahnya.'],
-                ['Evaluasi Mingguan:', 'rekap 7 hari terakhir, Strip Mood Sen–Min, highlight, dan ruang evaluasi singkat.'],
-                ['Evaluasi Bulanan:', 'ringkasan habit, fokus, jadwal, dan Grafik Tren Mood per Minggu; bisa disalin atau dicetak jadi PDF.'],
-                ['Ringkasan Tahunan:', 'gambaran besar setahun: habit, sesi fokus, jurnal, dan capaian tiap bulan.']
+                ['Kalender:', 'agenda, momen penting, dan hari libur nasional/cuti bersama dalam tampilan bulanan. Ganti bulan dengan panah; kalendernya akan bergeser searah panahnya.'],
+                ['Evaluasi Mingguan:', 'rekap 7 hari terakhirmu, Strip Mood Sen–Min, highlight, dan ruang evaluasi singkat.'],
+                ['Evaluasi Bulanan:', 'ringkasan habit, fokus, jadwal, dan Grafik Tren Mood per Minggu; bisa kamu salin atau cetak jadi PDF.'],
+                ['Ringkasan Tahunan:', 'gambaran besar setahun perjalananmu: habit, sesi fokus, jurnal, dan capaian tiap bulan.']
               ])}`)}
 
-            ${sec('🌱', 'Habit Tracker', `
+            ${sec('🌱', 'Habit Tracker — kecil-kecil, tapi jalan terus', `
               <div class="flex flex-wrap gap-2">${goto('habits', 'Buka Habit Tracker')}</div>
-              <p>Saat menambah atau mengubah habit, pilih <strong>Jadwal Habit: Setiap hari</strong> atau <strong>Hari tertentu</strong> lalu ketuk hari-harinya (mis. Sen Rab Jum). Target mingguan menyesuaikan jumlah hari pilihanmu, dan label harinya tampil di daftar.</p>
+              <p>Saat menambah atau mengubah habit, pilih <strong>Jadwal Habit: Setiap hari</strong> atau <strong>Hari tertentu</strong>, lalu ketuk hari-harinya (mis. Sen Rab Jum). Target mingguanmu akan menyesuaikan jumlah hari pilihanmu, dan label harinya tampil di daftar.</p>
               ${grid2([
-                ['Streak yang memaafkan:', 'satu hari jeda per minggu (ditandai ☾) tidak memutus streak dan tidak menambah hitungan; bolos kedua di minggu yang sama baru memutusnya. Hari yang belum dicentang hari ini tidak memakai jatah jeda.'],
-                ['Hari tidak terjadwal:', 'tidak dihitung bolos, tidak memutus streak, dan tidak masuk penyebut persentase, heatmap, maupun evaluasi.'],
-                ['Perayaan tonggak:', 'streak 3, 7, 14, dan 30 hari dirayakan sekali, lengkap dengan tombol bagikan streak.'],
+                ['Streak yang memaafkan:', 'satu hari jeda per minggu (ditandai ☾) tidak memutus streak dan tidak menambah hitungan; bolos kedua di minggu yang sama baru memutusnya. Hari ini yang belum kamu centang tidak memakai jatah jeda — harimu belum selesai, kok.'],
+                ['Hari tidak terjadwal:', 'tidak dihitung bolos, tidak memutus streak, dan tidak masuk penyebut persentase, heatmap, maupun evaluasi. Istirahat juga bagian dari ritme.'],
+                ['Perayaan tonggak:', 'streak 3, 7, 14, dan 30 hari akan dirayakan sekali bersamamu, lengkap dengan tombol bagikan streak.'],
                 ['Kartu Bagikan:', 'dari Beranda, Habit Tracker, atau perayaan streak; varian Minggu ini, Streak, Fokus, Wins dalam format story 9:16.']
               ])}`)}
 
-            ${sec('📖', 'Ruang Diri', `
+            ${sec('📖', 'Ruang Diri — ruang aman untuk hatimu', `
               <div class="flex flex-wrap gap-2">${goto('journal', 'Buka Ruang Diri')}</div>
-              <p>Enam ruang pribadi dalam satu menu:</p>
+              <p>Enam ruang pribadi dalam satu menu. Masuklah ke yang paling kamu butuhkan hari ini:</p>
               ${grid2([
-                ['Refleksi:', 'jurnal harian terpandu dengan pertanyaan lembut.'],
-                ['Bebas:', 'kertas tulis bebas, bisa dengan dikte suara bila perangkat mendukung.'],
-                ['Kapsul Waktu:', 'tulis pesan untuk dirimu di masa depan dan buka pada tanggalnya.'],
-                ['Wins & Syukur:', 'kemenangan kecil dan hal yang disyukuri, bahan bakar Jar of Happiness.'],
+                ['Refleksi:', 'jurnal harian terpandu dengan pertanyaan-pertanyaan lembut.'],
+                ['Bebas:', 'kertas tulis bebas untuk mengeluarkan isi kepalamu, bisa dengan dikte suara bila perangkatmu mendukung.'],
+                ['Kapsul Waktu:', 'tulis pesan untuk dirimu di masa depan, lalu buka pada tanggalnya.'],
+                ['Wins & Syukur:', 'kemenangan kecil dan hal-hal yang kamu syukuri — bahan bakar Jar of Happiness-mu.'],
                 ['Surat Senyap:', 'surat yang tidak dikirim ke siapa pun; simpan, baca kembali terjadwal, atau Lepaskan secara simbolik (murni animasi, tidak pernah terkirim). Mode Privat mengaburkan pratinjau di layar.'],
                 ['Peluk Diri:', 'refleksi 15 langkah dalam ruang redup; di akhir, AI Cahaya Arunika merangkai surat pelukan dari jawabanmu untuk disimpan di arsip. Ini teman refleksi, bukan pengganti pendampingan profesional.']
               ])}
-              <p>Semua tulisan terikat hanya ke akunmu. Menyimpan jurnal ditandai tunas kecil yang tumbuh di atas pemberitahuan.</p>`)}
+              <p>Semua tulisanmu terikat hanya ke akunmu. Saat kamu menyimpan jurnal, tunas kecil akan tumbuh di atas pemberitahuan — tanda kecil bahwa kamu sudah merawat dirimu hari ini.</p>`)}
 
-            ${sec('🪞', 'Kenali Diri — Enam Tes', `
+            ${sec('🪞', 'Kenali Diri — Enam Tes, pelan-pelan', `
               <div class="flex flex-wrap gap-2">${goto('kenali', 'Buka Kenali Diri')}</div>
-              <p>Galeri enam kartu tes; ketuk kartu untuk masuk ke ruang tesnya. Ring di atas menunjukkan berapa tes yang sudah kamu selesaikan dari enam. Hasil tersimpan di akunmu, ikut sinkron dan cadangan, dan bisa diulang atau dihapus kapan saja. Semua hasil adalah <strong>kecenderungan saat ini untuk refleksi, bukan diagnosis dan bukan label selamanya</strong>.</p>
+              <p>Galeri enam kartu tes; ketuk kartunya untuk masuk ke ruang tesnya. Ring di atas menunjukkan berapa tes yang sudah kamu selesaikan dari enam. Hasilmu tersimpan di akunmu, ikut sinkron dan cadangan, dan bisa kamu ulang atau hapus kapan saja. Ingat ya: semua hasil adalah <strong>kecenderungan saat ini untuk refleksi, bukan diagnosis dan bukan label selamanya</strong>. Kamu selalu lebih luas dari hasil tes mana pun.</p>
               ${grid2([
-                ['🦁 Ritme Hariku:', '19 pertanyaan jam biologis (adaptasi MEQ Horne & Östberg) + 3 pertanyaan tidur pendamping; hasil maskot Singa, Beruang, Serigala, atau Lumba-lumba (kerangka populer Michael Breus) dengan jendela fokus dan saran Penutup Hari yang bisa diterapkan.'],
-                ['💗 Cara Aku Merasa Diperhatikan:', '30 pasangan pilihan bahasa cinta (kerangka Gary Chapman) untuk pasangan, keluarga, atau teman; profil kelimanya dengan skor /12, panduan berbicara, dan kartu bagikan. Penelitian belum mendukung satu bahasa utama yang tetap, jadi bacalah sebagai profil.'],
-                ['🧩 Profil Kepribadian Big Five:', '20 pernyataan sederhana (Mini-IPIP/IPIP); lima sisi Extraversion, Agreeableness, Conscientiousness, Neuroticism, Openness to Experience dengan persentase dan strategi kecil.'],
-                ['🌤️ Cek Kesejahteraan WHO-5:', 'tepat 5 butir resmi WHO tentang 2 minggu terakhir, skor 0–100, rincian tiap butir, grafik tren riwayat, dan satu langkah kecil. Privat, tanpa tombol bagikan. Skor rendah bukan vonis; bila terasa berat berkepanjangan, pertimbangkan bercerita ke orang tepercaya atau profesional.'],
+                ['🦁 Ritme Hariku:', '19 pertanyaan jam biologis (adaptasi MEQ Horne & Östberg) + 3 pertanyaan tidur pendamping; hasil maskot Singa, Beruang, Serigala, atau Lumba-lumba (kerangka populer Michael Breus) dengan jendela fokus dan saran Penutup Hari yang bisa kamu terapkan.'],
+                ['💗 Cara Aku Merasa Diperhatikan:', '30 pasangan pilihan bahasa cinta (kerangka Gary Chapman) untuk pasangan, keluarga, atau teman; profil kelimanya dengan skor /12, panduan berbicara, dan kartu bagikan. Penelitian belum mendukung satu bahasa utama yang tetap, jadi bacalah sebagai profil, bukan vonis.'],
+                ['🧩 Profil Kepribadian Big Five:', '20 pernyataan sederhana (Mini-IPIP/IPIP); lima sisi Extraversion, Agreeableness, Conscientiousness, Neuroticism, Openness to Experience dengan persentase dan strategi kecil untukmu.'],
+                ['🌤️ Cek Kesejahteraan WHO-5:', 'tepat 5 butir resmi WHO tentang 2 minggu terakhirmu, skor 0–100, rincian tiap butir, grafik tren riwayat, dan satu langkah kecil. Privat, tanpa tombol bagikan. Skor rendah bukan vonis; bila terasa berat berkepanjangan, pertimbangkan bercerita ke orang tepercaya atau profesional — kamu tidak harus menanggungnya sendiri.'],
                 ['🫂 Welas Asih pada Diri:', 'Self-Compassion Scale penuh 26 butir (Neff); skor total, 3 pilar, 6 subskala, saran pilar terlemah, pintasan Peluk Diri dan Bernapas. Privat, tanpa kartu bagikan.'],
                 ['🧭 Peta Batas Diriku:', 'tes orisinal ARUNIKA, 30 situasi di 7 area (waktu, tenaga, uang, emosi, pekerjaan, keluarga, digital); peta radar, kalimat menolak sopan siap salin, latihan 7 hari dengan pengingat pagi opsional. Kartu bagikannya hanya ringkasan.']
               ])}`)}
 
-            ${sec('⚙️', 'Pengaturan, Keamanan & Privasi', `
+            ${sec('⚙️', 'Pengaturan, Keamanan & Privasi — ruangmu, aturanmu', `
               <div class="flex flex-wrap gap-2">${goto('settings', 'Buka Pengaturan')}</div>
               ${grid2([
                 ['Profil:', 'nama panggilan untuk sapaan, target fokus harian, dan Ulangi Panduan Awal.'],
-                ['Ganti Password:', 'di kartu Akun & Sinkronisasi Cloud. Isi password saat ini, baru (minimal 8 karakter), dan ulangi, lalu geser tombol konfirmasi sampai ujung; ada opsi keluar dari perangkat lain. Lupa password saat ini? Keluar lalu pakai Lupa kata sandi? di layar masuk.'],
-                ['Kunci Privasi PIN:', 'PIN 4 digit untuk membuka aplikasi di perangkat ini. PIN tersimpan di perangkat, bukan pengganti kata sandi akun.'],
-                ['Cadangan & Pemulihan:', 'Export/Impor Cadangan JSON kapan saja. Pengingat cadangan di Beranda diam 30 hari setelah muncul atau ditunda. Impor dan pengosongan data selalu mencadangkan data sekarang dulu.'],
-                ['Sinkronisasi & offline:', 'masuk akun yang sama di HP dan laptop, data tersinkron otomatis. Offline, perubahan tersimpan lokal dan terkirim saat koneksi kembali; tombol Sinkronkan Sekarang untuk memaksa. Bila versi perangkat dan cloud berbeda, ARUNIKA meminta pilihanmu dan mencadangkan versi lain, tidak menimpa diam-diam.'],
+                ['Ganti Password:', 'di kartu Akun & Sinkronisasi Cloud. Isi password saat ini, baru (minimal 8 karakter), dan ulangi, lalu geser tombol konfirmasi sampai ujung; ada opsi keluar dari perangkat lain. Lupa password saat ini? Keluar dulu, lalu pakai Lupa kata sandi? di layar masuk.'],
+                ['Kunci Privasi PIN:', 'PIN 4 digit untuk membuka aplikasi di perangkat ini. PIN tersimpan di perangkat, bukan pengganti kata sandi akunmu.'],
+                ['Cadangan & Pemulihan:', 'Export/Impor Cadangan JSON kapan saja. Pengingat cadangan di Beranda diam 30 hari setelah muncul atau ditunda. Impor dan pengosongan data selalu mencadangkan data sekarang dulu, supaya kamu tetap punya jalan pulang.'],
+                ['Sinkronisasi & offline:', 'masuk akun yang sama di HP dan laptop, datamu tersinkron otomatis. Saat offline, perubahanmu tersimpan lokal dan terkirim saat koneksi kembali; tombol Sinkronkan Sekarang untuk memaksa. Bila versi perangkat dan cloud berbeda, ARUNIKA akan meminta pilihanmu dan mencadangkan versi lain — tidak menimpa diam-diam.'],
                 ['Notifikasi di ponsel:', 'saklar di Pengaturan agar pengingat tetap datang walau aplikasi tertutup. Syaratnya: ARUNIKA terpasang di layar utama, izin notifikasi diberikan, dan lonceng item-nya menyala. Bila pengingat tertutup belum datang di perangkatmu, pengingat dalam aplikasi tetap berjalan saat ARUNIKA terbuka.'],
-                ['Jar & kutipan:', 'isi gulungan Jar of Happiness dan koleksi kutipan pribadimu sendiri.'],
-                ['Suara & gerak:', 'suara latar dan bunyi momen bisa diatur; animasi mikro ARUNIKA bergerak sekali lalu diam, dan mengikuti pengaturan kurangi gerakan (reduced motion) perangkatmu.'],
+                ['Jar & kutipan:', 'isi gulungan Jar of Happiness dan koleksi kutipan pribadimu sendiri, dengan kata-katamu sendiri.'],
+                ['Suara & gerak:', 'suara latar dan bunyi momen bisa kamu atur; animasi mikro ARUNIKA bergerak sekali lalu diam, dan mengikuti pengaturan kurangi gerakan (reduced motion) perangkatmu.'],
                 ['☕ Traktir Kopi Kreatornya:', 'baris dan tombol melayang di Pengaturan membuka QRIS; pindai dengan aplikasi bank/e-wallet apa pun, nominal bebas. Dibuat pelan-pelan, dengan hati.']
               ])}
-              <p>Data tiap akun terpisah. Hasil tes, jurnal, dan surat hanya milik akunmu; kartu bagikan hanya memuat ringkasan yang kamu pilih untuk dibagikan.</p>`)}
+              <p>Data tiap akun terpisah. Hasil tes, jurnal, dan suratmu hanya milik akunmu; kartu bagikan hanya memuat ringkasan yang kamu pilih untuk dibagikan.</p>`)}
 
-            ${sec('❓', 'Pertanyaan yang Sering Muncul', `
+            ${sec('❓', 'Pertanyaan yang Sering Muncul — tanya saja', `
               <div class="space-y-2">
-                ${faq('Harus mulai dari mana kalau baru pertama kali pakai?', 'Mulai dari yang paling ringan: isi check-in perasaan, tulis maksimal 3 prioritas di Beranda, dan tambahkan 1–2 habit sederhana. Setelah nyaman seminggu, baru coba Rencana 3 Bulan, Ruang Diri, atau satu tes Kenali Diri.')}
-                ${faq('Apakah semua fitur harus diisi setiap hari?', 'Tidak sama sekali. Ada hari untuk merencanakan, ada hari yang cukup untuk istirahat dan menulis singkat. Pakai seperlunya sesuai energimu.')}
-                ${faq('Habitku cuma beberapa kali seminggu, bagaimana?', 'Saat menambah habit pilih Jadwal Habit → Hari tertentu, lalu ketuk hari-harinya. Hari di luar jadwal tidak dihitung bolos dan tidak memutus streak.')}
-                ${faq('Kenapa streak-ku tidak putus padahal kemarin bolos?', 'Karena streak ARUNIKA memaafkan: satu hari jeda per minggu (tanda ☾) tidak memutus streak. Bolos kedua di minggu yang sama baru memutusnya.')}
-                ${faq('Kenapa tugas selesai hilang setelah 24 jam?', 'Tugas mandiri yang selesai otomatis dibersihkan agar daftar tetap rapi. Tandai Tugas Berulang atau hubungkan ke target Rencana 3 Bulan bila ingin disimpan.')}
-                ${faq('Kartu melayang “Berikutnya” itu apa? Bisa ditunda?', 'Pengingat agenda yang sedang berlangsung atau mulai dalam 60 menit. Tekan Tunda 5 mnt untuk menundanya, Tutup untuk menyembunyikan agenda itu, atau Buka Agenda untuk melihat jadwalnya.')}
-                ${faq('Pengingat cadangan sering muncul?', 'Tidak lagi: ia muncul bila belum ada cadangan atau cadangan terakhir sudah 30 hari, lalu diam 30 hari setelah muncul sekali atau kamu menekan Nanti.')}
+                ${faq('Aku baru pertama kali pakai, mulai dari mana ya?', 'Mulai dari yang paling ringan saja: isi check-in perasaan, tulis maksimal 3 prioritas di Beranda, dan tambahkan 1–2 habit sederhana. Setelah nyaman seminggu, baru coba Rencana 3 Bulan, Ruang Diri, atau satu tes Kenali Diri. Tidak ada yang mengejarmu di sini.')}
+                ${faq('Apakah semua fitur harus kuisi setiap hari?', 'Tidak sama sekali. Ada hari untuk merencanakan, ada hari yang cukup untuk istirahat dan menulis singkat. Pakai seperlunya, sesuai energimu hari itu.')}
+                ${faq('Habitku cuma beberapa kali seminggu, bagaimana?', 'Saat menambah habit, pilih Jadwal Habit → Hari tertentu, lalu ketuk hari-harinya. Hari di luar jadwal tidak dihitung bolos dan tidak memutus streak-mu.')}
+                ${faq('Kenapa streak-ku tidak putus padahal kemarin bolos?', 'Karena streak di sini memaafkan: satu hari jeda per minggu (tanda ☾) tidak memutus streak. Bolos kedua di minggu yang sama baru memutusnya.')}
+                ${faq('Kenapa tugas selesai hilang setelah 24 jam?', 'Tugas mandiri yang selesai otomatis dibersihkan agar daftarmu tetap rapi dan ringan. Tandai Tugas Berulang atau hubungkan ke target Rencana 3 Bulan bila ingin menyimpannya.')}
+                ${faq('Kartu melayang “Berikutnya” itu apa? Bisa ditunda?', 'Itu pengingat lembut untuk agenda yang sedang berlangsung atau mulai dalam 60 menit. Tekan Tunda 5 mnt untuk menundanya, Tutup untuk menyembunyikan agenda itu, atau Buka Agenda untuk melihat jadwalnya.')}
+                ${faq('Pengingat cadangan sering muncul?', 'Tidak lagi: ia muncul bila belum ada cadangan atau cadangan terakhirmu sudah 30 hari, lalu diam 30 hari setelah muncul sekali atau kamu menekan Nanti.')}
                 ${faq('Bagaimana cara mengganti password?', 'Pengaturan → Ganti Password saat sudah masuk: password saat ini, baru minimal 8 karakter, ulangi, lalu geser konfirmasi sampai ujung. Password lama langsung tidak berlaku.')}
-                ${faq('Data di HP dan laptop otomatis sama?', 'Ya, selama masuk akun yang sama dan tersambung internet. Offline tetap tersimpan lokal dan tersinkron saat koneksi kembali.')}
-                ${faq('Kenapa pengingat tidak datang saat aplikasi tertutup?', 'Periksa tiga hal: ARUNIKA terpasang di layar utama, saklar Notifikasi di ponsel menyala di Pengaturan dengan izin diberikan, dan lonceng item tersebut menyala (bawaannya mati). Pengingat dalam aplikasi selalu tampil saat ARUNIKA terbuka.')}
-                ${faq('Apakah tulisan Ruang Diri dan hasil tes privat?', 'Ya, terikat hanya ke akunmu. WHO-5 dan Welas Asih tidak punya tombol bagikan; Peta Batas Diriku hanya membagikan ringkasan. Lepaskan di Surat Senyap murni simbolik dan tidak mengirim apa pun.')}
-                ${faq('Tidak sengaja menghapus atau mencentang sesuatu?', 'Tekan Urungkan pada pemberitahuan yang muncul sesaat di bawah layar. Penghapusan penting seperti surat dan hasil tes meminta konfirmasi dulu.')}
+                ${faq('Data di HP dan laptop otomatis sama?', 'Ya, selama kamu masuk akun yang sama dan tersambung internet. Saat offline, datamu tetap tersimpan lokal dan tersinkron saat koneksi kembali.')}
+                ${faq('Kenapa pengingat tidak datang saat aplikasi tertutup?', 'Coba periksa tiga hal ini ya: ARUNIKA terpasang di layar utama, saklar Notifikasi di ponsel menyala di Pengaturan dengan izin diberikan, dan lonceng item tersebut menyala (bawaannya mati). Pengingat dalam aplikasi selalu tampil saat ARUNIKA terbuka.')}
+                ${faq('Apakah tulisan Ruang Diri dan hasil tesku privat?', 'Ya, terikat hanya ke akunmu. WHO-5 dan Welas Asih tidak punya tombol bagikan; Peta Batas Diriku hanya membagikan ringkasan. Lepaskan di Surat Senyap murni simbolik dan tidak mengirim apa pun.')}
+                ${faq('Aku tidak sengaja menghapus atau mencentang sesuatu…', 'Tidak apa-apa, tekan Urungkan pada pemberitahuan yang muncul sesaat di bawah layar. Penghapusan penting seperti surat dan hasil tes juga meminta konfirmasi dulu.')}
                 ${faq('Ada versi baru, bagaimana memperbarui?', 'Tutup lalu buka lagi aplikasinya, atau tekan Perbarui bila banner versi baru muncul. Data dan akunmu tidak berubah karena pembaruan.')}
               </div>`)}
 
-            ${sec('🌿', 'Tips & Pintasan', `
+            ${sec('🌿', 'Tips & Pintasan — dari kami untukmu', `
               ${grid2([
-                ['Mulai kecil, jaga konsisten.', 'Satu habit kecil tiap hari lebih kuat daripada sepuluh target sekaligus.'],
-                ['Jangan takut hari kosong.', 'Terlewat beberapa hari bukan berarti mulai dari nol; lanjutkan lagi hari ini.'],
-                ['Sepuluh menit akhir pekan.', 'Buka Evaluasi Mingguan, lihat Strip Mood, rayakan kemenangan kecil.'],
-                ['Satu tes, satu langkah.', 'Setelah tes Kenali Diri, terapkan satu saran kecilnya saja dulu.']
+                ['Mulai kecil, jaga konsisten.', 'Satu habit kecil tiap hari lebih kuat daripada sepuluh target sekaligus. Pelan-pelan, tapi jalan terus.'],
+                ['Jangan takut hari kosong.', 'Terlewat beberapa hari bukan berarti mulai dari nol. Lanjutkan lagi hari ini, dari tempatmu berhenti.'],
+                ['Sepuluh menit akhir pekan.', 'Buka Evaluasi Mingguan, lihat Strip Mood-mu, dan rayakan kemenangan kecilmu.'],
+                ['Satu tes, satu langkah.', 'Setelah tes Kenali Diri, terapkan satu saran kecilnya saja dulu. Satu langkah pun berarti.']
               ])}
               <ul class="space-y-1.5 list-disc pl-5">
                 <li><strong style="color: var(--text);">N</strong> — Tambah Cepat tugas, jadwal, atau habit (di luar kotak ketik).</li>
                 <li><strong style="color: var(--text);">Ctrl+K</strong> — pencarian cepat ke halaman, tugas, jurnal, atau Surat Senyap.</li>
                 <li><strong style="color: var(--text);">Ketuk Jar</strong> — gulungan pesan langsung terbuka, tanpa perlu menggulir.</li>
               </ul>
+              <p>Terima kasih sudah datang dan memberi ruang untuk dirimu hari ini. Seperti fajar yang tidak pernah terburu-buru menyilaukan pagi, kamu pun boleh bertumbuh pelan-pelan. 🌅</p>
               <div class="flex flex-wrap gap-2 pt-1">
                 ${goto('home', 'Kembali ke Beranda')}${goto('kenali', 'Kenali Diri')}${goto('settings', 'Pengaturan')}
               </div>`)}
@@ -19271,6 +19274,6 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 })();
 </script>
 
-<!-- v2.36 Panduan diperbarui menyeluruh: pencarian + akordeon, 10 menu, Beranda/Jar langsung/kartu agenda berikutnya/banner cadangan 30 hari, jadwal habit hari tertentu + streak memaafkan + Kartu Bagikan, Ruang Diri 6 ruang, Kenali Diri 6 tes, Ganti Password, PIN, sinkron/offline, notifikasi ponsel jujur, Traktir Kopi, FAQ 13; fitur dan animasi terlindung tidak diubah. -->
+<!-- v2.37 Bahasa Panduan disesuaikan dengan suara ARUNIKA DIRI: sapaan hangat aku/kamu, lembut dan menemani seperti teman, sederhana tidak formal; 12 bagian, pencarian, tautan, dan seluruh isi akurat v2.36 dipertahankan; fitur dan animasi terlindung tidak diubah. -->
 </body>
 </html>

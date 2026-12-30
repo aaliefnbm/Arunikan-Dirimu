@@ -3404,274 +3404,6 @@
       let cloudSyncInFlight = false;
       let lastCloudSyncAt = null;
       let isHydratingCloud = false;
-
-      /* ===== v2.28 Animasi sinkronisasi fajar ARUNIKA (soft spring) =====
-         Splash penuh saat membuka aplikasi/masuk (sinkron awal), banner
-         ringkas untuk sinkron latar. Tahap mengikuti operasi Supabase
-         sebenarnya di runSync: 0 Menghubungkan (baca kepala baris),
-         1 Menyinkronkan (baca data penuh), 2 Menyimpan (tulis ke cloud).
-         Sukses hanya ditampilkan setelah runSync benar-benar berhasil.
-         Banner latar hanya muncul bila sinkron >1,6 dtk (simpan cepat
-         tidak berkedip), kecuali sinkron manual. Tanpa MutationObserver,
-         overlay fixed sehingga tidak menggeser tata letak. */
-      const SA_STEPS = ['Menghubungkan', 'Menyinkronkan', 'Menyimpan'];
-      const SA_COPY = [
-        { t: 'Menghubungkan…', s: 'Menjangkau awan ARUNIKA, sebentar ya.' },
-        { t: 'Menyinkronkan…', s: 'Titik-titik kecilmu sedang terbang naik ke awan.' },
-        { t: 'Menyimpan…', s: 'Hampir selesai, memastikan semuanya tersimpan rapi.' }
-      ];
-      const SA_PROGRESS = [18, 55, 88];
-      let saMode = null;        // 'splash' | 'banner' | null
-      let saState = 'idle';     // syncing | success | error
-      let saStage = 0;
-      let saSlow = false;
-      let saInitial = false;
-      let saManualNext = false;
-      let saBannerSuppressed = false;
-      let saShowTimer = null, saHideTimer = null, saSlowTimer = null;
-      let saSplashEl = null, saBannerEl = null;
-
-      function saScene(uid) {
-        const dots = [
-          [118,168,74,-96,'0s',4.5,'#ffe9b0',18,-62],[146,182,52,-112,'.5s',3.6,'#bfe6d4',6,-78],
-          [172,172,34,-102,'1s',5,'#fff3cf',26,-58],[98,150,96,-80,'1.45s',3.2,'#a8dcc4',38,-66],
-          [196,158,14,-90,'1.9s',3.8,'#ffe9b0',-8,-64]
-        ].map(d => `<circle class="sa-dot" cx="${d[0]}" cy="${d[1]}" r="${d[5]}" fill="${d[6]}" style="--tx:${d[2]}px;--ty:${d[3]}px;--mx:${d[7]}px;--my:${d[8]}px;--d:${d[4]}"/>`).join('');
-        const sparks = [[52,52,'0s'],[272,40,'.9s'],[238,104,'1.7s'],[76,112,'2.3s']]
-          .map(d => `<path class="sa-spark" style="--d:${d[2]}" transform="translate(${d[0]} ${d[1]})" d="M0-7 L1.8-1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8-1.8 Z" fill="#ffe9b0"/>`).join('');
-        const bursts = [[176,34,'0s'],[248,30,'.12s'],[262,84,'.24s'],[168,88,'.18s']]
-          .map(d => `<path class="sa-burst" style="--d:${d[2]}" transform="translate(${d[0]} ${d[1]})" d="M0-6 L1.5-1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5-1.5 Z" fill="#e9c46a"/>`).join('');
-        let rays = '';
-        for (let i = 0; i < 12; i++) {
-          const a = i * 30 * Math.PI / 180, r2 = i % 2 ? 56 : 63;
-          rays += `<line x1="${(160 + Math.cos(a) * 46).toFixed(1)}" y1="${(150 + Math.sin(a) * 46).toFixed(1)}" x2="${(160 + Math.cos(a) * r2).toFixed(1)}" y2="${(150 + Math.sin(a) * r2).toFixed(1)}" stroke="#f2cd7e" stroke-width="4" stroke-linecap="round" opacity=".75"/>`;
-        }
-        const rain = [178,196,214,232,248].map((x, i) =>
-          `<line x1="${x}" y1="96" x2="${x - 4}" y2="106" stroke="#9fc4d8" stroke-width="3" stroke-linecap="round" style="--d:${i * 0.22}s"/>`).join('');
-        return `<svg viewBox="0 0 320 220" role="img" aria-label="Matahari terbit dan titik data terbang menuju awan">
-          <defs>
-            <radialGradient id="saSun${uid}" cx="50%" cy="42%" r="65%">
-              <stop offset="0%" stop-color="#fff3cf"/><stop offset="55%" stop-color="#f2cd7e"/><stop offset="100%" stop-color="#e09a3e"/>
-            </radialGradient>
-            <linearGradient id="saHillA${uid}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1d7a5f"/><stop offset="100%" stop-color="#0b4a3a"/>
-            </linearGradient>
-            <linearGradient id="saHillB${uid}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2b8a6b"/><stop offset="100%" stop-color="#0e5c47"/>
-            </linearGradient>
-            <linearGradient id="saFade${uid}" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#000"/><stop offset="16%" stop-color="#fff"/>
-              <stop offset="84%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/>
-            </linearGradient>
-            <mask maskUnits="userSpaceOnUse" x="-90" y="110" width="500" height="120" id="saHillMask${uid}"><rect x="-90" y="120" width="500" height="110" fill="url(#saFade${uid})"/></mask>
-          </defs>
-          ${sparks}
-          <g class="sa-sun-rise"><g class="sa-sun-g"><g class="sa-rays">${rays}</g>
-            <circle cx="160" cy="150" r="52" fill="#f2cd7e" opacity=".28"/>
-            <circle cx="160" cy="150" r="37" fill="url(#saSun${uid})"/>
-          </g></g>
-          <g class="sa-cloud-small" opacity=".85" fill="#ffffff">
-            <ellipse cx="66" cy="66" rx="30" ry="15"/><ellipse cx="84" cy="56" rx="22" ry="14"/><ellipse cx="48" cy="57" rx="17" ry="11"/>
-          </g>
-          ${dots}
-          <g mask="url(#saHillMask${uid})"><path class="sa-hill sa-hill-back" d="M-70 220 L-70 196 Q40 150 150 182 T390 184 L390 220 Z" fill="url(#saHillB${uid})" opacity=".88"/></g>
-          <g mask="url(#saHillMask${uid})"><path class="sa-hill sa-hill-front" d="M-70 220 L-70 208 Q70 170 180 196 T390 200 L390 220 Z" fill="url(#saHillA${uid})"/></g>
-          <g class="sa-cloud-main" fill="#ffffff">
-            <ellipse cx="212" cy="72" rx="46" ry="22"/><ellipse cx="188" cy="58" rx="30" ry="20"/>
-            <ellipse cx="228" cy="54" rx="28" ry="19"/><ellipse cx="212" cy="82" rx="40" ry="16"/>
-          </g>
-          <g class="sa-rain">${rain}</g>
-          ${bursts}
-          <g class="sa-badge sa-badge-ok">
-            <circle class="sa-check-c" cx="212" cy="64" r="26" fill="#12805f" stroke="#bfe6d4" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 212 64)"/>
-            <path class="sa-check-p" d="M200 64.5 L208.5 73 L225 55" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <g class="sa-badge sa-badge-err">
-            <circle cx="212" cy="64" r="26" fill="#fdf3d8" stroke="#e3c98f" stroke-width="3.5"/>
-            <g stroke="#b65c43" stroke-width="4" stroke-linecap="round" fill="none">
-              <path d="M198 62 a20 20 0 0 1 28 0"/><path d="M203.5 69 a12 12 0 0 1 17 0"/>
-              <line x1="198" y1="50" x2="226" y2="78"/>
-            </g><circle cx="212" cy="76" r="2.8" fill="#b65c43"/>
-          </g>
-        </svg>`;
-      }
-
-      function saEnsure() {
-        if (saSplashEl) return;
-        saSplashEl = document.createElement('div');
-        saSplashEl.id = 'syncAnimSplash';
-        saSplashEl.className = 'sa-splash hidden';
-        saSplashEl.setAttribute('role', 'status');
-        saSplashEl.setAttribute('aria-live', 'polite');
-        saSplashEl.innerHTML = `
-          <div class="sa-scene">${saScene('s')}</div>
-          <div class="sa-brand">ARUNIKA<small>DIRI</small></div>
-          <div class="sa-title" data-sa-title></div>
-          <p class="sa-sub" data-sa-sub></p>
-          <div class="sa-steps" aria-hidden="true">${SA_STEPS.map((label, i) =>
-            `<div class="sa-step" data-sa-step="${i}"><span class="sa-step-ic">${i + 1}</span><span>${label}</span></div>`).join('')}</div>
-          <div class="sa-progress" aria-hidden="true"><i data-sa-bar></i></div>`;
-        document.body.appendChild(saSplashEl);
-
-        saBannerEl = document.createElement('div');
-        saBannerEl.id = 'syncAnimBanner';
-        saBannerEl.className = 'sa-banner hidden';
-        saBannerEl.setAttribute('role', 'status');
-        saBannerEl.setAttribute('aria-live', 'polite');
-        saBannerEl.innerHTML = `
-          <div class="sa-mini">${saScene('b')}</div>
-          <div class="sa-banner-text">
-            <div class="sa-banner-title" data-sa-title></div>
-            <div class="sa-banner-sub" data-sa-sub></div>
-            <div class="sa-banner-bar" aria-hidden="true"><i data-sa-bar></i></div>
-          </div>
-          <button type="button" class="sa-retry hidden" data-sa-retry>Coba lagi</button>
-          <button type="button" class="sa-close" data-sa-close aria-label="Tutup pemberitahuan sinkronisasi">✕</button>`;
-        document.body.appendChild(saBannerEl);
-        saBannerEl.querySelector('[data-sa-close]').addEventListener('click', () => {
-          saBannerSuppressed = true;
-          saBannerEl.classList.add('hidden');
-          if (saMode === 'banner' && saState !== 'syncing') saMode = null;
-        });
-        saBannerEl.querySelector('[data-sa-retry]').addEventListener('click', () => {
-          saBannerSuppressed = false;
-          saManualNext = true;
-          syncToCloudNow(false);
-        });
-      }
-
-      function saCopy() {
-        if (saState === 'success') return { t: 'Tersinkron', s: 'Semua tersimpan dengan aman di awan. Selamat melanjutkan harimu.' };
-        if (saState === 'error') {
-          return navigator.onLine === false
-            ? { t: 'Kamu sedang offline', s: 'Tidak apa-apa — datamu aman di perangkat ini dan akan tersinkron sendiri saat terhubung lagi.' }
-            : { t: 'Sinkronisasi belum berhasil', s: 'Datamu tetap aman di perangkat ini. Coba lagi sebentar ya.' };
-        }
-        if (saSlow) return { t: 'Masih menyinkronkan…', s: 'Koneksi mungkin sedang lambat. Datamu tetap aman, kita tunggu sebentar lagi ya.' };
-        return SA_COPY[saStage];
-      }
-
-      function saRender() {
-        saEnsure();
-        const copy = saCopy();
-        const pct = saState === 'success' ? 100 : SA_PROGRESS[saStage];
-        for (const el of [saSplashEl, saBannerEl]) {
-          el.dataset.state = saState;
-          const t = el.querySelector('[data-sa-title]');
-          const sub = el.querySelector('[data-sa-sub]');
-          const bar = el.querySelector('[data-sa-bar]');
-          if (t) t.textContent = copy.t;
-          if (sub) sub.textContent = el === saBannerEl
-            ? (saState === 'syncing' ? `${SA_STEPS[saStage]} · tahap ${saStage + 1} dari 3`
-               : saState === 'success' ? 'Semua tersimpan dengan aman di awan'
-               : 'Data aman di perangkat ini')
-            : copy.s;
-          if (bar) bar.style.width = pct + '%';
-        }
-        saSplashEl.querySelectorAll('[data-sa-step]').forEach((el, i) => {
-          el.classList.toggle('done', saState === 'success' || i < saStage);
-          el.classList.toggle('active', saState === 'syncing' && i === saStage);
-          el.classList.toggle('err', saState === 'error' && i === saStage);
-          el.querySelector('.sa-step-ic').textContent =
-            (saState === 'success' || i < saStage) ? '✓' : (saState === 'error' && i === saStage) ? '!' : String(i + 1);
-        });
-        saBannerEl.querySelector('[data-sa-retry]').classList.toggle('hidden', saState !== 'error');
-        saSplashEl.classList.toggle('hidden', saMode !== 'splash');
-        saBannerEl.classList.toggle('hidden', saMode !== 'banner' || saBannerSuppressed);
-      }
-
-      function saClearTimers() {
-        [saShowTimer, saHideTimer, saSlowTimer].forEach(t => { if (t) clearTimeout(t); });
-        saShowTimer = saHideTimer = saSlowTimer = null;
-      }
-      function saArmSlow() {
-        if (saSlowTimer) clearTimeout(saSlowTimer);
-        saSlowTimer = setTimeout(() => {
-          if (saState === 'syncing') { saSlow = true; saRender(); }
-        }, 8000);
-      }
-      function saBeginInitial() {
-        saEnsure();
-        saClearTimers();
-        saMode = 'splash'; saState = 'syncing'; saStage = 0; saSlow = false;
-        saInitial = true; saBannerSuppressed = false;
-        saArmSlow();
-        saRender();
-      }
-      function saBeginBackground() {
-        // Dipanggil saat sinkron latar/manual dimulai (scheduleCloudSave/runSync).
-        if (saMode === 'splash') return;
-        const manual = saManualNext;
-        saManualNext = false;
-        if (saState === 'syncing' && saMode === 'banner') { saRender(); return; }
-        if (saHideTimer) { clearTimeout(saHideTimer); saHideTimer = null; }
-        saState = 'syncing'; saStage = 0; saSlow = false; saInitial = false;
-        saBannerSuppressed = false;
-        saArmSlow();
-        if (manual) {
-          saMode = 'banner';
-          saRender();
-        } else if (!saShowTimer) {
-          // Simpan cepat tidak perlu banner berkedip; tampil hanya bila lama.
-          saShowTimer = setTimeout(() => {
-            saShowTimer = null;
-            if (saState === 'syncing' && saMode !== 'splash') { saMode = 'banner'; saRender(); }
-          }, 1600);
-        }
-      }
-      function saSetStage(n) {
-        if (saState !== 'syncing') return;
-        if (n > saStage) { saStage = n; saRender(); }
-      }
-      function saSuspendForDialog() {
-        // Dialog konflik harus terlihat: splash menyusut jadi banner.
-        if (saMode === 'splash') { saMode = 'banner'; saBannerSuppressed = false; saRender(); }
-      }
-      function saResumeInitial() {
-        if (saInitial && saState === 'syncing') { saMode = 'splash'; saRender(); }
-      }
-      function saHideAll() {
-        saClearTimers();
-        saMode = null; saState = 'idle'; saInitial = false; saManualNext = false;
-        if (saSplashEl) saSplashEl.classList.add('hidden');
-        if (saBannerEl) saBannerEl.classList.add('hidden');
-      }
-      // Selesai sinkron awal: centang singkat, atau error yang menyusut
-      // jadi banner (dengan Coba lagi) agar PIN/aplikasi tidak terhalang.
-      async function saFinishInitial(ok) {
-        saInitial = false;
-        if (saSlowTimer) { clearTimeout(saSlowTimer); saSlowTimer = null; }
-        if (ok) {
-          saState = 'success'; saSlow = false;
-          saRender();
-          await new Promise(r => setTimeout(r, 550));
-          saHideAll();
-        } else {
-          saState = 'error'; saSlow = false;
-          saRender();
-          await new Promise(r => setTimeout(r, 900));
-          if (saMode === 'splash') saMode = 'banner';
-          saBannerSuppressed = false;
-          saRender();
-        }
-      }
-      function saFinishBackground(ok) {
-        if (saMode === 'splash' || saInitial) return; // ditangani saFinishInitial
-        if (saShowTimer) { clearTimeout(saShowTimer); saShowTimer = null; }
-        if (saSlowTimer) { clearTimeout(saSlowTimer); saSlowTimer = null; }
-        const wasVisible = saMode === 'banner' && !saBannerSuppressed;
-        if (ok) {
-          if (!wasVisible) { saMode = null; saState = 'idle'; return; }
-          saState = 'success'; saSlow = false;
-          saRender();
-          saHideTimer = setTimeout(() => { saHideAll(); }, 1100);
-        } else {
-          saState = 'error'; saSlow = false;
-          saMode = 'banner';
-          if (!saBannerSuppressed) saRender();
-          else saRender();
-        }
-      }
       let isLoggingOut = false;
 
       function getActiveStorageKey() {
@@ -4465,8 +4197,6 @@
         cloudSyncInFlight = true;
         cloudSyncStatus = 'syncing';
         updateCloudSyncBadge();
-        if (!initial) saBeginBackground();
-        saSetStage(0);
         try {
           // Baca kepala baris cloud (waktu server + versi bila kolomnya ada)
           let head = await supa.from(SUPABASE_TABLE).select('updated_at, version').eq('user_id', uid).maybeSingle();
@@ -4482,7 +4212,6 @@
           let needPush = !head.data || !!meta.dirty;
 
           if (head.data && (cloudChanged || (initial && !meta.dirty))) {
-            saSetStage(1);
             const full = await supa.from(SUPABASE_TABLE).select(hasVersion ? 'data, updated_at, version' : 'data, updated_at').eq('user_id', uid).maybeSingle();
             if (full.error) throw full.error;
             if (!sameUser()) return false;
@@ -4493,7 +4222,6 @@
               const differs = stableStringify(cloudState) !== stableStringify(state);
               if (differs && meta.dirty && cloudChanged && hadCache) {
                 // Konflik sungguhan: dua perangkat mengubah. Pengguna memilih; yang kalah dicadangkan.
-                saSuspendForDialog();
                 const choice = await v2Dialog({
                   title: 'Ada dua versi datamu',
                   bodyHtml: `<p>Perangkat ini dan perangkat lain sama-sama mengubah data sejak sinkronisasi terakhir.</p>
@@ -4505,7 +4233,6 @@
                     { label: 'Pakai versi perangkat ini', value: 'local', primary: true }
                   ]
                 });
-                saResumeInitial();
                 if (!sameUser()) return false;
                 if (!choice) { cloudSyncStatus = 'error'; showToast('Sinkronisasi ditunda. Kedua versi tetap aman, pilih versi saat kamu siap ya.', 'error'); return false; }
                 if (choice === 'cloud') {
@@ -4542,7 +4269,6 @@
           }
 
           if (needPush) {
-            saSetStage(2);
             const rev = readSyncMeta(key).rev || 0;
             const payload = JSON.parse(JSON.stringify(state));
             delete payload.pelukWorkerUrl;
@@ -4609,7 +4335,6 @@
         if (isHydratingCloud && !opts?.initial) return Promise.resolve(false);
         const job = syncQueue.then(() => runSync(opts));
         syncQueue = job.catch(() => false);
-        if (!opts?.initial) job.then(ok => saFinishBackground(!!ok), () => saFinishBackground(false));
         return job;
       }
 
@@ -4618,22 +4343,22 @@
         if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
         cloudSyncStatus = 'syncing';
         updateCloudSyncBadge();
-        saBeginBackground();
         cloudSyncTimer = setTimeout(() => {
           cloudSyncTimer = null;
           pushStateToCloud();
         }, 900);
       }
 
-      async function syncToCloudNow(showFeedback = false) { // showFeedback: banner animasi yang memberi umpan balik
+      async function syncToCloudNow(showFeedback = false) {
         if (!supa || !currentUser?.id) {
           if (showFeedback) showToast('Kamu belum masuk ke akun cloud.', 'error');
           return false;
         }
         if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
-        saManualNext = true;
         const ok = await pushStateToCloud();
-        // Umpan balik visualnya banner fajar (centang / Coba lagi), tanpa toast dobel.
+        if (showFeedback) {
+          showToast(ok ? 'Data berhasil disinkronkan ke cloud! ☁️' : 'Gagal menyinkronkan ke cloud. Data tetap aman di perangkat ini.', ok ? 'success' : 'error');
+        }
         return ok;
       }
 
@@ -4652,11 +4377,10 @@
         if (!cachedState && state.profile && !state.profile.name && user.email) {
           state.profile.name = user.email.split('@')[0];
         }
-        saBeginInitial();
         try {
           const ok = await pushStateToCloud({ initial: true, hadCache: !!cachedState });
           writeLocalState(userKey);
-          await saFinishInitial(!!ok);
+          if (!ok) showToast('Koneksi cloud bermasalah. Menampilkan data lokal tersimpan.', 'error');
         } finally {
           isHydratingCloud = false;
           updateCloudSyncBadge();
@@ -12967,7 +12691,6 @@
         }
         try { sessionStorage.removeItem('arunika_login_ok'); } catch (e) {}
         currentUser = null;
-        saHideAll();
         cloudSyncStatus = 'offline';
         lastCloudSyncAt = null;
         if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
@@ -17714,136 +17437,6 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
   @media (prefers-reduced-motion:reduce){
     #nextAgendaCard.na-enter,.na-dot.is-active{animation:none !important}
     .na-btn:active{transform:none}
-  }
-</style>
-
-<!-- v2.28 Animasi sinkronisasi fajar soft spring ala Remotion: splash awal + banner latar -->
-<style>
-  #syncAnimSplash{position:fixed;inset:0;z-index:135;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:28px 20px;color:#fff;overflow:hidden;
-    background:linear-gradient(180deg,#0d3f3a 0%,#14655a 34%,#7fae9b 62%,#f2d492 88%,#f7e3b0 100%)}
-  #syncAnimSplash::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(420px 260px at 50% 68%,rgba(255,214,130,.5),transparent 70%)}
-  #syncAnimSplash.hidden,#syncAnimBanner.hidden{display:none !important}
-  .sa-scene{position:relative;width:min(340px,86vw)}
-  #syncAnimSplash:not(.hidden) .sa-scene{animation:saContentSpring .95s cubic-bezier(.34,1.32,.5,1) both}
-  #syncAnimSplash:not(.hidden) .sa-brand{animation:saContentSpring .85s .08s cubic-bezier(.34,1.32,.5,1) both}
-  #syncAnimSplash:not(.hidden) .sa-title{animation:saContentSpring .85s .16s cubic-bezier(.34,1.32,.5,1) both}
-  #syncAnimSplash:not(.hidden) .sa-sub{animation:saContentSpring .85s .24s cubic-bezier(.34,1.32,.5,1) both}
-  #syncAnimSplash:not(.hidden) .sa-steps{animation:saContentSpring .85s .32s cubic-bezier(.34,1.32,.5,1) both}
-  #syncAnimSplash:not(.hidden) .sa-progress{animation:saContentSpring .85s .4s cubic-bezier(.34,1.32,.5,1) both}
-  @keyframes saContentSpring{0%{opacity:0;transform:translateY(18px) scale(.98)}62%{opacity:1;transform:translateY(-3px) scale(1.004)}82%{transform:translateY(1px) scale(.999)}100%{opacity:1;transform:translateY(0) scale(1)}}
-  @media (min-width:720px){.sa-scene{width:min(400px,70vw)}}
-  .sa-scene svg,.sa-mini svg{width:100%;height:auto;display:block;overflow:visible}
-  .sa-brand{position:relative;font-weight:800;letter-spacing:.22em;font-size:15px;margin-top:2px}
-  .sa-brand small{display:block;letter-spacing:.34em;font-size:10px;font-weight:700;opacity:.75;margin-top:3px}
-  .sa-title{position:relative;font-size:23px;font-weight:800;letter-spacing:-.01em;margin:16px 0 5px}
-  .sa-sub{position:relative;font-size:13.5px;line-height:1.55;opacity:.88;max-width:330px;margin:0 auto;min-height:42px}
-  .sa-steps{position:relative;display:flex;align-items:flex-start;justify-content:center;margin-top:20px;width:min(360px,92vw)}
-  .sa-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;
-    font-size:11.5px;font-weight:700;opacity:.55;transition:opacity .55s ease,transform .65s cubic-bezier(.34,1.45,.5,1);padding:0 3px}
-  .sa-step::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:2px;background:rgba(255,255,255,.35);z-index:0}
-  .sa-step:first-child::before{display:none}
-  .sa-step-ic{position:relative;z-index:1;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:12px;transition:all .55s cubic-bezier(.34,1.45,.5,1)}
-  .sa-step.active{opacity:1}
-  .sa-step.active{transform:translateY(-2px)}
-  .sa-step.active .sa-step-ic{background:#e9c46a;border-color:#fff;color:#6b4d08;animation:saStepPulse 2.2s ease-in-out infinite}
-  .sa-step.done{opacity:.95}
-  .sa-step.done .sa-step-ic{background:#12805f;border-color:#bfe6d4;color:#fff}
-  .sa-step.err .sa-step-ic{background:#d97b5f;border-color:#f3c9bb;color:#fff}
-  @keyframes saStepPulse{0%,100%{box-shadow:0 0 0 3px rgba(233,196,106,.32);transform:scale(1)}50%{box-shadow:0 0 0 8px rgba(233,196,106,.1);transform:scale(1.07)}}
-  .sa-progress{position:relative;width:min(360px,92vw);height:6px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:16px;overflow:hidden}
-  .sa-progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7fd8b4,#e9c46a);
-    transition:width 1.15s cubic-bezier(.34,1.22,.5,1);position:relative}
-  .sa-progress i::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
-    transform:translateX(-100%);animation:saShimmer 2.6s ease-in-out infinite}
-  @keyframes saShimmer{to{transform:translateX(100%)}}
-
-  #syncAnimBanner{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
-    z-index:86;width:min(560px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;text-align:left;
-    background:rgba(255,253,247,.97);color:#17332e;border:1px solid #e9dfc6;border-radius:20px;
-    box-shadow:0 18px 40px rgba(40,45,20,.22);padding:12px 14px;font-family:inherit;
-    animation:saBannerIn .78s cubic-bezier(.34,1.38,.5,1)}
-  html.dark #syncAnimBanner{background:rgba(32,42,38,.97);color:#F0EBDD;border-color:rgba(255,255,255,.14)}
-  @keyframes saBannerIn{0%{opacity:0;transform:translateX(-50%) translateY(-20px) scale(.975)}62%{opacity:1;transform:translateX(-50%) translateY(3px) scale(1.005)}82%{transform:translateX(-50%) translateY(-1px) scale(.999)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
-  .sa-mini{width:56px;height:56px;flex:none;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#14655a,#f2d492)}
-  .sa-mini svg{height:100%}
-  .sa-banner-text{flex:1;min-width:0}
-  .sa-banner-title{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sa-banner-sub{font-size:12px;color:#5d726c;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  html.dark .sa-banner-sub{color:#A9BDB2}
-  .sa-banner-bar{height:5px;border-radius:99px;background:#ece2c8;margin-top:8px;overflow:hidden}
-  .sa-banner-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#12805f,#e9c46a);
-    transition:width 1.05s cubic-bezier(.34,1.22,.5,1)}
-  .sa-retry{flex:none;border:0;background:#12805f;color:#fff;font-weight:800;font-size:12.5px;
-    border-radius:999px;padding:8px 13px;min-height:36px;cursor:pointer;font-family:inherit}
-  .sa-retry.hidden{display:none !important}
-  .sa-retry:active{transform:scale(.97)}
-  .sa-close{flex:none;width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid #e6ddc8;
-    background:#fff;color:#5d726c;font-size:15px;line-height:1;cursor:pointer;font-family:inherit}
-  html.dark .sa-close{background:rgba(255,255,255,.08);color:#C9D6CC;border-color:rgba(255,255,255,.16)}
-
-  /* Adegan SVG — soft spring ala Remotion: overshoot halus lalu mengendap,
-     jeda bertahap, jalur melengkung, squash tipis, parallax bukit. */
-  .sa-sun-rise{transform-origin:160px 150px;animation:saSunRise 1.55s cubic-bezier(.34,1.28,.5,1) both}
-  @keyframes saSunRise{0%{transform:translateY(30px) scale(.92);opacity:.55}55%{transform:translateY(-8px) scale(1.025);opacity:1}78%{transform:translateY(2.5px) scale(.997)}100%{transform:translateY(0) scale(1);opacity:1}}
-  .sa-sun-g{transition:transform 1.25s cubic-bezier(.34,1.32,.5,1),opacity .9s ease;transform-origin:160px 150px}
-  [data-state="syncing"] .sa-sun-g{animation:saSunBob 4.8s cubic-bezier(.45,0,.55,1) infinite alternate}
-  @keyframes saSunBob{0%{transform:translateY(5px) scale(.995)}55%{transform:translateY(-4px) scale(1.008)}100%{transform:translateY(-6px) scale(1.012)}}
-  [data-state="success"] .sa-sun-g{transform:translateY(-20px) scale(1.06)}
-  [data-state="error"] .sa-sun-g{transform:translateY(13px) scale(.985);opacity:.38}
-  .sa-rays{transform-origin:160px 150px;animation:saRaysSpin 38s linear infinite;transition:opacity .8s ease}
-  @keyframes saRaysSpin{to{transform:rotate(360deg)}}
-  [data-state="error"] .sa-rays{opacity:.15}
-  .sa-cloud-main{transform-origin:212px 66px;animation:saCloudDriftMain 8.6s cubic-bezier(.45,0,.55,1) infinite alternate;transition:filter .9s ease}
-  .sa-cloud-small{transform-origin:66px 60px;animation:saCloudDriftSmall 11.4s cubic-bezier(.45,0,.55,1) -3.2s infinite alternate}
-  @keyframes saCloudDriftMain{0%{transform:translate(-6px,1.5px) scale(1,1)}48%{transform:translate(4px,-2.5px) scale(1.012,.992)}100%{transform:translate(10px,.5px) scale(1.004,1.002)}}
-  @keyframes saCloudDriftSmall{0%{transform:translate(7px,-1px) scale(1.008,.994)}52%{transform:translate(-3px,2px) scale(.996,1.006)}100%{transform:translate(-9px,0) scale(1,1)}}
-  [data-state="error"] .sa-cloud-main{filter:grayscale(.55) brightness(.82)}
-  [data-state="success"] .sa-cloud-main{filter:brightness(1.06)}
-  .sa-dot{opacity:0;transform-box:fill-box;transform-origin:center}
-  [data-state="syncing"] .sa-dot{animation:saDotTravel 3.15s cubic-bezier(.45,.05,.35,1) infinite;animation-delay:var(--d,0s)}
-  @keyframes saDotTravel{
-    0%{transform:translate(0,6px) scale(.55,.7);opacity:0}
-    14%{transform:translate(calc(var(--mx)*.35),calc(var(--my)*.38)) scale(1.06,.94);opacity:1}
-    42%{transform:translate(var(--mx),var(--my)) scale(.96,1.05);opacity:1}
-    68%{transform:translate(calc((var(--mx) + var(--tx))*.5),calc(var(--ty)*.9 - 10px)) scale(1.03,.97);opacity:.98}
-    88%{transform:translate(calc(var(--tx)*.96),calc(var(--ty)*.98)) scale(.72,.8);opacity:.9}
-    100%{transform:translate(var(--tx),var(--ty)) scale(.4,.45);opacity:0}
-  }
-  .sa-spark{transform-box:fill-box;transform-origin:center;animation:saTwinkle 3.6s cubic-bezier(.45,0,.55,1) infinite;animation-delay:var(--d,0s)}
-  @keyframes saTwinkle{0%,100%{opacity:.22;transform:scale(.68) rotate(-6deg)}50%{opacity:.95;transform:scale(1.12) rotate(16deg)}}
-  [data-state="error"] .sa-spark{opacity:.12;animation:none}
-  .sa-rain{opacity:0;transition:opacity .9s ease}
-  [data-state="error"] .sa-rain{opacity:.8}
-  .sa-rain line{animation:saRainFall 1.5s cubic-bezier(.45,0,.8,1) infinite;animation-delay:var(--d,0s)}
-  @keyframes saRainFall{0%{transform:translateY(-2px);opacity:0}30%{opacity:.9}100%{transform:translateY(12px);opacity:0}}
-  .sa-badge{opacity:0;transform:scale(.5);transform-origin:212px 64px;transition:opacity .5s ease,transform .8s cubic-bezier(.34,1.45,.5,1)}
-  [data-state="success"] .sa-badge-ok{opacity:1;animation:saBadgeSpring .9s cubic-bezier(.34,1.4,.5,1) both}
-  [data-state="error"] .sa-badge-err{opacity:1;transform:scale(1)}
-  @keyframes saBadgeSpring{0%{opacity:0;transform:scale(.45,.55)}52%{opacity:1;transform:scale(1.09,.94)}74%{transform:scale(.975,1.03)}90%{transform:scale(1.012,.992)}100%{opacity:1;transform:scale(1,1)}}
-  .sa-check-c{stroke-dasharray:170;stroke-dashoffset:170}
-  .sa-check-p{stroke-dasharray:44;stroke-dashoffset:44}
-  [data-state="success"] .sa-check-c{animation:saDraw .78s cubic-bezier(.34,1.18,.5,1) forwards}
-  [data-state="success"] .sa-check-p{animation:saDraw .46s .42s cubic-bezier(.34,1.3,.5,1) forwards}
-  @keyframes saDraw{to{stroke-dashoffset:0}}
-  .sa-burst{opacity:0;transform-box:fill-box;transform-origin:center}
-  [data-state="success"] .sa-burst{animation:saBurst 1.05s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.38s + var(--d,0s))}
-  @keyframes saBurst{0%{opacity:0;transform:scale(.35) rotate(-8deg)}32%{opacity:1;transform:scale(1.08) rotate(6deg)}100%{opacity:0;transform:scale(1.45) translateY(-9px) rotate(14deg)}}
-  .sa-hill{transition:opacity .9s ease}
-  .sa-hill-back{animation:saHillParallaxBack 9.5s cubic-bezier(.45,0,.55,1) infinite alternate}
-  .sa-hill-front{animation:saHillParallaxFront 7.8s cubic-bezier(.45,0,.55,1) -2.4s infinite alternate}
-  @keyframes saHillParallaxBack{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
-  @keyframes saHillParallaxFront{from{transform:translateX(4px)}to{transform:translateX(-4px)}}
-  [data-state="error"] .sa-hill{opacity:.75}
-
-  @media (prefers-reduced-motion:reduce){
-    #syncAnimSplash *,#syncAnimBanner{animation:none !important;transition:none !important}
-    [data-state="success"] .sa-check-c,[data-state="success"] .sa-check-p{stroke-dashoffset:0}
-    [data-state="syncing"] .sa-dot{opacity:.85}
-    .sa-progress i::after{display:none}
   }
 </style>
 

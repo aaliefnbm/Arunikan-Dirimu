@@ -5057,6 +5057,7 @@
         bindViewEvents(currentView);
         if (window.lucide) lucide.createIcons();
         if (window.__maAfterRender) window.__maAfterRender();
+        if (window.__refreshNextAgendaCard) window.__refreshNextAgendaCard();
         if (currentView === 'yearly') initYearlyChart();
         if (lastRenderedView !== null && lastRenderedView !== currentView) {
           (document.querySelector('.arunika-main-wrap')?.scrollTo({ top: 0, behavior: 'smooth' }), window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -5426,12 +5427,6 @@
                     <button type="button" id="homeKioskBtn" class="live-status-pill h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 backdrop-blur-md border transition hover:opacity-90 whitespace-nowrap" title="Mode Kiosk Fokus (Layar Penuh)">🖥️ <span class="hidden sm:inline">Kiosk</span></button>
                     <button type="button" data-share-card="minggu" class="home-share-chip h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: linear-gradient(135deg, #17615A, #0E3B39); color: #F3C66E;" title="Kartu Bagikan — kartu story dari datamu"><span aria-hidden="true">✨</span><span>Kartu Bagikan</span></button>
                   </div>
-                ${liveStatus ? `
-                  <button data-goto="schedule" class="live-status-pill ${liveStatus.type==='active'?'is-active':''} px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-2 backdrop-blur-md border transition hover:opacity-90 max-w-full">
-                    <span class="w-2 h-2 rounded-full shrink-0 ${liveStatus.type==='active'?'animate-pulse':''}" style="background: ${liveStatus.type==='active'?'#2E7D5B':'#D97706'};"></span>
-                    <span class="truncate">${liveStatus.type==='active'?'Berlangsung':'Berikutnya'}: <strong>${escapeHtml(liveStatus.item.title)}</strong> <span class="opacity-75">(${liveStatus.type==='active'?`${liveStatus.diff} mnt tersisa`:`dalam ${liveStatus.diff} mnt`})</span></span>
-                  </button>
-                ` : ''}
                 </div>
               </div>
 
@@ -16898,6 +16893,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
             if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert');
             el.setAttribute('aria-hidden', open ? 'true' : 'false');
           });
+          if (!open && window.__refreshNextAgendaCard) window.__refreshNextAgendaCard();
         };
         if (gate) new MutationObserver(syncInert).observe(gate, { attributes: true, attributeFilter: ['class'] });
         syncInert();
@@ -16939,6 +16935,111 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 
       setTimeout(checkRemindersTick, 2500);
       setInterval(checkRemindersTick, 30000);
+
+      /* ===== v2.26 N3: kartu melayang agenda berikutnya =====
+         Menggantikan pil di hero yang menggeser sapaan. Muncul hanya saat
+         agenda sedang berlangsung atau mulai <=60 menit lagi, di semua
+         menu kecuali Jadwal (sudah di sana). Tunda 5 menit / Tutup
+         tersimpan per agenda di perangkat ini (bukan data akun). */
+      const NA_PREF_KEY = 'arunika_next_agenda_card_v1';
+      let naCardEl = null, naShownKey = null, naShownSig = '';
+      function naLoadPrefs() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(NA_PREF_KEY) || '{}');
+          return { dismissed: raw.dismissed || {}, snoozed: raw.snoozed || {} };
+        } catch (e) { return { dismissed: {}, snoozed: {} }; }
+      }
+      function naSavePrefs(prefs, today) {
+        // buang catatan hari-hari sebelumnya supaya tidak menumpuk
+        for (const bag of [prefs.dismissed, prefs.snoozed]) {
+          Object.keys(bag).forEach(k => { if (!k.startsWith(today + '|')) delete bag[k]; });
+        }
+        try { localStorage.setItem(NA_PREF_KEY, JSON.stringify(prefs)); } catch (e) {}
+      }
+      function naEnsureCard() {
+        if (naCardEl) return naCardEl;
+        naCardEl = document.createElement('div');
+        naCardEl.id = 'nextAgendaCard';
+        naCardEl.className = 'na-card hidden';
+        naCardEl.setAttribute('role', 'status');
+        naCardEl.setAttribute('aria-live', 'polite');
+        document.body.appendChild(naCardEl);
+        naCardEl.addEventListener('click', e => {
+          const btn = e.target.closest('[data-na-action]');
+          const key = naCardEl.dataset.key || '';
+          const today = toDateKey();
+          if (!btn) {
+            // ketuk badan kartu = buka agenda
+            selectedScheduleDate = today;
+            navigate('schedule');
+            return;
+          }
+          const prefs = naLoadPrefs();
+          if (btn.dataset.naAction === 'open') {
+            selectedScheduleDate = today;
+            navigate('schedule');
+          } else if (btn.dataset.naAction === 'snooze') {
+            prefs.snoozed[key] = Date.now() + 5 * 60 * 1000;
+            naSavePrefs(prefs, today);
+            refreshNextAgendaCard();
+          } else if (btn.dataset.naAction === 'dismiss') {
+            prefs.dismissed[key] = Date.now();
+            naSavePrefs(prefs, today);
+            refreshNextAgendaCard();
+          }
+        });
+        return naCardEl;
+      }
+      function refreshNextAgendaCard() {
+        const card = naEnsureCard();
+        const hide = () => {
+          if (!card.classList.contains('hidden')) card.classList.add('hidden');
+          naShownKey = null; naShownSig = '';
+        };
+        const gateOpen = !document.getElementById('loginGateOverlay')?.classList.contains('hidden');
+        const pinOpen = !document.getElementById('pinLockOverlay')?.classList.contains('hidden');
+        if (gateOpen || pinOpen || currentView === 'schedule') return hide();
+        const today = toDateKey();
+        const status = getNextTimelineStatus(state.schedules[today] || []);
+        if (!status || (status.type === 'upcoming' && status.diff > 60)) return hide();
+        const it = status.item;
+        const key = `${today}|${it.id}|${it.start}|${it.end}`;
+        const prefs = naLoadPrefs();
+        if (prefs.dismissed[key]) return hide();
+        if ((prefs.snoozed[key] || 0) > Date.now()) return hide();
+        const sig = `${key}|${status.type}|${status.diff}`;
+        const wasHidden = card.classList.contains('hidden');
+        if (sig !== naShownSig) {
+          naShownSig = sig;
+          const head = status.type === 'active'
+            ? `Berlangsung · ${status.diff} mnt tersisa`
+            : (status.diff <= 0 ? 'Mulai sekarang' : `Berikutnya · dalam ${status.diff} mnt`);
+          card.innerHTML = `
+            <div class="na-head">
+              <span class="na-dot ${status.type === 'active' ? 'is-active' : ''}" aria-hidden="true"></span>
+              <span>${head}</span>
+              <button type="button" class="na-x" data-na-action="dismiss" aria-label="Tutup pengingat agenda ini">×</button>
+            </div>
+            <div class="na-title">${escapeHtml(it.title)}</div>
+            <div class="na-time">🕐 ${escapeHtml(it.start)} – ${escapeHtml(it.end)}</div>
+            <div class="na-actions">
+              <button type="button" class="na-btn na-btn-primary" data-na-action="open">Buka Agenda</button>
+              <button type="button" class="na-btn na-btn-ghost" data-na-action="snooze">Tunda 5 mnt</button>
+              <button type="button" class="na-btn na-btn-ghost" data-na-action="dismiss">Tutup</button>
+            </div>`;
+          card.dataset.key = key;
+          card.setAttribute('aria-label', `Agenda ${status.type === 'active' ? 'berlangsung' : 'berikutnya'}: ${it.title}, ${it.start} sampai ${it.end}. Ketuk untuk membuka jadwal.`);
+        }
+        if (wasHidden || naShownKey !== key) {
+          card.classList.remove('hidden', 'na-enter');
+          void card.offsetWidth;
+          card.classList.add('na-enter');
+        }
+        naShownKey = key;
+      }
+      window.__refreshNextAgendaCard = refreshNextAgendaCard;
+      setTimeout(refreshNextAgendaCard, 1200);
+      setInterval(refreshNextAgendaCard, 15000);
     })();
   </script>
   <script>
@@ -17299,6 +17400,45 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',updatePill);else updatePill();
 })();
 </script>
+
+<!-- v2.26 N3: kartu melayang agenda berikutnya (pengganti pil hero) -->
+<style>
+  #nextAgendaCard{position:fixed;right:24px;bottom:92px;z-index:60;width:min(340px,calc(100vw - 32px));
+    background:var(--surface);color:var(--text);border:1px solid #e8d9b8;border-radius:18px;
+    box-shadow:0 16px 38px rgba(15,76,76,.22);padding:13px 14px;cursor:pointer;font-family:inherit}
+  html.dark #nextAgendaCard{border-color:var(--border);box-shadow:0 16px 38px rgba(0,0,0,.5)}
+  #nextAgendaCard.hidden{display:none !important}
+  #nextAgendaCard.na-enter{animation:naCardIn .38s cubic-bezier(.22,.9,.36,1) 1}
+  @keyframes naCardIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .na-head{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#176b57}
+  html.dark .na-head{color:#7fd1b9}
+  .na-dot{width:8px;height:8px;border-radius:999px;background:#D97706;flex:none}
+  .na-dot.is-active{background:#2E7D5B;animation:naPulse .8s ease 2}
+  @keyframes naPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+  .na-x{margin-left:auto;width:28px;height:28px;border:0;border-radius:999px;background:transparent;color:var(--text-3);
+    font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+  .na-x:hover{background:var(--surface-2);color:var(--text)}
+  .na-title{font-size:14.5px;font-weight:700;line-height:1.4;margin-top:5px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .na-time{font-size:12px;font-weight:700;color:var(--text-2);margin-top:3px}
+  .na-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+  .na-btn{border:0;border-radius:999px;padding:8px 14px;min-height:36px;font-size:12.5px;font-weight:750;cursor:pointer;font-family:inherit}
+  .na-btn:active{transform:scale(.97)}
+  .na-btn-primary{background:#176b57;color:#fff}
+  .na-btn-primary:hover{background:#125745}
+  .na-btn-ghost{background:var(--surface-2);color:var(--text-2)}
+  .na-btn-ghost:hover{color:var(--text)}
+  /* HP: di atas bottom nav + safe area, lebar penuh tepi-ke-tepi */
+  @media (max-width:639px){
+    #nextAgendaCard{left:12px;right:12px;width:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+    /* tombol kopi Traktir (Pengaturan) di kanan bawah HP: kartu naik ke atasnya */
+    body:has(#kopiFab.show) #nextAgendaCard{bottom:calc(162px + env(safe-area-inset-bottom,0px))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #nextAgendaCard.na-enter,.na-dot.is-active{animation:none !important}
+    .na-btn:active{transform:none}
+  }
+</style>
 
 </body>
 </html>

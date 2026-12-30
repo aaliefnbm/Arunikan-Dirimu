@@ -7408,7 +7408,7 @@
                           return `<td class="p-1.5 text-center"><button class="habit-cell-btn custom-check !w-7 !h-7 !rounded-lg mx-auto ${c?'checked check-pop':''} ${jeda?'habit-jeda':''}" data-hid="${escapeHtml(String(h.id))}" data-key="${escapeHtml(String(d.key))}" ${jeda?`title="Hari jeda — streak tidak putus" aria-label="Hari jeda ${escapeHtml(String(d.key))}, streak tidak putus"`:''}>${c?'<i data-lucide="check" class="w-4 h-4"></i>':jeda?'☾':''}</button></td>`;
                         }).join('')}
                         <td class="p-2 text-center text-xs font-bold" style="color: ${hStreak>0?'var(--coral-solid)':'var(--text-3)'};">${hStreak > 0 ? hStreak : '—'}</td>
-                        <td class="p-3 text-center text-xs font-extrabold" style="color: ${pct>=100?'var(--mint-solid)':'var(--text)'};" title="${done}/${expected} tercapai">${pct}%</td>
+                        <td class="p-3 text-center text-xs font-extrabold" style="color: ${pct>=100?'var(--mint-solid)':'var(--text)'};" title="${done}/${expected} tercapai" data-ma-count="${pct}" data-ma-key="habitpct-${escapeHtml(String(h.id))}" data-ma-suffix="%">${pct}%</td>
                         <td class="p-2 text-right whitespace-nowrap">
                           <button type="button" class="habit-edit p-1.5 opacity-60 hover:opacity-100" data-id="${escapeHtml(String(h.id))}" title="Edit habit" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                           <button type="button" class="habit-del p-1.5 opacity-60 hover:opacity-100" data-id="${escapeHtml(String(h.id))}" title="Hapus habit" style="color: var(--text-3);"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
@@ -17439,6 +17439,168 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
     .na-btn:active{transform:none}
   }
 </style>
+
+<!-- v2.30 Micro Animation Paket B: momen berhasil.
+     Pegas lembut sekali jalan lalu diam; tidak menunda aksi (data berubah
+     seketika seperti sebelumnya, animasi menyusul setelah render);
+     tanpa loop baru, tanpa MutationObserver. -->
+<style>
+  @keyframes mbCheckBounce{0%{transform:scale(.6)}55%{transform:scale(1.28)}78%{transform:scale(.94)}100%{transform:scale(1)}}
+  @keyframes mbRowSettle{0%{transform:scale(.985);opacity:.55}60%{transform:scale(1.006);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes mbFlamePulse{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.3) rotate(-5deg)}65%{transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+  @keyframes mbSprout{0%{transform:translateY(14px) scale(.4) rotate(-8deg);opacity:0}55%{transform:translateY(-6px) scale(1.15) rotate(4deg);opacity:1}78%{transform:translateY(0) scale(.96) rotate(-2deg)}100%{transform:translateY(0) scale(1) rotate(0);opacity:1}}
+  @keyframes mbSproutOut{to{transform:translateY(8px) scale(.8);opacity:0}}
+  @keyframes mbCalFromRight{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+  @keyframes mbCalFromLeft{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+  @keyframes mbEmptyFloat{0%{transform:translateY(10px);opacity:0}60%{transform:translateY(-4px);opacity:1}100%{transform:translateY(0);opacity:1}}
+  @keyframes mbPomoMorph{0%{transform:scale(1)}40%{transform:scale(.9,1.08)}70%{transform:scale(1.06,.96)}100%{transform:scale(1)}}
+  @keyframes mbRingPulse{0%{transform:scale(1)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
+
+  .mb-complete{animation:mbRowSettle .42s cubic-bezier(.34,1.45,.64,1)}
+  .mb-complete .custom-check.checked,.mb-complete .hp-habit-check.checked{animation:mbCheckBounce .45s cubic-bezier(.34,1.7,.64,1)}
+  .mb-flame{display:inline-block;animation:mbFlamePulse .55s cubic-bezier(.34,1.5,.64,1)}
+  .mb-cal-next{animation:mbCalFromRight .34s cubic-bezier(.22,.9,.36,1) both}
+  .mb-cal-prev{animation:mbCalFromLeft .34s cubic-bezier(.22,.9,.36,1) both}
+  .mb-pomo-morph{animation:mbPomoMorph .38s cubic-bezier(.34,1.6,.64,1)}
+  .mb-ring-pulse{transform-origin:50% 50%;animation:mbRingPulse .45s cubic-bezier(.34,1.5,.64,1)}
+
+  /* Progres mengisi berpegas (lebar diatur JS hanya bila nilai berubah) */
+  .kpi-bar>i,.h-full.rounded-full{transition:width .55s cubic-bezier(.34,1.35,.64,1)}
+
+  /* Keadaan kosong: melayang lembut sekali, bukan loop */
+  .v2-empty{animation:mbEmptyFloat .5s cubic-bezier(.34,1.4,.64,1) both}
+  .v2-empty .v2-empty-art{animation:mbEmptyFloat .6s cubic-bezier(.34,1.6,.64,1) both}
+
+  /* Tunas simpan jurnal */
+  .mb-sprout{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+    z-index:95;pointer-events:none;font-size:34px;line-height:1;filter:drop-shadow(0 6px 14px rgba(23,107,87,.35));
+    animation:mbSprout .55s cubic-bezier(.34,1.6,.64,1) both}
+  .mb-sprout.mb-out{animation:mbSproutOut .3s ease both}
+
+  /* Toast Urungkan khusus penyelesaian tugas/Top 3 */
+  .mb-undo{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+    z-index:96;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;
+    background:rgba(24,38,34,.94);color:#fff;font-size:13px;font-weight:650;box-shadow:0 14px 34px rgba(0,0,0,.28);
+    animation:maToastIn .32s cubic-bezier(.34,1.45,.64,1) both;max-width:calc(100vw - 24px)}
+  .mb-undo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mb-undo button{border:0;cursor:pointer;padding:8px 14px;border-radius:999px;background:rgba(124,224,180,.16);
+    color:#7CE0B4;font-weight:850;font-family:inherit;flex:none}
+  @media(max-width:639px){.mb-undo{bottom:calc(92px + env(safe-area-inset-bottom,0px))}.mb-sprout{bottom:calc(158px + env(safe-area-inset-bottom,0px))}}
+
+  @media(prefers-reduced-motion:reduce){
+    .mb-complete,.mb-complete .custom-check.checked,.mb-complete .hp-habit-check.checked,
+    .mb-flame,.mb-cal-next,.mb-cal-prev,.mb-pomo-morph,.mb-ring-pulse,
+    .v2-empty,.v2-empty .v2-empty-art,.mb-sprout,.mb-sprout.mb-out,.mb-undo{animation:none !important}
+    .kpi-bar>i,.h-full.rounded-full{transition:none !important}
+  }
+</style>
+<script>
+(function(){
+  var reduced=function(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;};
+  var pending=null, calDir=0, sproutPending=false, barPrev={};
+
+  function esc(v){return String(v).replace(/["\\]/g,'\\$&');}
+  function findPending(){
+    if(!pending) return null;
+    var el=null;
+    if(pending.type==='todo') el=document.querySelector('.todo-toggle[data-id="'+esc(pending.id)+'"]');
+    else if(pending.type==='mit') el=document.querySelector('.mit-toggle[data-idx="'+pending.idx+'"]');
+    else if(pending.type==='ms') el=document.querySelector('.ms-toggle[data-gid="'+esc(pending.gid)+'"][data-mid="'+esc(pending.mid)+'"]');
+    else if(pending.type==='habit') el=document.querySelector('.quick-habit-row[data-hid="'+esc(pending.id)+'"],.habit-cell-btn[data-hid="'+esc(pending.id)+'"][data-key="'+esc(pending.key||'')+'"],.hp-habit-check[data-hid="'+esc(pending.id)+'"]');
+    if(!el) return null;
+    return el.closest('.todo-row,.hp-habit-row,.quick-habit-row,tr')||el.parentElement||el;
+  }
+  function showUndo(p){
+    var old=document.querySelector('.mb-undo'); if(old) old.remove();
+    var box=document.createElement('div'); box.className='mb-undo'; box.setAttribute('role','status');
+    var label=document.createElement('span'); label.textContent=p.type==='mit'?'Prioritas selesai 🌱':'Tugas selesai 🌱';
+    var btn=document.createElement('button'); btn.type='button'; btn.textContent='Urungkan';
+    box.appendChild(label); box.appendChild(btn); document.body.appendChild(box);
+    var timer=setTimeout(function(){box.remove();},6000);
+    btn.addEventListener('click',function(){
+      clearTimeout(timer); box.remove();
+      var sel=p.type==='todo' ? '.todo-toggle[data-id="'+esc(p.id)+'"]' : '.mit-toggle[data-idx="'+p.idx+'"]';
+      var el=document.querySelector(sel);
+      if(el&&el.classList.contains('checked')) el.click();
+    });
+  }
+  function sprout(){
+    if(reduced()) return;
+    var el=document.createElement('div'); el.className='mb-sprout'; el.setAttribute('aria-hidden','true'); el.textContent='🌱';
+    document.body.appendChild(el);
+    setTimeout(function(){el.classList.add('mb-out'); setTimeout(function(){el.remove();},320);},1500);
+  }
+  function barsSpring(){
+    if(reduced()) return;
+    var bars=document.querySelectorAll('.kpi-bar>i,.h-full.rounded-full');
+    bars.forEach(function(bar,i){
+      var w=parseFloat(bar.style.width); if(!isFinite(w)) return;
+      var key=(typeof currentView!=='undefined'?currentView:'')+':'+i;
+      var from=barPrev[key]; barPrev[key]=w;
+      if(from===undefined||from===w) return;
+      bar.style.width=from+'%';
+      requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.width=w+'%';});});
+    });
+  }
+  function afterRender(){
+    barsSpring();
+    if(calDir!==0){
+      var grid=document.querySelector('#calPrevBtn') ?
+        document.querySelector('#mainContent .lg\\:col-span-2.card') :
+        document.querySelector('.dark-calendar-card .grid.grid-cols-7.gap-0\\.5:last-of-type');
+      if(grid&&!reduced()) grid.classList.add(calDir>0?'mb-cal-next':'mb-cal-prev');
+      calDir=0;
+    }
+    if(sproutPending){sproutPending=false; sprout();}
+    if(pending&&Date.now()-pending.at<4000){
+      var row=findPending(), p=pending; pending=null;
+      if(row&&!reduced()){
+        row.classList.add('mb-complete');
+        if(p.type==='habit'){
+          var flame=document.querySelector('.glass-kpi[data-goto="habits"]:last-child>div:first-child')||
+                    row.querySelector('td:nth-last-child(3)')||row;
+          flame.classList.add('mb-flame');
+          setTimeout(function(){flame.classList.remove('mb-flame');},600);
+        }
+        setTimeout(function(){row.classList.remove('mb-complete');},520);
+      }
+      if(p.type==='todo'||p.type==='mit') showUndo(p);
+    }else pending=null;
+  }
+  var prevAfter=window.__maAfterRender;
+  window.__maAfterRender=function(){ if(prevAfter)prevAfter(); afterRender(); };
+
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.closest&&t.closest('#calNextBtn,#miniCalNext')) calDir=1;
+    else if(t.closest&&t.closest('#calPrevBtn,#miniCalPrev')) calDir=-1;
+    var pomo=t.closest&&t.closest('#pomoStartBtn,#zenStartBtn,#kioskPomoStart');
+    if(pomo&&!reduced()){
+      pomo.classList.remove('mb-pomo-morph'); void pomo.offsetWidth; pomo.classList.add('mb-pomo-morph');
+      var ring=document.getElementById('pomoRingCircle');
+      var svg=ring&&ring.closest('svg');
+      if(svg){svg.classList.remove('mb-ring-pulse'); void svg.getBoundingClientRect(); svg.classList.add('mb-ring-pulse');
+        setTimeout(function(){svg.classList.remove('mb-ring-pulse');},500);}
+      setTimeout(function(){pomo.classList.remove('mb-pomo-morph');},450);
+    }
+    var todo=t.closest&&t.closest('.todo-toggle');
+    if(todo&&!todo.classList.contains('checked')){pending={type:'todo',id:todo.dataset.id,at:Date.now()};return;}
+    var mit=t.closest&&t.closest('.mit-toggle');
+    if(mit&&!mit.classList.contains('checked')){pending={type:'mit',idx:Number(mit.dataset.idx),at:Date.now()};return;}
+    var ms=t.closest&&t.closest('.ms-toggle');
+    if(ms&&!ms.classList.contains('checked')){pending={type:'ms',gid:ms.dataset.gid,mid:ms.dataset.mid,at:Date.now()};return;}
+    var qh=t.closest&&t.closest('.quick-habit-row');
+    if(qh&&!qh.querySelector('.custom-check.checked')){pending={type:'habit',id:qh.dataset.hid,at:Date.now()};return;}
+    var hc=t.closest&&t.closest('.habit-cell-btn');
+    if(hc&&!hc.classList.contains('checked')&&!hc.disabled){pending={type:'habit',id:hc.dataset.hid,key:hc.dataset.key,at:Date.now()};return;}
+    var hp=t.closest&&t.closest('.hp-habit-check');
+    if(hp&&!hp.classList.contains('checked')){pending={type:'habit',id:hp.dataset.hid,at:Date.now()};}
+  },true);
+  document.addEventListener('submit',function(e){
+    if(e.target&&(e.target.id==='journalForm'||e.target.id==='freeJournalForm')) sproutPending=true;
+  },true);
+})();
+</script>
 
 </body>
 </html>

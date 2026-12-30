@@ -3316,6 +3316,7 @@
         <p class="login-device-note">Paling nyaman dibuka di laptop / tablet memakai Google Chrome.</p>
       </div>
     </div>
+  </div>
 
   <!-- Optional Privacy PIN Lock Overlay -->
   <div id="pinLockOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="Kunci Privasi ARUNIKA DIRI">
@@ -5717,7 +5718,7 @@
             </div>
 
             <!-- Jar of Happiness -->
-            <div class="card jar-home-card p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 sm:gap-6" style="background: linear-gradient(135deg, rgba(250,246,238,0.92) 0%, rgba(238,243,237,0.88) 100%);">
+            <div class="card jar-home-card p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 cursor-pointer" id="homeJarCard" title="Ketuk untuk mengambil 1 gulungan acak" style="background: linear-gradient(135deg, rgba(250,246,238,0.92) 0%, rgba(238,243,237,0.88) 100%);">
               <button type="button" id="homeJarBtn" class="shrink-0 group focus:outline-none cursor-pointer transition-transform hover:scale-[1.03]" title="Klik toples untuk mengambil 1 gulungan acak">
                 ${renderJarSvg()}
               </button>
@@ -5727,7 +5728,7 @@
                     <h2 class="text-base sm:text-lg font-extrabold" style="color: var(--text); font-family: 'Lora', Georgia, serif;">Jar of Happiness</h2>
                     <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--surface-2); color: var(--text-2);">${Object.values(state.jarScrolls || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0)} gulungan</span>
                   </div>
-                  <p class="text-xs mt-0.5" style="color: var(--text-2);">Pilih warna sesuai suasana hatimu, atau klik toplesnya untuk mengambil satu gulungan acak.</p>
+                  <p class="text-xs mt-0.5" style="color: var(--text-2);">Pilih warna sesuai suasana hatimu, atau ketuk kartu ini untuk mengambil satu gulungan acak.</p>
                 </div>
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   ${Object.values(JAR_THEMES).map(th => `
@@ -10345,13 +10346,19 @@
         `;
       }
 
+      let jarLastShownId = null;
       function pickJarScroll(moodKey = null) {
         const allKeys = Object.keys(JAR_THEMES);
-        const chosenMood = moodKey && JAR_THEMES[moodKey] ? moodKey : allKeys[Math.floor(Math.random() * allKeys.length)];
-        const pool = ((state.jarScrolls || {})[chosenMood] || []).filter(s => s && (s.text || '').trim());
+        const poolOf = k => ((state.jarScrolls || {})[k] || []).filter(s => s && (s.text || '').trim());
+        let chosenMood = moodKey && JAR_THEMES[moodKey] ? moodKey : allKeys[Math.floor(Math.random() * allKeys.length)];
+        let pool = poolOf(chosenMood);
         if (!pool.length) {
-          showToast('Gulungan untuk warna ini masih kosong. Tambahkan di Pengaturan.', 'error');
-          return null;
+          // v2.25: tema terpilih kosong -> ambil dari tema lain yang berisi,
+          // jangan berhenti tanpa gulungan.
+          const filled = allKeys.filter(k => poolOf(k).length);
+          if (!filled.length) return null;
+          chosenMood = filled[Math.floor(Math.random() * filled.length)];
+          pool = poolOf(chosenMood);
         }
         const seen = jarLastSeen[chosenMood] || [];
         let candidates = pool.filter(s => !seen.includes(s.id));
@@ -10359,8 +10366,12 @@
           jarLastSeen[chosenMood] = [];
           candidates = pool;
         }
+        // Jangan tampilkan pesan yang sama dua kali berturut-turut bila ada pilihan lain
+        const fresh = candidates.filter(s => s.id !== jarLastShownId);
+        if (fresh.length) candidates = fresh;
         const pick = candidates[Math.floor(Math.random() * candidates.length)];
         jarLastSeen[chosenMood] = [...(jarLastSeen[chosenMood] || []), pick.id];
+        jarLastShownId = pick.id;
         return { mood: chosenMood, item: pick };
       }
 
@@ -10368,7 +10379,33 @@
         const jarEl = document.getElementById('homeJarBtn');
         const showIt = () => {
           const res = pickJarScroll(moodKey);
-          if (!res) return;
+          if (!res) {
+            // v2.25: semua tema kosong -> tampilkan gulungan panduan keadaan kosong
+            const th0 = JAR_THEMES.tenang;
+            document.getElementById('jsRollTop').style.background = th0.rollBg;
+            document.getElementById('jsRollBottom').style.background = th0.rollBg;
+            const paper0 = document.getElementById('jsPaper');
+            paper0.style.background = th0.paperBg; paper0.style.color = th0.textColor;
+            const ribbon0 = document.getElementById('jsRibbon');
+            ribbon0.style.background = th0.ribbon; ribbon0.innerHTML = th0.iconSvg;
+            document.getElementById('jsTitle').textContent = 'Jar of Happiness';
+            document.getElementById('jsSubtitle').textContent = 'MASIH KOSONG';
+            document.getElementById('jsArabic').classList.add('hidden');
+            document.getElementById('jsText').textContent = 'Toplesmu belum berisi gulungan pesan. Tambahkan pesan penyemangat pertamamu di Pengaturan, bagian Isi Jar of Happiness, lalu ketuk toplesnya lagi ya.';
+            document.getElementById('jsSourceWrap').classList.add('hidden');
+            document.getElementById('jsLangBadge').textContent = 'PANDUAN';
+            document.getElementById('jsFooterArt').innerHTML = '';
+            const again0 = document.getElementById('jsAgainBtn');
+            again0.textContent = '⚙️ Buka Pengaturan'; again0.dataset.jarEmpty = '1';
+            document.getElementById('jsCopyBtn').classList.add('hidden');
+            const stage0 = document.getElementById('jarScrollStage');
+            stage0.style.animation = 'none'; stage0.offsetHeight; stage0.style.animation = '';
+            document.getElementById('jarScrollModal').classList.remove('hidden');
+            return;
+          }
+          const againBtn = document.getElementById('jsAgainBtn');
+          againBtn.textContent = '↻ Ambil Lagi'; delete againBtn.dataset.jarEmpty;
+          document.getElementById('jsCopyBtn').classList.remove('hidden');
           activeJarMood = moodKey;
           const th = JAR_THEMES[res.mood];
           const it = res.item;
@@ -11137,6 +11174,12 @@
           // Memory spotlight click
           document.getElementById('homeJarBtn')?.addEventListener('click', () => openJarScroll(null, true));
           document.querySelectorAll('.jar-mood-dot').forEach(btn => btn.addEventListener('click', () => openJarScroll(btn.dataset.jarMood, true)));
+          // v2.25: ketuk di mana pun pada kartu Jar membuka gulungan acak
+          // (klik toples/chip mood ditangani tombolnya sendiri di atas)
+          document.getElementById('homeJarCard')?.addEventListener('click', e => {
+            if (e.target.closest('button')) return;
+            openJarScroll(null, true);
+          });
           document.getElementById('homeMemorySpotlightBtn')?.addEventListener('click', () => {
             const freeList = state.freeJournals || [];
             if (!freeList.length) { journalSubTab = 'free'; navigate('journal'); return; }
@@ -13226,7 +13269,14 @@
       // Jar Scroll Modal controls
       document.getElementById('jsCloseBtn')?.addEventListener('click', () => document.getElementById('jarScrollModal')?.classList.add('hidden'));
       document.getElementById('jarScrollModal')?.addEventListener('click', e => { if (e.target.id === 'jarScrollModal') e.currentTarget.classList.add('hidden'); });
-      document.getElementById('jsAgainBtn')?.addEventListener('click', () => openJarScroll(activeJarMood, false));
+      document.getElementById('jsAgainBtn')?.addEventListener('click', e => {
+        if (e.currentTarget.dataset.jarEmpty) {
+          document.getElementById('jarScrollModal')?.classList.add('hidden');
+          navigate('settings');
+          return;
+        }
+        openJarScroll(activeJarMood, false);
+      });
       document.getElementById('jsCopyBtn')?.addEventListener('click', async () => {
         const txt = (document.getElementById('jsText')?.textContent || '').trim();
         const src = (document.getElementById('jsSource')?.textContent || '').trim();
@@ -13837,16 +13887,14 @@
             const total = Object.values(state.jarScrolls || {}).reduce((a, arr) => a + (Array.isArray(arr) ? arr.length : 0), 0);
             const btn = document.createElement('button');
             btn.type = 'button'; btn.className = 'v2-jar-icon-btn';
-            btn.title = 'Jar of Happiness — ketuk untuk membuka isinya di bawah';
-            btn.setAttribute('aria-label', `Jar of Happiness, ${total} momen baik tersimpan. Ketuk untuk menggulir ke kartu Jar di bawah.`);
+            btn.title = 'Jar of Happiness — ketuk untuk mengambil gulungan pesan';
+            btn.setAttribute('aria-label', `Jar of Happiness, ${total} momen baik tersimpan. Ketuk untuk mengambil satu gulungan pesan acak.`);
             btn.innerHTML = `<span class="jar-ico" aria-hidden="true">🫙</span><span class="jar-label">Jar of Happiness</span><span class="jar-badge" aria-hidden="true">${total}</span>`;
             btn.addEventListener('click', () => {
-              const full = main.querySelector('#homeJarBtn')?.closest('.card');
-              if (!full) return;
-              const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-              full.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-              full.style.outline = '3px solid var(--v2-gold)';
-              setTimeout(() => full.style.outline = '', 1600);
+              // v2.25: langsung buka gulungan acak (sebelumnya hanya menggulir
+              // ke kartu di bawah, terasa seperti tidak terjadi apa-apa)
+              const jarBtn = main.querySelector('#homeJarBtn');
+              if (jarBtn) jarBtn.click();
             });
             clockPill.after(btn);
           }

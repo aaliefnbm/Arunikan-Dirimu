@@ -2552,6 +2552,78 @@
     }
 
 @media(max-width:480px){.kd-mascots figcaption{font-size:8.8px;font-weight:600}}
+    /* ===== v2.22 Profil Kepribadian Big Five (indigo-violet) ===== */
+    .kd-card-bigfive{border-color:rgba(124,58,237,.42);background:linear-gradient(155deg,rgba(221,214,254,.78),rgba(224,231,255,.5) 48%,var(--surface) 82%)}
+    html.dark .kd-card-bigfive{background:linear-gradient(155deg,rgba(79,70,229,.34),rgba(124,58,237,.2) 52%,var(--surface) 84%);border-color:rgba(167,139,250,.48)}
+    .bf-dims-mini{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0 4px}
+    .bf-dims-mini figure{margin:0;border-radius:13px;padding:9px 3px 8px;text-align:center;min-width:0;background:rgba(255,255,255,.66);border:1px solid rgba(124,58,237,.24)}
+    html.dark .bf-dims-mini figure{background:rgba(30,27,75,.5)}
+    .bf-dims-mini i{display:block;width:11px;height:11px;border-radius:4px;margin:0 auto 5px}
+    .bf-dims-mini figcaption{font-size:9.5px;font-weight:800;line-height:1.28;color:#312e5f;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+    html.dark .bf-dims-mini figcaption{color:#e0e7ff}
+    .bf-btn{background:linear-gradient(135deg,#4f46e5,#7c3aed 62%,#9333ea);box-shadow:0 8px 20px rgba(79,70,229,.34)}
+    .bf-panel{background:linear-gradient(165deg,rgba(237,233,254,.92),var(--surface) 44%);border-color:rgba(124,58,237,.34)}
+    html.dark .bf-panel{background:linear-gradient(165deg,rgba(79,70,229,.24),var(--surface) 50%)}
+    .bf-kicker{color:#5b21b6} html.dark .bf-kicker{color:#c4b5fd}
+    .bf-panel .kd-meta,.bf-panel .kd-attr{color:#312e5f;font-weight:600}
+    html.dark .bf-panel .kd-meta,html.dark .bf-panel .kd-attr{color:#ddd6fe}
+    .bf-orb{width:78px;height:78px;margin:2px auto 6px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(140deg,#818cf8,#4f46e5 52%,#9333ea);box-shadow:0 14px 30px rgba(79,70,229,.38);animation:kdBob 3.2s ease-in-out 1}
+    .bf-dim-list{display:grid;gap:9px;margin:17px 0}
+    @media(min-width:720px){.bf-dim-list{grid-template-columns:1fr 1fr}.bf-dim-list .bf-dim:last-child{grid-column:1/-1}}
+    .bf-dim{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid rgba(124,58,237,.24);border-radius:16px;padding:12px 14px;min-width:0}
+    .bf-dim i{width:13px;height:13px;border-radius:4px;flex:none}
+    .bf-dim b{display:block;font-size:14.5px;color:var(--text);line-height:1.3;overflow-wrap:normal;word-break:normal}
+    .bf-gloss{display:block;font-size:11.5px;font-weight:700;line-height:1.35;color:#5b21b6;margin-top:1px}
+    html.dark .bf-gloss{color:#c4b5fd}
+    .bf-progress>i{background:linear-gradient(90deg,#818cf8,#7c3aed,#f2b544)}
+    .bf-statement{text-align:center}
+    .bf-opt .ll-num{background:rgba(124,58,237,.13);color:#5b21b6}
+    html.dark .bf-opt .ll-num{color:#c4b5fd}
+    .bf-opt:hover{border-color:rgba(124,58,237,.62)}
+    .bf-opt.sel{border-color:#7c3aed;background:rgba(124,58,237,.11)}
+    .bf-opt.sel .ll-num{background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff}
+    .bf-result-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start;margin-top:16px}
+    @media(min-width:820px){.bf-result-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+    .bf-box{background:var(--surface);border:1px solid rgba(124,58,237,.24);border-radius:20px;padding:17px;min-width:0}
+    .bf-bar-row{margin-top:16px;min-width:0}
+    .bf-bar-head{display:flex;align-items:flex-start;gap:9px;min-width:0;flex-wrap:wrap}
+    .bf-bar-head i{width:13px;height:13px;border-radius:4px;flex:none;margin-top:3px}
+    .bf-bar-name{flex:1 1 160px;min-width:0}
+    .bf-bar-name b{display:block;font-size:14.5px;color:var(--text);line-height:1.3;overflow-wrap:normal;word-break:normal}
+    .bf-score{margin-left:auto;font-size:19px;font-weight:850;color:#4338ca;font-variant-numeric:tabular-nums;white-space:nowrap}
+    html.dark .bf-score{color:#c4b5fd}
+    .bf-track{height:11px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;margin-top:8px}
+    .bf-fill{display:block;height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.9,.25,1)}
+    .bf-desc{font-size:12.5px;line-height:1.55;color:#312e5f;font-weight:600;margin-top:6px}
+    html.dark .bf-desc{color:#ddd6fe}
+    .bf-top-card{border-radius:20px;padding:18px;color:#fff;margin-bottom:12px;background:linear-gradient(140deg,#312e81,#4f46e5 52%,#9333ea 115%);box-shadow:0 12px 26px rgba(79,70,229,.34)}
+    .bf-top-card .bf-rank{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fde68a}
+    .bf-top-card h3{font-size:23px;font-weight:850;line-height:1.25;margin:5px 0 2px;color:#fff;overflow-wrap:normal;word-break:normal}
+    .bf-top-card .bf-gloss{color:rgba(253,230,138,.94);font-size:12.5px;margin:0 0 8px}
+    .bf-top-card p{font-size:13.5px;line-height:1.65;margin:0;color:rgba(255,255,255,.96)}
+    .bf-detail-grid{display:grid;gap:11px;margin-top:12px}
+    @media(min-width:720px){.bf-detail-grid{grid-template-columns:1fr 1fr}}
+    .bf-detail{background:var(--surface);border:1px solid rgba(124,58,237,.22);border-radius:18px;padding:15px 16px;min-width:0;animation:kdIn .45s cubic-bezier(.2,.9,.25,1) both}
+    .bf-detail h4{font-size:15px;font-weight:850;color:var(--text);margin:0;line-height:1.3;overflow-wrap:normal;word-break:normal}
+    .bf-detail p{font-size:13.5px;line-height:1.62;color:var(--text-2);margin:8px 0 0}
+    .bf-detail .bf-watch{color:#312e5f;font-weight:650}
+    html.dark .bf-detail .bf-watch{color:#ddd6fe}
+    .bf-strategy{margin-top:10px;font-size:13px;line-height:1.6;color:#312e5f;font-weight:650;background:rgba(124,58,237,.09);border-radius:12px;padding:10px 12px}
+    html.dark .bf-strategy{color:#e0e7ff}
+    .bf-strategy b{color:#5b21b6} html.dark .bf-strategy b{color:#c4b5fd}
+    .bf-applied{font-size:13.5px;line-height:1.65;font-weight:700;color:#312e5f;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.34);border-radius:16px;padding:14px 16px;margin-top:14px}
+    html.dark .bf-applied{color:#e0e7ff}
+    .bf-applied ul{margin:8px 0 0;padding-left:19px}
+    .bf-applied li{margin-top:4px}
+    @media(max-width:1023px){
+      .bf-dims-mini{grid-template-columns:repeat(6,1fr)}
+      .bf-dims-mini figure{grid-column:span 2;padding:10px 4px 8px}
+      .bf-dims-mini figure:nth-child(4){grid-column:2/span 2}
+      .bf-dims-mini figure:nth-child(5){grid-column:4/span 2}
+      .bf-dims-mini figcaption{font-size:10.5px}
+    }
+    @media(prefers-reduced-motion:reduce){.bf-orb,.bf-detail{animation:none}.bf-fill{transition:none}}
+
   </style>
   <script src="./vendor/supabase.js"></script>
 </head>
@@ -3756,7 +3828,7 @@
           weeklyReviews: {},
           monthlyReviews: {},
           shutdownLogs: {},
-          kenaliDiri: { ritmeHariku: null, caraDiperhatikan: null },
+          kenaliDiri: { ritmeHariku: null, caraDiperhatikan: null, bigFive: null },
           winLog: [],
           streakCelebrations: {},
           scheduleTemplates: buildDefaultScheduleTemplates(),
@@ -3828,7 +3900,7 @@
           silentCustomCategories: Array.isArray(parsed.silentCustomCategories) ? parsed.silentCustomCategories : [],
           silentPrivacyBlur: !!parsed.silentPrivacyBlur,
           timeCapsules: Array.isArray(parsed.timeCapsules) ? parsed.timeCapsules : [],
-          kenaliDiri: (parsed.kenaliDiri && typeof parsed.kenaliDiri === 'object') ? parsed.kenaliDiri : { ritmeHariku: null, caraDiperhatikan: null },
+          kenaliDiri: (parsed.kenaliDiri && typeof parsed.kenaliDiri === 'object') ? { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, ...parsed.kenaliDiri } : { ritmeHariku: null, caraDiperhatikan: null, bigFive: null },
           weeklyReviews: (parsed.weeklyReviews && typeof parsed.weeklyReviews === 'object') ? parsed.weeklyReviews : {},
           monthlyReviews: (parsed.monthlyReviews && typeof parsed.monthlyReviews === 'object') ? parsed.monthlyReviews : {},
           scheduleTemplates: Array.isArray(parsed.scheduleTemplates) ? parsed.scheduleTemplates : buildDefaultScheduleTemplates(),
@@ -15205,8 +15277,6 @@
         catch (e) { return ''; }
       }
       const KD_SOON = [
-        { ico: '🧭', bg: 'rgba(92,168,230,.16)', title: 'Profil Kepribadian', sub: 'Big Five (OCEAN)',
-          desc: 'Kenali lima sisi kepribadianmu — keterbukaan, ketelitian, ekstraversi, keramahan, dan kestabilan emosi — dengan bahasa yang membumi.' },
         { ico: '🌤️', bg: 'rgba(243,198,110,.22)', title: 'Cek Kesejahteraan', sub: 'WHO-5 Well-Being Index',
           desc: 'Lima pertanyaan singkat dari WHO untuk memotret rasa sejahtera dua minggu terakhir, supaya kamu tahu kapan perlu melambat.' },
         { ico: '🤍', bg: 'rgba(226,142,174,.18)', title: 'Welas Asih pada Diri', sub: 'SCS-SF (Self-Compassion Scale)',
@@ -15214,6 +15284,9 @@
       ];
 
       function renderKenaliDiri() {
+        if (kdScreen === 'bf-intro') return bfIntroHtml();
+        if (kdScreen === 'bf-quiz') return bfQuizHtml();
+        if (kdScreen === 'bf-result') return bfResultHtml();
         if (kdScreen === 'll-intro') return llIntroHtml();
         if (kdScreen === 'll-quiz') return llQuizHtml();
         if (kdScreen === 'll-result') return llResultHtml();
@@ -15242,6 +15315,15 @@
           ? `Terakhir ${kdDateLabel(llSaved().completedAt)} · konteks ${escapeHtml(LL_CONTEXTS[llSavedRes.context].label)}${llSavedRes.legacy ? ' · versi lama, tes ulang untuk hasil rinci' : ''}`
           : '30 pasangan pilihan · ± 3–4 menit';
         const llMini = LL_ORDER.map(d => `<figure style="background:${LL_DIMS[d].bg};color:${LL_DIMS[d].color}">${LL_ICONS[d]}<figcaption>${escapeHtml(LL_DIMS[d].name)}</figcaption></figure>`).join('');
+        const bfRes = bfResultOf(bfSaved());
+        const bfTop = bfRes ? bfRes.rows.slice().sort((a, b) => b.pct - a.pct)[0] : null;
+        const bfStatus = bfRes
+          ? `<span class="kd-status done">✓ Sudah tes · ${escapeHtml(BF_DIMS[bfTop.dim].name)} ${bfTop.pct}%</span>`
+          : `<span class="kd-status">Belum tes</span>`;
+        const bfMeta = bfRes
+          ? `Terakhir ${kdDateLabel(bfSaved().completedAt)}${bfSaved().applied ? ' · saran diterapkan' : ''}`
+          : '20 pernyataan · ± 3 menit';
+        const bfMini = BF_ORDER.map(d => `<figure><i style="background:${BF_DIMS[d].color}"></i><figcaption>${escapeHtml(BF_DIMS[d].name)}</figcaption></figure>`).join('');
         return `<div class="kd-wrap">
           <div class="kd-kicker">Kenali Diri</div>
           <h2 class="kd-title">Kenali pola dirimu, pelan-pelan</h2>
@@ -15275,6 +15357,21 @@
               <div class="kd-card-foot">
                 <div>${llStatus}<div class="kd-meta" style="margin-top:7px">${llMeta}</div></div>
                 <button type="button" class="kd-btn ll-btn" data-ll="open">${llSavedRes ? 'Lihat Hasil' : 'Mulai Tes'}</button>
+              </div>
+            </article>
+            <article class="kd-card kd-card-bigfive">
+              <div class="kd-head-row">
+                <div class="kd-ico" style="background:linear-gradient(140deg,#818cf8,#4f46e5 55%,#9333ea)" aria-hidden="true">🧭</div>
+                <div style="min-width:0">
+                  <h3>Profil Kepribadian</h3>
+                  <p style="margin-top:2px;font-weight:700">Big Five · Mini-IPIP</p>
+                </div>
+              </div>
+              <p>Yuk kenali lima sisi kepribadianmu lewat 20 pernyataan sederhana. Bukan buat ngasih label, tapi buat paham cara paling pas merawat diri.</p>
+              <div class="bf-dims-mini" aria-hidden="true">${bfMini}</div>
+              <div class="kd-card-foot">
+                <div>${bfStatus}<div class="kd-meta" style="margin-top:7px">${bfMeta}</div></div>
+                <button type="button" class="kd-btn bf-btn" data-bf="open">${bfRes ? 'Lihat Hasil' : 'Mulai Tes'}</button>
               </div>
             </article>
             ${KD_SOON.map(t => `<article class="kd-card kd-soon" aria-disabled="true">
@@ -15998,6 +16095,365 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         scrim.querySelector('#llShareClose').addEventListener('click', close);
         scrim.addEventListener('click', e => { if (e.target === scrim) close(); });
       }
+
+      /* ===== v2.22 Profil Kepribadian Big Five (Mini-IPIP 20) =====
+         Mini-IPIP Donnellan dkk. (2006) dari IPIP Goldberg domain publik;
+         adaptasi ARUNIKA bahasa sederhana, belum tervalidasi di Indonesia.
+         Nama dimensi Inggris primer + gloss Indonesia kecil.
+         Hasil di state.kenaliDiri.bigFive (sinkron + cadangan). */
+      const BF_ORDER = ['E', 'A', 'C', 'N', 'O'];
+      const BF_DIMS = {
+        E: { name: 'Extraversion', gloss: 'Energi Sosial', color: '#d97706',
+          hi: 'Kamu dapat energi dari ketemu orang dan suasana yang ramai.',
+          mid: 'Kamu seimbang — enak di keramaian, enak juga sendiri.',
+          lo: 'Kamu dapat energi dari waktu tenang dan orang-orang terdekat.',
+          watch: 'Hati-hati: jangan sampai kebanyakan acara bikin kamu capek. Sisakan waktu buat santai.',
+          strat: 'atur waktu ketemu teman di Jadwal Harian, lalu sisihkan waktu istirahat setelahnya.' },
+        A: { name: 'Agreeableness', gloss: 'Kehangatan', color: '#db2777',
+          hi: 'Kamu peka dan gampang peduli sama perasaan orang lain.',
+          mid: 'Kamu hangat ke orang lain, tapi tetap bisa jaga batas buat diri sendiri.',
+          lo: 'Kamu blak-blakan dan berani beda pendapat kalau perlu.',
+          watch: 'Hati-hati: kebutuhanmu juga penting. Berani bilang “nggak” itu sehat.',
+          strat: 'tulis satu hal baik buat orang lain di Jar of Happiness tiap minggu.' },
+        C: { name: 'Conscientiousness', gloss: 'Keteraturan', color: '#059669',
+          hi: 'Kamu rapi, suka direncanakan, dan bisa diandalkan buat beresin tugas.',
+          mid: 'Kamu cukup rapi, tapi masih bisa santai kalau keadaan berubah.',
+          lo: 'Kamu spontan dan santai — aturan yang kaku malah bikin kamu terbebani.',
+          watch: 'Hati-hati: rencana boleh berubah. Jangan nyalahin diri sendiri kalau meleset.',
+          strat: 'pecah targetmu jadi langkah kecil di Ruang Diri, lalu rayakan tiap ada yang beres.' },
+        N: { name: 'Neuroticism', gloss: 'Kepekaan Emosi', color: '#7c3aed',
+          hi: 'Perasaanmu kuat dan cepat terasa — itu juga yang bikin kamu gampang peduli ke orang lain.',
+          mid: 'Perasaanmu cukup stabil, kadang naik kalau lagi banyak tekanan.',
+          lo: 'Kamu cenderung tenang dan nggak gampang goyah pas lagi tertekan.',
+          watch: 'Hati-hati: perasaan itu bukan fakta. Ambil jeda dulu sebelum mutusin hal besar.',
+          strat: 'kalau hati lagi penuh, buka Peluk Diri dan tulis surat buat dirimu sendiri.' },
+        O: { name: 'Openness to Experience', gloss: 'Keterbukaan', color: '#2563eb',
+          hi: 'Kamu penasaran, suka berkhayal, dan senang sama ide baru.',
+          mid: 'Kamu terbuka sama hal baru, tapi tetap realistis.',
+          lo: 'Kamu praktis dan lebih nyaman sama hal yang sudah jelas terbukti.',
+          watch: 'Hati-hati: ide baru tetap butuh langkah nyata. Beresin satu dulu sebelum loncat ke yang lain.',
+          strat: 'coba satu hal baru kecil tiap minggu, lalu tulis rasanya di jurnal.' }
+      };
+      const BF_ITEMS = [
+        { d: 'E', rev: false, t: 'Aku gampang bikin suasana jadi seru pas kumpul bareng.' },
+        { d: 'A', rev: false, t: 'Aku gampang ikut ngerasain perasaan orang lain.' },
+        { d: 'C', rev: false, t: 'Aku ngerjain tugas penting sampai beres, nggak suka nunda lama-lama.' },
+        { d: 'N', rev: false, t: 'Mood-ku gampang berubah-ubah.' },
+        { d: 'O', rev: false, t: 'Di kepalaku sering muncul ide-ide baru.' },
+        { d: 'E', rev: true, t: 'Kalau lagi kumpul bareng banyak orang, aku lebih banyak diam.' },
+        { d: 'A', rev: true, t: 'Aku kurang peduli sama masalah orang lain.' },
+        { d: 'C', rev: true, t: 'Aku sering lupa naruh barang balik ke tempatnya.' },
+        { d: 'N', rev: true, t: 'Aku jarang murung tanpa sebab yang jelas.' },
+        { d: 'O', rev: true, t: 'Aku kurang tertarik sama ide yang rumit dan abstrak.' },
+        { d: 'E', rev: false, t: 'Aku senang ngobrol sama orang baru.' },
+        { d: 'A', rev: false, t: 'Aku cepat sadar kalau orang di sekitarku lagi sedih atau kesal.' },
+        { d: 'C', rev: false, t: 'Aku suka kalau hariku rapi dan teratur.' },
+        { d: 'N', rev: false, t: 'Aku gampang kesal kalau rencana nggak berjalan mulus.' },
+        { d: 'O', rev: true, t: 'Aku susah paham ide yang abstrak.' },
+        { d: 'E', rev: true, t: 'Aku lebih nyaman di belakang layar daripada jadi pusat perhatian.' },
+        { d: 'A', rev: true, t: 'Aku kurang peduli sama kebutuhan orang lain.' },
+        { d: 'C', rev: true, t: 'Barang dan jadwalku sering berantakan.' },
+        { d: 'N', rev: false, t: 'Aku gampang tegang kalau lagi banyak tekanan.' },
+        { d: 'O', rev: true, t: 'Aku jarang berkhayal atau membayangkan hal baru.' }
+      ];
+      const BF_SCALE = ['Bukan aku banget', 'Kurang cocok', 'Biasa aja', 'Cukup cocok', 'Aku banget'];
+      let bfIdx = 0;
+      let bfAnswers = new Array(20).fill(null);
+      let bfAdvTimer = null;
+      const bfSaved = () => (state.kenaliDiri && typeof state.kenaliDiri === 'object') ? state.kenaliDiri.bigFive : null;
+      function bfScores(answers) {
+        const sum = { E: 0, A: 0, C: 0, N: 0, O: 0 };
+        BF_ITEMS.forEach((it, i) => { const a = Number(answers[i]) || 3; sum[it.d] += it.rev ? (6 - a) : a; });
+        return BF_ORDER.map(dim => ({ dim, raw: sum[dim], pct: Math.round((sum[dim] - 4) / 16 * 100) }));
+      }
+      function bfResultOf(saved) {
+        if (!saved || !Array.isArray(saved.answers) || saved.answers.length !== 20 || saved.answers.some(v => ![1, 2, 3, 4, 5].includes(Number(v)))) return null;
+        return { rows: bfScores(saved.answers) };
+      }
+      function bfLine(row) { const d = BF_DIMS[row.dim]; return row.pct >= 60 ? d.hi : (row.pct >= 40 ? d.mid : d.lo); }
+      function bfIntroHtml() {
+        const saved = bfSaved(); const res = bfResultOf(saved);
+        const name = ((state.profile && state.profile.name) || '').trim() || 'Kamu';
+        const dims = BF_ORDER.map(k => { const d = BF_DIMS[k]; return `<div class="bf-dim"><i style="background:${d.color}"></i><div style="min-width:0"><b>${escapeHtml(d.name)}</b><span class="bf-gloss">${escapeHtml(d.gloss)}</span></div></div>`; }).join('');
+        return `<div class="kd-room">
+          <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+          <div class="kd-panel bf-panel" style="margin-top:14px">
+            <div class="bf-orb" aria-hidden="true">🧭</div>
+            <div class="kd-kicker bf-kicker" style="text-align:center">Kenali Diri · Big Five</div>
+            <h2 class="kd-title" style="text-align:center">Profil Kepribadianmu</h2>
+            <p class="kd-sub" style="margin:0 auto;text-align:center">Halo, ${escapeHtml(name)} 👋 Yuk kenali lima sisi kepribadianmu lewat <strong>Big Five</strong>. Bukan buat ngasih label, tapi buat bantu kamu paham cara paling pas merawat diri.</p>
+            <div class="kd-chips" style="justify-content:center">
+              <span class="kd-chip">Mini-IPIP · 20 pernyataan</span><span class="kd-chip">± 3 menit</span><span class="kd-chip">5 dimensi</span>
+            </div>
+            <div class="bf-dim-list">${dims}</div>
+            <div class="kd-attr" style="margin-top:0"><strong>🌅 Ini gambaranmu sekarang, bukan label selamanya.</strong> Hasilnya nunjukin kamu yang sekarang — bisa berubah seiring waktu. Nggak ada hasil yang “baik” atau “buruk”. Tiap orang punya sisi kuat dan cara rawatnya sendiri-sendiri.</div>
+            ${res ? `<p style="text-align:center;margin-top:14px"><span class="kd-status done">✓ Hasil terakhirmu · ${kdDateLabel(saved.completedAt)}</span></p>` : ''}
+            <div class="kd-actions">
+              <button type="button" class="kd-btn bf-btn" data-bf="start">${res ? 'Tes Ulang' : 'Mulai Tes'}</button>
+              ${res ? `<button type="button" class="kd-btn kd-btn-ghost" data-bf="see-result">Lihat Hasil Terakhir</button>` : ''}
+            </div>
+            <div class="kd-attr"><strong>Tentang tes ini.</strong> Berdasarkan <em>Mini-IPIP</em> (Donnellan dkk., 2006), pengembangan singkat dari IPIP Goldberg yang berdomain publik. Pernyataannya diadaptasi ARUNIKA ke Bahasa Indonesia dengan bahasa sederhana dan <strong>belum tervalidasi di Indonesia</strong>; hasil adalah kecenderungan saat ini, bukan label dan bukan diagnosis.</div>
+          </div>
+        </div>`;
+      }
+      function bfQuizHtml() {
+        const i = bfIdx; const pct = Math.round(i / 20 * 100);
+        const opts = BF_SCALE.map((label, v) => `<button type="button" class="ll-opt bf-opt${bfAnswers[i] === v + 1 ? ' sel' : ''}" data-bf-answer="${v + 1}" role="radio" aria-checked="${bfAnswers[i] === v + 1}"><span class="ll-num" aria-hidden="true">${v + 1}</span><span>${escapeHtml(label)}</span></button>`).join('');
+        return `<div class="kd-room">
+          <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+          <div class="kd-panel bf-panel" style="margin-top:14px">
+            <div class="kd-kicker bf-kicker">Profil Kepribadian · Big Five</div>
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px"><span class="kd-meta">Pernyataan ${i + 1} dari 20</span><span class="kd-meta">${pct}%</span></div>
+            <div class="kd-progress bf-progress" role="progressbar" aria-valuenow="${i + 1}" aria-valuemin="1" aria-valuemax="20"><i style="width:${pct}%"></i></div>
+            <p class="kd-qtext bf-statement">“${escapeHtml(BF_ITEMS[i].t)}”</p>
+            <p class="kd-qhint" style="text-align:center">Seberapa “kamu banget” kalimat ini?</p>
+            <div class="ll-opts" role="radiogroup" aria-label="Pilihan jawaban">${opts}</div>
+            <div class="kd-nav-row">
+              <button type="button" class="kd-back" data-bf="prev" ${i === 0 ? 'disabled style="opacity:.45"' : ''}>← Kembali</button>
+              <span class="kd-meta">Ketuk jawaban untuk lanjut</span>
+            </div>
+          </div>
+        </div>`;
+      }
+      function bfResultHtml() {
+        const saved = bfSaved(); const res = bfResultOf(saved);
+        if (!res) { kdScreen = 'bf-intro'; return bfIntroHtml(); }
+        const name = ((state.profile && state.profile.name) || '').trim() || 'Kamu';
+        const top = res.rows.slice().sort((a, b) => b.pct - a.pct)[0];
+        const topDim = BF_DIMS[top.dim];
+        const bars = res.rows.map(r => { const d = BF_DIMS[r.dim]; return `<div class="bf-bar-row">
+          <div class="bf-bar-head"><i style="background:${d.color}"></i><span class="bf-bar-name"><b>${escapeHtml(d.name)}</b><span class="bf-gloss">${escapeHtml(d.gloss)}</span></span><span class="bf-score">${r.pct}%</span></div>
+          <div class="bf-track"><span class="bf-fill" data-bf-w="${r.pct}" style="background:${d.color}"></span></div>
+          <div class="bf-desc">${escapeHtml(bfLine(r))}</div></div>`; }).join('');
+        const details = res.rows.map(r => { const d = BF_DIMS[r.dim]; return `<article class="bf-detail">
+          <h4><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${d.color};margin-right:7px"></span>${escapeHtml(d.name)} · ${r.pct}%</h4>
+          <span class="bf-gloss">${escapeHtml(d.gloss)}</span>
+          <p>${escapeHtml(bfLine(r))}</p>
+          <p class="bf-watch">${escapeHtml(d.watch)}</p>
+          <div class="bf-strategy"><b>Di ARUNIKA:</b> ${escapeHtml(d.strat)}</div>
+        </article>`; }).join('');
+        const applied = saved.applied ? `<div class="bf-applied">✓ <strong>Saran diterapkan</strong> sejak ${kdDateLabel(saved.applied.at)}. Langkah kecilmu minggu ini:
+          <ul>${res.rows.map(r => `<li><strong>${escapeHtml(BF_DIMS[r.dim].name)}:</strong> ${escapeHtml(BF_DIMS[r.dim].strat)}</li>`).join('')}</ul></div>` : '';
+        return `<div class="kd-room kd-room-wide">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+            <span class="kd-status done">✓ Selesai · ${kdDateLabel(saved.completedAt)}</span>
+          </div>
+          <div class="kd-panel bf-panel" style="margin-top:14px">
+            <div class="kd-kicker bf-kicker" style="text-align:center">Hasilmu, ${escapeHtml(name)} 🌅</div>
+            <h2 class="kd-title" style="text-align:center">Lima Sisi Dirimu</h2>
+            <p class="kd-sub" style="margin:0 auto;text-align:center">Ini gambaranmu sekarang — bukan label selamanya, dan nggak ada yang lebih baik dari yang lain.</p>
+            <div class="bf-result-grid">
+              <div class="bf-box">
+                <h3 style="font-size:15.5px;font-weight:800;color:var(--text);margin:0">Profil lima dimensi</h3>
+                ${bars}
+                <p class="bf-desc" style="margin-top:14px">Persentase menunjukkan seberapa kuat sisi itu terasa dari jawabanmu saat ini, bukan nilai bagus atau jelek.</p>
+              </div>
+              <div style="min-width:0">
+                <div class="bf-top-card">
+                  <span class="bf-rank">🧭 Sisi paling terasa · ${top.pct}%</span>
+                  <h3>${escapeHtml(topDim.name)}</h3><span class="bf-gloss">${escapeHtml(topDim.gloss)}</span>
+                  <p>${escapeHtml(bfLine(top))}</p>
+                </div>
+                <div class="bf-box">
+                  <h3 style="font-size:15.5px;font-weight:800;color:var(--text);margin:0 0 6px">Langkah kecil buatmu</h3>
+                  <p class="bf-desc" style="margin:0">Terapkan saran ini untuk menyimpan pengingat langkah kecil dari kelima sisimu di hasil ini. Kamu bisa membatalkannya kapan saja.</p>
+                  ${applied}
+                  <div class="kd-actions" style="margin-top:14px">
+                    ${saved.applied
+                      ? `<button type="button" class="kd-btn kd-btn-ghost" data-bf="unapply">Batalkan Terapan Saran</button>`
+                      : `<button type="button" class="kd-btn bf-btn" data-bf="apply">Terapkan Saran Ini</button>`}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="kd-sec">
+              <h4>🌱 Kenali tiap sisimu</h4>
+              <p>Kekuatan, hal yang perlu dijaga, dan cara kecil merawatnya di ARUNIKA.</p>
+              <div class="bf-detail-grid">${details}</div>
+            </div>
+            <div class="kd-actions">
+              <button type="button" class="kd-btn bf-btn" data-bf="share">✨ Buat Kartu Bagikan</button>
+              <button type="button" class="kd-btn kd-btn-ghost" data-bf="start">Ulangi Tes</button>
+            </div>
+            <div class="kd-danger-row">
+              <button type="button" class="kd-btn kd-btn-danger" data-bf="delete">Hapus Hasil</button>
+              <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
+            </div>
+            <div class="kd-attr">Mini-IPIP (Donnellan dkk., 2006) · IPIP Goldberg domain publik · adaptasi ARUNIKA bahasa sederhana, belum tervalidasi di Indonesia. Hasil adalah kecenderungan saat ini, bukan label dan bukan diagnosis.</div>
+          </div>
+        </div>`;
+      }
+      function bfAnimateBars() {
+        document.querySelectorAll('[data-bf-w]').forEach(el => {
+          const w = el.dataset.bfW + '%';
+          if (kdReduced()) { el.style.width = w; return; }
+          requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = w; }));
+        });
+      }
+      function bfFinish() {
+        const rows = bfScores(bfAnswers);
+        if (!state.kenaliDiri || typeof state.kenaliDiri !== 'object') state.kenaliDiri = {};
+        state.kenaliDiri.bigFive = {
+          version: 1, format: 'mini-ipip-20',
+          answers: bfAnswers.slice(),
+          scores: Object.fromEntries(rows.map(r => [r.dim, r.pct])),
+          raw: Object.fromEntries(rows.map(r => [r.dim, r.raw])),
+          completedAt: new Date().toISOString(), applied: null
+        };
+        saveState();
+        kdScreen = 'bf-result';
+        renderCurrentView();
+        showToast('Profil kepribadianmu tersimpan 🧭', 'celebrate');
+      }
+      function bfDrawShareCard(canvas, res) {
+        const W = 1080, H = 1920; canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#1e1b4b'); grad.addColorStop(0.45, '#4f46e5');
+        grad.addColorStop(0.78, '#7c3aed'); grad.addColorStop(1, '#a21caf');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        const glow = ctx.createRadialGradient(W / 2, 330, 30, W / 2, 330, 560);
+        glow.addColorStop(0, 'rgba(255,233,176,0.55)'); glow.addColorStop(1, 'rgba(255,233,176,0)');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(W / 2, 330, 560, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a'; ctx.font = '800 34px system-ui, sans-serif';
+        ctx.fillText('🌿  A R U N I K A   D I R I', W / 2, 150);
+        ctx.font = '800 31px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
+        ctx.fillText('K E N A L I   D I R I', W / 2, 212);
+        ctx.font = '112px system-ui, sans-serif'; ctx.fillText('🧭', W / 2, 390);
+        ctx.fillStyle = '#ffffff'; ctx.font = '800 76px Georgia, serif';
+        ctx.fillText('Profil Kepribadianku', W / 2, 510);
+        const name = ((state.profile && state.profile.name) || '').trim();
+        ctx.font = '800 34px system-ui, sans-serif'; ctx.fillStyle = '#fde68a';
+        ctx.fillText(`Big Five · Mini-IPIP — gambaran ${name || 'Kamu'} sekarang 🌅`, W / 2, 575);
+        let by = 700;
+        ctx.textAlign = 'left';
+        res.rows.forEach(r => {
+          const d = BF_DIMS[r.dim];
+          ctx.fillStyle = 'rgba(30,27,75,0.48)';
+          ctx.beginPath(); ctx.roundRect(105, by - 54, 870, 118, 22); ctx.fill();
+          ctx.font = '800 36px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
+          ctx.fillText(d.name, 130, by);
+          const glossX = 130 + ctx.measureText(d.name).width + 18;
+          ctx.font = '700 26px system-ui, sans-serif'; ctx.fillStyle = 'rgba(253,230,138,0.95)';
+          if (glossX + ctx.measureText(d.gloss).width < 820) ctx.fillText(d.gloss, glossX, by);
+          ctx.textAlign = 'right'; ctx.font = '800 38px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
+          ctx.fillText(r.pct + '%', 950, by); ctx.textAlign = 'left';
+          ctx.fillStyle = 'rgba(255,255,255,0.28)';
+          ctx.beginPath(); ctx.roundRect(130, by + 22, 820, 24, 12); ctx.fill();
+          const bg = ctx.createLinearGradient(130, 0, 950, 0);
+          bg.addColorStop(0, '#fde68a'); bg.addColorStop(1, '#f2b544');
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.roundRect(130, by + 22, Math.max(24, 820 * r.pct / 100), 24, 12); ctx.fill();
+          by += 136;
+        });
+        ctx.textAlign = 'center';
+        let fy = Math.max(by + 62, 1635);
+        ctx.fillStyle = 'rgba(30,27,75,0.58)';
+        ctx.beginPath(); ctx.roundRect(85, fy - 50, 910, 205, 24); ctx.fill();
+        ctx.font = '700 30px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
+        wrapCanvasText(ctx, 'Gambaranmu sekarang, bukan label selamanya. Mini-IPIP · adaptasi ARUNIKA.', 850).slice(0, 3)
+          .forEach(line => { ctx.fillText(line, W / 2, fy); fy += 44; });
+        ctx.font = '700 30px system-ui, sans-serif';
+        ctx.fillText('Kenali dirimu di ARUNIKA DIRI · menu Kenali Diri', W / 2, 1825);
+        canvas.dataset.bfShareReady = '1';
+        return canvas;
+      }
+      function bfOpenShareCard() {
+        const res = bfResultOf(bfSaved());
+        if (!res) return;
+        document.getElementById('shareCardScrim')?.remove();
+        const scrim = document.createElement('div');
+        scrim.id = 'shareCardScrim';
+        scrim.innerHTML = `<div id="shareCardSheet" role="dialog" aria-modal="true" aria-label="Kartu Bagikan Profil Kepribadian Big Five">
+          <div class="sc-grab"></div>
+          <h4>🧭 Kartu Bagikan Profilmu</h4>
+          <p>Kartu story 9:16 berisi lima sisi kepribadianmu. Hanya isi kartu ini yang dibagikan — periksa dulu sebelum mengirim ya.</p>
+          <canvas id="shareCardCanvas" width="1080" height="1920" aria-label="Pratinjau kartu bagikan Big Five"></canvas>
+          <div class="sc-actions">
+            <button type="button" id="bfShareShare" class="sc-primary">Bagikan</button>
+            <button type="button" id="bfShareSave" class="sc-secondary">Simpan PNG</button>
+            <button type="button" id="bfShareClose" class="sc-secondary">Tutup</button>
+          </div>
+        </div>`;
+        document.body.appendChild(scrim);
+        const canvas = scrim.querySelector('#shareCardCanvas');
+        bfDrawShareCard(canvas, res);
+        const toBlob = () => new Promise(r => canvas.toBlob(r, 'image/png'));
+        const download = async () => {
+          const blob = await toBlob(); if (!blob) return false;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `arunika-big-five-${toDateKey()}.png`;
+          a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          return true;
+        };
+        scrim.querySelector('#bfShareSave').addEventListener('click', async () => {
+          if (await download()) showToast('Kartu profilmu tersimpan sebagai PNG. 🧭');
+        });
+        scrim.querySelector('#bfShareShare').addEventListener('click', async () => {
+          try {
+            const blob = await toBlob();
+            const file = blob ? new File([blob], 'arunika-big-five.png', { type: 'image/png' }) : null;
+            if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: 'ARUNIKA DIRI — Profil Kepribadian Big Five', text: 'Ini lima sisi kepribadianku di ARUNIKA DIRI 🧭' });
+            } else if (await download()) {
+              showToast('Perangkat ini belum mendukung bagikan langsung — kartu diunduh sebagai PNG. 🧭');
+            }
+          } catch (e) { if (!e || e.name !== 'AbortError') showToast('Kartu belum bisa dibagikan. Coba Simpan PNG ya.', 'error'); }
+        });
+        const close = () => scrim.remove();
+        scrim.querySelector('#bfShareClose').addEventListener('click', close);
+        scrim.addEventListener('click', e => { if (e.target === scrim) close(); });
+      }
+      function bindBigFiveEvents(main) {
+        main.querySelectorAll('[data-bf-answer]').forEach(el => el.addEventListener('click', () => {
+          bfAnswers[bfIdx] = Number(el.dataset.bfAnswer);
+          main.querySelectorAll('[data-bf-answer]').forEach(o => {
+            const on = o === el;
+            o.classList.toggle('sel', on);
+            o.classList.toggle('ll-pop', on && !kdReduced());
+            o.setAttribute('aria-checked', String(on));
+          });
+          clearTimeout(bfAdvTimer);
+          bfAdvTimer = setTimeout(() => {
+            if (bfIdx >= BF_ITEMS.length - 1) bfFinish();
+            else { bfIdx++; renderCurrentView(); }
+          }, kdReduced() ? 60 : 300);
+        }));
+        main.querySelectorAll('[data-bf]').forEach(el => el.addEventListener('click', () => {
+          const act = el.dataset.bf;
+          if (act === 'open') { kdScreen = bfResultOf(bfSaved()) ? 'bf-result' : 'bf-intro'; renderCurrentView(); }
+          else if (act === 'see-result') { kdScreen = 'bf-result'; renderCurrentView(); }
+          else if (act === 'start') { bfAnswers = new Array(20).fill(null); bfIdx = 0; kdScreen = 'bf-quiz'; renderCurrentView(); }
+          else if (act === 'prev') { clearTimeout(bfAdvTimer); if (bfIdx > 0) { bfIdx--; renderCurrentView(); } }
+          else if (act === 'apply') {
+            const saved = bfSaved(); if (!saved || !bfResultOf(saved)) return;
+            saved.applied = { at: new Date().toISOString() };
+            saveState(); renderCurrentView();
+            showToast('Saran diterapkan 🧭 Langkah kecilmu tersimpan di hasil ini.');
+          }
+          else if (act === 'unapply') {
+            const saved = bfSaved(); if (!saved) return;
+            saved.applied = null;
+            saveState(); renderCurrentView();
+            showToast('Terapan saran dibatalkan.');
+          }
+          else if (act === 'share') bfOpenShareCard();
+          else if (act === 'delete') {
+            askConfirm('Hapus Hasil Profil Kepribadian', 'Profil, jawaban, dan terapan saran Big Five akan dihapus dari perangkat dan akunmu. Kamu bisa tes ulang kapan saja.', () => {
+              if (state.kenaliDiri) delete state.kenaliDiri.bigFive;
+              saveState();
+              kdScreen = 'gallery';
+              renderCurrentView();
+              showToast('Hasil Profil Kepribadian dihapus.');
+            });
+          }
+        }));
+        if (kdScreen === 'bf-result') bfAnimateBars();
+      }
+
       function bindLoveLangEvents(main) {
         main.querySelectorAll('[data-ll-context]').forEach(el => el.addEventListener('click', () => {
           llContext = el.dataset.llContext;
@@ -16071,10 +16527,11 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         const main = document.getElementById('mainContent');
         if (!main) return;
         bindLoveLangEvents(main);
+        bindBigFiveEvents(main);
         main.querySelectorAll('[data-kd]').forEach(el => el.addEventListener('click', () => {
           const act = el.dataset.kd;
           if (act === 'open-ritme') { kdScreen = kdResultOf(kdSaved()) ? 'result' : 'intro'; renderCurrentView(); }
-          else if (act === 'back-gallery') { clearTimeout(kdAdvTimer); clearTimeout(llAdvTimer); kdScreen = 'gallery'; renderCurrentView(); }
+          else if (act === 'back-gallery') { clearTimeout(kdAdvTimer); clearTimeout(llAdvTimer); clearTimeout(bfAdvTimer); kdScreen = 'gallery'; renderCurrentView(); }
           else if (act === 'see-result') { kdScreen = 'result'; renderCurrentView(); }
           else if (act === 'start') {
             kdAnswers = new Array(19).fill(null);

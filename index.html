@@ -2323,6 +2323,117 @@
       .hp-density .sched-cat-chip{min-height:44px;padding:6px 12px !important;font-size:11.5px !important}
     }
 
+
+    /* ===== v2.16 Kenali Diri + Ritme Hariku ===== */
+    .kd-wrap{max-width:1060px;margin:0 auto;min-width:0}
+    .kd-kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#B7791F}
+    .kd-title{font-size:clamp(24px,4.5vw,34px);font-weight:800;line-height:1.15;color:var(--text);margin:4px 0 6px;overflow-wrap:anywhere}
+    .kd-sub{font-size:14px;line-height:1.6;color:var(--text-2);max-width:640px}
+    .kd-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+    @media(min-width:720px){.kd-grid{grid-template-columns:1fr 1fr}}
+    .kd-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px;min-width:0;box-shadow:0 6px 22px rgba(38,48,56,.06);animation:kdIn .45s cubic-bezier(.2,.9,.25,1) both}
+    .kd-card:nth-child(2){animation-delay:.05s}.kd-card:nth-child(3){animation-delay:.1s}.kd-card:nth-child(4){animation-delay:.15s}
+    @keyframes kdIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .kd-card-main{border-color:rgba(243,198,110,.65);background:linear-gradient(160deg,rgba(255,233,187,.55),var(--surface) 55%)}
+    html.dark .kd-card-main{background:linear-gradient(160deg,rgba(243,198,110,.14),var(--surface) 55%)}
+    .kd-card h3{font-size:19px;font-weight:800;color:var(--text);margin:0;line-height:1.25}
+    .kd-card p{font-size:13.5px;line-height:1.6;color:var(--text-2);margin:6px 0 0}
+    .kd-mascots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+    .kd-mascots figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--border);min-width:0}
+    .kd-mascots svg{display:block;width:100%;height:auto}
+    .kd-mascots figcaption{font-size:10px;letter-spacing:-.01em;font-weight:700;text-align:center;padding:4px 1px;color:var(--text-2);background:var(--surface-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .kd-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+    .kd-status.done{background:rgba(46,125,91,.14);color:var(--mint-solid);border-color:rgba(46,125,91,.35)}
+    .kd-status.soon{background:rgba(243,198,110,.2);color:#9A6B1C;border-color:rgba(243,198,110,.55)}
+    html.dark .kd-status.soon{color:#F3C66E}
+    .kd-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .kd-meta{font-size:12px;color:var(--text-3,var(--text-2));font-weight:600}
+    .kd-soon{opacity:.82}
+    .kd-soon .kd-ico{filter:saturate(.55)}
+    .kd-ico{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+    .kd-head-row{display:flex;gap:13px;align-items:flex-start;min-width:0}
+    .kd-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:11px 22px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;background:linear-gradient(135deg,#1B8A6B,#0E5B4A);color:#fff;box-shadow:0 8px 20px rgba(14,91,74,.28);transition:transform .15s ease,opacity .15s ease}
+    .kd-btn:hover{transform:translateY(-1px)} .kd-btn:active{transform:scale(.98)}
+    .kd-btn[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none;transform:none}
+    .kd-btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--border);box-shadow:none}
+    .kd-btn-danger{background:transparent;color:var(--danger-solid,#C0392B);border:1.5px solid rgba(192,57,43,.4);box-shadow:none}
+    .kd-back{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+    .kd-room{max-width:760px;margin:0 auto;min-width:0}
+    .kd-room-wide{max-width:1060px}
+    .kd-panel{background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:22px;box-shadow:0 10px 30px rgba(38,48,56,.07);animation:kdIn .45s cubic-bezier(.2,.9,.25,1) both;min-width:0}
+    @media(max-width:480px){.kd-panel{padding:18px 16px;border-radius:22px}}
+    .kd-sunmoon{max-width:340px;margin:6px auto 2px}
+    .kd-sunmoon svg{display:block;width:100%;height:auto}
+    .kd-chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+    .kd-chip{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(27,138,107,.12);color:var(--mint-solid);border:1px solid rgba(27,138,107,.25)}
+    .kd-attr{font-size:12.5px;line-height:1.65;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:13px 15px;margin-top:16px}
+    .kd-progress{height:8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;margin:14px 0 6px}
+    .kd-progress>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F3C66E,#1B8A6B);transition:width .45s cubic-bezier(.2,.9,.25,1)}
+    .kd-qcat{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B7791F;margin-top:16px}
+    .kd-qtext{font-size:clamp(20px,4.6vw,27px);font-weight:800;line-height:1.3;color:var(--text);margin:6px 0 8px;overflow-wrap:anywhere}
+    .kd-qhint{font-size:13.5px;line-height:1.6;color:var(--text-2)}
+    .kd-note{font-size:13px;line-height:1.6;font-weight:700;color:#9A6B1C;background:rgba(243,198,110,.18);border:1px solid rgba(243,198,110,.55);border-radius:14px;padding:11px 14px;margin-top:14px}
+    html.dark .kd-note{color:#F3C66E}
+    .kd-opts{display:grid;gap:9px;margin-top:18px}
+    .kd-opt{display:flex;align-items:center;gap:11px;text-align:left;width:100%;min-height:54px;padding:13px 16px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:14.5px;font-weight:700;line-height:1.4;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease;min-width:0;overflow-wrap:anywhere}
+    .kd-opt:hover{border-color:rgba(27,138,107,.55)}
+    .kd-opt:active{transform:scale(.99)}
+    .kd-opt .kd-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+    .kd-opt.sel{border-color:#1B8A6B;background:rgba(27,138,107,.1)}
+    .kd-opt.sel .kd-dot{background:#1B8A6B;border-color:#1B8A6B}
+    .kd-time-big{font-size:clamp(46px,13vw,68px);font-weight:800;letter-spacing:-.02em;color:var(--text);text-align:center;line-height:1.05;margin:20px 0 2px;font-variant-numeric:tabular-nums}
+    .kd-time-big small{font-size:15px;font-weight:700;color:var(--text-2);letter-spacing:.08em}
+    .kd-slider-row{display:flex;align-items:center;gap:12px;margin-top:16px}
+    .kd-step{width:52px;height:52px;flex-shrink:0;border-radius:16px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-size:24px;font-weight:800;cursor:pointer;font-family:inherit}
+    .kd-step:active{transform:scale(.95)}
+    .kd-slider{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:10px;border-radius:99px;background:linear-gradient(90deg,#F3C66E,#1B8A6B);outline-offset:4px}
+    .kd-slider::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid #0E5B4A;box-shadow:0 4px 14px rgba(14,91,74,.35);cursor:pointer}
+    .kd-slider::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #0E5B4A;box-shadow:0 4px 14px rgba(14,91,74,.35);cursor:pointer}
+    .kd-slider-labels{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--text-2);margin:8px 64px 0}
+    @media(max-width:480px){.kd-slider-labels{margin:8px 2px 0}}
+    .kd-nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+    .kd-result-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+    @media(min-width:820px){.kd-result-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+    .kd-hero{border-radius:24px;overflow:hidden;border:1px solid var(--border);min-width:0}
+    .kd-hero svg{display:block;width:100%;height:auto}
+    .kd-animal-name{font-size:clamp(28px,6vw,40px);font-weight:800;color:var(--text);line-height:1.12;margin:14px 0 2px;text-align:center}
+    .kd-animal-en{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--text-2);text-align:center}
+    .kd-tagline{text-align:center;font-size:14.5px;line-height:1.6;color:var(--text-2);margin:10px auto 0;max-width:440px}
+    .kd-score-row{display:flex;align-items:center;gap:16px;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:16px;margin-top:16px;min-width:0}
+    .kd-ring{position:relative;width:104px;height:104px;flex-shrink:0}
+    .kd-ring svg{transform:rotate(-90deg);display:block}
+    .kd-ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .kd-ring-num b{font-size:30px;font-weight:800;color:var(--text);line-height:1;font-variant-numeric:tabular-nums}
+    .kd-ring-num span{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--text-2);text-transform:uppercase;margin-top:3px}
+    .kd-band{font-size:19px;font-weight:800;color:var(--text);line-height:1.25}
+    .kd-band-sub{font-size:13px;line-height:1.6;color:var(--text-2);margin-top:4px}
+    .kd-facts{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+    @media(min-width:560px){.kd-facts{grid-template-columns:1fr 1fr}}
+    .kd-fact{background:var(--surface-2);border:1px solid var(--border);border-radius:18px;padding:15px;min-width:0}
+    .kd-fact .kd-fact-k{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#B7791F}
+    .kd-fact .kd-fact-v{font-size:21px;font-weight:800;color:var(--text);margin:4px 0 5px;font-variant-numeric:tabular-nums}
+    .kd-fact p{font-size:13px;line-height:1.6;color:var(--text-2);margin:0}
+    .kd-sec{margin-top:18px}
+    .kd-sec h4{font-size:15.5px;font-weight:800;color:var(--text);margin:0 0 7px}
+    .kd-sec p{font-size:14px;line-height:1.65;color:var(--text-2);margin:0}
+    .kd-exp{display:grid;gap:9px;margin-top:10px}
+    .kd-exp-item{display:flex;gap:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:13px 15px;min-width:0}
+    .kd-exp-item .kd-exp-day{flex-shrink:0;font-size:11.5px;font-weight:800;color:var(--mint-solid);background:rgba(27,138,107,.13);border-radius:999px;padding:5px 10px;height:fit-content;white-space:nowrap}
+    .kd-exp-item p{font-size:13.5px;line-height:1.6;color:var(--text-2);margin:0;min-width:0}
+    .kd-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+    .kd-actions .kd-btn{flex:1 1 200px}
+    .kd-applied{font-size:13px;line-height:1.6;font-weight:700;color:var(--mint-solid);background:rgba(27,138,107,.11);border:1px solid rgba(27,138,107,.35);border-radius:14px;padding:11px 14px;margin-top:14px}
+    .kd-danger-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;padding-top:16px;border-top:1px solid var(--border)}
+    .mascot-bob{animation:kdBob 3.2s ease-in-out 1}
+    @keyframes kdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @media(prefers-reduced-motion:reduce){
+      .kd-card,.kd-panel{animation:none}
+      .kd-progress>i{transition:none}
+      .kd-btn,.kd-opt,.kd-step{transition:none}
+      .kd-btn:hover,.kd-opt:active,.kd-step:active{transform:none}
+      .mascot-bob{animation:none}
+    }
+@media(max-width:480px){.kd-mascots figcaption{font-size:8.8px;font-weight:600}}
   </style>
   <script src="./vendor/supabase.js"></script>
 </head>
@@ -2406,6 +2517,7 @@
           <div class="space-y-0.5">
             <button class="nav-item" data-view="habits"><i data-lucide="sprout" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Habit Tracker</span></button>
             <button class="nav-item" data-view="journal"><i data-lucide="book-open" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Ruang Diri</span></button>
+            <button class="nav-item" data-view="kenali"><i data-lucide="fingerprint" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Kenali Diri</span></button>
             <button class="nav-item" data-view="guide"><i data-lucide="help-circle" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Panduan</span></button>
             <button class="nav-item" data-view="settings"><i data-lucide="settings" class="w-4 h-4"></i> <span class="sb-hide-collapsed">Pengaturan</span></button>
           </div>
@@ -3526,6 +3638,7 @@
           weeklyReviews: {},
           monthlyReviews: {},
           shutdownLogs: {},
+          kenaliDiri: { ritmeHariku: null },
           winLog: [],
           streakCelebrations: {},
           scheduleTemplates: buildDefaultScheduleTemplates(),
@@ -3597,6 +3710,7 @@
           silentCustomCategories: Array.isArray(parsed.silentCustomCategories) ? parsed.silentCustomCategories : [],
           silentPrivacyBlur: !!parsed.silentPrivacyBlur,
           timeCapsules: Array.isArray(parsed.timeCapsules) ? parsed.timeCapsules : [],
+          kenaliDiri: (parsed.kenaliDiri && typeof parsed.kenaliDiri === 'object') ? parsed.kenaliDiri : { ritmeHariku: null },
           weeklyReviews: (parsed.weeklyReviews && typeof parsed.weeklyReviews === 'object') ? parsed.weeklyReviews : {},
           monthlyReviews: (parsed.monthlyReviews && typeof parsed.monthlyReviews === 'object') ? parsed.monthlyReviews : {},
           scheduleTemplates: Array.isArray(parsed.scheduleTemplates) ? parsed.scheduleTemplates : buildDefaultScheduleTemplates(),
@@ -4139,7 +4253,7 @@
         home: 'Beranda', quarterly: 'Rencana 3 Bulan', schedule: 'Jadwal Harian', routines: 'Rutin', todos: 'Daftar Tugas',
         matrix: 'Matriks Eisenhower', pomodoro: 'Pomodoro', countdown: 'Hitung Mundur',
         calendar: 'Kalender', yearly: 'Ringkasan Tahunan', weekly: 'Evaluasi Mingguan', monthly: 'Evaluasi Bulanan', habits: 'Habit Tracker',
-        journal: 'Ruang Diri', guide: 'Panduan', settings: 'Pengaturan'
+        journal: 'Ruang Diri', kenali: 'Kenali Diri', guide: 'Panduan', settings: 'Pengaturan'
       };
 
       function showToast(msg, type = 'success') {
@@ -4525,7 +4639,7 @@
       function renderCurrentView() {
         const main = document.getElementById('mainContent');
         if (yearlyChartInstance) { yearlyChartInstance.destroy(); yearlyChartInstance = null; }
-        const map = { home: renderHome, quarterly: renderQuarterly, schedule: renderSchedule, routines: renderRoutines, todos: renderTodos, matrix: renderMatrix, pomodoro: renderPomodoro, countdown: renderCountdown, calendar: renderCalendar, yearly: renderYearly, weekly: renderWeekly, monthly: renderMonthly, habits: renderHabits, journal: renderJournal, guide: renderGuide, settings: renderSettings };
+        const map = { home: renderHome, quarterly: renderQuarterly, schedule: renderSchedule, routines: renderRoutines, todos: renderTodos, matrix: renderMatrix, pomodoro: renderPomodoro, countdown: renderCountdown, calendar: renderCalendar, yearly: renderYearly, weekly: renderWeekly, monthly: renderMonthly, habits: renderHabits, journal: renderJournal, kenali: renderKenaliDiri, guide: renderGuide, settings: renderSettings };
         main.innerHTML = `<div class="view-enter">${(map[currentView] || renderHome)()}</div>`;
         bindViewEvents(currentView);
         if (window.lucide) lucide.createIcons();
@@ -9990,6 +10104,26 @@
           }
         });
 
+        // Pengingat Penutup Hari dari saran Ritme Hariku (Kenali Diri)
+        const sdTime = state.profile.shutdownReminderTime;
+        if (sdTime && /^\d{2}:\d{2}$/.test(sdTime) && !(state.shutdownLogs || {})[today]) {
+          const [sh, sm] = sdTime.split(':').map(Number);
+          const sdMin = sh * 60 + sm;
+          const sdId = `shutdown_${today}`;
+          if (nowMin >= sdMin && nowMin <= sdMin + 30 && !firedReminders.has(sdId)) {
+            firedReminders.add(sdId);
+            showReminderPopup({
+              id: sdId,
+              icon: '🌙',
+              title: 'Waktunya Penutup Hari',
+              subtitle: `Sesuai ritmemu · pukul ${sdTime.replace(':', '.')}`,
+              body: 'Redakan layar, tulis syukur hari ini, dan siapkan besok dengan tenang.',
+              actionLabel: 'Buka Penutup Hari',
+              onAction: () => openShutdownModal()
+            });
+          }
+        }
+
         // Optional break reminder
         const breakMin = Number(state.profile.breakReminderMin || 0);
         if (breakMin > 0 && Date.now() - lastBreakReminderAt >= breakMin * 60 * 1000) {
@@ -10385,6 +10519,7 @@
       // ======================== EVENTS ========================
       function bindViewEvents(view) {
         document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.goto)));
+        if (view === 'kenali') bindKenaliDiriEvents();
 
         if (view === 'quarterly') {
           document.getElementById('qPrevBtn')?.addEventListener('click', () => { selectedQuarter = shiftQuarterKey(selectedQuarter, -1); qAreaFilter = 'all'; qEditingMs = null; qAddingMsForGoal = null; renderCurrentView(); });
@@ -12866,6 +13001,7 @@
         { id: 'habits', label: 'Habit Tracker', icon: 'sprout', views: ['habits'] },
         { id: 'kalender-evaluasi', label: 'Kalender & Evaluasi', icon: 'calendar-days', views: ['calendar', 'weekly', 'monthly', 'yearly'] },
         { id: 'journal', label: 'Ruang Diri', icon: 'book-open', views: ['journal'] },
+        { id: 'kenali', label: 'Kenali Diri', icon: 'fingerprint', views: ['kenali'] },
         { id: 'guide', label: 'Panduan', icon: 'help-circle', views: ['guide'] },
         { id: 'settings', label: 'Pengaturan', icon: 'settings', views: ['settings'] }
       ];
@@ -12917,7 +13053,7 @@
       function v2OpenMoreSheet() {
         const items = [
           ['pomodoro', 'Fokus (Pomodoro)', 'timer'], ['quarterly', 'Rencana & Target', 'compass'],
-          ['calendar', 'Kalender & Evaluasi', 'calendar-days'], ['guide', 'Panduan', 'help-circle'],
+          ['calendar', 'Kalender & Evaluasi', 'calendar-days'], ['kenali', 'Kenali Diri', 'fingerprint'], ['guide', 'Panduan', 'help-circle'],
           ['settings', 'Pengaturan', 'settings']
         ];
         v2Dialog({
@@ -14515,6 +14651,823 @@
         }
 
         hpAutoSheetEdit(main);
+      }
+
+      /* ===== v2.16 komponen Ritme Hariku (data + skor + maskot) ===== */
+      /* Ritme Hariku - terpasang v2.16 di menu Kenali Diri (ruang tes tersendiri, bukan Ruang Diri).
+         Sumber: preview-ritme-hariku-maskot.html v2 yang disetujui.
+         Skor MEQ Horne & Ostberg (1976) adaptasi ARUNIKA, belum tervalidasi Indonesia,
+         bukan kuis resmi Breus; maskot terinspirasi Breus The Power of When (2016).
+         Pemetaan: 59-86 Singa, 42-58 Beruang, 16-41 Serigala;
+         indeks tidur ringan 5-6/6 -> Lumba-lumba (skor/band tetap ditampilkan),
+         3-4 -> catatan lembut saja. 3 pendamping tidak mengubah skor MEQ. */
+      (function (root) {
+      'use strict';
+      var QUESTIONS = [
+        { cat:"Jam bangun", type:"time", min:300, max:720, def:390,
+          text:"Kalau besok benar-benar bebas menentukan jadwal, jam berapa kamu ingin bangun?",
+          hint:"Bayangkan tidak ada kewajiban pagi sama sekali. Geser sampai jam yang terasa paling alami.",
+          bands:[[390,5],[465,4],[585,3],[660,2],[720,1]] },
+        { cat:"Jam tidur", type:"time", min:1200, max:1620, def:1350,
+          text:"Kalau malamnya bebas, jam berapa kamu ingin mulai tidur?",
+          hint:"Pilih jam kamu benar-benar memejamkan mata, bukan jam mulai rebahan.",
+          bands:[[1260,5],[1335,4],[1470,3],[1545,2],[1620,1]] },
+        { cat:"Alarm", type:"choice",
+          text:"Seberapa bergantung kamu pada alarm untuk bangun tepat waktu?",
+          hint:"Pikirkan hari-hari biasa, bukan saat libur.",
+          options:[["Tidak bergantung sama sekali",4],["Sedikit bergantung",3],["Cukup bergantung",2],["Sangat bergantung",1]] },
+        { cat:"Bangun pagi", type:"choice",
+          text:"Saat bangun di pagi hari, seberapa mudah kamu membuka mata dan beranjak dari tempat tidur?",
+          hint:"Nilai kebiasaanmu secara umum, bukan satu pagi tertentu.",
+          options:[["Sangat sulit",1],["Cukup sulit",2],["Cukup mudah",3],["Sangat mudah",4]] },
+        { cat:"30 menit pertama", type:"choice",
+          text:"Di 30 menit pertama setelah bangun, seberapa segar dan waspada rasamu?",
+          hint:"Sebelum kopi atau teh pagi, ya.",
+          options:[["Sangat mengantuk, belum waspada",1],["Sedikit waspada",2],["Cukup waspada",3],["Sangat waspada",4]] },
+        { cat:"30 menit pertama", type:"choice",
+          text:"Bagaimana selera makanmu di 30 menit pertama setelah bangun?",
+          hint:"Kalau sarapan tersedia, seberapa ingin kamu menyantapnya?",
+          options:[["Sangat buruk, tidak ingin makan",1],["Kurang baik",2],["Cukup baik",3],["Sangat baik, langsung lapar",4]] },
+        { cat:"30 menit pertama", type:"choice",
+          text:"Di 30 menit pertama setelah bangun, tubuhmu biasanya terasa…",
+          hint:"Rasa lelah atau segar secara keseluruhan.",
+          options:[["Sangat lelah",1],["Cukup lelah",2],["Cukup segar",3],["Sangat segar",4]] },
+        { cat:"Malam bebas", type:"choice",
+          text:"Kalau besok tidak ada kewajiban, seberapa lebih malam kamu biasanya tidur dibanding biasanya?",
+          hint:"Bandingkan dengan jam tidur di hari kerja atau kuliah.",
+          options:[["Jarang atau tidak pernah lebih malam",4],["Kurang dari 1 jam lebih malam",3],["1–2 jam lebih malam",2],["Lebih dari 2 jam lebih malam",1]] },
+        { cat:"Gerak pagi", type:"choice",
+          text:"Seorang teman mengajakmu olahraga berdua pukul 07.00–08.00. Performa fisikmu kira-kira…",
+          hint:"Anggap ini olahraga yang cukup menguras tenaga.",
+          options:[["Dalam kondisi terbaik",4],["Cukup baik",3],["Akan terasa berat",2],["Sangat berat",1]] },
+        { cat:"Rasa lelah malam", type:"time", min:1200, max:1620, def:1380,
+          text:"Di malam hari, mulai jam berapa kamu merasa lelah dan ingin tidur?",
+          hint:"Jam ketika kantuk mulai terasa jelas, bukan sekadar ingin rebahan.",
+          bands:[[1260,5],[1335,4],[1485,3],[1560,2],[1620,1]] },
+        { cat:"Konsentrasi", type:"choice",
+          text:"Kamu harus mengikuti tes yang menuntut konsentrasi penuh selama 2 jam. Waktu yang kamu pilih?",
+          hint:"Pilih rentang saat pikiranmu paling tajam.",
+          options:[["Pukul 08.00–10.00",6],["Pukul 11.00–13.00",4],["Pukul 15.00–17.00",2],["Pukul 19.00–21.00",0]] },
+        { cat:"Tidur pukul 23.00", type:"choice",
+          text:"Kalau kamu harus tidur pukul 23.00, seberapa mengantuk kamu saat itu?",
+          hint:"Bayangkan lampu dimatikan tepat pukul 23.00.",
+          options:[["Tidak mengantuk sama sekali",0],["Sedikit mengantuk",2],["Cukup mengantuk",3],["Sangat mengantuk",5]] },
+        { cat:"Bangun lebih pagi", type:"choice",
+          text:"Kamu terbangun lebih pagi dari biasanya dan hari itu bebas. Apa yang biasanya terjadi?",
+          hint:"Pilih yang paling sering kamu alami.",
+          options:[["Bangun dan tidak tidur lagi",4],["Mengantuk sebentar, lalu bangun",3],["Tidur lagi sampai jam biasa",2],["Tidur lagi dan bangun lebih siang dari biasanya",1]] },
+        { cat:"Jaga malam", type:"choice",
+          text:"Ada jaga malam pukul 04.00–06.00 dan besoknya kamu bebas. Strategi tidurmu?",
+          hint:"Pilih cara yang paling mungkin kamu lakukan.",
+          options:[["Tidak tidur sampai jaga selesai",1],["Tidur sebentar sebelum jaga, tidur lagi sesudahnya",2],["Tidur cukup sebelum jaga, tidur sebentar sesudahnya",3],["Semua tidur sebelum jaga dimulai",4]] },
+        { cat:"Kerja fisik", type:"choice",
+          text:"Kamu harus melakukan pekerjaan fisik berat selama 2 jam. Waktu yang kamu pilih?",
+          hint:"Pilih rentang saat tenagamu paling kuat.",
+          options:[["Pukul 08.00–10.00",4],["Pukul 11.00–13.00",3],["Pukul 15.00–17.00",2],["Pukul 19.00–21.00",1]] },
+        { cat:"Gerak malam", type:"choice",
+          text:"Kamu berolahraga keras pukul 22.00–23.00. Performa fisikmu kira-kira…",
+          hint:"Anggap ini olahraga yang cukup menguras tenaga.",
+          options:[["Dalam kondisi terbaik",1],["Cukup baik",2],["Akan terasa berat",3],["Sangat berat",4]] },
+        { cat:"Jam kerja pilihan", type:"choice",
+          text:"Kamu bebas menentukan 5 jam kerja per hari, termasuk waktu istirahat. Mulai jam berapa?",
+          hint:"Pilih rentang mulai yang paling kamu sukai.",
+          options:[["Mulai pukul 04.00–08.00",5],["Mulai pukul 08.00–09.00",4],["Mulai pukul 09.00–14.00",3],["Mulai pukul 14.00–17.00",2],["Mulai pukul 17.00–04.00",1]] },
+        { cat:"Puncak performa", type:"choice",
+          text:"Kapan kamu merasa paling prima, berada di puncak performa?",
+          hint:"Pilih rentang waktu terbaikmu dalam sehari.",
+          options:[["Pukul 05.00–08.00",5],["Pukul 08.00–10.00",4],["Pukul 10.00–17.00",3],["Pukul 17.00–22.00",2],["Pukul 22.00–05.00",1]] },
+        { cat:"Menurutmu sendiri", type:"choice",
+          text:"Menurutmu sendiri, kamu termasuk tipe yang mana?",
+          hint:"Jawaban terakhir — percayai kesanmu tentang dirimu.",
+          options:[["Pasti tipe pagi",6],["Cenderung tipe pagi",4],["Cenderung tipe malam",2],["Pasti tipe malam",0]] }
+      ];
+
+
+      /* 3 pertanyaan pendamping ARUNIKA (bukan bagian MEQ):
+         tiap jawaban Jarang=0 · Kadang-kadang=1 · Sering=2,
+         indeks tidur ringan 0–6, tidak mengubah skor MEQ. */
+      var COMPANION = [
+        { text:"Seberapa sering kamu mudah terbangun karena suara atau cahaya ringan?",
+          hint:"Misalnya suara langkah, pintu, atau cahaya dari celah tirai." },
+        { text:"Seberapa sering kamu terbangun di tengah malam dan sulit tidur lagi?",
+          hint:"Terbangun lalu terjaga cukup lama, bukan sekadar berganti posisi." },
+        { text:"Seberapa sering pikiranmu berputar atau terasa cemas menjelang tidur?",
+          hint:"Memikirkan besok, mengulang kejadian hari ini, atau sulit menenangkan kepala." }
+      ];
+      var COMPANION_OPTIONS = [["Jarang",0],["Kadang-kadang",1],["Sering",2]];
+
+
+      var BANDS = [
+        { min:70, max:86, name:"Pasti Pagi",    animal:"singa",
+          focus:"07.00–11.00", focusNote:"Taruh tugas tersulit dan Top 3-mu di jendela ini, sebelum energi menurun siang hari.",
+          penutup:"20.30", penutupNote:"Penutup Hari lebih awal membantumu tidur sebelum kantuk berubah jadi gelisah." },
+        { min:59, max:69, name:"Cenderung Pagi",     animal:"singa",
+          focus:"08.00–12.00", focusNote:"Sesi Pomodoro terpanjangmu paling enak ditaruh di pagi menjelang siang.",
+          penutup:"21.30", penutupNote:"Tutup hari sebelum pukul 22.00 supaya bangun pagimu tetap ringan." },
+        { min:42, max:58, name:"Antara",          animal:"beruang",
+          focus:"09.30–12.30", focusNote:"Puncakmu biasanya menjelang siang. Jaga jam bangun tetap sama agar jendela ini stabil.",
+          penutup:"22.30", penutupNote:"Penutup Hari sekitar 22.30 menjaga ritme tengahmu tidak meluncur makin malam." },
+        { min:31, max:41, name:"Cenderung Malam",    animal:"serigala",
+          focus:"15.00–19.00", focusNote:"Simpan pekerjaan yang butuh konsentrasi dalam untuk sore; pagi cukup untuk tugas ringan.",
+          penutup:"23.30", penutupNote:"Penutup Hari lebih malam itu wajar untukmu — yang penting jamnya konsisten." },
+        { min:16, max:30, name:"Pasti Malam",   animal:"serigala",
+          focus:"19.00–23.00", focusNote:"Jendela fokus terdalammu di malam hari. Lindungi jam ini dari gangguan, dan ringankan pagi harimu.",
+          penutup:"00.30", penutupNote:"Penutup Hari lewat tengah malam boleh saja, asal jam bangunmu juga digeser dengan sadar." }
+      ];
+
+
+      var ANIMALS = {
+        singa: {
+          name:"Singa", en:"Lion", color:"#e2703a",
+          grad:"linear-gradient(165deg,#f2a541,#e2703a 58%,#8a4b2a)",
+          tagline:"Terjaga sebelum fajar, menyala paling terang di pagi hari.",
+          desc:"Tubuhmu menyala paling terang di awal hari. Pagi terasa ringan, pikiran cepat jernih, dan menjelang malam kantuk datang lebih awal. Ini bukan soal rajin atau malas — ini ritme biologismu.",
+          traits:["Bangun alami dini hari","Puncak energi di pagi","Kantuk datang awal malam"],
+          strength:"Keputusan dan pekerjaan tersulit paling enak kamu selesaikan sebelum orang lain benar-benar terjaga.",
+          watch:"Energimu bisa menurun tajam di sore dan malam. Jangan memaksa begadang — besok pagimu yang membayar.",
+          exp:[
+            ["Hari 1–2","<b>Amati.</b> Catat jam kamu paling segar dan jam kantuk mulai datang, tanpa mengubah apa pun."],
+            ["Hari 3–5","<b>Coba.</b> Taruh satu sesi fokus terpentingmu di jendela pagi, dan mulai Penutup Hari lebih awal."],
+            ["Hari 6–7","<b>Evaluasi.</b> Bandingkan rasa segar dan hasil kerjamu. Geser 30 menit bila perlu — ritmemu, aturanmu."]
+          ]
+        },
+        beruang: {
+          name:"Beruang", en:"Bear", color:"#7a9a5b",
+          grad:"linear-gradient(165deg,#7fb069,#3d8b74 58%,#1f4d3f)",
+          tagline:"Mengikuti matahari — ritme tengah yang lentur.",
+          desc:"Ritmemu berada di tengah dan mengikuti terang hari: tidak terlalu pagi, tidak terlalu malam. Kamu mudah menyesuaikan diri — kuncinya justru konsistensi, karena ritmemu gampang bergeser mengikuti kebiasaan.",
+          traits:["Mengikuti terang hari","Puncak menjelang siang","Kantuk siang yang wajar"],
+          strength:"Kamu paling mudah menyelaraskan diri dengan jadwal sekolah, kuliah, atau kerja yang umum.",
+          watch:"Kantuk setelah makan siang itu nyata untukmu. Istirahat singkat atau jalan sebentar lebih membantu daripada kopi kedua.",
+          exp:[
+            ["Hari 1–2","<b>Amati.</b> Catat jam bangun dan jam kantuk siangmu, tanpa mengubah apa pun."],
+            ["Hari 3–5","<b>Coba.</b> Bangun di jam yang sama tiap hari dan taruh fokus terpentingmu menjelang siang."],
+            ["Hari 6–7","<b>Evaluasi.</b> Rasakan bedanya di akhir pekan. Ritme tengah yang konsisten terasa jauh lebih ringan."]
+          ]
+        },
+        serigala: {
+          name:"Serigala", en:"Wolf", color:"#5b6fa6",
+          grad:"linear-gradient(165deg,#5b6fa6,#2b3a67 58%,#141f3d)",
+          tagline:"Mesinmu baru panas saat dunia mulai sepi.",
+          desc:"Kamu hidup paling jernih di sore dan malam hari. Pagi terasa berat bukan karena kurang niat — jam biologismu memang bergeser lebih malam. Ritme ini sama sahnya; tantangannya menyelaraskannya dengan jadwal dunia yang serba pagi.",
+          traits:["Puncak energi malam hari","Pagi terasa berat","Kreatif saat sepi"],
+          strength:"Sesi malam yang sepi adalah ruang terbaikmu untuk karya dan konsentrasi yang dalam.",
+          watch:"Jadwal pagi yang dipaksakan bisa membuatmu seperti jet-lag tiap hari. Bila bisa, geser kewajiban beratmu lebih siang.",
+          exp:[
+            ["Hari 1–2","<b>Amati.</b> Catat jam pikiranmu paling tajam di malam hari, tanpa mengubah apa pun."],
+            ["Hari 3–5","<b>Coba.</b> Lindungi satu jendela fokus malam dan ringankan tugas pagi harimu."],
+            ["Hari 6–7","<b>Evaluasi.</b> Jaga jam tidur dan bangun tetap konsisten, termasuk akhir pekan, lalu rasakan bedanya."]
+          ]
+        },
+        lumba: {
+          name:"Lumba-lumba", en:"Dolphin", color:"#4a90c2",
+          grad:"linear-gradient(165deg,#5b9bc4,#2f6d9e 58%,#173f5e)",
+          tagline:"Tidurmu ringan dan mudah terusik — ritmemu butuh kelembutan ekstra.",
+          desc:"Jawabanmu menunjukkan tanda tidur yang ringan dan terpotong-potong mendominasi: mudah terbangun, sulit tidur lagi, atau pikiran berputar menjelang tidur. Skor MEQ-mu tetap kami tampilkan di bawah — Lumba-lumba adalah cara kami menyoroti pola tidurmu, bukan diagnosis.",
+          traits:["Tidur ringan, mudah terbangun","Pikiran aktif menjelang tidur","Energi naik-turun"],
+          strength:"Kewaspadaanmu tinggi dan kamu cepat menangkap hal-hal kecil yang luput dari orang lain.",
+          watch:"Kafein sore dan layar terang menjelang tidur paling terasa dampaknya untukmu. Ritual penutup yang panjang dan tenang adalah sahabatmu.",
+          focus:"10.00–12.00", focusNote:"Blok fokus pendek 25–50 menit di tengah pagi biasanya paling ramah. Beri jeda gerak di antaranya, jangan dipaksa maraton.",
+          penutup:"22.00", penutupNote:"Mulai meredup 60–90 menit sebelumnya: lampu hangat, layar menjauh, pikiran dituang ke jurnal.",
+          exp:[
+            ["Hari 1–2","<b>Amati.</b> Catat jam kamu terbangun di malam hari dan apa yang membangunkannya."],
+            ["Hari 3–5","<b>Coba.</b> Penutup Hari pukul 22.00 dengan ritual meredup 60 menit, dan kafein terakhir sebelum pukul 14.00."],
+            ["Hari 6–7","<b>Evaluasi.</b> Bandingkan rasa segar pagimu. Bila tidur tetap sangat mengganggu, pertimbangkan bercerita ke tenaga kesehatan."]
+          ]
+        }
+      };
+
+      var PRESETS = {
+        singa:    { answers:[360,1290, 0,3,3,2,3,0,1, 1320, 0,3,1,2,0,2,1,1,0],    companion:[0,1,0] },
+        beruang:  { answers:[480,1380, 1,2,1,2,2,1,1, 1410, 1,1,1,1,1,1,2,2,1],  companion:[1,0,1] },
+        serigala: { answers:[600,1530, 3,0,0,0,1,3,3, 1530, 3,0,3,0,3,0,3,3,3],   companion:[1,1,0] },
+        lumba:    { answers:[480,1380, 1,2,1,2,2,1,1, 1410, 1,1,1,1,1,1,2,2,1],  companion:[2,2,2] }
+      };
+
+      function mascotSvg(key, uid){
+        var sky = {
+          singa:   ["#ffe9bb","#ffb26b","#f7c873","#e88f4a"],
+          beruang: ["#eef7e2","#bcd9ae","#8fbf8a","#5d8f66"],
+          serigala:["#2b3a67","#46598c","#33477a","#1d2a4d"],
+          lumba:   ["#dff2fb","#a8d4ee","#6fb2d9","#3d84b5"]
+        }[key];
+        var s = '<svg viewBox="0 0 320 240" role="img" aria-label="Ilustrasi maskot '+ANIMALS[key].name+'">' +
+          '<defs><linearGradient id="sky-'+uid+'" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs>' +
+          '<rect width="320" height="240" fill="url(#sky-'+uid+')"/>';
+
+        if(key === "singa"){
+          s += '<circle cx="160" cy="112" r="86" fill="#fff3d6" opacity=".55"/>' +
+            '<g stroke="#f2a541" stroke-width="5" stroke-linecap="round" opacity=".8">' +
+            '<path d="M160 8v14M84 26l9 12M236 26l-9 12M42 84l15 5M278 84l-15 5"/></g>';
+          /* surai: kelopak melingkar */
+          var petals = "";
+          for(var i=0;i<12;i++){
+            var a = i/12*Math.PI*2, x = 160+Math.cos(a)*58, y = 118+Math.sin(a)*58;
+            petals += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="27" fill="'+(i%2?"#e2703a":"#d95f2e")+'"/>';
+          }
+          s += '<g class="mascot-bob">' + petals +
+            '<circle cx="160" cy="118" r="62" fill="#e88f4a"/>' +
+            '<circle cx="118" cy="76" r="15" fill="#d95f2e"/><circle cx="202" cy="76" r="15" fill="#d95f2e"/>' +
+            '<circle cx="118" cy="76" r="7.5" fill="#ffd9a0"/><circle cx="202" cy="76" r="7.5" fill="#ffd9a0"/>' +
+            '<circle cx="160" cy="120" r="50" fill="#ffd9a0"/>' +
+            '<ellipse cx="160" cy="142" rx="25" ry="18" fill="#fff0d6"/>' +
+            '<path d="M160 128l-9 8a10 8 0 0 0 18 0Z" fill="#a44a2a"/>' +
+            '<path d="M160 140v6M160 146c-4 6-13 7-18 2M160 146c4 6 13 7 18 2" fill="none" stroke="#a44a2a" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M122 112c5-6 14-6 19 0M179 112c5-6 14-6 19 0" fill="none" stroke="#7a3b1e" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<circle cx="116" cy="132" r="8" fill="#f2a541" opacity=".55"/><circle cx="204" cy="132" r="8" fill="#f2a541" opacity=".55"/>' +
+            '<g stroke="#c97a3f" stroke-width="2.4" stroke-linecap="round"><path d="M104 138l-16-3M105 147l-15 3M216 138l16-3M215 147l15 3"/></g></g>';
+        }
+        else if(key === "beruang"){
+          s += '<circle cx="262" cy="46" r="24" fill="#f7d08a"/>' +
+            '<g fill="#5d8f66" opacity=".75"><path d="M28 240 52 150l24 90Z"/><path d="M244 240l24-90 24 90Z"/></g>' +
+            '<g fill="#7aab74" opacity=".8"><path d="M58 240 76 176l18 64Z"/><path d="M226 240l18-64 18 64Z"/></g>' +
+            '<g class="mascot-bob">' +
+            '<circle cx="104" cy="66" r="26" fill="#8a6a4f"/><circle cx="216" cy="66" r="26" fill="#8a6a4f"/>' +
+            '<circle cx="104" cy="66" r="13" fill="#e8cdb0"/><circle cx="216" cy="66" r="13" fill="#e8cdb0"/>' +
+            '<path d="M84 240c6-42 38-62 76-62s70 20 76 62Z" fill="#8a6a4f"/>' +
+            '<ellipse cx="160" cy="222" rx="34" ry="26" fill="#e8cdb0"/>' +
+            '<circle cx="160" cy="122" r="64" fill="#9a7355"/>' +
+            '<ellipse cx="160" cy="146" rx="30" ry="23" fill="#f2e2c8"/>' +
+            '<ellipse cx="160" cy="134" rx="12" ry="9" fill="#4a3423"/>' +
+            '<path d="M160 143v7M160 150c-4 6-13 7-18 2M160 150c4 6 13 7 18 2" fill="none" stroke="#4a3423" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="130" cy="112" r="6" fill="#33241a"/><circle cx="190" cy="112" r="6" fill="#33241a"/>' +
+            '<circle cx="132" cy="110" r="2" fill="#fff"/><circle cx="192" cy="110" r="2" fill="#fff"/>' +
+            '<circle cx="112" cy="134" r="9" fill="#d99a6c" opacity=".5"/><circle cx="208" cy="134" r="9" fill="#d99a6c" opacity=".5"/>' +
+      '</g>';
+        }
+        else if(key === "serigala"){
+          s += '<path d="M258 26a34 34 0 1 0 18 58 42 42 0 0 1-18-58Z" fill="#f7e8c3"/>' +
+            '<g fill="#ffe9a8"><circle cx="46" cy="42" r="3"/><circle cx="92" cy="24" r="2.4"/><circle cx="150" cy="36" r="2.8"/>' +
+            '<circle cx="40" cy="102" r="2.4"/><circle cx="286" cy="118" r="2.6"/><circle cx="212" cy="18" r="2.2"/></g>' +
+            '<g class="mascot-bob">' +
+            '<path d="M96 92 82 30l52 34Z" fill="#46598c"/><path d="M224 92l14-62-52 34Z" fill="#46598c"/>' +
+            '<path d="M98 80 91 48l30 20Z" fill="#aebadb"/><path d="M222 80l7-32-30 20Z" fill="#aebadb"/>' +
+            '<path d="M160 58c44 0 72 28 72 68 0 16-6 30-14 42l10 4-18 8c-12 16-30 26-50 26s-38-10-50-26l-18-8 10-4c-8-12-14-26-14-42 0-40 28-68 72-68Z" fill="#6d80ad"/>' +
+            '<path d="M160 96c26 0 44 18 44 44 0 30-20 52-44 52s-44-22-44-52c0-26 18-44 44-44Z" fill="#c3cde6"/>' +
+            '<ellipse cx="160" cy="164" rx="27" ry="21" fill="#eef1fa"/>' +
+            '<path d="M160 148l-11 10a12 9 0 0 0 22 0Z" fill="#232f4d"/>' +
+            '<path d="M160 162v6M160 168c-4 6-13 7-18 2M160 168c4 6 13 7 18 2" fill="none" stroke="#232f4d" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M118 122c5-6 14-6 19 0M183 122c5-6 14-6 19 0" fill="none" stroke="#232f4d" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<path d="M160 66l-8 18h16Z" fill="#aebadb" opacity=".8"/></g>';
+        }
+        else { /* lumba */
+          s += '<circle cx="56" cy="44" r="22" fill="#fff3d6" opacity=".9"/>' +
+            '<g fill="#ffffff" opacity=".75"><circle cx="248" cy="40" r="5"/><circle cx="272" cy="62" r="4"/><circle cx="232" cy="66" r="3.4"/>' +
+            '<circle cx="70" cy="96" r="3.6"/><circle cx="46" cy="122" r="2.8"/></g>' +
+            '<g class="mascot-bob">' +
+            '<path d="M150 58c10-16 28-24 42-20-6 14-20 24-36 26Z" fill="#3d84b5"/>' +
+            '<path d="M268 122c-30-56-104-82-162-48C82 89 66 114 60 142L32 128c4 24 16 42 34 54l-20 20c24 2 44-6 58-22 48 20 114 4 146-40 8-10 14-14 18-18Z" fill="#4a90c2"/>' +
+            '<path d="M268 122c6 2 12 7 15 13-8 4-18 4-26 0Z" fill="#3d84b5"/>' +
+            '<path d="M104 180c44 18 104 2 138-40-24 34-84 56-138 40Z" fill="#eaf6fd"/>' +
+            '<path d="M168 158c4 16-2 30-14 38-8-12-6-28 4-40Z" fill="#3d84b5"/>' +
+            '<circle cx="228" cy="106" r="6" fill="#173f5e"/><circle cx="230" cy="104" r="2" fill="#fff"/>' +
+            '<path d="M238 128c6 5 14 6 21 3" fill="none" stroke="#173f5e" stroke-width="3.4" stroke-linecap="round"/>' +
+            '<circle cx="210" cy="124" r="8" fill="#8fc7e8" opacity=".7"/></g>' +
+            '<g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".85">' +
+            '<path d="M18 214c18-12 36-12 54 0s36 12 54 0 36-12 54 0 36 12 54 0 36-12 54 0"/>' +
+            '<path d="M44 232c18-12 36-12 54 0s36 12 54 0 36-12 54 0 36 12 54 0" opacity=".6"/></g>';
+        }
+        if(key !== "lumba"){
+          s += '<path d="M0 240v-26c50-18 96-20 160-6 64-14 110-12 160 6v26Z" fill="'+sky[2]+'" opacity=".55"/>' +
+               '<path d="M0 240v-12c60-14 110-14 160-4 50-10 100-10 160 4v12Z" fill="'+sky[3]+'" opacity=".5"/>';
+        }
+        return s + '</svg>';
+      }
+
+      function leafLogo(){
+        return '<span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M12 21c0-6 1-10 6-14-1 7-2 11-6 14Z" fill="#ffe9a8"/>' +
+          '<path d="M12 21c0-6-1-10-6-14 1 7 2 11 6 14Z" fill="#bfe3dd"/>' +
+          '<path d="M12 21v-8" stroke="#0b4f4a" stroke-width="1.8" stroke-linecap="round"/></svg></span>';
+      }
+
+      function sunMoonSvg(){
+        return '<svg class="sunmoon" viewBox="0 0 300 130" role="img" aria-label="Ilustrasi matahari terbit dan bulan">' +
+          '<defs><linearGradient id="skyG" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="#f2a541"/><stop offset=".55" stop-color="#f7d08a"/><stop offset="1" stop-color="#2b3a67"/></linearGradient></defs>' +
+          '<path d="M20 118 A130 130 0 0 1 280 118" fill="none" stroke="url(#skyG)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>' +
+          '<circle cx="86" cy="52" r="24" fill="#f2b544"/>' +
+          '<g stroke="#f2a541" stroke-width="3.5" stroke-linecap="round">' +
+          '<path d="M86 14v-8M52 26l-6-6M120 26l6-6M44 52h-9M128 52h9"/></g>' +
+          '<path d="M238 30a26 26 0 1 0 14 44 32 32 0 0 1-14-44Z" fill="#5b6fa6"/>' +
+          '<path d="M8 118h284" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<path d="M30 118c14-16 30-16 44 0M226 118c14-16 30-16 44 0" fill="none" stroke="#14967f" stroke-width="3" stroke-linecap="round"/></svg>';
+      }
+
+      /* ---------- state (satu sumber; mode banding = dua tampilan tersinkron) ---------- */
+
+      function fmtTime(mins){var m=((mins%1440)+1440)%1440;var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+'.'+(mm<10?'0':'')+mm;}
+      function pointsFor(i,val){var q=QUESTIONS[i];if(q.type==='choice')return q.options[val][1];for(var b=0;b<q.bands.length;b++){if(val<=q.bands[b][0])return q.bands[b][1];}return q.bands[q.bands.length-1][1];}
+      function totalScore(answers){var s=0;for(var i=0;i<19;i++){if(answers[i]!==null&&answers[i]!==undefined)s+=pointsFor(i,answers[i]);}return s;}
+      function sleepIndex(companion){var s=0;(companion||[]).forEach(function(v){if(v!==null&&v!==undefined)s+=COMPANION_OPTIONS[v][1];});return s;}
+      function bandFor(score){for(var i=0;i<BANDS.length;i++){if(score>=BANDS[i].min&&score<=BANDS[i].max)return BANDS[i];}return BANDS[2];}
+      function evaluate(answers,companion){
+        var score=totalScore(answers), band=bandFor(score), idx=sleepIndex(companion);
+        var key=idx>=5?'lumba':band.animal;
+        var sug=key==='lumba'?{focus:ANIMALS.lumba.focus,focusNote:ANIMALS.lumba.focusNote,penutup:ANIMALS.lumba.penutup,penutupNote:ANIMALS.lumba.penutupNote}:band;
+        return {score:score,band:band,sleepIndex:idx,animalKey:key,animal:ANIMALS[key],
+          gentleSleepNote:idx>=3&&idx<=4,dolphinOverride:idx>=5,
+          focus:sug.focus,focusNote:sug.focusNote,penutup:sug.penutup,penutupNote:sug.penutupNote};
+      }
+      root.RitmeHariku={QUESTIONS:QUESTIONS,COMPANION:COMPANION,COMPANION_OPTIONS:COMPANION_OPTIONS,
+        BANDS:BANDS,ANIMALS:ANIMALS,PRESETS:PRESETS,mascotSvg:mascotSvg,leafLogo:leafLogo,sunMoonSvg:sunMoonSvg,fmtTime:fmtTime,
+        pointsFor:pointsFor,totalScore:totalScore,sleepIndex:sleepIndex,bandFor:bandFor,evaluate:evaluate};
+      if(typeof module!=='undefined'&&module.exports)module.exports=root.RitmeHariku;
+      })(typeof window!=='undefined'?window:globalThis);
+
+      /* ===== v2.16 Kenali Diri: galeri tes + ruang Ritme Hariku =====
+         Menu tersendiri (bukan Ruang Diri). Hasil tersimpan di
+         state.kenaliDiri sehingga ikut sinkron cloud & cadangan JSON
+         yang sudah ada (seluruh state). */
+      let kdScreen = 'gallery'; // gallery | intro | quiz | result
+      let kdIdx = 0;            // 0..18 MEQ, 19..21 pendamping tidur
+      let kdAnswers = new Array(19).fill(null);
+      let kdCompanion = new Array(3).fill(null);
+      let kdAdvTimer = null;
+      const kdReduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const kdSaved = () => (state.kenaliDiri && typeof state.kenaliDiri === 'object') ? state.kenaliDiri.ritmeHariku : null;
+      function kdResultOf(saved) {
+        if (!saved || !Array.isArray(saved.answers) || saved.answers.some(v => v === null || v === undefined)) return null;
+        return RitmeHariku.evaluate(saved.answers, saved.companion || [0, 0, 0]);
+      }
+      function kdDateLabel(iso) {
+        try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); }
+        catch (e) { return ''; }
+      }
+      const KD_SOON = [
+        { ico: '🧭', bg: 'rgba(92,168,230,.16)', title: 'Profil Kepribadian', sub: 'Big Five (OCEAN)',
+          desc: 'Kenali lima sisi kepribadianmu — keterbukaan, ketelitian, ekstraversi, keramahan, dan kestabilan emosi — dengan bahasa yang membumi.' },
+        { ico: '🌤️', bg: 'rgba(243,198,110,.22)', title: 'Cek Kesejahteraan', sub: 'WHO-5 Well-Being Index',
+          desc: 'Lima pertanyaan singkat dari WHO untuk memotret rasa sejahtera dua minggu terakhir, supaya kamu tahu kapan perlu melambat.' },
+        { ico: '🤍', bg: 'rgba(226,142,174,.18)', title: 'Welas Asih pada Diri', sub: 'SCS-SF (Self-Compassion Scale)',
+          desc: 'Seberapa lembut kamu pada diri sendiri saat hari terasa berat? Tes singkat untuk melihat pola kritik dan kasih pada diri.' }
+      ];
+
+      function renderKenaliDiri() {
+        if (kdScreen === 'intro') return kdIntroHtml();
+        if (kdScreen === 'quiz') return kdQuizHtml();
+        if (kdScreen === 'result') return kdResultHtml();
+        return kdGalleryHtml();
+      }
+
+      function kdGalleryHtml() {
+        const saved = kdSaved();
+        const res = kdResultOf(saved);
+        const mascots = ['singa', 'beruang', 'serigala', 'lumba'].map(k =>
+          `<figure>${RitmeHariku.mascotSvg(k, 'gal-' + k)}<figcaption>${RitmeHariku.ANIMALS[k].name}</figcaption></figure>`).join('');
+        const status = res
+          ? `<span class="kd-status done">✓ Sudah tes · ${escapeHtml(res.animal.name)} · skor ${res.score}</span>`
+          : `<span class="kd-status">Belum tes</span>`;
+        const meta = res
+          ? `Terakhir ${kdDateLabel(saved.completedAt)} · ${escapeHtml(res.band.name)}${saved.applied ? ' · saran diterapkan' : ''}`
+          : '19 + 3 pertanyaan · ± 5 menit';
+        return `<div class="kd-wrap">
+          <div class="kd-kicker">Kenali Diri</div>
+          <h2 class="kd-title">Kenali pola dirimu, pelan-pelan</h2>
+          <p class="kd-sub">Tes-tes singkat untuk memahami ritme dan caramu bekerja. Setiap tes punya ruangnya sendiri — hasilnya tersimpan di akunmu dan bisa kamu ulang kapan saja.</p>
+          <div class="kd-grid">
+            <article class="kd-card kd-card-main">
+              <div class="kd-head-row">
+                <div class="kd-ico" style="background:rgba(243,198,110,.3)" aria-hidden="true">🌅</div>
+                <div style="min-width:0">
+                  <h3>Ritme Hariku</h3>
+                  <p style="margin-top:2px;font-weight:700">Maskot hewan ritme · MEQ</p>
+                </div>
+              </div>
+              <p>Kamu hewan ritme yang mana — Singa, Beruang, Serigala, atau Lumba-lumba? Temukan jam biologismu, jendela fokus terbaik, dan jam Penutup Hari yang pas.</p>
+              <div class="kd-mascots" aria-hidden="true">${mascots}</div>
+              <div class="kd-card-foot">
+                <div>${status}<div class="kd-meta" style="margin-top:7px">${meta}</div></div>
+                <button type="button" class="kd-btn" data-kd="open-ritme">${res ? 'Lihat Hasil' : 'Mulai Tes'}</button>
+              </div>
+            </article>
+            ${KD_SOON.map(t => `<article class="kd-card kd-soon" aria-disabled="true">
+              <div class="kd-head-row">
+                <div class="kd-ico" style="background:${t.bg}" aria-hidden="true">${t.ico}</div>
+                <div style="min-width:0">
+                  <h3>${t.title}</h3>
+                  <p style="margin-top:2px;font-weight:700">${t.sub}</p>
+                </div>
+              </div>
+              <p>${t.desc}</p>
+              <div class="kd-card-foot">
+                <span class="kd-status soon">Segera</span>
+                <button type="button" class="kd-btn kd-btn-ghost" disabled aria-disabled="true">Segera Hadir</button>
+              </div>
+            </article>`).join('')}
+          </div>
+          <p class="kd-meta" style="margin-top:16px;line-height:1.6">Tes di Kenali Diri bersifat refleksi diri, bukan diagnosis medis atau psikologis.</p>
+        </div>`;
+      }
+
+      function kdIntroHtml() {
+        const saved = kdSaved();
+        const res = kdResultOf(saved);
+        const mascots = ['singa', 'beruang', 'serigala', 'lumba'].map(k =>
+          `<figure>${RitmeHariku.mascotSvg(k, 'intro-' + k)}<figcaption>${RitmeHariku.ANIMALS[k].name}</figcaption></figure>`).join('');
+        return `<div class="kd-room">
+          <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+          <div class="kd-panel" style="margin-top:14px">
+            <div class="kd-sunmoon" aria-hidden="true">${RitmeHariku.sunMoonSvg()}</div>
+            <div class="kd-kicker" style="text-align:center">Kenali Diri · Ritme Hariku</div>
+            <h2 class="kd-title" style="text-align:center">Kamu hewan ritme yang mana?</h2>
+            <p class="kd-sub" style="margin:0 auto;text-align:center">Setiap orang punya jam biologisnya sendiri. Jawab 19 pertanyaan singkat tentang jam tidur, bangun, dan puncak energimu, ditambah 3 pertanyaan pendamping soal kualitas tidur — lalu kenali maskot ritmemu: <strong>Singa, Beruang, Serigala, atau Lumba-lumba</strong>.</p>
+            <div class="kd-chips" style="justify-content:center">
+              <span class="kd-chip">19 + 3 pertanyaan</span><span class="kd-chip">± 5 menit</span><span class="kd-chip">Skor MEQ 16–86</span>
+            </div>
+            <div class="kd-mascots" aria-hidden="true">${mascots}</div>
+            ${res ? `<p style="text-align:center;margin-top:14px"><span class="kd-status done">✓ Hasil terakhirmu: ${escapeHtml(res.animal.name)} · skor ${res.score} · ${kdDateLabel(saved.completedAt)}</span></p>` : ''}
+            <div class="kd-actions">
+              <button type="button" class="kd-btn" data-kd="start">${res ? 'Tes Ulang' : 'Mulai Tes'}</button>
+              ${res ? `<button type="button" class="kd-btn kd-btn-ghost" data-kd="see-result">Lihat Hasil Terakhir</button>` : ''}
+            </div>
+            <div class="kd-attr">
+              <strong>Tentang tes ini.</strong> Kerangka empat hewan ritme (Singa, Beruang, Serigala, Lumba-lumba) terinspirasi dari buku <em>The Power of When</em> karya Dr. Michael Breus (2016). Pertanyaannya adalah adaptasi ARUNIKA berbasis <em>Morningness–Eveningness Questionnaire</em> (MEQ) dari Horne &amp; Östberg (1976) — ini <strong>bukan kuis resmi Breus</strong> dan adaptasinya <strong>belum tervalidasi untuk Indonesia</strong>. Tiga pertanyaan pendamping tentang tidur adalah tambahan ARUNIKA dan tidak mengubah skor MEQ-mu. Hasilnya untuk refleksi diri, bukan diagnosis.
+            </div>
+          </div>
+        </div>`;
+      }
+
+      function kdQuizHtml() {
+        const total = 22;
+        const isCompanion = kdIdx >= 19;
+        const pct = Math.round(((kdIdx) / total) * 100);
+        let body = '';
+        if (!isCompanion) {
+          const q = RitmeHariku.QUESTIONS[kdIdx];
+          if (q.type === 'time') {
+            const val = kdAnswers[kdIdx] !== null ? kdAnswers[kdIdx] : q.def;
+            body = `
+              <div class="kd-time-big"><span id="kdTimeBig">${RitmeHariku.fmtTime(val)}</span> <small>WIB</small></div>
+              <p class="kd-qhint" style="text-align:center">Geser, ketuk − / +, atau pakai tombol panah — per 15 menit.</p>
+              <div class="kd-slider-row">
+                <button type="button" class="kd-step" data-kd="step-down" aria-label="Kurangi 15 menit">−</button>
+                <input type="range" class="kd-slider" id="kdTimeSlider" min="${q.min}" max="${q.max}" step="15" value="${val}" aria-label="Pilih jam">
+                <button type="button" class="kd-step" data-kd="step-up" aria-label="Tambah 15 menit">+</button>
+              </div>
+              <div class="kd-slider-labels"><span>${RitmeHariku.fmtTime(q.min)}</span><span>${RitmeHariku.fmtTime(q.max)}</span></div>
+              <div class="kd-nav-row">
+                <button type="button" class="kd-back" data-kd="prev" ${kdIdx === 0 ? 'disabled style="opacity:.45"' : ''}>← Kembali</button>
+                <button type="button" class="kd-btn" data-kd="next-time">Lanjut →</button>
+              </div>`;
+          } else {
+            body = `<div class="kd-opts" role="radiogroup" aria-label="Pilihan jawaban">
+              ${q.options.map((o, i) => `<button type="button" class="kd-opt${kdAnswers[kdIdx] === i ? ' sel' : ''}" data-kd-opt="${i}" role="radio" aria-checked="${kdAnswers[kdIdx] === i}"><span class="kd-dot" aria-hidden="true">${kdAnswers[kdIdx] === i ? '✓' : ''}</span><span>${escapeHtml(o[0])}</span></button>`).join('')}
+            </div>
+            <div class="kd-nav-row">
+              <button type="button" class="kd-back" data-kd="prev" ${kdIdx === 0 ? 'disabled style="opacity:.45"' : ''}>← Kembali</button>
+              <span class="kd-meta">Ketuk pilihan untuk lanjut</span>
+            </div>`;
+          }
+          return kdQuizShell(pct, `Pertanyaan ${kdIdx + 1} dari ${total} · ${q.cat}`, q.text, q.hint, '', body);
+        }
+        const c = RitmeHariku.COMPANION[kdIdx - 19];
+        body = `<div class="kd-opts" role="radiogroup" aria-label="Pilihan jawaban pendamping">
+          ${RitmeHariku.COMPANION_OPTIONS.map((o, i) => `<button type="button" class="kd-opt${kdCompanion[kdIdx - 19] === i ? ' sel' : ''}" data-kd-comp="${i}" role="radio" aria-checked="${kdCompanion[kdIdx - 19] === i}"><span class="kd-dot" aria-hidden="true">${kdCompanion[kdIdx - 19] === i ? '✓' : ''}</span><span>${escapeHtml(o[0])}</span></button>`).join('')}
+        </div>
+        <div class="kd-nav-row">
+          <button type="button" class="kd-back" data-kd="prev">← Kembali</button>
+          <span class="kd-meta">Ketuk pilihan untuk lanjut</span>
+        </div>`;
+        return kdQuizShell(pct, `Pendamping tidur ${kdIdx - 18} dari 3`, c.text, c.hint,
+          `<div class="kd-note">🌙 Tiga pertanyaan pendamping ini tentang kualitas tidurmu. Jawabannya <strong>tidak mengubah skor MEQ</strong> — hanya membantu membaca apakah pola tidur ringan perlu disorot di hasilmu.</div>`, body);
+      }
+      function kdQuizShell(pct, kicker, text, hint, note, body) {
+        return `<div class="kd-room">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+            <span class="kd-status">${kdIdx + 1}/22</span>
+          </div>
+          <div class="kd-panel" style="margin-top:14px">
+            <div class="kd-progress" role="progressbar" aria-valuemin="0" aria-valuemax="22" aria-valuenow="${kdIdx + 1}" aria-label="Kemajuan tes"><i style="width:${pct}%"></i></div>
+            <div class="kd-qcat">${escapeHtml(kicker)}</div>
+            <h2 class="kd-qtext">${escapeHtml(text)}</h2>
+            <p class="kd-qhint">${escapeHtml(hint)}</p>
+            ${note}
+            ${body}
+          </div>
+        </div>`;
+      }
+
+      function kdResultHtml() {
+        const saved = kdSaved();
+        const res = kdResultOf(saved);
+        if (!res) { kdScreen = 'intro'; return kdIntroHtml(); }
+        const a = res.animal;
+        const circ = 2 * Math.PI * 44;
+        const off = circ * (1 - (res.score - 16) / 70);
+        const sleepNote = res.dolphinOverride
+          ? `<div class="kd-note">🐬 Indeks tidur ringanmu ${res.sleepIndex}/6 — cukup tinggi sehingga maskotmu Lumba-lumba, menyoroti pola tidurmu. Skor dan band MEQ-mu tetap ditampilkan apa adanya di samping. Ini bukan diagnosis; bila tidurmu sangat mengganggu keseharian, pertimbangkan bercerita ke tenaga kesehatan.</div>`
+          : res.gentleSleepNote
+            ? `<div class="kd-note">🌙 Indeks tidur ringanmu ${res.sleepIndex}/6 — ada tanda tidurmu agak ringan. Ritual Penutup Hari yang tenang bisa membantumu, tanpa perlu mengubah ritme utamamu.</div>`
+            : '';
+        return `<div class="kd-room kd-room-wide">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+            <span class="kd-status done">✓ Selesai · ${kdDateLabel(saved.completedAt)}</span>
+          </div>
+          <div class="kd-panel" style="margin-top:14px">
+            <div class="kd-kicker" style="text-align:center">Hasil Ritme Hariku</div>
+            <div class="kd-result-grid" style="margin-top:14px">
+              <div style="min-width:0">
+                <div class="kd-hero">${RitmeHariku.mascotSvg(res.animalKey, 'result')}</div>
+                <h2 class="kd-animal-name">Kamu ${escapeHtml(a.name)}</h2>
+                <div class="kd-animal-en">${escapeHtml(a.en)} · Ritme Hariku</div>
+                <p class="kd-tagline">${escapeHtml(a.tagline)}</p>
+                <div class="kd-chips" style="justify-content:center">${a.traits.map(t => `<span class="kd-chip">${escapeHtml(t)}</span>`).join('')}</div>
+              </div>
+              <div style="min-width:0">
+                <div class="kd-score-row" style="margin-top:0">
+                  <div class="kd-ring" role="img" aria-label="Skor MEQ ${res.score} dari 86">
+                    <svg width="104" height="104" viewBox="0 0 104 104">
+                      <circle cx="52" cy="52" r="44" fill="none" stroke="var(--surface-3,rgba(38,48,56,.12))" stroke-width="9"/>
+                      <circle id="kdRingArc" cx="52" cy="52" r="44" fill="none" stroke="${a.color}" stroke-width="9" stroke-linecap="round"
+                        stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${kdReduced() ? off.toFixed(1) : circ.toFixed(1)}"
+                        style="transition:stroke-dashoffset 1s cubic-bezier(.2,.9,.25,1)"/>
+                    </svg>
+                    <div class="kd-ring-num"><b id="kdScoreNum">${kdReduced() ? res.score : 16}</b><span>Skor MEQ</span></div>
+                  </div>
+                  <div style="min-width:0">
+                    <div class="kd-band">${escapeHtml(res.band.name)}</div>
+                    <p class="kd-band-sub">Skor ${res.score} dari rentang 16–86. Makin tinggi, makin pagi ritmemu; makin rendah, makin malam.</p>
+                  </div>
+                </div>
+                ${sleepNote}
+                <div class="kd-facts">
+                  <div class="kd-fact">
+                    <div class="kd-fact-k">🎯 Jendela Fokus Terbaik</div>
+                    <div class="kd-fact-v">${escapeHtml(res.focus)}</div>
+                    <p>${escapeHtml(res.focusNote)}</p>
+                  </div>
+                  <div class="kd-fact">
+                    <div class="kd-fact-k">🌙 Penutup Hari</div>
+                    <div class="kd-fact-v">${escapeHtml(res.penutup)}</div>
+                    <p>${escapeHtml(res.penutupNote)}</p>
+                  </div>
+                </div>
+                <div class="kd-sec"><h4>Tentang ritmemu</h4><p>${escapeHtml(a.desc)}</p></div>
+                <div class="kd-sec"><h4>💪 Kekuatanmu</h4><p>${escapeHtml(a.strength)}</p></div>
+                <div class="kd-sec"><h4>👀 Yang perlu dijaga</h4><p>${escapeHtml(a.watch)}</p></div>
+              </div>
+            </div>
+            <div class="kd-sec">
+              <h4>🧪 Eksperimen 7 hari</h4>
+              <div class="kd-exp">${a.exp.map(e => `<div class="kd-exp-item"><span class="kd-exp-day">${escapeHtml(e[0])}</span><p>${e[1]}</p></div>`).join('')}</div>
+            </div>
+            ${saved.applied
+              ? `<div class="kd-applied">✓ Saran diterapkan — pengingat Penutup Hari diatur pukul ${escapeHtml(saved.applied.penutup)} dan jendela fokus ${escapeHtml(saved.applied.focus)} jadi patokanmu. Kamu tetap pemegang kendali: batalkan kapan saja di bawah.</div>`
+              : ''}
+            <div class="kd-actions">
+              ${saved.applied
+                ? `<button type="button" class="kd-btn" data-kd="unapply">Batalkan Terapan Saran</button>`
+                : `<button type="button" class="kd-btn" data-kd="apply">Terapkan Saran Ini</button>`}
+              <button type="button" class="kd-btn kd-btn-ghost" data-kd="share">✨ Buat Kartu Bagikan</button>
+            </div>
+            <div class="kd-danger-row">
+              <button type="button" class="kd-btn kd-btn-ghost" data-kd="start">Tes Ulang</button>
+              <button type="button" class="kd-btn kd-btn-danger" data-kd="delete">Hapus Hasil</button>
+              <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
+            </div>
+            <div class="kd-attr">Kerangka hewan terinspirasi Dr. Michael Breus, <em>The Power of When</em> (2016); pertanyaan adaptasi ARUNIKA berbasis MEQ Horne &amp; Östberg (1976), bukan kuis resmi Breus dan belum tervalidasi untuk Indonesia. Hasil ini untuk refleksi diri, bukan diagnosis.</div>
+          </div>
+        </div>`;
+      }
+
+      function kdAnimateResult() {
+        const saved = kdSaved();
+        const res = kdResultOf(saved);
+        if (!res || kdReduced()) return;
+        const arc = document.getElementById('kdRingArc');
+        const num = document.getElementById('kdScoreNum');
+        if (!arc || !num) return;
+        const circ = 2 * Math.PI * 44;
+        const off = circ * (1 - (res.score - 16) / 70);
+        requestAnimationFrame(() => requestAnimationFrame(() => { arc.style.strokeDashoffset = off.toFixed(1); }));
+        const t0 = performance.now(), dur = 950;
+        const tick = t => {
+          const p = Math.min(1, (t - t0) / dur);
+          num.textContent = String(Math.round(16 + (res.score - 16) * (1 - Math.pow(1 - p, 3))));
+          if (p < 1 && document.contains(num)) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      function kdFinish() {
+        const res = RitmeHariku.evaluate(kdAnswers, kdCompanion);
+        if (!state.kenaliDiri || typeof state.kenaliDiri !== 'object') state.kenaliDiri = {};
+        state.kenaliDiri.ritmeHariku = {
+          answers: kdAnswers.slice(), companion: kdCompanion.slice(),
+          score: res.score, band: res.band.name, animalKey: res.animalKey,
+          sleepIndex: res.sleepIndex, focus: res.focus, penutup: res.penutup,
+          completedAt: new Date().toISOString(), applied: null
+        };
+        saveState();
+        kdScreen = 'result';
+        renderCurrentView();
+        showToast(`Hasil Ritme Hariku tersimpan — kamu ${res.animal.name}! 🌅`, 'celebrate');
+      }
+
+      function kdAdvance() {
+        clearTimeout(kdAdvTimer);
+        if (kdIdx >= 21) { kdFinish(); return; }
+        kdIdx++;
+        renderCurrentView();
+      }
+
+      /* --- Kartu Bagikan Ritme Hariku 9:16 (memakai lembar kartu yang ada) --- */
+      function kdDrawShareCard(canvas, res) {
+        const W = 1080, H = 1920;
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        const stops = { singa: ['#8A4B2A', '#E2703A', '#F2A541'], beruang: ['#1F4D3F', '#3D8B74', '#7FB069'],
+          serigala: ['#141F3D', '#2B3A67', '#5B6FA6'], lumba: ['#173F5E', '#2F6D9E', '#5B9BC4'] }[res.animalKey];
+        grad.addColorStop(0, stops[0]); grad.addColorStop(0.55, stops[1]); grad.addColorStop(1, stops[2]);
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        const sun = ctx.createRadialGradient(W / 2, 1620, 40, W / 2, 1620, 600);
+        sun.addColorStop(0, 'rgba(255,244,214,0.9)'); sun.addColorStop(0.4, 'rgba(243,198,110,0.4)'); sun.addColorStop(1, 'rgba(243,198,110,0)');
+        ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(W / 2, 1620, 600, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFFBF5'; ctx.font = '700 34px system-ui, sans-serif';
+        ctx.fillText('🌿  A R U N I K A   D I R I', W / 2, 140);
+        ctx.font = '800 32px system-ui, sans-serif'; ctx.fillStyle = '#F3C66E';
+        ctx.fillText('R I T M E   H A R I K U', W / 2, 205);
+        const name = ((state.profile && state.profile.name) || '').trim();
+        const drawTexts = () => {
+          ctx.fillStyle = '#FFFBF5'; ctx.font = '800 96px Georgia, serif';
+          ctx.fillText(`Kamu ${res.animal.name}`, W / 2, 1010);
+          ctx.font = '700 30px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,251,245,0.85)';
+          ctx.fillText(`${res.animal.en.toUpperCase()} · ${name ? name.toUpperCase() + ' · ' : ''}RITME HARIKU`, W / 2, 1062);
+          ctx.font = '400 40px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,251,245,0.94)';
+          let y = 1140;
+          wrapCanvasText(ctx, res.animal.tagline, 860).slice(0, 3).forEach(line => { ctx.fillText(line, W / 2, y); y += 56; });
+          ctx.font = '600 38px system-ui, sans-serif';
+          const chips = [`Skor MEQ ${res.score} · ${res.band.name}`, `🎯 Fokus ${res.focus}`, `🌙 Penutup Hari ${res.penutup}`];
+          let cy = Math.max(y + 46, 1360);
+          chips.forEach(chip => {
+            const w = Math.min(920, ctx.measureText(chip).width + 80);
+            ctx.fillStyle = 'rgba(10,30,28,0.42)';
+            ctx.beginPath(); ctx.roundRect((W - w) / 2, cy - 48, w, 72, 36); ctx.fill();
+            ctx.fillStyle = '#FFFBF5'; ctx.fillText(chip, W / 2, cy);
+            cy += 98;
+          });
+          ctx.font = '600 30px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,251,245,0.9)';
+          ctx.fillText('Kenali ritmemu di ARUNIKA DIRI · menu Kenali Diri', W / 2, 1818);
+          canvas.dataset.kdShareReady = '1';
+        };
+        const svg = RitmeHariku.mascotSvg(res.animalKey, 'share')
+          .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="880" height="660" ');
+        const img = new Image();
+        img.onload = () => {
+          ctx.save();
+          ctx.beginPath(); ctx.roundRect(100, 255, 880, 660, 48); ctx.clip();
+          ctx.drawImage(img, 100, 255, 880, 660);
+          ctx.restore();
+          drawTexts();
+        };
+        img.onerror = () => drawTexts();
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        return canvas;
+      }
+      function kdOpenShareCard() {
+        const saved = kdSaved();
+        const res = kdResultOf(saved);
+        if (!res) return;
+        document.getElementById('shareCardScrim')?.remove();
+        const scrim = document.createElement('div');
+        scrim.id = 'shareCardScrim';
+        scrim.innerHTML = `<div id="shareCardSheet" role="dialog" aria-modal="true" aria-label="Kartu Bagikan Ritme Hariku">
+          <div class="sc-grab"></div>
+          <h4>✨ Kartu Bagikan Ritme Hariku</h4>
+          <p>Kartu story 9:16 berisi maskot, skor, dan jendela ritmemu. Hanya isi kartu ini yang dibagikan — periksa dulu sebelum mengirim ya.</p>
+          <canvas id="shareCardCanvas" width="1080" height="1920" aria-label="Pratinjau kartu bagikan Ritme Hariku"></canvas>
+          <div class="sc-actions">
+            <button type="button" id="kdShareShare" class="sc-primary">Bagikan</button>
+            <button type="button" id="kdShareSave" class="sc-secondary">Simpan PNG</button>
+            <button type="button" id="kdShareClose" class="sc-secondary">Tutup</button>
+          </div>
+        </div>`;
+        document.body.appendChild(scrim);
+        const canvas = scrim.querySelector('#shareCardCanvas');
+        kdDrawShareCard(canvas, res);
+        const toBlob = () => new Promise(r => canvas.toBlob(r, 'image/png'));
+        const download = async () => {
+          const blob = await toBlob(); if (!blob) return false;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `arunika-ritme-hariku-${res.animalKey}-${toDateKey()}.png`;
+          a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          return true;
+        };
+        scrim.querySelector('#kdShareSave').addEventListener('click', async () => {
+          if (await download()) showToast('Kartu Ritme Hariku tersimpan sebagai PNG. ✨');
+        });
+        scrim.querySelector('#kdShareShare').addEventListener('click', async () => {
+          try {
+            const blob = await toBlob();
+            const file = blob ? new File([blob], `arunika-ritme-hariku-${res.animalKey}.png`, { type: 'image/png' }) : null;
+            if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: 'ARUNIKA DIRI — Ritme Hariku', text: `Aku ${res.animal.name} di Ritme Hariku ARUNIKA DIRI 🌅` });
+            } else if (await download()) {
+              showToast('Perangkat ini belum mendukung bagikan langsung — kartu diunduh sebagai PNG. ✨');
+            }
+          } catch (e) { if (!e || e.name !== 'AbortError') showToast('Kartu belum bisa dibagikan. Coba Simpan PNG ya.', 'error'); }
+        });
+        const close = () => scrim.remove();
+        scrim.querySelector('#kdShareClose').addEventListener('click', close);
+        scrim.addEventListener('click', e => { if (e.target === scrim) close(); });
+      }
+
+      function bindKenaliDiriEvents() {
+        const main = document.getElementById('mainContent');
+        if (!main) return;
+        main.querySelectorAll('[data-kd]').forEach(el => el.addEventListener('click', () => {
+          const act = el.dataset.kd;
+          if (act === 'open-ritme') { kdScreen = kdResultOf(kdSaved()) ? 'result' : 'intro'; renderCurrentView(); }
+          else if (act === 'back-gallery') { clearTimeout(kdAdvTimer); kdScreen = 'gallery'; renderCurrentView(); }
+          else if (act === 'see-result') { kdScreen = 'result'; renderCurrentView(); }
+          else if (act === 'start') {
+            kdAnswers = new Array(19).fill(null);
+            kdCompanion = new Array(3).fill(null);
+            kdIdx = 0; kdScreen = 'quiz'; renderCurrentView();
+          }
+          else if (act === 'prev') { clearTimeout(kdAdvTimer); if (kdIdx > 0) { kdIdx--; renderCurrentView(); } }
+          else if (act === 'next-time') {
+            const s = document.getElementById('kdTimeSlider');
+            if (s) kdAnswers[kdIdx] = Number(s.value);
+            kdAdvance();
+          }
+          else if (act === 'step-down' || act === 'step-up') {
+            const s = document.getElementById('kdTimeSlider');
+            if (!s) return;
+            s.value = String(Math.max(Number(s.min), Math.min(Number(s.max), Number(s.value) + (act === 'step-up' ? 15 : -15))));
+            s.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          else if (act === 'apply') {
+            const saved = kdSaved(); const res = kdResultOf(saved);
+            if (!saved || !res) return;
+            saved.applied = { at: new Date().toISOString(), penutup: res.penutup, focus: res.focus };
+            state.profile.shutdownReminderTime = res.penutup.replace('.', ':');
+            saveState(); renderCurrentView();
+            showToast(`Saran diterapkan 🌙 Pengingat Penutup Hari pukul ${res.penutup}.`);
+          }
+          else if (act === 'unapply') {
+            const saved = kdSaved();
+            if (!saved) return;
+            if (state.profile.shutdownReminderTime === String(saved.applied?.penutup || '').replace('.', ':')) {
+              delete state.profile.shutdownReminderTime;
+            }
+            saved.applied = null;
+            saveState(); renderCurrentView();
+            showToast('Terapan saran dibatalkan. Pengingat Penutup Hari dimatikan.');
+          }
+          else if (act === 'share') kdOpenShareCard();
+          else if (act === 'delete') {
+            askConfirm('Hapus Hasil Ritme Hariku', 'Hasil, jawaban, dan terapan saran Ritme Hariku akan dihapus dari perangkat dan akunmu. Kamu bisa tes ulang kapan saja.', () => {
+              const saved = kdSaved();
+              if (saved?.applied && state.profile.shutdownReminderTime === String(saved.applied.penutup || '').replace('.', ':')) {
+                delete state.profile.shutdownReminderTime;
+              }
+              if (state.kenaliDiri) delete state.kenaliDiri.ritmeHariku;
+              saveState();
+              kdScreen = 'gallery';
+              renderCurrentView();
+              showToast('Hasil Ritme Hariku dihapus.');
+            });
+          }
+        }));
+        main.querySelectorAll('[data-kd-opt]').forEach(el => el.addEventListener('click', () => {
+          kdAnswers[kdIdx] = Number(el.dataset.kdOpt);
+          main.querySelectorAll('[data-kd-opt]').forEach(o => {
+            const on = o === el;
+            o.classList.toggle('sel', on);
+            o.setAttribute('aria-checked', String(on));
+            const dot = o.querySelector('.kd-dot'); if (dot) dot.textContent = on ? '✓' : '';
+          });
+          clearTimeout(kdAdvTimer);
+          kdAdvTimer = setTimeout(kdAdvance, kdReduced() ? 60 : 280);
+        }));
+        main.querySelectorAll('[data-kd-comp]').forEach(el => el.addEventListener('click', () => {
+          kdCompanion[kdIdx - 19] = Number(el.dataset.kdComp);
+          main.querySelectorAll('[data-kd-comp]').forEach(o => {
+            const on = o === el;
+            o.classList.toggle('sel', on);
+            o.setAttribute('aria-checked', String(on));
+            const dot = o.querySelector('.kd-dot'); if (dot) dot.textContent = on ? '✓' : '';
+          });
+          clearTimeout(kdAdvTimer);
+          kdAdvTimer = setTimeout(kdAdvance, kdReduced() ? 60 : 280);
+        }));
+        const slider = document.getElementById('kdTimeSlider');
+        if (slider) {
+          slider.addEventListener('input', () => {
+            kdAnswers[kdIdx] = Number(slider.value);
+            const big = document.getElementById('kdTimeBig');
+            if (big) big.textContent = RitmeHariku.fmtTime(Number(slider.value));
+          });
+        }
+        if (kdScreen === 'result') kdAnimateResult();
       }
 
       /* --- Inisialisasi v2 --- */

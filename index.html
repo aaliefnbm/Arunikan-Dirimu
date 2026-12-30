@@ -3478,6 +3478,7 @@
           monthlyReviews: {},
           shutdownLogs: {},
           winLog: [],
+          streakCelebrations: {},
           scheduleTemplates: buildDefaultScheduleTemplates(),
           security: { pinEnabled: false, pinHash: '', loginGateEnabled: true, loginPasswordHash: '' },
           customQuotes: buildDefaultCustomQuotes(),
@@ -4191,14 +4192,250 @@
         return Math.round((done / (limitDay * state.habits.length)) * 100);
       }
 
+      /* v2.9 Horizon 1 (1+2): streak yang memaafkan + Kartu Bagikan.
+         Aturan jeda: satu hari bolong per minggu kalender (Senin-Minggu)
+         tidak memutus streak dan tidak menambah hitungan hari. Bolong
+         kedua di minggu yang sama memutus streak. Hari ini yang belum
+         dicentang tidak memakai jatah jeda (hari belum selesai). */
+      function mondayKeyOf(dateKey) {
+        const d = parseDateKey(dateKey);
+        d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+        return toDateKey(d);
+      }
+      function streakInfo(isDone) {
+        const today = toDateKey();
+        let key = isDone(today) ? today : shiftDateKey(today, -1);
+        let streak = 0, oldestDone = null;
+        const jedaKeys = [], usedWeeks = new Set();
+        for (let i = 0; i < 730; i++) {
+          if (isDone(key)) { streak++; oldestDone = key; }
+          else {
+            const wk = mondayKeyOf(key);
+            if (usedWeeks.has(wk)) break;
+            usedWeeks.add(wk); jedaKeys.push(key);
+          }
+          key = shiftDateKey(key, -1);
+        }
+        return { streak, jedaKeys: oldestDone ? jedaKeys.filter(k => k > oldestDone) : [] };
+      }
       function calcHabitStreak() {
         if (!state.habits.length) return 0;
-        let streak = 0, key = toDateKey();
-        if (getHabitDoneCount(key) === 0) key = shiftDateKey(key, -1);
-        for (let i = 0; i < 365; i++) {
-          if (getHabitDoneCount(key) > 0) { streak++; key = shiftDateKey(key, -1); } else break;
+        return streakInfo(k => getHabitDoneCount(k) > 0).streak;
+      }
+      function habitStreakInfo(hid) {
+        return streakInfo(k => !!((state.habitLogs[k] || {})[hid]));
+      }
+      function bestHabitStreak() {
+        let best = null;
+        (state.habits || []).forEach(h => {
+          const info = habitStreakInfo(h.id);
+          if (!best || info.streak > best.info.streak) best = { habit: h, info };
+        });
+        return best;
+      }
+
+      /* --- Kartu Bagikan 9:16 (canvas, data pengguna sendiri) --- */
+      function shareWeekKeys() {
+        const mon = mondayKeyOf(toDateKey());
+        return Array.from({ length: 7 }, (_, i) => shiftDateKey(mon, i));
+      }
+      function shareCardData(variant, habitId) {
+        const name = ((state.profile && state.profile.name) || '').trim() || 'Kamu';
+        const week = shareWeekKeys(), today = toDateKey();
+        const moodCount = {};
+        let checkinDays = 0;
+        week.forEach(k => {
+          const m = (state.journals[k] || {}).mood;
+          if (m) { checkinDays++; moodCount[m] = (moodCount[m] || 0) + 1; }
+        });
+        const topMoodId = Object.entries(moodCount).sort((a, b) => b[1] - a[1])[0]?.[0];
+        const topMood = MOODS.find(m => m.id === topMoodId);
+        let focusSessions = 0, focusMinutes = 0, focusDays = 0;
+        week.forEach(k => {
+          const sd = ((state.pomodoro && state.pomodoro.sessionsByDate) || {})[k];
+          if (sd && Number(sd.count) > 0) { focusSessions += Number(sd.count) || 0; focusMinutes += Number(sd.minutes) || 0; focusDays++; }
+        });
+        const winsWeek = (state.winLog || []).filter(w => week.includes(w.date));
+        const winsAll = state.winLog || [];
+        if (variant === 'streak') {
+          const picked = habitId ? (state.habits || []).find(h => h.id === habitId) : null;
+          const best = picked ? { habit: picked, info: habitStreakInfo(picked.id) } : bestHabitStreak();
+          const streak = best ? best.info.streak : 0;
+          const jeda = best ? best.info.jedaKeys.length : 0;
+          return { variant, kicker: 'STREAK', title: streak > 0 ? `${streak} hari menepati janji kecil.` : 'Janji kecilmu dimulai hari ini.',
+            sub: best ? `${best.habit.emoji || '🌱'} ${best.habit.name} — pelan-pelan, tapi jalan terus.` : 'Satu habit kecil saja dulu, yang terasa ringan.',
+            big: streak > 0 ? `${streak} 🔥` : '🌱', bigSub: streak > 0 ? 'hari streak berturut-turut' : 'mulai lagi hari ini, tidak apa-apa',
+            chips: [jeda ? `☾ ${jeda} hari jeda, tetap jalan` : '☾ Satu hari jeda tiap minggu, streak aman',
+                    streak >= 30 ? '🎉 Tonggak 30 hari' : streak >= 14 ? '🎉 Tonggak 14 hari' : streak >= 7 ? '🎉 Tonggak 7 hari' : streak >= 3 ? '🎉 Tonggak 3 hari' : '🌿 Langkah kecil, diulang'],
+            name };
         }
-        return streak;
+        if (variant === 'fokus') {
+          return { variant, kicker: 'FOKUS', title: focusSessions > 0 ? 'Waktu fokus yang benar-benar kujaga.' : 'Ruang fokusku menunggu sesi pertama.',
+            sub: 'Satu sesi pada satu waktu, tanpa terburu-buru.',
+            big: focusSessions > 0 ? `${focusSessions} 🍅` : '🍅', bigSub: 'sesi fokus minggu ini',
+            chips: [`⏱️ ${focusMinutes} menit fokus`, `📅 Aktif di ${focusDays} hari`, `🎯 Target ${state.profile?.dailyFocusTarget || 4} sesi/hari`], name };
+        }
+        if (variant === 'wins') {
+          const latest = winsWeek[0] || winsAll[0];
+          return { variant, kicker: 'WINS & SYUKUR', title: winsWeek.length ? 'Hal baik yang sempat kucatat.' : 'Momen baik pertamamu menunggu dicatat.',
+            sub: latest ? `“${String(latest.text || '').slice(0, 140)}”` : 'Sekecil apa pun, kemenangan tetap kemenangan.',
+            big: winsWeek.length ? `${winsWeek.length} 🏆` : '🏆', bigSub: 'kemenangan & syukur minggu ini',
+            chips: [`🫙 ${winsAll.length} momen terkumpul`, '🤍 Dicatat dengan sadar', '🌿 Bertumbuh pelan-pelan'], name };
+        }
+        return { variant: 'minggu', kicker: 'MINGGU INI', title: `Minggu ini, ${name} hadir untuk diri sendiri.`,
+          sub: 'Bukan minggu yang sempurna — tapi minggu yang dijalani dengan sadar.',
+          big: `${checkinDays}/7`, bigSub: 'hari check-in minggu ini',
+          chips: [topMood ? `${topMood.emoji} Mood dominan: ${topMood.label}` : '🌿 Check-in pertamamu menanti',
+                  `🍅 ${focusSessions} sesi fokus`, `🏆 ${winsWeek.length} wins & syukur`], name };
+      }
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = String(text).split(/\s+/), lines = [];
+        let line = '';
+        words.forEach(w => {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; } else line = test;
+        });
+        if (line) lines.push(line);
+        return lines;
+      }
+      function drawShareCard(canvas, data) {
+        const W = 1080, H = 1920;
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#0E3B39'); grad.addColorStop(0.55, '#17615A'); grad.addColorStop(0.82, '#C7823B'); grad.addColorStop(1, '#F3C66E');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        // matahari fajar + lingkaran lembut
+        const sun = ctx.createRadialGradient(W / 2, 1560, 40, W / 2, 1560, 560);
+        sun.addColorStop(0, 'rgba(255,244,214,0.95)'); sun.addColorStop(0.35, 'rgba(243,198,110,0.55)'); sun.addColorStop(1, 'rgba(243,198,110,0)');
+        ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(W / 2, 1560, 560, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,251,245,0.35)'; ctx.lineWidth = 3;
+        [210, 300, 400].forEach(r => { ctx.beginPath(); ctx.arc(W / 2, 1560, r, Math.PI, Math.PI * 2); ctx.stroke(); });
+        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFBF5';
+        ctx.font = '700 34px system-ui, sans-serif';
+        ctx.fillText('🌿  A R U N I K A   D I R I', W / 2, 150);
+        ctx.font = '800 30px system-ui, sans-serif'; ctx.fillStyle = '#F3C66E';
+        ctx.fillText(data.kicker, W / 2, 250);
+        ctx.fillStyle = '#FFFBF5'; ctx.font = '800 72px Georgia, serif';
+        let y = 370;
+        wrapCanvasText(ctx, data.title, 880).slice(0, 4).forEach(line => { ctx.fillText(line, W / 2, y); y += 92; });
+        ctx.font = '400 40px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,251,245,0.88)';
+        y += 6;
+        wrapCanvasText(ctx, data.sub, 840).slice(0, 4).forEach(line => { ctx.fillText(line, W / 2, y); y += 56; });
+        ctx.fillStyle = '#FFFBF5'; ctx.font = '800 190px system-ui, sans-serif';
+        ctx.fillText(data.big, W / 2, 1070);
+        ctx.font = '600 42px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,251,245,0.92)';
+        ctx.fillText(data.bigSub, W / 2, 1144);
+        // chips
+        ctx.font = '600 36px system-ui, sans-serif';
+        let cy = 1258;
+        data.chips.forEach(chip => {
+          const w = Math.min(900, ctx.measureText(chip).width + 72);
+          ctx.fillStyle = 'rgba(14,59,57,0.42)';
+          ctx.beginPath(); ctx.roundRect((W - w) / 2, cy - 46, w, 68, 34); ctx.fill();
+          ctx.fillStyle = '#FFFBF5'; ctx.fillText(chip, W / 2, cy);
+          cy += 92;
+        });
+        ctx.font = '600 34px system-ui, sans-serif'; ctx.fillStyle = 'rgba(38,48,56,0.85)';
+        ctx.fillText('Ruang Kelola Diri · bertumbuh pelan-pelan', W / 2, 1820);
+        return canvas;
+      }
+      let shareCardState = { variant: 'minggu', habitId: null };
+      function openShareCard(variant = 'minggu', habitId = null) {
+        shareCardState = { variant, habitId };
+        document.getElementById('shareCardScrim')?.remove();
+        const scrim = document.createElement('div');
+        scrim.id = 'shareCardScrim';
+        scrim.innerHTML = `<div id="shareCardSheet" role="dialog" aria-modal="true" aria-label="Kartu Bagikan">
+          <div class="sc-grab"></div>
+          <h4>✨ Kartu Bagikan</h4>
+          <p>Kartu story 9:16 dari datamu sendiri. Hanya isi kartu ini yang dibagikan — periksa dulu sebelum mengirim ya.</p>
+          <div class="sc-tabs" role="tablist">
+            ${[['minggu','Minggu ini'],['streak','Streak'],['fokus','Fokus'],['wins','Wins']].map(([v, l]) =>
+              `<button type="button" class="sc-tab" data-variant="${v}" role="tab">${l}</button>`).join('')}
+          </div>
+          <canvas id="shareCardCanvas" width="1080" height="1920" aria-label="Pratinjau kartu bagikan"></canvas>
+          <div class="sc-actions">
+            <button type="button" id="shareCardShare" class="sc-primary">Bagikan</button>
+            <button type="button" id="shareCardSave" class="sc-secondary">Simpan PNG</button>
+            <button type="button" id="shareCardClose" class="sc-secondary">Tutup</button>
+          </div>
+        </div>`;
+        document.body.appendChild(scrim);
+        const canvas = scrim.querySelector('#shareCardCanvas');
+        const render = () => {
+          scrim.querySelectorAll('.sc-tab').forEach(t => {
+            const on = t.dataset.variant === shareCardState.variant;
+            t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on));
+          });
+          drawShareCard(canvas, shareCardData(shareCardState.variant, shareCardState.habitId));
+        };
+        scrim.querySelectorAll('.sc-tab').forEach(t => t.addEventListener('click', () => { shareCardState.variant = t.dataset.variant; render(); }));
+        const toBlob = () => new Promise(res => canvas.toBlob(res, 'image/png'));
+        const download = async () => {
+          const blob = await toBlob(); if (!blob) return false;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `arunika-kartu-${shareCardState.variant}-${toDateKey()}.png`;
+          a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          return true;
+        };
+        scrim.querySelector('#shareCardSave').addEventListener('click', async () => {
+          if (await download()) showToast('Kartu tersimpan sebagai PNG. ✨');
+        });
+        scrim.querySelector('#shareCardShare').addEventListener('click', async () => {
+          try {
+            const blob = await toBlob();
+            const file = blob ? new File([blob], `arunika-kartu-${shareCardState.variant}.png`, { type: 'image/png' }) : null;
+            if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: 'ARUNIKA DIRI', text: 'Bertumbuh pelan-pelan bersama ARUNIKA DIRI 🌿' });
+            } else if (await download()) {
+              showToast('Perangkat ini belum mendukung bagikan langsung — kartu diunduh sebagai PNG. ✨');
+            }
+          } catch (e) { if (!e || e.name !== 'AbortError') showToast('Kartu belum bisa dibagikan. Coba Simpan PNG ya.', 'error'); }
+        });
+        const close = () => scrim.remove();
+        scrim.querySelector('#shareCardClose').addEventListener('click', close);
+        scrim.addEventListener('click', e => { if (e.target === scrim) close(); });
+        render();
+      }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest?.('[data-share-card]');
+        if (btn) openShareCard(btn.dataset.shareCard || 'minggu', btn.dataset.habitId || null);
+      });
+
+      /* --- Perayaan tonggak streak: sekali per capaian --- */
+      function maybeHabitMilestone(hid) {
+        const habit = (state.habits || []).find(h => h.id === hid);
+        if (!habit) return;
+        const { streak } = habitStreakInfo(hid);
+        if (![3, 7, 14, 30].includes(streak)) return;
+        if (!state.streakCelebrations || typeof state.streakCelebrations !== 'object') state.streakCelebrations = {};
+        const key = `${hid}|${streak}|${toDateKey()}`;
+        if (state.streakCelebrations[key]) return;
+        state.streakCelebrations[key] = true;
+        saveState();
+        if (window.confetti && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          confetti({ particleCount: 90, spread: 78, origin: { y: 0.7 }, colors: ['#F3C66E', '#2E7D5B', '#7CE0B4', '#FFFFFF'] });
+        }
+        document.getElementById('streakCelebrateScrim')?.remove();
+        const scrim = document.createElement('div');
+        scrim.id = 'streakCelebrateScrim';
+        scrim.innerHTML = `<div id="streakCelebrateSheet" role="dialog" aria-modal="true" aria-label="Perayaan streak">
+          <div class="sc-grab"></div>
+          <div style="font-size:44px" aria-hidden="true">🔥</div>
+          <h4>${streak} hari berturut-turut!</h4>
+          <p>${escapeHtml(habit.emoji || '🌱')} ${escapeHtml(habit.name)} — janji kecil yang kamu tepati. Istirahat sesekali tidak menghapus jalanmu; satu hari jeda tiap minggu tetap aman.</p>
+          <div class="sc-actions">
+            <button type="button" class="sc-primary" data-share-card="streak" data-habit-id="${escapeHtml(String(hid))}">Bagikan streak</button>
+            <button type="button" class="sc-secondary" id="streakCelebrateClose">Tutup</button>
+          </div>
+        </div>`;
+        document.body.appendChild(scrim);
+        const close = () => scrim.remove();
+        scrim.querySelector('#streakCelebrateClose').addEventListener('click', close);
+        scrim.querySelector('[data-share-card]').addEventListener('click', close);
+        scrim.addEventListener('click', e => { if (e.target === scrim) close(); });
       }
 
       function detectConflicts(items) {
@@ -4644,6 +4881,9 @@
                   </button>
                   <button type="button" id="homeFreeJournalBtn" class="flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: #263038; color: #F3C66E;">
                     <span>🪶</span><span>Tulis Bebas</span>
+                  </button>
+                  <button type="button" data-share-card="minggu" class="flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: linear-gradient(135deg, #17615A, #0E3B39); color: #F3C66E;" title="Kartu Bagikan — kartu story dari datamu">
+                    <span>✨</span><span>Kartu Bagikan</span>
                   </button>
                   <button type="button" id="homeBreathBtn" class="w-full sm:w-auto sm:flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap border transition hover:opacity-90" style="background: var(--surface); color: var(--text); border-color: var(--border);" title="Ruang Bernapas • panduan napas tenang 1 menit">
                     <span>🌬️</span><span>Ruang Bernapas</span>
@@ -6473,18 +6713,7 @@
 
       // ======================== HABIT TRACKER ========================
       function calcSingleHabitStreak(hid) {
-        const today = new Date();
-        let streak = 0;
-        for (let i = 0; i < 365; i++) {
-          const d = new Date(today);
-          d.setDate(today.getDate() - i);
-          const k = toDateKey(d);
-          const done = !!(state.habitLogs[k] || {})[hid];
-          if (done) { streak++; }
-          else if (i === 0) { continue; }
-          else { break; }
-        }
-        return streak;
+        return habitStreakInfo(hid).streak;
       }
 
       function renderHabits() {
@@ -6504,10 +6733,14 @@
               <div>
                 <h1 class="text-xl sm:text-2xl font-extrabold">Habit Tracker</h1>
                 <p class="text-xs sm:text-sm" style="color: var(--text-2);">Streak gabungan: <strong>${calcHabitStreak()} hari</strong> • Hari ini: <strong>${totalToday}/${state.habits.length}</strong> tuntas.</p>
+                <p class="text-[11px] mt-0.5" style="color: var(--text-3);">☾ Satu hari jeda per minggu tidak memutus streak — istirahat juga bagian dari jalan.</p>
               </div>
+              <div class="flex items-center gap-2">
+              <button type="button" data-share-card="streak" class="px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition hover:opacity-90" style="background: linear-gradient(135deg, #17615A, #0E3B39); color: #F3C66E;">✨ Kartu Bagikan</button>
               <div class="flex gap-1 p-1 rounded-full" style="background: var(--surface-2);">
                 <button class="habit-mode-btn px-3 py-1 rounded-full text-xs font-bold" data-mode="week" style="${habitViewMode==='week'?'background: var(--surface); box-shadow: var(--shadow-sm);':''}">7 Hari</button>
                 <button class="habit-mode-btn px-3 py-1 rounded-full text-xs font-bold" data-mode="fortnight" style="${habitViewMode==='fortnight'?'background: var(--surface); box-shadow: var(--shadow-sm);':''}">14 Hari</button>
+              </div>
               </div>
             </div>
 
@@ -6540,7 +6773,8 @@
                     const expected = targetPerWeek * weeksMult;
                     const done = dates.filter(d => !!(state.habitLogs[d.key]||{})[h.id]).length;
                     const pct = Math.min(100, Math.round((done / Math.max(1, expected)) * 100));
-                    const hStreak = calcSingleHabitStreak(h.id);
+                    const hInfo = habitStreakInfo(h.id);
+                    const hStreak = hInfo.streak;
                     const isEditing = habitEditingId === h.id;
 
                     if (isEditing) {
@@ -6569,7 +6803,8 @@
                         </td>
                         ${dates.map(d => {
                           const c = !!(state.habitLogs[d.key]||{})[h.id];
-                          return `<td class="p-1.5 text-center"><button class="habit-cell-btn custom-check !w-7 !h-7 !rounded-lg mx-auto ${c?'checked check-pop':''}" data-hid="${escapeHtml(String(h.id))}" data-key="${escapeHtml(String(d.key))}">${c?'<i data-lucide="check" class="w-4 h-4"></i>':''}</button></td>`;
+                          const jeda = !c && hInfo.jedaKeys.includes(d.key);
+                          return `<td class="p-1.5 text-center"><button class="habit-cell-btn custom-check !w-7 !h-7 !rounded-lg mx-auto ${c?'checked check-pop':''} ${jeda?'habit-jeda':''}" data-hid="${escapeHtml(String(h.id))}" data-key="${escapeHtml(String(d.key))}" ${jeda?`title="Hari jeda — streak tidak putus" aria-label="Hari jeda ${escapeHtml(String(d.key))}, streak tidak putus"`:''}>${c?'<i data-lucide="check" class="w-4 h-4"></i>':jeda?'☾':''}</button></td>`;
                         }).join('')}
                         <td class="p-2 text-center text-xs font-bold" style="color: ${hStreak>0?'var(--coral-solid)':'var(--text-3)'};">${hStreak > 0 ? hStreak : '—'}</td>
                         <td class="p-3 text-center text-xs font-extrabold" style="color: ${pct>=100?'var(--mint-solid)':'var(--text)'};" title="${done}/${expected} tercapai">${pct}%</td>
@@ -7779,7 +8014,7 @@
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed" style="color: var(--text-2);">
                 <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--surface-2); border-color: var(--border);">
                   <div class="font-bold text-sm" style="color: var(--text);">🌱 Habit Tracker</div>
-                  <p>Bangun kebiasaan positif harian dengan centang cepat, target mingguan, dan hitungan <em>streak</em> untuk menjaga konsistensi.</p>
+                  <p>Bangun kebiasaan positif harian dengan centang cepat, target mingguan, dan <em>streak</em> yang memaafkan: satu hari jeda per minggu (ditandai ☾) tidak memutus streak, dan tonggak 3/7/14/30 hari dirayakan. Dari Beranda atau Habit Tracker, tombol <strong>Kartu Bagikan</strong> membuat kartu story 9:16 (Minggu ini, Streak, Fokus, Wins) dari datamu untuk dibagikan atau disimpan sebagai PNG.</p>
                 </div>
                 <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--surface-2); border-color: var(--border);">
                   <div class="font-bold text-sm" style="color: var(--text);">📖 Ruang Diri</div>
@@ -10336,6 +10571,7 @@
             if (!state.habitLogs[today]) state.habitLogs[today] = {};
             state.habitLogs[today][hid] = !state.habitLogs[today][hid];
             saveState();
+            if (state.habitLogs[today][hid]) maybeHabitMilestone(hid);
             if (state.habitLogs[today][hid] && state.habits.length > 0 && getHabitDoneCount(today) === state.habits.length) {
               celebrate('Luar biasa! 100% habit hari ini selesai! 🌱');
             }
@@ -10901,6 +11137,7 @@
             if (!state.habitLogs[key]) state.habitLogs[key] = {};
             state.habitLogs[key][hid] = !state.habitLogs[key][hid];
             saveState();
+            if (key === toDateKey() && state.habitLogs[key][hid]) maybeHabitMilestone(hid);
             if (key === toDateKey() && state.habitLogs[key][hid] && state.habits.length > 0 && getHabitDoneCount(key) === state.habits.length) {
               celebrate('Luar biasa! 100% habit hari ini selesai! 🌱');
             }
@@ -12426,7 +12663,7 @@
 
       /* --- Validasi & sanitasi state (impor/cloud/lokal) --- */
       const V2_ARRAY_KEYS = ['habits','routines','todos','countdowns','freeJournals','timeCapsules','silentLetters','silentCustomCategories','pelukLetters','winLog','scheduleTemplates','customQuotes','customCategories','quarterlyPlans'];
-      const V2_OBJECT_KEYS = ['habitLogs','mits','schedules','journals','weeklyReviews','monthlyReviews','shutdownLogs','jarScrolls'];
+      const V2_OBJECT_KEYS = ['habitLogs','mits','schedules','journals','weeklyReviews','monthlyReviews','shutdownLogs','jarScrolls','streakCelebrations'];
       function v2ValidateStateShape(parsed) {
         const errors = [];
         if (!v2IsObj(parsed)) return { ok: false, errors: ['File bukan objek data Arunika.'] };
@@ -14023,6 +14260,7 @@
                 state.habitLogs[todayKey][h.id] = !state.habitLogs[todayKey][h.id];
                 const nowDone = !!state.habitLogs[todayKey][h.id];
                 saveState();
+                if (nowDone) maybeHabitMilestone(h.id);
                 if (nowDone) {
                   v2PlaySound('done');
                   if (state.habits.length && getHabitDoneCount(todayKey) === state.habits.length)
@@ -14038,10 +14276,14 @@
               const dots = document.createElement('div');
               dots.className = 'hp-habit-dots';
               dots.setAttribute('aria-hidden', 'true');
+              const hpInfo = habitStreakInfo(h.id);
               days.forEach(d => {
                 const dot = document.createElement('span');
-                dot.className = 'hp-dot' + (((state.habitLogs[d.key] || {})[h.id]) ? ' done' : '') + (d.key === todayKey ? ' today' : '');
-                dot.title = d.label + (d.key === todayKey ? ' (hari ini)' : '');
+                const hpDone = !!((state.habitLogs[d.key] || {})[h.id]);
+                const hpJeda = !hpDone && hpInfo.jedaKeys.includes(d.key);
+                dot.className = 'hp-dot' + (hpDone ? ' done' : '') + (hpJeda ? ' jeda' : '') + (d.key === todayKey ? ' today' : '');
+                if (hpJeda) dot.textContent = '☾';
+                dot.title = d.label + (d.key === todayKey ? ' (hari ini)' : hpJeda ? ' (hari jeda, streak tidak putus)' : '');
                 dots.appendChild(dot);
               });
               mid.appendChild(name);
@@ -14060,7 +14302,7 @@
               }
               const meta = document.createElement('div');
               meta.className = 'hp-habit-meta';
-              meta.textContent = `Target ${target}x/minggu` + (streak > 0 ? ` • 🔥 ${streak} hari beruntun` : '');
+              meta.textContent = `Target ${target}x/minggu` + (streak > 0 ? ` • 🔥 ${streak} hari beruntun` : '') + (hpInfo.jedaKeys.length ? ' • ☾ jeda terpakai' : '');
               mid.appendChild(meta);
               const menuBtn = document.createElement('button');
               menuBtn.type = 'button';
@@ -14340,6 +14582,26 @@
       v24MitObserver.observe(document.documentElement, { childList: true, subtree: true });
 </script>
 
+<!-- v2.9 Horizon 1: Kartu Bagikan + perayaan streak -->
+<style>
+#shareCardScrim,#streakCelebrateScrim{position:fixed;inset:0;z-index:150;background:rgba(15,23,42,.5);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:768px){#shareCardScrim,#streakCelebrateScrim{align-items:center;padding:24px}}
+#shareCardSheet,#streakCelebrateSheet{background:var(--surface,#fff);color:var(--text,#1c1917);width:100%;max-width:440px;max-height:94dvh;overflow:auto;border-radius:24px 24px 0 0;padding:20px;text-align:center;animation:kopiUp .35s cubic-bezier(.2,.9,.25,1.15)}
+@media (min-width:768px){#shareCardSheet,#streakCelebrateSheet{border-radius:24px}}
+#shareCardSheet .sc-grab,#streakCelebrateSheet .sc-grab{width:44px;height:5px;border-radius:99px;background:var(--border,#d6d3d1);margin:0 auto 14px}
+#shareCardSheet h4,#streakCelebrateSheet h4{margin:0;font-size:17px;font-weight:800}
+#shareCardSheet p,#streakCelebrateSheet p{color:var(--text-2,#57534e);font-size:13.5px;line-height:1.55;margin:8px 0 14px}
+.sc-tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.sc-tab{padding:8px 14px;border-radius:999px;border:1.5px solid var(--border,#d6d3d1);background:transparent;color:var(--text-2,#57534e);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;min-height:40px}
+.sc-tab.on{background:#0E3B39;color:#F3C66E;border-color:#0E3B39}
+#shareCardCanvas{width:min(300px,78vw);aspect-ratio:9/16;height:auto;border-radius:20px;display:block;margin:0 auto;box-shadow:0 16px 40px rgba(14,59,57,.35)}
+.sc-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.sc-primary{padding:13px 26px;border:none;border-radius:999px;background:linear-gradient(135deg,#17615A,#0E3B39);color:#F3C66E;font-weight:800;cursor:pointer;font-family:inherit;min-height:48px}
+.sc-secondary{padding:13px 22px;border:1.5px solid var(--border,#d6d3d1);border-radius:999px;background:transparent;color:var(--text,#1c1917);font-weight:700;cursor:pointer;font-family:inherit;min-height:48px}
+.habit-jeda{border:1.5px dashed #C99A4E !important;color:#B7791F;background:rgba(243,198,110,.16);font-size:13px}
+.hp-dot.jeda{background:rgba(243,198,110,.25);border:1.5px dashed #C99A4E;color:#B7791F;font-size:8px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+@media (prefers-reduced-motion:reduce){#shareCardSheet,#streakCelebrateSheet{animation:none}}
+</style>
 <!-- v2.6 Traktir Kopi Kreatornya: baris Pengaturan + tombol melayang + kartu QRIS -->
 <style>
 #kopiFab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:85;display:none;align-items:center;border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,#b45309,#92400e);border-radius:999px;padding:0;height:62px;box-shadow:0 12px 28px rgba(146,64,14,.45);animation:kopiBob 2.6s ease-in-out infinite;font-family:inherit}

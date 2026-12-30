@@ -5055,6 +5055,7 @@
         main.innerHTML = `<div class="view-enter">${(map[currentView] || renderHome)()}</div>`;
         bindViewEvents(currentView);
         if (window.lucide) lucide.createIcons();
+        if (window.__maAfterRender) window.__maAfterRender();
         if (currentView === 'yearly') initYearlyChart();
         if (lastRenderedView !== null && lastRenderedView !== currentView) {
           (document.querySelector('.arunika-main-wrap')?.scrollTo({ top: 0, behavior: 'smooth' }), window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -5505,19 +5506,19 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="habits">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--mint-bg); color: var(--mint-solid);"><i data-lucide="leaf" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Habit Hari Ini</div><div class="text-2xl font-extrabold leading-tight">${habitsDone}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">dari ${habitsTotal} habit terjadwal</div><div class="kpi-bar" aria-hidden="true"><i style="width:${habitsTotal ? Math.round(habitsDone/habitsTotal*100) : 0}%"></i></div></div>
+                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Habit Hari Ini</div><div class="text-2xl font-extrabold leading-tight" data-ma-count="${habitsDone}" data-ma-key="habits">${habitsDone}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">dari ${habitsTotal} habit terjadwal</div><div class="kpi-bar" aria-hidden="true"><i style="width:${habitsTotal ? Math.round(habitsDone/habitsTotal*100) : 0}%"></i></div></div>
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="todos">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--mint-bg); color: var(--mint-solid);"><i data-lucide="check-square" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Tugas Selesai</div><div class="text-2xl font-extrabold leading-tight">${todosDone}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">dari ${todosTotal} tugas</div><div class="kpi-bar" aria-hidden="true"><i style="width:${todosTotal ? Math.round(todosDone/todosTotal*100) : 0}%"></i></div></div>
+                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Tugas Selesai</div><div class="text-2xl font-extrabold leading-tight" data-ma-count="${todosDone}" data-ma-key="todos">${todosDone}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">dari ${todosTotal} tugas</div><div class="kpi-bar" aria-hidden="true"><i style="width:${todosTotal ? Math.round(todosDone/todosTotal*100) : 0}%"></i></div></div>
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="yearly">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--sky-bg); color: var(--sky-solid);"><i data-lucide="bar-chart-2" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Progres Bulan</div><div class="text-2xl font-extrabold leading-tight">${monthPct}%</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}</div><div class="kpi-bar" aria-hidden="true"><i style="width:${monthPct}%"></i></div></div>
+                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Progres Bulan</div><div class="text-2xl font-extrabold leading-tight" data-ma-count="${monthPct}" data-ma-key="month" data-ma-suffix="%">${monthPct}%</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}</div><div class="kpi-bar" aria-hidden="true"><i style="width:${monthPct}%"></i></div></div>
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="habits">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--coral-bg); color: var(--coral-solid);"><i data-lucide="flame" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Streak</div><div class="text-2xl font-extrabold leading-tight">${streak > 0 ? streak : '—'}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">${streak > 0 ? 'hari berturut-turut' : 'mulai lagi hari ini, tidak apa-apa'}</div><div class="kpi-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(streak/7*100))}%"></i></div></div>
+                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Streak</div><div class="text-2xl font-extrabold leading-tight" ${streak > 0 ? `data-ma-count="${streak}" data-ma-key="streak"` : ''}>${streak > 0 ? streak : '—'}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">${streak > 0 ? 'hari berturut-turut' : 'mulai lagi hari ini, tidak apa-apa'}</div><div class="kpi-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(streak/7*100))}%"></i></div></div>
               </div>
             </div>
 
@@ -17098,6 +17099,156 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
   var mo=new MutationObserver(function(){ sync(); });
   function start(){ build(); sync(); mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
+
+<!-- v2.24 Micro Animation Paket A: bahasa gerak inti.
+     Sekali jalan lalu diam; transform+opacity saja; tanpa loop baru;
+     tanpa MutationObserver; tidak menunda aksi apa pun. -->
+<style>
+  /* Utilitas bersama */
+  .ma-hop{animation:maHop .32s cubic-bezier(.34,1.56,.64,1)}
+  .ma-pop{animation:maPop .34s cubic-bezier(.34,1.8,.64,1)}
+  .ma-fade-slide{animation:maFadeSlide .28s cubic-bezier(.22,.9,.36,1) both}
+  @keyframes maHop{0%{transform:translateY(0)}45%{transform:translateY(-3px) scale(1.08)}100%{transform:translateY(0) scale(1)}}
+  @keyframes maPop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+  @keyframes maFadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes maBell{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}55%{transform:rotate(-11deg)}80%{transform:rotate(5deg)}}
+  @keyframes maFlame{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.22) rotate(-4deg)}70%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+  @keyframes maPulseIcon{0%{transform:scale(1)}50%{transform:scale(1.16)}100%{transform:scale(1)}}
+  @keyframes maModalIn{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes maToastIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+
+  /* Tombol: menyusut halus saat ditekan (tanpa menunda aksi) */
+  button{transition:transform .14s ease}
+  button:active{transform:scale(.97)}
+  .pin-key:active{transform:scale(.95)}
+  .kdg-card:active{transform:perspective(900px) translateY(-2px) scale(.995)}
+
+  /* Navigasi sidebar: ikon hop + pil aktif meluncur */
+  #sidebarNav{position:relative}
+  .ma-nav-pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:12px;pointer-events:none;z-index:0;opacity:0;
+    background:linear-gradient(90deg,rgba(248,239,222,.96),rgba(210,200,182,.42));
+    transition:transform .38s cubic-bezier(.34,1.4,.64,1),width .38s cubic-bezier(.34,1.4,.64,1),height .38s cubic-bezier(.34,1.4,.64,1),opacity .2s ease}
+  body.ma-pill-on #sidebar .nav-item{position:relative;z-index:1}
+  body.ma-pill-on #sidebar .nav-item.active{background:transparent;box-shadow:none}
+  #sidebar .nav-item svg,.mb-btn svg{transition:transform .2s ease}
+  @media(hover:hover){
+    #sidebar .nav-item:hover svg{animation:maHop .32s cubic-bezier(.34,1.56,.64,1)}
+    .mb-btn:hover svg{animation:maHop .32s cubic-bezier(.34,1.56,.64,1)}
+  }
+  #sidebar .nav-item.active svg,.mb-btn.active svg{animation:maPop .34s cubic-bezier(.34,1.8,.64,1)}
+  .mb-btn:active svg{transform:scale(.92)}
+
+  /* FAB: + berputar jadi x saat Tambah Cepat terbuka (CSS :has, tanpa observer) */
+  #fabAddBtn svg,#mobileFabBtn svg{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  body:has(#quickAddModal:not(.hidden)) #fabAddBtn svg,
+  body:has(#quickAddModal:not(.hidden)) #mobileFabBtn svg{transform:rotate(45deg)}
+
+  /* Beranda: ikon KPI khas, chip hero hop, mood pop */
+  .glass-kpi>div:first-child svg{transition:transform .2s ease}
+  @media(hover:hover){
+    .glass-kpi:hover>div:first-child svg{animation:maPulseIcon .4s ease}
+    .glass-kpi[data-goto="habits"]:last-child:hover>div:first-child svg{animation:maFlame .45s ease}
+  }
+  .glass-kpi:active>div:first-child svg{animation:maPop .34s cubic-bezier(.34,1.8,.64,1)}
+  .home-chip-row>*{transition:transform .18s ease,opacity .15s ease}
+  @media(hover:hover){.home-chip-row>*:hover{transform:translateY(-2px)}}
+  .home-chip-row>*:active{transform:scale(.96)}
+  .home-chip-row .jar-ico{display:inline-block}
+  @media(hover:hover){.v2-jar-icon-btn:hover .jar-ico{animation:maHop .38s cubic-bezier(.34,1.56,.64,1)}}
+  .dec-mood-card.selected>span:first-child{display:inline-block;animation:maPop .38s cubic-bezier(.34,1.8,.64,1)}
+  .mood-btn.ma-pop>div:first-child{animation:maPop .38s cubic-bezier(.34,1.8,.64,1)}
+
+  /* Modal & toast seragam (HP tetap lembar bawah yang sudah ada) */
+  @media(min-width:641px){
+    .modal-backdrop:not(.hidden)>.modal-box{animation:maModalIn .22s cubic-bezier(.22,.9,.36,1) both}
+  }
+  .msg-toast,.undo-toast{animation:maToastIn .3s cubic-bezier(.34,1.4,.64,1) both}
+
+  /* Saklar pegas kecil + lonceng bergoyang saat diaktifkan */
+  .v2-switch:active .v2-sw-track::after{transform:scale(.9)}
+  .v2-switch[aria-checked="true"]:active .v2-sw-track::after{transform:translateX(22px) scale(.9)}
+  .ma-bell-swing svg,.ma-bell-swing{display:inline-block;animation:maBell .5s ease;transform-origin:50% 12%}
+
+  /* Panduan/Pengaturan: akordeon chevron berputar + isi fade-slide */
+  details>summary{list-style:none;position:relative;padding-right:26px}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::after{content:"›";position:absolute;right:4px;top:50%;font-size:17px;font-weight:800;line-height:1;
+    color:var(--text-3);transform:translateY(-50%) rotate(0deg);transition:transform .26s cubic-bezier(.34,1.4,.64,1)}
+  details[open]>summary::after{transform:translateY(-50%) rotate(90deg)}
+  details[open]>*:not(summary){animation:maFadeSlide .26s cubic-bezier(.22,.9,.36,1) both}
+  @media(hover:hover){details>summary:hover::after{color:var(--text)}}
+
+  /* Kurangi gerakan: mati total untuk Paket A */
+  @media(prefers-reduced-motion:reduce){
+    .ma-hop,.ma-pop,.ma-fade-slide,.ma-bell-swing,.ma-bell-swing svg,
+    #sidebar .nav-item:hover svg,.mb-btn:hover svg,
+    #sidebar .nav-item.active svg,.mb-btn.active svg,
+    .glass-kpi:hover>div:first-child svg,.glass-kpi:active>div:first-child svg,
+    .v2-jar-icon-btn:hover .jar-ico,.dec-mood-card.selected>span:first-child,
+    .mood-btn.ma-pop>div:first-child,.msg-toast,.undo-toast,
+    details[open]>*:not(summary){animation:none !important}
+    .modal-backdrop:not(.hidden)>.modal-box{animation:none !important}
+    button,.ma-nav-pill,#fabAddBtn svg,#mobileFabBtn svg,
+    #sidebar .nav-item svg,.mb-btn svg,.glass-kpi>div:first-child svg,
+    .home-chip-row>*,details>summary::after{transition:none !important}
+    button:active,.home-chip-row>*:hover,.home-chip-row>*:active{transform:none}
+    body:has(#quickAddModal:not(.hidden)) #fabAddBtn svg,
+    body:has(#quickAddModal:not(.hidden)) #mobileFabBtn svg{transform:none}
+  }
+</style>
+<script>
+(function(){
+  var reduced=function(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;};
+  /* Pil aktif sidebar meluncur (transform saja, diukur saat render/resize) */
+  var pill=null,pillReady=false;
+  function updatePill(){
+    var nav=document.getElementById('sidebarNav'); if(!nav) return;
+    if(!pill){pill=document.createElement('div');pill.className='ma-nav-pill';pill.setAttribute('aria-hidden','true');nav.prepend(pill);}
+    var act=nav.querySelector('.nav-item.active');
+    if(!act){pill.style.opacity='0';return;}
+    if(!pillReady){pill.style.transition='none';}
+    pill.style.width=act.offsetWidth+'px';
+    pill.style.height=act.offsetHeight+'px';
+    pill.style.transform='translate('+act.offsetLeft+'px,'+act.offsetTop+'px)';
+    pill.style.opacity='1';
+    document.body.classList.add('ma-pill-on');
+    if(!pillReady){requestAnimationFrame(function(){pill.style.transition='';pillReady=true;});}
+  }
+  /* Count-up KPI hanya bila nilai berubah dari render sebelumnya */
+  var prev={};
+  function countUps(){
+    document.querySelectorAll('[data-ma-count]').forEach(function(el){
+      var key=el.getAttribute('data-ma-key'),to=parseFloat(el.getAttribute('data-ma-count'));
+      if(!isFinite(to)) return;
+      var suffix=el.getAttribute('data-ma-suffix')||'';
+      var from=prev[key]; prev[key]=to;
+      if(from===undefined||from===to||reduced()){el.textContent=to+suffix;return;}
+      var t0=null,dur=550;
+      function step(ts){
+        if(!t0)t0=ts;
+        var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);
+        el.textContent=Math.round(from+(to-from)*e)+suffix;
+        if(k<1&&el.isConnected)requestAnimationFrame(step); else el.textContent=to+suffix;
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  window.__maAfterRender=function(){updatePill();countUps();};
+  window.addEventListener('resize',function(){updatePill();});
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('#collapseSidebarBtn'))setTimeout(updatePill,260);
+    var mood=e.target.closest&&e.target.closest('.mood-btn');
+    if(mood){mood.classList.remove('ma-pop');void mood.offsetWidth;mood.classList.add('ma-pop');
+      mood.addEventListener('animationend',function(){mood.classList.remove('ma-pop');},{once:true});}
+    var bell=e.target.closest&&e.target.closest('[aria-label^="Ingatkan saya"]');
+    if(bell&&bell.getAttribute('aria-pressed')!=='true'){
+      setTimeout(function(){var b=document.querySelector('[aria-label^="Ingatkan saya"][aria-pressed="true"]');
+        if(b){b.classList.add('ma-bell-swing');setTimeout(function(){b.classList.remove('ma-bell-swing');},560);}},60);
+    }
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',updatePill);else updatePill();
 })();
 </script>
 

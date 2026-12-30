@@ -2905,6 +2905,81 @@
     .kdg-dots i.on:nth-child(4){animation-delay:.36s}
     .kdg-dots i.on:nth-child(5){animation-delay:.48s}
     @media(prefers-reduced-motion:reduce){.ws-orb,.ws-score-num{animation:none}.ws-fill{transition:none}}
+    /* ===== v2.35 Peta Batas Diriku (terracotta-teal) =====
+       Tes orisinal ARUNIKA; aditif, animasi terlindung tidak diubah. */
+    .kdg-batas{--g1:#c65d3b;--g2:#147a74;--soft:#f7e3d8;--accent:#a84a2c;--ink2:#4a2c20}
+    html.dark .kdg-batas{--soft:rgba(198,93,59,.22);--accent:#f0b79c;--ink2:#f3d9cc}
+    .kdg-card:nth-child(6){animation-delay:.25s}
+    .kdg-dots i.on:nth-child(6){animation-delay:.6s}
+    .pb-panel{--pb-terra:#c65d3b;--pb-terra-deep:#8f3d20;--pb-teal:#147a74;--pb-teal-deep:#0e5f5a;--pb-ink:#33202e;--pb-soft:rgba(198,93,59,.12);--pb-line:rgba(198,93,59,.34);background:linear-gradient(165deg,#fbe9dd,var(--surface) 46%);border-color:var(--pb-line)}
+    html.dark .pb-panel{--pb-ink:#f7eef4;--pb-terra-deep:#f0b79c;--pb-teal-deep:#7fd1c8;background:linear-gradient(165deg,rgba(168,74,44,.28),var(--surface) 52%)}
+    .pb-kicker{color:var(--pb-terra-deep)}
+    .pb-panel .kd-meta,.pb-panel .kd-attr{color:var(--pb-ink);font-weight:650}
+    .pb-sub,.pb-hint{color:var(--pb-ink);font-weight:600}
+    .pb-hero-art{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--pb-line);border-radius:20px;padding:15px 17px;margin-top:16px;min-width:0;text-align:left}
+    .pb-hero-art svg{flex:none}
+    .pb-hero-art p{font-size:13.5px;line-height:1.65;color:var(--pb-ink);font-weight:600;margin:0;min-width:0}
+    .pb-area-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+    .pb-area-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:750;color:#33202e;line-height:1.3}
+    html.dark .pb-area-chip{background:rgba(255,255,255,.92)}
+    .pb-area-chip i{width:9px;height:9px;border-radius:50%;flex:none}
+    .pb-btn{background:linear-gradient(135deg,#c65d3b,#147a74);box-shadow:0 8px 20px rgba(168,74,44,.3)}
+    .pb-progress>i{background:linear-gradient(90deg,#e08a5f,#c65d3b 55%,#147a74)}
+    .pb-area-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:850;color:#fff;border-radius:999px;padding:5px 12px;margin-top:14px;line-height:1.3}
+    .pb-opt .ll-num{background:var(--pb-soft);color:var(--pb-terra-deep);font-size:13px}
+    .pb-opt:hover{border-color:var(--pb-terra)}
+    .pb-opt.sel{border-color:var(--pb-terra);background:var(--pb-soft)}
+    .pb-opt.sel .ll-num{background:var(--pb-terra);color:#fff}
+    .pb-opt small{color:var(--pb-ink);font-weight:700}
+    .pb-box{background:var(--surface);border:1px solid var(--pb-line);border-radius:20px;padding:17px;min-width:0;margin-top:14px}
+    .pb-box h3{font-size:15.5px;font-weight:850;color:var(--text);margin:0 0 6px;line-height:1.35}
+    .pb-box p,.pb-box li{font-size:13.5px;line-height:1.65;color:var(--pb-ink);font-weight:600}
+    .pb-box .pb-note{font-size:12.5px;line-height:1.6;color:var(--pb-ink);font-weight:650}
+    .pb-score-band{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#0e5f5a,#147a74);color:#fff;border-radius:22px;padding:20px 22px;margin-top:16px;min-width:0}
+    .pb-score-num{font-size:clamp(46px,9vw,60px);line-height:1;font-weight:850;font-variant-numeric:tabular-nums;animation:wsScoreIn .55s cubic-bezier(.34,1.56,.64,1) 1}
+    .pb-score-band h3{margin:0;font-size:16.5px;line-height:1.35}
+    .pb-score-band p{margin:5px 0 0;font-size:13.5px;line-height:1.6;color:#d9efec;font-weight:600}
+    .pb-verdict{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+    @media(min-width:640px){.pb-verdict{grid-template-columns:1fr 1fr}}
+    .pb-v{border-radius:18px;padding:15px 17px;border:1px solid var(--pb-line);background:var(--surface);min-width:0}
+    .pb-v small{display:block;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--pb-teal-deep)}
+    .pb-v.weak small{color:var(--pb-terra-deep)}
+    .pb-v b{display:block;font-size:17px;color:var(--text);margin:3px 0 4px;line-height:1.3}
+    .pb-v p{font-size:13px;line-height:1.6;color:var(--pb-ink);font-weight:600;margin:0}
+    .pb-result-grid{display:grid;grid-template-columns:1fr;gap:0 16px;align-items:start;min-width:0}
+    @media(min-width:820px){.pb-result-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+    .pb-radar{display:flex;justify-content:center;padding:2px 0}
+    .pb-radar svg{width:100%;max-width:350px;height:auto;display:block}
+    .pb-radar text{fill:#46534d}
+    html.dark .pb-radar text{fill:#f3d9cc}
+    .pb-bar-row{margin-top:13px;min-width:0}
+    .pb-bar-head{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800;color:var(--text)}
+    .pb-bar-head span:last-child{font-variant-numeric:tabular-nums;color:var(--pb-terra-deep);white-space:nowrap}
+    .pb-track{height:11px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;margin-top:6px}
+    .pb-fill{display:block;height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.9,.25,1)}
+    .pb-pattern{border-left:4px solid var(--pb-terra);background:var(--pb-soft);border-radius:0 14px 14px 0;padding:12px 15px;margin-top:11px;min-width:0}
+    .pb-pattern h4{font-size:14.5px;font-weight:850;color:var(--text);margin:0 0 4px;line-height:1.35}
+    .pb-pattern p{margin:0}
+    .pb-script{border:1px dashed var(--pb-line);border-radius:16px;padding:13px 15px;margin-top:11px;background:var(--surface);min-width:0}
+    .pb-script .pb-where{font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--pb-terra-deep)}
+    .pb-script blockquote{margin:6px 0 10px;font-size:14px;line-height:1.65;color:var(--pb-ink);font-weight:650}
+    .pb-copy{min-height:44px;border:1.5px solid var(--pb-teal);background:transparent;color:var(--pb-teal-deep);border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:850;cursor:pointer}
+    .pb-copy:active{transform:scale(.97)}
+    .pb-days{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+    .pb-days li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--pb-line);border-radius:16px;padding:12px 14px;min-width:0}
+    .pb-days .pb-d{flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#c65d3b,#147a74);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:850}
+    .pb-days b{display:block;font-size:13.5px;color:var(--text);line-height:1.3}
+    .pb-days span span{display:block;font-size:13px;line-height:1.55;color:var(--pb-ink);font-weight:600;margin-top:1px}
+    .pb-action-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+    @media(min-width:640px){.pb-action-grid{grid-template-columns:1fr 1fr}}
+    .pb-action{display:flex;gap:13px;align-items:flex-start;text-align:left;background:var(--surface);border:1.5px solid var(--pb-line);border-radius:18px;padding:15px 16px;cursor:pointer;font-family:inherit;min-width:0;min-height:44px}
+    .pb-action[aria-pressed="true"]{border-color:var(--pb-teal);background:rgba(20,122,116,.1)}
+    .pb-action .pb-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:rgba(20,122,116,.13)}
+    .pb-action.terra .pb-ic{background:var(--pb-soft)}
+    .pb-action b{display:block;font-size:14.5px;color:var(--text);line-height:1.3}
+    .pb-action span span{display:block;font-size:12.5px;line-height:1.55;color:var(--pb-ink);font-weight:600;margin-top:2px}
+    @media(max-width:479px){.pb-hero-art{flex-direction:column;text-align:center}.pb-score-band{flex-direction:column;text-align:center;gap:8px}}
+    @media(prefers-reduced-motion:reduce){.pb-score-num{animation:none}.pb-fill{transition:none}.pb-copy:active{transform:none}}
 
 </style>
   <script src="./vendor/supabase.js"></script>
@@ -4153,7 +4228,7 @@
           weeklyReviews: {},
           monthlyReviews: {},
           shutdownLogs: {},
-          kenaliDiri: { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, who5: null, selfCompassion: null },
+          kenaliDiri: { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, who5: null, selfCompassion: null, petaBatas: null },
           winLog: [],
           streakCelebrations: {},
           scheduleTemplates: buildDefaultScheduleTemplates(),
@@ -4225,7 +4300,7 @@
           silentCustomCategories: Array.isArray(parsed.silentCustomCategories) ? parsed.silentCustomCategories : [],
           silentPrivacyBlur: !!parsed.silentPrivacyBlur,
           timeCapsules: Array.isArray(parsed.timeCapsules) ? parsed.timeCapsules : [],
-          kenaliDiri: (parsed.kenaliDiri && typeof parsed.kenaliDiri === 'object') ? { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, who5: null, selfCompassion: null, ...parsed.kenaliDiri } : { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, who5: null, selfCompassion: null },
+          kenaliDiri: (parsed.kenaliDiri && typeof parsed.kenaliDiri === 'object') ? { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, who5: null, selfCompassion: null, petaBatas: null, ...parsed.kenaliDiri } : { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, who5: null, selfCompassion: null, petaBatas: null },
           weeklyReviews: (parsed.weeklyReviews && typeof parsed.weeklyReviews === 'object') ? parsed.weeklyReviews : {},
           monthlyReviews: (parsed.monthlyReviews && typeof parsed.monthlyReviews === 'object') ? parsed.monthlyReviews : {},
           scheduleTemplates: Array.isArray(parsed.scheduleTemplates) ? parsed.scheduleTemplates : buildDefaultScheduleTemplates(),
@@ -8958,7 +9033,7 @@
                 <button type="button" class="btn-secondary !py-1 !px-3 text-xs" data-goto="kenali">Buka Kenali Diri →</button>
               </div>
               <p class="text-xs leading-relaxed" style="color: var(--text-2);">
-                Lima tes kecil untuk mengenali pola dirimu pelan-pelan: <strong>Ritme Hariku</strong> (jam biologis &amp; maskot ritme), <strong>Cara Aku Merasa Diperhatikan</strong> (bahasa cinta), <strong>Profil Kepribadian Big Five</strong>, <strong>Cek Kesejahteraan WHO-5</strong> (5 pernyataan resmi tentang 2 minggu terakhir, skor 0–100, lengkap dengan tren riwayat cekmu), dan <strong>Welas Asih pada Diri</strong> (Self-Compassion Scale 26 butir: 3 pilar &amp; 6 subskala). Hasilnya tersimpan di akunmu dan ikut cadangan; kamu bisa tes ulang atau menghapusnya kapan saja. Khusus WHO-5 dan Self-Compassion bersifat <strong>privat</strong> — tidak ada tombol bagikan. Semua hasil untuk refleksi diri, <strong>bukan diagnosis</strong> dan bukan label yang mengikat. 🌿
+                Enam tes kecil untuk mengenali pola dirimu pelan-pelan: <strong>Ritme Hariku</strong> (jam biologis &amp; maskot ritme), <strong>Cara Aku Merasa Diperhatikan</strong> (bahasa cinta), <strong>Profil Kepribadian Big Five</strong>, <strong>Cek Kesejahteraan WHO-5</strong> (5 pernyataan resmi tentang 2 minggu terakhir, skor 0–100, lengkap dengan tren riwayat cekmu), <strong>Welas Asih pada Diri</strong> (Self-Compassion Scale 26 butir: 3 pilar &amp; 6 subskala), dan <strong>Peta Batas Diriku</strong> (Personal Boundaries Map, tes orisinal ARUNIKA: 30 situasi di 7 area batas — waktu, tenaga, uang, emosi, pekerjaan, keluarga, digital — lengkap dengan kalimat menolak sopan siap salin dan latihan 7 hari). Hasilnya tersimpan di akunmu dan ikut cadangan; kamu bisa tes ulang atau menghapusnya kapan saja. Khusus WHO-5 dan Self-Compassion bersifat <strong>privat</strong> — tidak ada tombol bagikan. Kartu bagikan Peta Batas Diriku hanya ringkasan; skor, jawaban, dan pola lengkapnya tetap privat. Semua hasil untuk refleksi diri, <strong>bukan diagnosis</strong> dan bukan label yang mengikat. 🌿
               </p>
             </div>
 
@@ -10925,6 +11000,31 @@
               actionLabel: 'Buka Penutup Hari',
               onAction: () => openShutdownModal()
             });
+          }
+        }
+
+        // Pengingat latihan Peta Batas Diriku (Kenali Diri): 7 hari pukul 07.00
+        const pbRem = state.kenaliDiri && state.kenaliDiri.petaBatas && state.kenaliDiri.petaBatas.reminder;
+        if (pbRem && pbRem.enabled && Array.isArray(pbRem.practice) && pbRem.startDate) {
+          const dayIdx = Math.round((new Date(today + 'T00:00:00') - new Date(pbRem.startDate + 'T00:00:00')) / 86400000);
+          if (dayIdx >= 0 && dayIdx < Math.min(7, pbRem.practice.length) && nowMin >= 420 && nowMin <= 720) {
+            const pbId = `peta-batas_${today}`;
+            if (snoozedReminders[pbId] && Date.now() >= snoozedReminders[pbId]) {
+              delete snoozedReminders[pbId];
+              firedReminders.delete(pbId);
+            }
+            if (!firedReminders.has(pbId)) {
+              firedReminders.add(pbId);
+              showReminderPopup({
+                id: pbId,
+                icon: '🧭',
+                title: `Latihan batas hari ${dayIdx + 1} dari 7`,
+                subtitle: 'Peta Batas Diriku · langkah kecil hari ini',
+                body: pbRem.practice[dayIdx],
+                actionLabel: 'Lihat Peta Batas',
+                onAction: () => { currentView = 'kenali'; kdScreen = 'pb-result'; renderCurrentView(); }
+              });
+            }
           }
         }
 
@@ -15848,6 +15948,9 @@
       }
 
       function renderKenaliDiri() {
+        if (kdScreen === 'pb-intro') return pbIntroHtml();
+        if (kdScreen === 'pb-quiz') return pbQuizHtml();
+        if (kdScreen === 'pb-result') return pbResultHtml();
         if (kdScreen === 'who-intro') return who5IntroHtml();
         if (kdScreen === 'who-quiz') return who5QuizHtml();
         if (kdScreen === 'who-result') return who5ResultHtml();
@@ -15881,17 +15984,20 @@
         const scsRes = scsResultOf(scsSaved());
         const scsHist = scsHistory(scsSaved());
         const scsChips = SCS_PILLARS.map(p => `<span class="kdg-chip" style="color:#33202e">🫂 ${escapeHtml(p.en)}</span>`).join('');
+        const pbRes = pbResultOf(pbSaved());
+        const pbHist = pbHistory(pbSaved());
+        const pbChips = PB_AREA_ORDER.map(k => `<span class="kdg-chip" style="color:#33202e"><i class="kdg-dot" style="background:${PB_AREAS[k].color}"></i>${escapeHtml(PB_AREAS[k].label)}</span>`).join('');
         const bfChips = BF_ORDER.map(d => `<span class="kdg-chip"><i class="kdg-dot" style="background:${BF_DIMS[d].color}"></i>${escapeHtml(BF_DIMS[d].name)}</span>`).join('');
-        const doneCount = (res ? 1 : 0) + (llSavedRes ? 1 : 0) + (bfRes ? 1 : 0) + (whoRes ? 1 : 0) + (scsRes ? 1 : 0);
+        const doneCount = (res ? 1 : 0) + (llSavedRes ? 1 : 0) + (bfRes ? 1 : 0) + (whoRes ? 1 : 0) + (scsRes ? 1 : 0) + (pbRes ? 1 : 0);
         const ringCirc = 150.8;
-        const ringOff = (ringCirc * (1 - doneCount / 5)).toFixed(1);
+        const ringOff = (ringCirc * (1 - doneCount / 6)).toFixed(1);
         const progTitle = doneCount === 0 ? 'Belum ada tes yang selesai'
-          : doneCount === 5 ? '5 dari 5 tes selesai 🎉'
-          : doneCount + ' dari 5 tes selesai';
+          : doneCount === 6 ? '6 dari 6 tes selesai 🎉'
+          : doneCount + ' dari 6 tes selesai';
         const progSub = doneCount === 0 ? 'Mulai dari yang paling membuatmu penasaran.'
-          : doneCount === 5 ? 'Kelima tes sudah kamu kenali — ulangi kapan saja untuk melihat perubahanmu.'
+          : doneCount === 6 ? 'Keenam tes sudah kamu kenali — ulangi kapan saja untuk melihat perubahanmu.'
           : 'Pelan-pelan saja — lanjutkan yang paling membuatmu penasaran.';
-        const dots = [!!res, !!llSavedRes, !!bfRes, !!whoRes, !!scsRes].map(on => `<i class="${on ? 'on' : ''}"></i>`).join('');
+        const dots = [!!res, !!llSavedRes, !!bfRes, !!whoRes, !!scsRes, !!pbRes].map(on => `<i class="${on ? 'on' : ''}"></i>`).join('');
         const statusChip = done => done
           ? '<span class="kdg-status done">✓ Sudah tes</span>'
           : '<span class="kdg-status">🌱 Belum tes</span>';
@@ -15900,13 +16006,13 @@
           <h2 class="kd-title">Kenali pola dirimu, pelan-pelan</h2>
           <p class="kd-sub">Tes-tes kecil untuk memahami ritme, perasaan, dan kepribadianmu. Jawab sejujurnya, tanpa buru-buru — hasilnya untuk refleksi, bukan untuk melabeli.</p>
           <div class="kdg-progress">
-            <div class="kdg-ring" role="img" aria-label="${doneCount} dari 5 tes selesai">
+            <div class="kdg-ring" role="img" aria-label="${doneCount} dari 6 tes selesai">
               <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
                 <defs><linearGradient id="kdgRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
                 <circle class="kdg-track" cx="28" cy="28" r="24" fill="none" stroke-width="6"/>
                 <circle class="kdg-bar" cx="28" cy="28" r="24" fill="none" stroke="url(#kdgRingGrad)" stroke-width="6" stroke-dasharray="${ringCirc}" stroke-dashoffset="${ringOff}"/>
               </svg>
-              <b>${doneCount}/5</b>
+              <b>${doneCount}/6</b>
             </div>
             <div class="kdg-progress-text"><b>${progTitle}</b><span>${progSub}</span></div>
             <div class="kdg-dots" aria-hidden="true">${dots}</div>
@@ -15964,7 +16070,7 @@
                 <button type="button" class="kdg-cta" data-who5="open">${whoRes ? 'Lihat Hasil →' : 'Mulai Cek →'}</button>
               </div>
             </article>
-            <article class="kdg-card kdg-welas kdg-wide" data-kdg-open="scs">
+            <article class="kdg-card kdg-welas" data-kdg-open="scs">
               <div class="kdg-head">
                 <div class="kdg-ico" aria-hidden="true">🫂</div>
                 <div style="min-width:0"><h3>Welas Asih pada Diri</h3><p class="kdg-sub">Self-Compassion Scale · SCS 26 butir</p></div>
@@ -15975,6 +16081,19 @@
                 ${scsRes ? `<p class="kdg-result">🫂 Skor ${wsFmt(scsRes.total)}/5 · ${escapeHtml(scsBand(scsRes.total)[0])}</p>` : ''}
                 <div class="kdg-meta-row">${statusChip(!!scsRes)}<span class="kdg-meta">🕐 ${scsRes ? 'Terakhir ' + kdDateLabel(scsSaved().completedAt) + (scsHist.length > 1 ? ' · ' + scsHist.length + ' kali tes' : '') : '26 pernyataan · ± 3–5 menit'}</span></div>
                 <button type="button" class="kdg-cta" data-scs="open">${scsRes ? 'Lihat Hasil →' : 'Mulai Tes →'}</button>
+              </div>
+            </article>
+            <article class="kdg-card kdg-batas" data-kdg-open="batas">
+              <div class="kdg-head">
+                <div class="kdg-ico" aria-hidden="true">🧭</div>
+                <div style="min-width:0"><h3>Peta Batas Diriku</h3><p class="kdg-sub">Personal Boundaries Map · tes orisinal ARUNIKA</p></div>
+              </div>
+              <p class="kdg-desc">Di area mana batasmu paling kokoh, dan di mana ia paling sering jebol? Petakan tujuh area — waktu, tenaga, uang, emosi, pekerjaan, keluarga, dan digital — lengkap dengan kalimat menolak yang sopan.</p>
+              <div class="kdg-visual"><div class="kdg-chips" aria-hidden="true">${pbChips}</div></div>
+              <div class="kdg-foot">
+                ${pbRes ? `<p class="kdg-result">🧭 Terkuat ${escapeHtml(PB_AREAS[pbRes.strong.k].label)} · dilatih ${escapeHtml(PB_AREAS[pbRes.weak.k].label)}</p>` : ''}
+                <div class="kdg-meta-row">${statusChip(!!pbRes)}<span class="kdg-meta">🕐 ${pbRes ? 'Terakhir ' + kdDateLabel(pbSaved().completedAt) + (pbHist.length > 1 ? ' · ' + pbHist.length + ' kali tes' : '') : '30 pertanyaan · ± 5 menit'}</span></div>
+                <button type="button" class="kdg-cta" data-pb="open">${pbRes ? 'Lihat Hasil →' : 'Mulai Tes →'}</button>
               </div>
             </article>
           </div>
@@ -17448,6 +17567,466 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         if (kdScreen === 'who-result' || kdScreen === 'scs-result') wsAnimateBars();
       }
 
+      /* ===== v2.35 Peta Batas Diriku (Personal Boundaries Map) =====
+         Tes orisinal ARUNIKA: 30 situasi, 7 area batas, skala seberapa
+         sulit mengatakan tidak. Hasil + jawaban + riwayat di
+         state.kenaliDiri.petaBatas (sinkron + cadangan). Kartu bagikan
+         hanya ringkasan; skor/jawaban/pola tetap privat. Bukan diagnosis. */
+      const PB_AREAS = {
+        waktu:    {label:"Waktu",     color:"#147A74", desc:"menjaga jadwal dan waktu istirahatmu"},
+        tenaga:   {label:"Tenaga",    color:"#5B8C5A", desc:"menjaga badan dan energimu"},
+        uang:     {label:"Uang",      color:"#D99A3D", desc:"menjaga anggaran dan tabunganmu"},
+        emosi:    {label:"Emosi",     color:"#8A6BA8", desc:"menjaga perasaan dan ruang batinmu"},
+        kerja:    {label:"Pekerjaan", color:"#3E6E9E", desc:"menjaga batas jam dan beban kerja"},
+        keluarga: {label:"Keluarga",  color:"#C65D3B", desc:"menjaga pilihan hidupmu di tengah keluarga"},
+        digital:  {label:"Digital",   color:"#4A7A8C", desc:"menjaga perhatianmu dari layar dan chat"}
+      };
+      const PB_AREA_ORDER = ["waktu","tenaga","uang","emosi","kerja","keluarga","digital"];
+
+      /* 30 pertanyaan situasional, diseling antar-area supaya terasa seperti hari-hari biasa */
+      const PB_QUESTIONS = [
+        {a:"waktu",    t:"Teman mengajak pergi, padahal kamu sudah berencana istirahat di rumah malam ini."},
+        {a:"emosi",    t:"Seseorang curhat panjang lebar, padahal kamu sendiri sedang merasa berat."},
+        {a:"uang",     t:"Teman meminjam uang, padahal tabunganmu sendiri sedang ketat."},
+        {a:"kerja",    t:"Chat pekerjaan masuk malam hari di luar jam kerja, dan terasa harus dibalas sekarang."},
+        {a:"keluarga", t:"Keluarga mengatur pilihan hidupmu — soal pekerjaan, pasangan, atau tempat tinggal."},
+        {a:"digital",  t:"Chat masuk tengah malam dan kamu merasa wajib membalas saat itu juga."},
+        {a:"tenaga",   t:"Badanmu lelah, tapi kamu diminta membantu pekerjaan fisik yang menguras tenaga."},
+        {a:"waktu",    t:"Jadwalmu sudah penuh, lalu ada yang meminta waktumu hari ini juga."},
+        {a:"emosi",    t:"Kamu kecewa, tapi memilih diam dan tersenyum supaya suasana tetap enak."},
+        {a:"uang",     t:"Kamu diajak patungan atau mentraktir di luar anggaran yang sudah kamu siapkan."},
+        {a:"kerja",    t:"Rekan kerja memintamu mengerjakan bagiannya karena dia sedang sibuk."},
+        {a:"keluarga", t:"Keluarga datang atau menginap tanpa kabar dulu, dan kamu sebenarnya keberatan."},
+        {a:"digital",  t:"Grup chat ramai menuntut respons cepat hampir sepanjang hari."},
+        {a:"tenaga",   t:"Kamu kurang tidur, tapi tetap diminta mengantar atau menemani seseorang."},
+        {a:"waktu",    t:"Acara berjalan jauh lebih lama dari rencana, dan kamu sebenarnya ingin pulang."},
+        {a:"emosi",    t:"Kamu diminta jadi penengah konflik dua orang yang sama-sama dekat denganmu."},
+        {a:"uang",     t:"Kamu diminta menalangi dulu atau jadi penjamin untuk urusan uang orang lain."},
+        {a:"kerja",    t:"Tugas tambahan datang padahal beban kerjamu sudah penuh."},
+        {a:"keluarga", t:"Kamu diminta selalu hadir di acara keluarga, walau sedang lelah atau jaraknya jauh."},
+        {a:"digital",  t:"Seseorang meminta lokasi, akses akun, atau foto yang membuatmu tidak nyaman."},
+        {a:"tenaga",   t:"Setelah hari yang panjang, masih ada yang meminta bantuan yang menguras tenaga."},
+        {a:"waktu",    t:"Seseorang berulang kali terlambat, dan kamu terus menunggu tanpa berkata apa-apa."},
+        {a:"emosi",    t:"Seseorang marah padamu, dan kamu langsung minta maaf walau belum tentu kamu yang salah."},
+        {a:"uang",     t:"Keluarga meminta kiriman lebih besar dari yang sanggup kamu berikan bulan ini."},
+        {a:"kerja",    t:"Kamu ingin cuti atau benar-benar istirahat, tapi takut dianggap kurang total."},
+        {a:"keluarga", t:"Pendapatmu berbeda dengan keluarga, tapi kamu diam agar tidak dianggap melawan."},
+        {a:"digital",  t:"Kamu ingin offline sejenak, tapi takut ketinggalan atau dinilai tidak peduli."},
+        {a:"tenaga",   t:"Kamu sedang tidak enak badan, tapi merasa harus tetap hadir membantu."},
+        {a:"waktu",    t:"Kamu sedang fokus mengerjakan sesuatu, lalu seseorang minta ditemani mengobrol lama."},
+        {a:"emosi",    t:"Kamu merasa bersalah setiap kali memilih kebutuhanmu sendiri lebih dulu."}
+      ];
+
+      const PB_SCALE = [
+        {v:0, label:"Hampir tidak pernah sulit", hint:"Aku bisa bilang tidak dengan tenang"},
+        {v:1, label:"Jarang sulit",              hint:"Sesekali ragu, tapi tetap bisa"},
+        {v:2, label:"Kadang sulit",              hint:"Tergantung orang dan situasinya"},
+        {v:3, label:"Sering sulit",              hint:"Lebih sering mengiyakan walau keberatan"},
+        {v:4, label:"Hampir selalu sulit",       hint:"Rasanya hampir tidak bisa menolak"}
+      ];
+
+      /* Kalimat menolak sopan siap pakai, per area */
+      const PB_SCRIPTS = {
+        waktu:    ["Terima kasih sudah mengajak. Malam ini aku sudah punya rencana istirahat, jadi belum bisa ikut. Lain kali kabari lebih awal ya, biar bisa kuatur.",
+                   "Aku ingin membantu, tapi jadwalku hari ini sudah penuh. Bagaimana kalau besok atau lusa?"],
+        tenaga:   ["Aku ingin membantu, tapi badanku sedang lelah dan perlu istirahat. Aku belum bisa hari ini.",
+                   "Tenagaku sedang terbatas. Aku bisa bantu sebagian kecilnya, atau kita cari orang lain untuk bagian ini."],
+        uang:     ["Aku belum bisa meminjamkan uang saat ini karena anggaranku sedang ketat. Semoga kamu segera menemukan jalan lain ya.",
+                   "Bulan ini aku sedang menjaga anggaran, jadi aku skip dulu untuk patungan ini."],
+        emosi:    ["Aku peduli sama kamu, tapi kepalaku sedang penuh. Boleh kita lanjutkan besok saat aku bisa mendengarkan dengan lebih baik?",
+                   "Aku butuh waktu sebentar untuk menenangkan diri dulu. Nanti kita bicarakan lagi dengan kepala dingin."],
+        kerja:    ["Siap, aku terima tugasnya. Agar hasilnya baik, aku kerjakan besok pagi di jam kerja ya.",
+                   "Bebanku saat ini sudah penuh. Kalau ini prioritas, boleh bantu tentukan mana yang bisa digeser?"],
+        keluarga: ["Aku dengar kekhawatiran Ibu/Bapak dan aku berterima kasih. Untuk hal ini, izinkan aku yang memutuskan ya.",
+                   "Aku senang bisa berkumpul, tapi minggu ini aku perlu istirahat di rumah. Aku hadir di acara berikutnya ya."],
+        digital:  ["Aku baru bisa membalas besok pagi ya, malam ini aku offline dulu. Terima kasih sudah mengerti.",
+                   "Untuk hal itu aku belum nyaman membagikannya. Semoga bisa dimaklumi ya."]
+      };
+
+      /* Latihan kecil 7 hari, disesuaikan area fokus */
+      const PB_PRACTICE = {
+        waktu:    ["Tulis satu rencana istirahat di jadwalmu dan perlakukan seperti janji penting.","Latih jeda: sebelum mengiyakan ajakan, jawab “aku cek jadwal dulu ya”.","Pulang tepat waktu dari satu acara, tanpa minta maaf berlebihan.","Sisihkan 30 menit tanpa rencana untuk dirimu sendiri.","Katakan tidak pada satu permintaan waktu yang tidak mendesak.","Beritahu satu orang jam berapa kamu berhenti bisa dihubungi malam ini.","Rayakan: catat satu momen minggu ini saat kamu menjaga waktumu."],
+        tenaga:   ["Cek badanmu pagi ini: skala 1–10, lalu sesuaikan rencanamu.","Istirahat 15 menit tanpa layar di tengah hari.","Minta bantuan untuk satu hal kecil, tanpa merasa bersalah.","Tidur 30 menit lebih awal malam ini.","Katakan “tenagaku terbatas hari ini” pada satu orang.","Batalkan atau tunda satu hal yang tidak wajib.","Catat apa yang membuat badanmu terasa lebih ringan minggu ini."],
+        uang:    ["Tentukan angka aman untuk membantu orang lain bulan ini.","Latih kalimat: “aku cek anggaranku dulu ya” sebelum mengiyakan.","Tunda satu pembelian karena sungkan selama 24 jam.","Pisahkan uang kebutuhanmu dari uang yang boleh dibagikan.","Katakan tidak pada satu patungan di luar anggaran, dengan sopan.","Bicarakan batas kiriman dengan keluarga secara tenang, bila siap.","Catat satu keputusan uang minggu ini yang kamu ambil untuk dirimu."],
+        emosi:    ["Namai perasaanmu hari ini dalam satu kata, tanpa menghakimi.","Latih jeda sebelum minta maaf: tarik napas, cek dulu faktanya.","Katakan “aku butuh waktu sebentar” saat suasana memanas.","Tulis satu hal yang kamu butuhkan, lalu sampaikan ke satu orang.","Dengarkan curhat dengan batas waktu yang kamu tentukan sendiri.","Pilih satu kebutuhanmu dan penuhi hari ini, tanpa rasa bersalah.","Catat momen saat kamu jujur soal perasaanmu minggu ini."],
+        kerja:    ["Tentukan jam berhenti membalas chat kerja malam ini.","Tulis daftar beban kerjamu, tandai mana yang bisa digeser.","Latih kalimat: “aku kerjakan besok pagi di jam kerja ya”.","Ambil jeda makan siang penuh, jauh dari layar.","Minta kejelasan prioritas untuk satu tugas tambahan.","Tutup laptop tepat waktu hari ini.","Catat satu batas kerja yang berhasil kamu jaga minggu ini."],
+        keluarga:["Tulis satu pilihan hidup yang ingin kamu putuskan sendiri.","Latih kalimat terima kasih + keputusanmu, dengan suara tenang.","Sampaikan satu pendapat berbeda dengan lembut.","Tentukan acara keluarga mana yang kamu hadiri bulan ini.","Minta kabar lebih dulu sebelum keluarga datang berkunjung.","Luangkan waktu untuk keluarga dengan caramu sendiri, bukan karena terpaksa.","Catat momen hangat dengan keluarga yang terasa tulus minggu ini."],
+        digital: ["Matikan notifikasi satu aplikasi selama 2 jam hari ini.","Tentukan jam offline malam ini dan beritahu orang terdekat.","Balas chat tidak mendesak besok pagi, tanpa minta maaf berlebihan.","Keluar atau senyapkan satu grup yang menguras perhatian.","Taruh ponsel di ruangan lain saat makan.","Katakan tidak pada permintaan digital yang membuatmu tidak nyaman.","Catat bagaimana rasanya punya waktu offline minggu ini."]
+      };
+      let pbIdx = 0, pbAnswers = new Array(30).fill(null), pbAdvTimer = null;
+      const pbSaved = () => (state.kenaliDiri && typeof state.kenaliDiri === 'object') ? state.kenaliDiri.petaBatas : null;
+      function pbScoresOf(a) {
+        const out = {};
+        PB_AREA_ORDER.forEach(k => {
+          const vals = PB_QUESTIONS.map((q, i) => q.a === k ? Number(a[i]) : null).filter(v => v !== null);
+          const avg = vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : 0;
+          out[k] = Math.round(100 - (avg / 4) * 100);
+        });
+        return out;
+      }
+      function pbResultOf(saved) {
+        if (!saved || !Array.isArray(saved.answers) || saved.answers.length !== 30 ||
+            saved.answers.some(v => ![0, 1, 2, 3, 4].includes(Number(v)))) return null;
+        const answers = saved.answers.map(Number);
+        const scores = pbScoresOf(answers);
+        const ranked = PB_AREA_ORDER.slice().sort((x, y) => scores[y] - scores[x]).map(k => ({ k, score: scores[k] }));
+        const overall = Math.round(PB_AREA_ORDER.reduce((s, k) => s + scores[k], 0) / PB_AREA_ORDER.length);
+        return { answers, scores, ranked, overall, strong: ranked[0], weak: ranked[ranked.length - 1] };
+      }
+      function pbHistory(saved) {
+        const h = (saved && Array.isArray(saved.history)) ? saved.history.filter(x => x && Array.isArray(x.answers) && x.answers.length === 30) : [];
+        if (h.length) return h;
+        return pbResultOf(saved) ? [{ answers: saved.answers, completedAt: saved.completedAt || '' }] : [];
+      }
+      function pbPatterns(res) {
+        const s = res.scores, list = [];
+        if (s.emosi <= 45 || s.keluarga <= 45) list.push({ t: 'Penjaga perasaan orang lain',
+          d: 'Kamu cenderung menjaga suasana tetap enak, bahkan saat kebutuhanmu sendiri terabaikan. Ini tanda kepedulian yang besar — yang perlu dijaga adalah agar kepedulian itu juga sampai ke dirimu.' });
+        if (res.overall <= 50) list.push({ t: 'Cenderung mengutamakan orang lain (people-pleasing)',
+          d: 'Di banyak area, mengatakan tidak terasa berat. Sering kali ini bukan karena kamu lemah, tapi karena kamu terbiasa jadi orang yang bisa diandalkan. Batas yang sehat membuat kebaikanmu lebih tulus, bukan karena terpaksa.' });
+        if (s.kerja <= 45 && s.waktu <= 55) list.push({ t: 'Sulit berhenti',
+          d: 'Pekerjaan dan permintaan waktu mudah merembes ke jam istirahatmu. Tubuh dan pikiranmu butuh tanda berhenti yang jelas — dan itu boleh kamu tentukan sendiri.' });
+        if (s.digital <= 45) list.push({ t: 'Selalu siap sedia di layar',
+          d: 'Chat dan notifikasi terasa seperti tuntutan untuk segera merespons. Perhatianmu berharga; membalas lebih lambat bukan berarti tidak peduli.' });
+        if (s.uang >= 70) list.push({ t: 'Tegas soal uang',
+          d: 'Di area uang, batasmu termasuk yang paling kokoh. Kamu tahu mana yang sanggup kamu berikan — kekuatan ini bisa jadi contoh untuk area lain.' });
+        if (list.length < 2) list.push({ t: 'Batas yang cukup seimbang',
+          d: 'Tidak ada area yang jebol mencolok. Batasmu cenderung terjaga, dan latihan kecil di bawah bisa membantumu mempertahankannya saat hidup sedang padat.' });
+        return list.slice(0, 3);
+      }
+      function pbRadarSvg(res) {
+        const s = res.scores, cx = 172, cy = 138, R = 90, n = PB_AREA_ORDER.length;
+        let grid = '', labels = '';
+        [0.25, 0.5, 0.75, 1].forEach(f => {
+          const p = PB_AREA_ORDER.map((k, i) => {
+            const ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+            return (cx + Math.cos(ang) * R * f).toFixed(1) + ',' + (cy + Math.sin(ang) * R * f).toFixed(1);
+          }).join(' ');
+          grid += `<polygon points="${p}" fill="none" stroke="#e7dfce" stroke-width="1"/>`;
+        });
+        const pts = [];
+        PB_AREA_ORDER.forEach((k, i) => {
+          const ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+          grid += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(ang) * R).toFixed(1)}" y2="${(cy + Math.sin(ang) * R).toFixed(1)}" stroke="#e7dfce"/>`;
+          const lx = cx + Math.cos(ang) * (R + 24), ly = cy + Math.sin(ang) * (R + 18);
+          const anchor = Math.abs(Math.cos(ang)) < 0.35 ? 'middle' : (Math.cos(ang) > 0 ? 'start' : 'end');
+          labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-size="12.5" font-weight="700">${escapeHtml(PB_AREAS[k].label)}</text>`;
+          const r = R * s[k] / 100;
+          pts.push((cx + Math.cos(ang) * r).toFixed(1) + ',' + (cy + Math.sin(ang) * r).toFixed(1));
+        });
+        const dots = PB_AREA_ORDER.map((k, i) => {
+          const ang = -Math.PI / 2 + i * 2 * Math.PI / n, r = R * s[k] / 100;
+          return `<circle cx="${(cx + Math.cos(ang) * r).toFixed(1)}" cy="${(cy + Math.sin(ang) * r).toFixed(1)}" r="4.5" fill="${PB_AREAS[k].color}" stroke="#fff" stroke-width="1.6"/>`;
+        }).join('');
+        return `<svg viewBox="0 0 344 276" role="img" aria-label="Peta radar kekuatan batas di tujuh area">${grid}<polygon points="${pts.join(' ')}" fill="rgba(198,93,59,.20)" stroke="#c65d3b" stroke-width="2.4" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+      }
+      function pbAreaChips() {
+        return PB_AREA_ORDER.map(k => `<span class="pb-area-chip"><i style="background:${PB_AREAS[k].color}"></i>${escapeHtml(PB_AREAS[k].label)}</span>`).join('');
+      }
+      function pbIntroHtml() {
+        const saved = pbSaved(); const res = pbResultOf(saved);
+        const hist = pbHistory(saved);
+        const scale = PB_SCALE.map(s => `<li>${escapeHtml(s.label)} — ${escapeHtml(s.hint.toLowerCase())}</li>`).join('');
+        return `<div class="kd-room">
+          <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+          <div class="kd-panel pb-panel" style="margin-top:14px">
+            <div class="kd-kicker pb-kicker" style="text-align:center">Kenali Diri · Tes orisinal ARUNIKA</div>
+            <h2 class="kd-title" style="text-align:center">Peta Batas Diriku</h2>
+            <p class="kd-sub pb-sub" style="margin:0 auto;text-align:center"><strong>Personal Boundaries Map</strong> — di area mana batasmu paling kokoh, dan di mana ia paling sering jebol? Jawab 30 situasi sehari-hari dengan jujur, ${escapeHtml(wsName())}.</p>
+            <div class="pb-hero-art">
+              <svg width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#147a74" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><circle cx="50" cy="50" r="27" fill="rgba(198,93,59,.16)"/><circle cx="50" cy="42" r="9" fill="#c65d3b"/><path d="M33 68c4-10 11-14 17-14s13 4 17 14" fill="none" stroke="#0e5f5a" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="30" r="4" fill="#d99a3d"/><circle cx="14" cy="66" r="3.4" fill="#147a74"/></svg>
+              <p>Lingkaran putus-putus itu <strong>batasmu</strong> — bukan dinding untuk menjauhkan orang, tapi garis lembut yang menjaga <strong>waktu, tenaga, dan perasaanmu</strong> tetap milikmu.</p>
+            </div>
+            <div class="pb-area-chips" aria-hidden="true">${pbAreaChips()}</div>
+            <div class="kd-chips" style="justify-content:center">
+              <span class="kd-chip">30 pertanyaan</span><span class="kd-chip">± 5 menit</span><span class="kd-chip">7 area batas</span>
+            </div>
+            <div class="pb-box"><h3>Setiap situasi, kamu menilai:</h3>
+              <p>“Seberapa sulit bagiku mengatakan tidak?”</p>
+              <ul style="margin:8px 0 0;padding-left:19px">${scale}</ul></div>
+            <div class="pb-box"><h3>Yang kamu dapatkan</h3>
+              <p>Peta radar tujuh area, batas terkuat dan yang paling sering jebol, pola yang terlihat, kalimat menolak sopan siap salin, dan latihan kecil tujuh hari. Kartu bagikannya hanya ringkasan — skor dan jawabanmu tetap privat.</p>
+              <p class="pb-note" style="margin-top:8px">Ini bukan tes diagnosis dan bukan label selamanya. Hasilnya cermin kecenderunganmu saat ini — batas bisa dilatih, pelan-pelan, seperti otot.</p></div>
+            ${res ? `<p style="text-align:center;margin-top:14px"><span class="kd-status done">✓ Terakhir tes: kekuatan batas ${res.overall}/100 · ${kdDateLabel(saved.completedAt)}${hist.length > 1 ? ' · ' + hist.length + ' kali tes' : ''}</span></p>` : ''}
+            <div class="kd-actions">
+              <button type="button" class="kd-btn pb-btn" data-pb="start">${res ? 'Tes Lagi' : 'Mulai memetakan batasanku'}</button>
+              ${res ? '<button type="button" class="kd-btn kd-btn-ghost" data-pb="see-result">Lihat Hasil Terakhir</button>' : ''}
+            </div>
+            <div class="kd-attr"><strong>Tes orisinal ARUNIKA DIRI</strong> (Personal Boundaries Map) — disusun untuk refleksi diri, bukan instrumen klinis dan bukan diagnosis.</div>
+          </div>
+        </div>`;
+      }
+      function pbQuizHtml() {
+        const i = pbIdx, q = PB_QUESTIONS[i], area = PB_AREAS[q.a];
+        const pct = Math.round(i / PB_QUESTIONS.length * 100);
+        const opts = PB_SCALE.map(s => `<button type="button" class="ll-opt pb-opt${pbAnswers[i] === s.v ? ' sel' : ''}" data-pb-answer="${s.v}" role="radio" aria-checked="${pbAnswers[i] === s.v}"><span class="ll-num" aria-hidden="true">${'●'.repeat(s.v + 1)}</span><span>${escapeHtml(s.label)}<small>${escapeHtml(s.hint)}</small></span></button>`).join('');
+        return `<div class="kd-room">
+          <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+          <div class="kd-panel pb-panel" style="margin-top:14px">
+            <div class="kd-kicker pb-kicker">Kenali Diri · Peta Batas Diriku</div>
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px"><span class="kd-meta">Pertanyaan ${i + 1} dari ${PB_QUESTIONS.length}</span><span class="kd-meta">${pct}%</span></div>
+            <div class="kd-progress pb-progress" role="progressbar" aria-valuenow="${i + 1}" aria-valuemin="1" aria-valuemax="${PB_QUESTIONS.length}"><i style="width:${pct}%"></i></div>
+            <span class="pb-area-tag" style="background:${area.color}">Area ${escapeHtml(area.label)}</span>
+            <p class="kd-qtext">${escapeHtml(q.t)}</p>
+            <p class="kd-qhint pb-hint">Seberapa sulit bagimu mengatakan tidak dalam situasi seperti ini? Jawab sesuai kebiasaanmu selama ini, bukan jawaban yang menurutmu “seharusnya”.</p>
+            <div class="ll-opts" role="radiogroup" aria-label="Pilihan jawaban">${opts}</div>
+            <div class="kd-nav-row">
+              <button type="button" class="kd-back" data-pb="prev" ${i === 0 ? 'disabled style="opacity:.45"' : ''}>← Kembali</button>
+              <span class="kd-meta">Ketuk jawaban untuk lanjut</span>
+            </div>
+          </div>
+        </div>`;
+      }
+      function pbShareText(res) {
+        return 'Peta Batas Diriku — Personal Boundaries Map\n' +
+          'Batas terkuatku: ' + PB_AREAS[res.strong.k].label + '\n' +
+          'Area yang sedang kulatih: ' + PB_AREAS[res.weak.k].label + '\n' +
+          'Latihan kecilku minggu ini: ' + PB_PRACTICE[res.weak.k][0] + '\n' +
+          '— dari ARUNIKA DIRI, Kenali Diri';
+      }
+      function pbResultHtml() {
+        const saved = pbSaved(); const res = pbResultOf(saved);
+        if (!res) { kdScreen = 'pb-intro'; return pbIntroHtml(); }
+        const hist = pbHistory(saved);
+        const ovText = res.overall >= 70 ? 'Batasmu secara umum cukup kokoh. Kamu tahu kapan harus berhenti dan berani menyampaikannya.'
+          : res.overall >= 40 ? 'Batasmu ada, tapi di beberapa area masih mudah goyah — terutama saat berhadapan dengan orang terdekat. Di situlah latihan kecilmu paling terasa manfaatnya.'
+          : 'Batasmu saat ini sering jebol di banyak area. Itu bukan kegagalan; itu tanda kamu selama ini banyak memberi. Pelan-pelan kita latih.';
+        const bars = res.ranked.map(x => `<div class="pb-bar-row"><div class="pb-bar-head"><span>${escapeHtml(PB_AREAS[x.k].label)}</span><span>${x.score} / 100</span></div><div class="pb-track"><span class="pb-fill" data-pb-w="${x.score}" style="background:${PB_AREAS[x.k].color}"></span></div></div>`).join('');
+        const pats = pbPatterns(res).map(p => `<div class="pb-pattern"><h4>${escapeHtml(p.t)}</h4><p>${escapeHtml(p.d)}</p></div>`).join('');
+        const scripts = res.ranked.slice(-3).reverse().map(x => PB_SCRIPTS[x.k].map(s => `<div class="pb-script"><div class="pb-where">Untuk area ${escapeHtml(PB_AREAS[x.k].label)}</div><blockquote>“${escapeHtml(s)}”</blockquote><button type="button" class="pb-copy" data-pb-copy="${escapeHtml(s)}">Salin kalimat</button></div>`).join('')).join('');
+        const days = PB_PRACTICE[res.weak.k].map((d, i) => `<li><span class="pb-d">${i + 1}</span><span><b>Hari ${i + 1}</b><span>${escapeHtml(d)}</span></span></li>`).join('');
+        const remOn = !!(saved.reminder && saved.reminder.enabled);
+        return `<div class="kd-room kd-room-wide">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+            <span class="kd-status done">✓ Selesai · ${kdDateLabel(saved.completedAt)}${hist.length > 1 ? ' · ' + hist.length + ' kali tes' : ''}</span>
+          </div>
+          <div class="kd-panel pb-panel" style="margin-top:14px">
+            <div class="kd-kicker pb-kicker" style="text-align:center">Kenali Diri · Peta Batas Diriku · Personal Boundaries Map</div>
+            <h2 class="kd-title" style="text-align:center">Inilah peta batasmu saat ini, ${escapeHtml(wsName())}</h2>
+            <div class="pb-score-band"><div class="pb-score-num">${res.overall}</div><div><h3>Kekuatan batas keseluruhan (dari 100)</h3><p>${escapeHtml(ovText)}</p></div></div>
+            <div class="pb-verdict">
+              <div class="pb-v strong"><small>Terkuat</small><b>${escapeHtml(PB_AREAS[res.strong.k].label)} · ${res.strong.score}</b><p>Kamu cukup kokoh dalam ${escapeHtml(PB_AREAS[res.strong.k].desc)}.</p></div>
+              <div class="pb-v weak"><small>Paling sering jebol</small><b>${escapeHtml(PB_AREAS[res.weak.k].label)} · ${res.weak.score}</b><p>Di sinilah latihan kecilmu dimulai: ${escapeHtml(PB_AREAS[res.weak.k].desc)}.</p></div>
+            </div>
+            <div class="pb-result-grid">
+              <div class="pb-box" style="min-width:0"><h3>Peta radar tujuh area</h3><p class="pb-note">Semakin jauh dari tengah, semakin kokoh batasmu di area itu.</p><div class="pb-radar">${pbRadarSvg(res)}</div></div>
+              <div class="pb-box" style="min-width:0"><h3>Rincian per area</h3><p class="pb-note">Diurutkan dari yang terkuat sampai yang paling perlu dijaga.</p>${bars}</div>
+            </div>
+            <div class="pb-box"><h3>Pola yang terlihat</h3><p class="pb-note">Bacaan lembut dari jawabanmu — bukan diagnosis, bukan label tetap.</p>${pats}</div>
+            <div class="pb-box"><h3>Kalimat menolak yang sopan, siap pakai</h3>
+              <p class="pb-note">Untuk tiga area yang paling sering jebol. Salin, simpan, dan pakai apa adanya — atau ubah dengan bahasamu sendiri.</p>${scripts}</div>
+            <div class="pb-box"><h3>Latihan kecil 7 hari · fokus ${escapeHtml(PB_AREAS[res.weak.k].label)}</h3>
+              <p class="pb-note">Satu langkah mungil per hari. Tidak perlu sempurna; yang penting berani mencoba.</p>
+              <ul class="pb-days">${days}</ul></div>
+            <div class="pb-action-grid">
+              <button type="button" class="pb-action" data-pb="reminder" aria-pressed="${remOn}"><span class="pb-ic" aria-hidden="true">🔔</span><span><b>${remOn ? 'Pengingat latihan menyala' : 'Ingatkan saya'}</b><span>${remOn ? 'Pengingat lembut pukul 07.00 tiap pagi selama 7 hari sejak diaktifkan — ketuk untuk mematikan. Mengikuti pengaturan pengingatmu.' : 'Pengingat lembut pukul 07.00 tiap pagi untuk latihan hari itu, selama 7 hari. Mengikuti pengaturan pengingatmu.'}</span></span></button>
+              <button type="button" class="pb-action terra" data-pb="penutup"><span class="pb-ic" aria-hidden="true">🌙</span><span><b>Tulis di Penutup Hari</b><span>Catat satu momen hari ini saat kamu menjaga — atau belajar menjaga — batasmu.</span></span></button>
+            </div>
+            <div class="ws-privacy"><span aria-hidden="true">🔒</span><span><b>Ringkasan saja yang dibagikan.</b> Kartu bagikan hanya memuat batas terkuat, area yang sedang dilatih, dan latihan minggu ini. Skor rinci, jawaban, dan pola lengkapmu tetap privat.</span></div>
+            <div class="kd-actions">
+              <button type="button" class="kd-btn pb-btn" data-pb="share">✨ Bagikan Ringkasan</button>
+              <button type="button" class="kd-btn kd-btn-ghost" data-pb="start">Tes Lagi</button>
+              <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
+            </div>
+            <div class="kd-danger-row">
+              <button type="button" class="kd-btn kd-btn-danger" data-pb="delete">Hapus Hasil &amp; Riwayat</button>
+            </div>
+            <div class="kd-attr">Peta Batas Diriku (Personal Boundaries Map) adalah tes orisinal ARUNIKA DIRI untuk refleksi diri — bukan instrumen klinis, bukan diagnosis, dan bukan label yang mengikat.</div>
+          </div>
+        </div>`;
+      }
+      function pbFinish() {
+        const prev = pbHistory(pbSaved());
+        const now = new Date().toISOString();
+        const res = pbResultOf({ answers: pbAnswers.slice() });
+        const entry = { answers: pbAnswers.slice(), scores: res.scores, overall: res.overall, completedAt: now };
+        if (!state.kenaliDiri || typeof state.kenaliDiri !== 'object') state.kenaliDiri = {};
+        const old = pbSaved();
+        state.kenaliDiri.petaBatas = {
+          version: 1, format: 'peta-batas-30',
+          answers: entry.answers.slice(), scores: res.scores, overall: res.overall, completedAt: now,
+          history: [...prev, entry].slice(-52),
+          reminder: (old && old.reminder) ? old.reminder : null
+        };
+        saveState(); wsSaveRetry();
+        kdScreen = 'pb-result';
+        renderCurrentView();
+        showToast('Peta batasmu tersimpan 🧭', 'celebrate');
+      }
+      async function pbCopyText(text, okMsg) {
+        try { await navigator.clipboard.writeText(text); showToast(okMsg); }
+        catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast(okMsg); }
+          catch (e2) { showToast('Belum bisa menyalin otomatis — salin manual dari kotaknya ya.', 'error'); }
+          ta.remove();
+        }
+      }
+      function pbDrawShareCard(canvas, res) {
+        const W = 1080, H = 1920;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#7a3b22'); grad.addColorStop(0.45, '#c65d3b');
+        grad.addColorStop(0.8, '#147a74'); grad.addColorStop(1, '#0e5f5a');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        const glow = ctx.createRadialGradient(W / 2, 340, 30, W / 2, 340, 560);
+        glow.addColorStop(0, 'rgba(255,233,176,0.5)'); glow.addColorStop(1, 'rgba(255,233,176,0)');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(W / 2, 340, 560, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffe9b0'; ctx.font = '800 34px system-ui, sans-serif';
+        ctx.fillText('🌿  A R U N I K A   D I R I', W / 2, 150);
+        ctx.font = '800 31px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
+        ctx.fillText('K E N A L I   D I R I', W / 2, 212);
+        ctx.font = '112px system-ui, sans-serif'; ctx.fillText('🧭', W / 2, 395);
+        ctx.fillStyle = '#ffffff'; ctx.font = '800 78px Georgia, serif';
+        ctx.fillText('Peta Batas Diriku', W / 2, 520);
+        ctx.font = '800 34px system-ui, sans-serif'; ctx.fillStyle = '#ffe9b0';
+        ctx.fillText('Personal Boundaries Map', W / 2, 582);
+        const rows = [
+          ['Batas terkuatku', PB_AREAS[res.strong.k].label],
+          ['Area yang sedang kulatih', PB_AREAS[res.weak.k].label],
+          ['Latihan kecilku minggu ini', PB_PRACTICE[res.weak.k][0]]
+        ];
+        let by = 730;
+        rows.forEach(([label, value]) => {
+          ctx.fillStyle = 'rgba(60,26,14,0.42)';
+          ctx.beginPath(); ctx.roundRect(105, by - 62, 870, 196, 24); ctx.fill();
+          ctx.font = '800 30px system-ui, sans-serif'; ctx.fillStyle = '#ffe9b0';
+          ctx.fillText(label.toUpperCase(), W / 2, by);
+          ctx.font = '800 44px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
+          const lines = wrapCanvasText(ctx, value, 800).slice(0, 2);
+          lines.forEach((line, i) => ctx.fillText(line, W / 2, by + 58 + i * 52));
+          by += 238;
+        });
+        ctx.font = '700 31px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
+        wrapCanvasText(ctx, 'Batas bukan dinding — ia garis lembut yang menjaga waktu, tenaga, dan perasaanku tetap milikku.', 850).slice(0, 3)
+          .forEach((line, i) => ctx.fillText(line, W / 2, by + 36 + i * 46));
+        ctx.font = '700 30px system-ui, sans-serif';
+        ctx.fillText('Kenali dirimu di ARUNIKA DIRI · menu Kenali Diri', W / 2, 1825);
+        canvas.dataset.pbShareReady = '1';
+        return canvas;
+      }
+      function pbOpenShareCard() {
+        const res = pbResultOf(pbSaved());
+        if (!res) return;
+        document.getElementById('shareCardScrim')?.remove();
+        const scrim = document.createElement('div');
+        scrim.id = 'shareCardScrim';
+        scrim.innerHTML = `<div id="shareCardSheet" role="dialog" aria-modal="true" aria-label="Kartu Bagikan Peta Batas Diriku">
+          <div class="sc-grab"></div>
+          <h4>🧭 Kartu Bagikan Ringkasan</h4>
+          <p>Kartu story 9:16 berisi ringkasan saja — tanpa skor, tanpa jawaban, tanpa pola lengkap. Periksa dulu sebelum mengirim ya.</p>
+          <canvas id="shareCardCanvas" width="1080" height="1920" aria-label="Pratinjau kartu bagikan Peta Batas Diriku"></canvas>
+          <div class="sc-actions">
+            <button type="button" id="pbShareShare" class="sc-primary">Bagikan</button>
+            <button type="button" id="pbShareSave" class="sc-secondary">Simpan PNG</button>
+            <button type="button" id="pbShareCopy" class="sc-secondary">Salin Teks</button>
+            <button type="button" id="pbShareClose" class="sc-secondary">Tutup</button>
+          </div>
+        </div>`;
+        document.body.appendChild(scrim);
+        const canvas = scrim.querySelector('#shareCardCanvas');
+        pbDrawShareCard(canvas, res);
+        const toBlob = () => new Promise(r => canvas.toBlob(r, 'image/png'));
+        const download = async () => {
+          const blob = await toBlob(); if (!blob) return false;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `arunika-peta-batas-${toDateKey()}.png`;
+          a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          return true;
+        };
+        scrim.querySelector('#pbShareSave').addEventListener('click', async () => {
+          if (await download()) showToast('Kartu ringkasanmu tersimpan sebagai PNG. 🧭');
+        });
+        scrim.querySelector('#pbShareCopy').addEventListener('click', () => pbCopyText(pbShareText(res), 'Ringkasan tersalin — detail hasilmu tetap privat.'));
+        scrim.querySelector('#pbShareShare').addEventListener('click', async () => {
+          try {
+            const blob = await toBlob();
+            const file = blob ? new File([blob], 'arunika-peta-batas.png', { type: 'image/png' }) : null;
+            if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: 'ARUNIKA DIRI — Peta Batas Diriku', text: pbShareText(res) });
+            } else if (await download()) {
+              showToast('Perangkat ini belum mendukung bagikan langsung — kartu diunduh sebagai PNG. 🧭');
+            }
+          } catch (e) { if (!e || e.name !== 'AbortError') showToast('Kartu belum bisa dibagikan. Coba Simpan PNG ya.', 'error'); }
+        });
+        const close = () => scrim.remove();
+        scrim.querySelector('#pbShareClose').addEventListener('click', close);
+        scrim.addEventListener('click', e => { if (e.target === scrim) close(); });
+      }
+      function bindPetaBatasEvents(main) {
+        main.querySelectorAll('[data-pb-answer]').forEach(el => el.addEventListener('click', () => {
+          pbAnswers[pbIdx] = Number(el.dataset.pbAnswer);
+          main.querySelectorAll('[data-pb-answer]').forEach(o => {
+            const on = o === el;
+            o.classList.toggle('sel', on);
+            o.classList.toggle('ll-pop', on && !kdReduced());
+            o.setAttribute('aria-checked', String(on));
+          });
+          clearTimeout(pbAdvTimer);
+          pbAdvTimer = setTimeout(() => {
+            if (pbIdx >= PB_QUESTIONS.length - 1) pbFinish();
+            else { pbIdx++; renderCurrentView(); }
+          }, kdReduced() ? 60 : 300);
+        }));
+        main.querySelectorAll('[data-pb-copy]').forEach(el => el.addEventListener('click', () =>
+          pbCopyText(el.dataset.pbCopy, 'Kalimat tersalin — siap ditempel di chat.')));
+        main.querySelectorAll('[data-pb]').forEach(el => el.addEventListener('click', () => {
+          const act = el.dataset.pb;
+          if (act === 'open') { kdScreen = pbResultOf(pbSaved()) ? 'pb-result' : 'pb-intro'; renderCurrentView(); }
+          else if (act === 'see-result') { kdScreen = 'pb-result'; renderCurrentView(); }
+          else if (act === 'start') { pbAnswers = new Array(30).fill(null); pbIdx = 0; kdScreen = 'pb-quiz'; renderCurrentView(); }
+          else if (act === 'prev') { clearTimeout(pbAdvTimer); if (pbIdx > 0) { pbIdx--; renderCurrentView(); } }
+          else if (act === 'share') pbOpenShareCard();
+          else if (act === 'reminder') {
+            const saved = pbSaved(); const res = pbResultOf(saved);
+            if (!saved || !res) return;
+            if (saved.reminder && saved.reminder.enabled) {
+              saved.reminder = { ...saved.reminder, enabled: false };
+              saveState(); wsSaveRetry(); renderCurrentView();
+              showToast('Pengingat latihan batas dimatikan.');
+            } else {
+              saved.reminder = {
+                enabled: true, area: res.weak.k, time: '07:00',
+                startDate: toDateKey(), days: 7,
+                practice: PB_PRACTICE[res.weak.k].slice()
+              };
+              saveState(); wsSaveRetry(); renderCurrentView();
+              showToast('Pengingat latihan menyala 🔔 Pukul 07.00 tiap pagi selama 7 hari.');
+            }
+          }
+          else if (act === 'penutup') {
+            openShutdownModal();
+            const g = document.getElementById('sdGratitudeInput');
+            if (g) {
+              if (!g.value) g.value = 'Hari ini batas yang kujaga: ';
+              setTimeout(() => { try { g.focus(); g.setSelectionRange(g.value.length, g.value.length); } catch (e) {} }, 80);
+            }
+            showToast('Tulis momen menjaga batasmu hari ini di Penutup Hari 🌙');
+          }
+          else if (act === 'delete') {
+            askConfirm('Hapus Hasil Peta Batas Diriku', 'Peta, jawaban, riwayat, dan pengingat latihan akan dihapus dari perangkat dan akunmu. Kamu bisa tes lagi kapan saja.', () => {
+              if (state.kenaliDiri) delete state.kenaliDiri.petaBatas;
+              saveState(); wsSaveRetry();
+              kdScreen = 'gallery';
+              renderCurrentView();
+              showToast('Hasil Peta Batas Diriku dihapus.');
+            });
+          }
+        }));
+        if (kdScreen === 'pb-result') {
+          document.querySelectorAll('[data-pb-w]').forEach(el => {
+            const w = el.dataset.pbW + '%';
+            if (kdReduced()) { el.style.width = w; return; }
+            requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = w; }));
+          });
+        }
+      }
+
       function bindBigFiveEvents(main) {
         main.querySelectorAll('[data-bf-answer]').forEach(el => el.addEventListener('click', () => {
           bfAnswers[bfIdx] = Number(el.dataset.bfAnswer);
@@ -17570,6 +18149,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         bindLoveLangEvents(main);
         bindBigFiveEvents(main);
         bindWhoScsEvents(main);
+        bindPetaBatasEvents(main);
         if (kdScreen === 'gallery') {
           const fine = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);
           main.querySelectorAll('.kdg-card').forEach(card => {
@@ -17604,13 +18184,14 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
               } else if (open === 'bigfive') { kdScreen = bfResultOf(bfSaved()) ? 'bf-result' : 'bf-intro'; renderCurrentView(); }
               else if (open === 'who') { kdScreen = who5ResultOf(who5Saved()) ? 'who-result' : 'who-intro'; renderCurrentView(); }
               else if (open === 'scs') { kdScreen = scsResultOf(scsSaved()) ? 'scs-result' : 'scs-intro'; renderCurrentView(); }
+              else if (open === 'batas') { kdScreen = pbResultOf(pbSaved()) ? 'pb-result' : 'pb-intro'; renderCurrentView(); }
             });
           });
         }
         main.querySelectorAll('[data-kd]').forEach(el => el.addEventListener('click', () => {
           const act = el.dataset.kd;
           if (act === 'open-ritme') { kdScreen = kdResultOf(kdSaved()) ? 'result' : 'intro'; renderCurrentView(); }
-          else if (act === 'back-gallery') { clearTimeout(kdAdvTimer); clearTimeout(llAdvTimer); clearTimeout(bfAdvTimer); clearTimeout(who5AdvTimer); clearTimeout(scsAdvTimer); kdScreen = 'gallery'; renderCurrentView(); }
+          else if (act === 'back-gallery') { clearTimeout(kdAdvTimer); clearTimeout(llAdvTimer); clearTimeout(bfAdvTimer); clearTimeout(who5AdvTimer); clearTimeout(scsAdvTimer); clearTimeout(pbAdvTimer); kdScreen = 'gallery'; renderCurrentView(); }
           else if (act === 'see-result') { kdScreen = 'result'; renderCurrentView(); }
           else if (act === 'start') {
             kdAnswers = new Array(19).fill(null);
@@ -18423,6 +19004,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 })();
 </script>
 
+<!-- v2.35 Kenali Diri tes keenam Peta Batas Diriku (Personal Boundaries Map, tes orisinal ARUNIKA): 30 situasi 7 area, radar/batang terkuat-terjebol, pola lembut, kalimat menolak siap salin, latihan 7 hari + pengingat pukul 07.00, Penutup Hari, kartu bagikan ringkasan saja; hasil+jawaban+riwayat di state.kenaliDiri.petaBatas (sinkron+cadangan); galeri 6 kartu sama tinggi progres x/6; aditif, animasi terlindung tidak diubah. -->
 <!-- v2.34 Kenali Diri lengkap 5 tes: Cek Kesejahteraan WHO-5 resmi 5 butir (skor 0-100, rincian butir, tren riwayat, langkah kecil) + Welas Asih pada Diri Self-Compassion Scale penuh 26 butir Neff (total, 3 pilar, 6 subskala, saran pilar terlemah, Peluk Diri/Bernapas); privat tanpa kartu bagikan, bukan diagnosis; hasil+jawaban+riwayat di state.kenaliDiri (sinkron+cadangan); aditif, animasi terlindung tidak diubah. -->
 <!-- v2.33 Micro Animation Paket C — Pemanis (tanpa logo login terbit).
      Aditif saja: tidak mengubah emotikon/animasi lama (mbEmptyBob, jarShake,

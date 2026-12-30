@@ -4019,6 +4019,8 @@
       let weeklyOffset = 0;
       let monthlyOffset = 0;
       let backupBannerDismissed = false;
+      let backupBannerShownThisSession = false;
+      const BACKUP_BANNER_QUIET_MS = 30 * 86400000; // v2.14: pengingat cadangan paling sering sebulan sekali
       let breathMode = 'box';
       let breathTimer = null;
       let breathRunning = false;
@@ -4943,8 +4945,19 @@
             ${(() => {
               const lastIso = state.profile?.lastBackupAt;
               const daysSince = lastIso ? Math.floor((Date.now() - new Date(lastIso).getTime()) / 86400000) : null;
-              const needBackup = !!state.profile?.onboarded && !backupBannerDismissed && (daysSince === null || isNaN(daysSince) || daysSince >= 7);
+              const snoozedUntilMs = Date.parse(state.profile?.backupBannerSnoozedUntil || '');
+              const bannerSnoozed = !isNaN(snoozedUntilMs) && snoozedUntilMs > Date.now();
+              const needBackup = !!state.profile?.onboarded && !backupBannerDismissed && (backupBannerShownThisSession || (!bannerSnoozed && (daysSince === null || isNaN(daysSince) || daysSince >= 30)));
               if (!needBackup) return '';
+              if (!backupBannerShownThisSession) {
+                // v2.14: tampil sekali, lalu diam 30 hari walau diabaikan/dimuat ulang.
+                // Tetap terlihat selama sesi ini agar pengguna sempat bertindak.
+                backupBannerShownThisSession = true;
+                if (!state.profile) state.profile = {};
+                state.profile.backupBannerShownAt = new Date().toISOString();
+                state.profile.backupBannerSnoozedUntil = new Date(Date.now() + BACKUP_BANNER_QUIET_MS).toISOString();
+                saveState();
+              }
               return `
                 <div class="rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 border text-xs" style="background: rgba(243,198,110,0.14); border-color: rgba(201,154,78,0.38); color: var(--text);">
                   <div class="flex items-center gap-2 min-w-0">
@@ -10520,7 +10533,16 @@
 
         if (view === 'home') {
           document.getElementById('homeQuickBackupBtn')?.addEventListener('click', () => { exportBackupJson(); renderCurrentView(); });
-          document.getElementById('homeDismissBackupBtn')?.addEventListener('click', () => { backupBannerDismissed = true; renderCurrentView(); });
+          document.getElementById('homeDismissBackupBtn')?.addEventListener('click', () => {
+            backupBannerDismissed = true;
+            backupBannerShownThisSession = false;
+            if (!state.profile) state.profile = {};
+            state.profile.backupBannerDismissedAt = new Date().toISOString();
+            state.profile.backupBannerSnoozedUntil = new Date(Date.now() + BACKUP_BANNER_QUIET_MS).toISOString();
+            saveState();
+            renderCurrentView();
+            showToast('Baik, pengingat cadangan ditunda 30 hari.');
+          });
           document.getElementById('homeBreathBtn')?.addEventListener('click', openBreathingModal);
           document.getElementById('homeShutdownBtn')?.addEventListener('click', openShutdownModal);
           document.getElementById('homeKioskBtn')?.addEventListener('click', openKioskOverlay);
@@ -11609,6 +11631,9 @@
           });
           document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
             state.profile.lastBackupAt = new Date().toISOString();
+            state.profile.backupBannerSnoozedUntil = new Date(Date.now() + BACKUP_BANNER_QUIET_MS).toISOString();
+            backupBannerDismissed = true;
+            backupBannerShownThisSession = false;
             saveState();
             const a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([JSON.stringify(v2ExportableState(), null, 2)], { type: 'application/json' }));
@@ -11747,6 +11772,9 @@
       function exportBackupJson() {
         if (!state.profile) state.profile = {};
         state.profile.lastBackupAt = new Date().toISOString();
+        state.profile.backupBannerSnoozedUntil = new Date(Date.now() + BACKUP_BANNER_QUIET_MS).toISOString();
+        backupBannerDismissed = true;
+        backupBannerShownThisSession = false;
         saveState();
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([JSON.stringify(v2ExportableState(), null, 2)], { type: 'application/json' }));

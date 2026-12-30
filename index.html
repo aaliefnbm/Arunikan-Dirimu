@@ -8883,7 +8883,7 @@
         `;
       }
 
-      // ======================== PANDUAN PENGGUNAAN (v2.37) ========================
+      // ======================== PANDUAN PENGGUNAAN (v2.38) ========================
       window.guideSearch = function (q) {
         q = (q || '').trim().toLowerCase();
         let shown = 0;
@@ -9024,14 +9024,14 @@
 
             ${sec('🪞', 'Kenali Diri — Enam Tes, pelan-pelan', `
               <div class="flex flex-wrap gap-2">${goto('kenali', 'Buka Kenali Diri')}</div>
-              <p>Galeri enam kartu tes; ketuk kartunya untuk masuk ke ruang tesnya. Ring di atas menunjukkan berapa tes yang sudah kamu selesaikan dari enam. Hasilmu tersimpan di akunmu, ikut sinkron dan cadangan, dan bisa kamu ulang atau hapus kapan saja. Ingat ya: semua hasil adalah <strong>kecenderungan saat ini untuk refleksi, bukan diagnosis dan bukan label selamanya</strong>. Kamu selalu lebih luas dari hasil tes mana pun.</p>
+              <p>Ada enam kartu tes di galeri; ketuk kartunya untuk masuk ke ruang tesnya. Ring di atas menunjukkan berapa tes yang sudah kamu selesaikan dari enam. Hasilmu tersimpan di akunmu, ikut sinkron dan cadangan, dan bisa kamu ulang atau hapus kapan saja. Ingat ya: semua hasil adalah <strong>kecenderungan saat ini untuk refleksi, bukan diagnosis dan bukan label selamanya</strong>. Kamu selalu lebih luas dari hasil tes mana pun.</p>
               ${grid2([
-                ['🦁 Ritme Hariku:', '19 pertanyaan jam biologis (adaptasi MEQ Horne & Östberg) + 3 pertanyaan tidur pendamping; hasil maskot Singa, Beruang, Serigala, atau Lumba-lumba (kerangka populer Michael Breus) dengan jendela fokus dan saran Penutup Hari yang bisa kamu terapkan.'],
-                ['💗 Cara Aku Merasa Diperhatikan:', '30 pasangan pilihan bahasa cinta (kerangka Gary Chapman) untuk pasangan, keluarga, atau teman; profil kelimanya dengan skor /12, panduan berbicara, dan kartu bagikan. Penelitian belum mendukung satu bahasa utama yang tetap, jadi bacalah sebagai profil, bukan vonis.'],
-                ['🧩 Profil Kepribadian Big Five:', '20 pernyataan sederhana (Mini-IPIP/IPIP); lima sisi Extraversion, Agreeableness, Conscientiousness, Neuroticism, Openness to Experience dengan persentase dan strategi kecil untukmu.'],
-                ['🌤️ Cek Kesejahteraan WHO-5:', 'tepat 5 butir resmi WHO tentang 2 minggu terakhirmu, skor 0–100, rincian tiap butir, grafik tren riwayat, dan satu langkah kecil. Privat, tanpa tombol bagikan. Skor rendah bukan vonis; bila terasa berat berkepanjangan, pertimbangkan bercerita ke orang tepercaya atau profesional — kamu tidak harus menanggungnya sendiri.'],
-                ['🫂 Welas Asih pada Diri:', 'Self-Compassion Scale penuh 26 butir (Neff); skor total, 3 pilar, 6 subskala, saran pilar terlemah, pintasan Peluk Diri dan Bernapas. Privat, tanpa kartu bagikan.'],
-                ['🧭 Peta Batas Diriku:', 'tes orisinal ARUNIKA, 30 situasi di 7 area (waktu, tenaga, uang, emosi, pekerjaan, keluarga, digital); peta radar, kalimat menolak sopan siap salin, latihan 7 hari dengan pengingat pagi opsional. Kartu bagikannya hanya ringkasan.']
+                ['🦁 Ritme Hariku:', '19 pertanyaan tentang jam biologismu (adaptasi MEQ Horne & Östberg) dan 3 pertanyaan pendamping tentang tidurmu; hasilnya maskot Singa, Beruang, Serigala, atau Lumba-lumba (kerangka populer Michael Breus), lengkap dengan jendela fokus dan saran Penutup Hari yang bisa kamu terapkan.'],
+                ['💗 Cara Aku Merasa Diperhatikan:', '30 pasangan pilihan tentang bahasa cintamu (kerangka Gary Chapman) untuk pasangan, keluarga, atau teman dekat; kamu akan melihat profil kelimanya dengan skor /12, panduan berbicara, dan kartu bagikan. Penelitian belum mendukung satu bahasa utama yang tetap, jadi bacalah sebagai profil untuk bercermin, bukan vonis.'],
+                ['🧩 Profil Kepribadian Big Five:', '20 pernyataan sederhana (Mini-IPIP/IPIP) untuk mengenal lima sisimu: Extraversion, Agreeableness, Conscientiousness, Neuroticism, dan Openness to Experience, lengkap dengan persentase dan strategi kecil untuk merawat dirimu.'],
+                ['🌤️ Cek Kesejahteraan WHO-5:', 'tepat 5 butir resmi WHO tentang 2 minggu terakhirmu; kamu akan melihat skor 0–100, rincian tiap butir, grafik tren riwayatmu, dan satu langkah kecil. Hasilnya privat, tanpa tombol bagikan. Skor rendah bukan vonis; bila terasa berat berkepanjangan, pertimbangkan bercerita ke orang tepercaya atau profesional — kamu tidak harus menanggungnya sendiri.'],
+                ['🫂 Welas Asih pada Diri:', 'Self-Compassion Scale penuh 26 butir (Neff) untuk melihat seberapa lembut kamu pada dirimu; ada skor total, 3 pilar, 6 subskala, saran untuk pilar yang paling bisa dilatih pelan-pelan, serta pintasan Peluk Diri dan Bernapas. Hasilnya privat, tanpa kartu bagikan.'],
+                ['🧭 Peta Batas Diriku:', 'Personal Boundaries Map, tes orisinal ARUNIKA dengan 30 situasi di 7 area (Waktu, Tenaga, Uang, Emosi, Pekerjaan, Keluarga, Digital); kamu akan membawa pulang peta radar, kalimat menolak sopan siap salin, dan latihan 7 hari dengan pengingat pagi opsional. Kartu bagikannya hanya ringkasan, peta lengkapnya tetap untukmu.']
               ])}`)}
 
             ${sec('⚙️', 'Pengaturan, Keamanan & Privasi — ruangmu, aturanmu', `
@@ -15581,7 +15581,7 @@
       /* ===== v2.16 komponen Ritme Hariku (data + skor + maskot) ===== */
       /* Ritme Hariku - terpasang v2.16 di menu Kenali Diri (ruang tes tersendiri, bukan Ruang Diri).
          Sumber: preview-ritme-hariku-maskot.html v2 yang disetujui.
-         Skor MEQ Horne & Ostberg (1976) adaptasi ARUNIKA, belum tervalidasi Indonesia,
+         Skor MEQ Horne & Ostberg (1976) adaptasi ARUNIKA dengan bahasa sederhana; belum divalidasi khusus di Indonesia,
          bukan kuis resmi Breus; maskot terinspirasi Breus The Power of When (2016).
          Pemetaan: 59-86 Singa, 42-58 Beruang, 16-41 Serigala;
          indeks tidur ringan 5-6/6 -> Lumba-lumba (skor/band tetap ditampilkan),
@@ -15598,21 +15598,21 @@
           hint:"Pilih jam kamu benar-benar memejamkan mata, bukan jam mulai rebahan.",
           bands:[[1260,5],[1335,4],[1470,3],[1545,2],[1620,1]] },
         { cat:"Alarm", type:"choice",
-          text:"Seberapa bergantung kamu pada alarm untuk bangun tepat waktu?",
+          text:"Seberapa perlu kamu dibantu alarm supaya bangun tepat waktu?",
           hint:"Pikirkan hari-hari biasa, bukan saat libur.",
-          options:[["Tidak bergantung sama sekali",4],["Sedikit bergantung",3],["Cukup bergantung",2],["Sangat bergantung",1]] },
+          options:[["Tidak perlu dibantu sama sekali",4],["Sedikit perlu dibantu",3],["Cukup perlu dibantu",2],["Sangat perlu dibantu",1]] },
         { cat:"Bangun pagi", type:"choice",
-          text:"Saat bangun di pagi hari, seberapa mudah kamu membuka mata dan beranjak dari tempat tidur?",
+          text:"Saat bangun di pagi hari, seberapa mudah kamu bangun dan beranjak dari kasur?",
           hint:"Nilai kebiasaanmu secara umum, bukan satu pagi tertentu.",
           options:[["Sangat sulit",1],["Cukup sulit",2],["Cukup mudah",3],["Sangat mudah",4]] },
         { cat:"30 menit pertama", type:"choice",
-          text:"Di 30 menit pertama setelah bangun, seberapa segar dan waspada rasamu?",
+          text:"Di 30 menit pertama setelah bangun, seberapa segar dan siaga rasamu?",
           hint:"Sebelum kopi atau teh pagi, ya.",
-          options:[["Sangat mengantuk, belum waspada",1],["Sedikit waspada",2],["Cukup waspada",3],["Sangat waspada",4]] },
+          options:[["Masih sangat mengantuk",1],["Sedikit siaga",2],["Cukup siaga",3],["Sangat siaga",4]] },
         { cat:"30 menit pertama", type:"choice",
           text:"Bagaimana selera makanmu di 30 menit pertama setelah bangun?",
-          hint:"Kalau sarapan tersedia, seberapa ingin kamu menyantapnya?",
-          options:[["Sangat buruk, tidak ingin makan",1],["Kurang baik",2],["Cukup baik",3],["Sangat baik, langsung lapar",4]] },
+          hint:"Kalau sarapan tersedia, seberapa ingin kamu makan?",
+          options:[["Tidak ingin makan sama sekali",1],["Kurang baik",2],["Cukup baik",3],["Sangat baik, langsung lapar",4]] },
         { cat:"30 menit pertama", type:"choice",
           text:"Di 30 menit pertama setelah bangun, tubuhmu biasanya terasa…",
           hint:"Rasa lelah atau segar secara keseluruhan.",
@@ -15622,15 +15622,15 @@
           hint:"Bandingkan dengan jam tidur di hari kerja atau kuliah.",
           options:[["Jarang atau tidak pernah lebih malam",4],["Kurang dari 1 jam lebih malam",3],["1–2 jam lebih malam",2],["Lebih dari 2 jam lebih malam",1]] },
         { cat:"Gerak pagi", type:"choice",
-          text:"Seorang teman mengajakmu olahraga berdua pukul 07.00–08.00. Performa fisikmu kira-kira…",
+          text:"Seorang teman mengajakmu olahraga berdua pukul 07.00–08.00. Tenagamu kira-kira akan terasa…",
           hint:"Anggap ini olahraga yang cukup menguras tenaga.",
-          options:[["Dalam kondisi terbaik",4],["Cukup baik",3],["Akan terasa berat",2],["Sangat berat",1]] },
+          options:[["Sedang prima-primanya",4],["Cukup baik",3],["Akan terasa berat",2],["Sangat berat",1]] },
         { cat:"Rasa lelah malam", type:"time", min:1200, max:1620, def:1380,
           text:"Di malam hari, mulai jam berapa kamu merasa lelah dan ingin tidur?",
           hint:"Jam ketika kantuk mulai terasa jelas, bukan sekadar ingin rebahan.",
           bands:[[1260,5],[1335,4],[1485,3],[1560,2],[1620,1]] },
         { cat:"Konsentrasi", type:"choice",
-          text:"Kamu harus mengikuti tes yang menuntut konsentrasi penuh selama 2 jam. Waktu yang kamu pilih?",
+          text:"Bayangkan kamu harus fokus penuh selama 2 jam. Jam berapa yang kamu pilih?",
           hint:"Pilih rentang saat pikiranmu paling tajam.",
           options:[["Pukul 08.00–10.00",6],["Pukul 11.00–13.00",4],["Pukul 15.00–17.00",2],["Pukul 19.00–21.00",0]] },
         { cat:"Tidur pukul 23.00", type:"choice",
@@ -15641,24 +15641,24 @@
           text:"Kamu terbangun lebih pagi dari biasanya dan hari itu bebas. Apa yang biasanya terjadi?",
           hint:"Pilih yang paling sering kamu alami.",
           options:[["Bangun dan tidak tidur lagi",4],["Mengantuk sebentar, lalu bangun",3],["Tidur lagi sampai jam biasa",2],["Tidur lagi dan bangun lebih siang dari biasanya",1]] },
-        { cat:"Jaga malam", type:"choice",
-          text:"Ada jaga malam pukul 04.00–06.00 dan besoknya kamu bebas. Strategi tidurmu?",
+        { cat:"Begadang jaga", type:"choice",
+          text:"Kamu harus begadang jaga pukul 04.00–06.00 dan besoknya kamu bebas. Bagaimana strategi tidurmu?",
           hint:"Pilih cara yang paling mungkin kamu lakukan.",
-          options:[["Tidak tidur sampai jaga selesai",1],["Tidur sebentar sebelum jaga, tidur lagi sesudahnya",2],["Tidur cukup sebelum jaga, tidur sebentar sesudahnya",3],["Semua tidur sebelum jaga dimulai",4]] },
+          options:[["Tidak tidur sampai tugas jaga selesai",1],["Tidur sebentar sebelum jaga, lalu tidur lagi sesudahnya",2],["Tidur cukup sebelum jaga, lalu tidur sebentar sesudahnya",3],["Semua tidur sebelum tugas jaga dimulai",4]] },
         { cat:"Kerja fisik", type:"choice",
           text:"Kamu harus melakukan pekerjaan fisik berat selama 2 jam. Waktu yang kamu pilih?",
           hint:"Pilih rentang saat tenagamu paling kuat.",
           options:[["Pukul 08.00–10.00",4],["Pukul 11.00–13.00",3],["Pukul 15.00–17.00",2],["Pukul 19.00–21.00",1]] },
         { cat:"Gerak malam", type:"choice",
-          text:"Kamu berolahraga keras pukul 22.00–23.00. Performa fisikmu kira-kira…",
+          text:"Kamu berolahraga keras pukul 22.00–23.00. Tenagamu kira-kira akan terasa…",
           hint:"Anggap ini olahraga yang cukup menguras tenaga.",
-          options:[["Dalam kondisi terbaik",1],["Cukup baik",2],["Akan terasa berat",3],["Sangat berat",4]] },
+          options:[["Sedang prima-primanya",1],["Cukup baik",2],["Akan terasa berat",3],["Sangat berat",4]] },
         { cat:"Jam kerja pilihan", type:"choice",
           text:"Kamu bebas menentukan 5 jam kerja per hari, termasuk waktu istirahat. Mulai jam berapa?",
           hint:"Pilih rentang mulai yang paling kamu sukai.",
           options:[["Mulai pukul 04.00–08.00",5],["Mulai pukul 08.00–09.00",4],["Mulai pukul 09.00–14.00",3],["Mulai pukul 14.00–17.00",2],["Mulai pukul 17.00–04.00",1]] },
-        { cat:"Puncak performa", type:"choice",
-          text:"Kapan kamu merasa paling prima, berada di puncak performa?",
+        { cat:"Puncak tenaga", type:"choice",
+          text:"Kapan kamu merasa paling prima dalam sehari?",
           hint:"Pilih rentang waktu terbaikmu dalam sehari.",
           options:[["Pukul 05.00–08.00",5],["Pukul 08.00–10.00",4],["Pukul 10.00–17.00",3],["Pukul 17.00–22.00",2],["Pukul 22.00–05.00",1]] },
         { cat:"Menurutmu sendiri", type:"choice",
@@ -15711,9 +15711,9 @@
           strength:"Keputusan dan pekerjaan tersulit paling enak kamu selesaikan sebelum orang lain benar-benar terjaga.",
           watch:"Energimu bisa menurun tajam di sore dan malam. Jangan memaksa begadang — besok pagimu yang membayar.",
           exp:[
-            ["Hari 1–2","<b>Amati.</b> Catat jam kamu paling segar dan jam kantuk mulai datang, tanpa mengubah apa pun."],
-            ["Hari 3–5","<b>Coba.</b> Taruh satu sesi fokus terpentingmu di jendela pagi, dan mulai Penutup Hari lebih awal."],
-            ["Hari 6–7","<b>Evaluasi.</b> Bandingkan rasa segar dan hasil kerjamu. Geser 30 menit bila perlu — ritmemu, aturanmu."]
+            ["Hari 1–2 · Amati","Catat jam kamu paling segar dan jam kantuk mulai datang, tanpa mengubah apa pun."],
+            ["Hari 3–5 · Coba","Taruh satu sesi fokus terpentingmu di jendela pagi, dan mulai Penutup Hari lebih awal."],
+            ["Hari 6–7 · Evaluasi","Bandingkan rasa segar dan hasil kerjamu. Geser 30 menit bila perlu — ritmemu, aturanmu."]
           ]
         },
         beruang: {
@@ -15725,9 +15725,9 @@
           strength:"Kamu paling mudah menyelaraskan diri dengan jadwal sekolah, kuliah, atau kerja yang umum.",
           watch:"Kantuk setelah makan siang itu nyata untukmu. Istirahat singkat atau jalan sebentar lebih membantu daripada kopi kedua.",
           exp:[
-            ["Hari 1–2","<b>Amati.</b> Catat jam bangun dan jam kantuk siangmu, tanpa mengubah apa pun."],
-            ["Hari 3–5","<b>Coba.</b> Bangun di jam yang sama tiap hari dan taruh fokus terpentingmu menjelang siang."],
-            ["Hari 6–7","<b>Evaluasi.</b> Rasakan bedanya di akhir pekan. Ritme tengah yang konsisten terasa jauh lebih ringan."]
+            ["Hari 1–2 · Amati","Catat jam bangun dan jam kantuk siangmu, tanpa mengubah apa pun."],
+            ["Hari 3–5 · Coba","Bangun di jam yang sama tiap hari dan taruh fokus terpentingmu menjelang siang."],
+            ["Hari 6–7 · Evaluasi","Rasakan bedanya di akhir pekan. Ritme tengah yang konsisten terasa jauh lebih ringan."]
           ]
         },
         serigala: {
@@ -15739,25 +15739,25 @@
           strength:"Sesi malam yang sepi adalah ruang terbaikmu untuk karya dan konsentrasi yang dalam.",
           watch:"Jadwal pagi yang dipaksakan bisa membuatmu seperti jet-lag tiap hari. Bila bisa, geser kewajiban beratmu lebih siang.",
           exp:[
-            ["Hari 1–2","<b>Amati.</b> Catat jam pikiranmu paling tajam di malam hari, tanpa mengubah apa pun."],
-            ["Hari 3–5","<b>Coba.</b> Lindungi satu jendela fokus malam dan ringankan tugas pagi harimu."],
-            ["Hari 6–7","<b>Evaluasi.</b> Jaga jam tidur dan bangun tetap konsisten, termasuk akhir pekan, lalu rasakan bedanya."]
+            ["Hari 1–2 · Amati","Catat jam pikiranmu paling tajam di malam hari, tanpa mengubah apa pun."],
+            ["Hari 3–5 · Coba","Lindungi satu jendela fokus malam dan ringankan tugas pagi harimu."],
+            ["Hari 6–7 · Evaluasi","Jaga jam tidur dan bangun tetap konsisten, termasuk akhir pekan, lalu rasakan bedanya."]
           ]
         },
         lumba: {
           name:"Lumba-lumba", en:"Dolphin", color:"#4a90c2",
           grad:"linear-gradient(165deg,#5b9bc4,#2f6d9e 58%,#173f5e)",
           tagline:"Tidurmu ringan dan mudah terusik — ritmemu butuh kelembutan ekstra.",
-          desc:"Jawabanmu menunjukkan tanda tidur yang ringan dan terpotong-potong mendominasi: mudah terbangun, sulit tidur lagi, atau pikiran berputar menjelang tidur. Skor MEQ-mu tetap kami tampilkan di bawah — Lumba-lumba adalah cara kami menyoroti pola tidurmu, bukan diagnosis.",
+          desc:"Jawabanmu menunjukkan tanda tidur yang ringan dan terpotong-potong mendominasi: mudah terbangun, sulit tidur lagi, atau pikiran berputar menjelang tidur. Skor MEQ-mu tetap kutampilkan apa adanya — Lumba-lumba adalah caraku menyoroti pola tidurmu, bukan diagnosis.",
           traits:["Tidur ringan, mudah terbangun","Pikiran aktif menjelang tidur","Energi naik-turun"],
           strength:"Kewaspadaanmu tinggi dan kamu cepat menangkap hal-hal kecil yang luput dari orang lain.",
           watch:"Kafein sore dan layar terang menjelang tidur paling terasa dampaknya untukmu. Ritual penutup yang panjang dan tenang adalah sahabatmu.",
           focus:"10.00–12.00", focusNote:"Blok fokus pendek 25–50 menit di tengah pagi biasanya paling ramah. Beri jeda gerak di antaranya, jangan dipaksa maraton.",
           penutup:"22.00", penutupNote:"Mulai meredup 60–90 menit sebelumnya: lampu hangat, layar menjauh, pikiran dituang ke jurnal.",
           exp:[
-            ["Hari 1–2","<b>Amati.</b> Catat jam kamu terbangun di malam hari dan apa yang membangunkannya."],
-            ["Hari 3–5","<b>Coba.</b> Penutup Hari pukul 22.00 dengan ritual meredup 60 menit, dan kafein terakhir sebelum pukul 14.00."],
-            ["Hari 6–7","<b>Evaluasi.</b> Bandingkan rasa segar pagimu. Bila tidur tetap sangat mengganggu, pertimbangkan bercerita ke tenaga kesehatan."]
+            ["Hari 1–2 · Amati","Catat jam kamu terbangun di malam hari dan apa yang membangunkannya."],
+            ["Hari 3–5 · Coba","Penutup Hari pukul 22.00 dengan ritual meredup 60 menit, dan kafein terakhir sebelum pukul 14.00."],
+            ["Hari 6–7 · Evaluasi","Bandingkan rasa segar pagimu. Bila tidur tetap sangat mengganggu, pertimbangkan bercerita ke tenaga kesehatan."]
           ]
         }
       };
@@ -15978,7 +15978,7 @@
         return `<div class="kd-wrap">
           <div class="kdg-kicker">Kenali Diri</div>
           <h2 class="kd-title">Kenali pola dirimu, pelan-pelan</h2>
-          <p class="kd-sub">Tes-tes kecil untuk memahami ritme, perasaan, dan kepribadianmu. Jawab sejujurnya, tanpa buru-buru — hasilnya untuk refleksi, bukan untuk melabeli.</p>
+          <p class="kd-sub">Tes-tes kecil untuk memahami ritme, perasaan, dan kepribadianmu. Jawab sejujurnya, tanpa buru-buru — hasilnya untuk menemanimu bercermin, bukan untuk melabeli.</p>
           <div class="kdg-progress">
             <div class="kdg-ring" role="img" aria-label="${doneCount} dari 6 tes selesai">
               <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
@@ -16023,7 +16023,7 @@
                 <div class="kdg-ico" aria-hidden="true">🧭</div>
                 <div style="min-width:0"><h3>Profil Kepribadian</h3><p class="kdg-sub">Big Five · Mini-IPIP</p></div>
               </div>
-              <p class="kdg-desc">Lima sisi kepribadian yang membentuk caramu bersikap dan berelasi, digambarkan dengan bahasa yang sederhana dan ramah — tanpa menghakimi.</p>
+              <p class="kdg-desc">Lima sisi kepribadian yang membentuk caramu bersikap dan berelasi, digambarkan dengan bahasa sederhana dan ramah, tanpa menghakimi.</p>
               <div class="kdg-visual"><div class="kdg-chips" aria-hidden="true">${bfChips}</div></div>
               <div class="kdg-foot">
                 ${bfRes ? `<p class="kdg-result">🌟 ${escapeHtml(BF_DIMS[bfTop.dim].name)} ${bfTop.pct}% teratas</p>` : ''}
@@ -16036,7 +16036,7 @@
                 <div class="kdg-ico" aria-hidden="true">🌤️</div>
                 <div style="min-width:0"><h3>Cek Kesejahteraan</h3><p class="kdg-sub">WHO-5 Well-Being Index</p></div>
               </div>
-              <p class="kdg-desc">Lima pernyataan resmi tentang perasaanmu dalam 2 minggu terakhir — ceria, tenang, berenergi, segar saat bangun, dan tertarik pada keseharian. Skor 0–100 plus tren riwayatmu.</p>
+              <p class="kdg-desc">Lima pernyataan resmi tentang perasaanmu dalam 2 minggu terakhir — ceria, tenang, berenergi, segar saat bangun, dan tertarik pada keseharian. Skor 0–100 dan tren riwayatmu.</p>
               <div class="kdg-visual"><div class="kdg-mood" aria-hidden="true"><span>😞</span><span>😐</span><span>🙂</span><span>😊</span><span>🤩</span></div></div>
               <div class="kdg-foot">
                 ${whoRes ? `<p class="kdg-result">🌤️ Skor ${whoRes.score}/100 · ${escapeHtml(who5Band(whoRes.score)[0])}</p>` : ''}
@@ -16049,7 +16049,7 @@
                 <div class="kdg-ico" aria-hidden="true">🫂</div>
                 <div style="min-width:0"><h3>Welas Asih pada Diri</h3><p class="kdg-sub">Self-Compassion Scale · SCS 26 butir</p></div>
               </div>
-              <p class="kdg-desc">Seberapa lembut kamu memperlakukan diri sendiri saat sedang sulit? Tes penuh 26 butir ini memetakan Self-Kindness, Common Humanity, dan Mindfulness — lengkap dengan 6 subskala.</p>
+              <p class="kdg-desc">Seberapa lembut kamu memperlakukan diri sendiri saat sedang sulit? 26 pernyataan ini membantumu melihat Self-Kindness, Common Humanity, dan Mindfulness — lengkap dengan 6 subskalanya.</p>
               <div class="kdg-visual"><div class="kdg-chips" aria-hidden="true">${scsChips}</div></div>
               <div class="kdg-foot">
                 ${scsRes ? `<p class="kdg-result">🫂 Skor ${wsFmt(scsRes.total)}/5 · ${escapeHtml(scsBand(scsRes.total)[0])}</p>` : ''}
@@ -16097,7 +16097,7 @@
               ${res ? `<button type="button" class="kd-btn kd-btn-ghost" data-kd="see-result">Lihat Hasil Terakhir</button>` : ''}
             </div>
             <div class="kd-attr">
-              <strong>Tentang tes ini.</strong> Kerangka empat hewan ritme (Singa, Beruang, Serigala, Lumba-lumba) terinspirasi dari buku <em>The Power of When</em> karya Dr. Michael Breus (2016). Pertanyaannya adalah adaptasi ARUNIKA berbasis <em>Morningness–Eveningness Questionnaire</em> (MEQ) dari Horne &amp; Östberg (1976) — ini <strong>bukan kuis resmi Breus</strong> dan adaptasinya <strong>belum tervalidasi untuk Indonesia</strong>. Tiga pertanyaan pendamping tentang tidur adalah tambahan ARUNIKA dan tidak mengubah skor MEQ-mu. Hasilnya untuk refleksi diri, bukan diagnosis.
+              <strong>Tentang tes ini.</strong> Kerangka empat hewan ritme (Singa, Beruang, Serigala, Lumba-lumba) terinspirasi dari buku <em>The Power of When</em> karya Dr. Michael Breus (2016). Pertanyaannya adalah adaptasi ARUNIKA berbasis <em>Morningness–Eveningness Questionnaire</em> (MEQ) dari Horne &amp; Östberg (1976) — ini <strong>bukan kuis resmi Breus</strong>. Adaptasi ARUNIKA dengan bahasa sederhana; belum divalidasi khusus di Indonesia, jadi bacalah sebagai bahan refleksi, bukan diagnosis. Tiga pertanyaan pendamping tentang tidur adalah tambahan ARUNIKA dan tidak mengubah skor MEQ-mu.
             </div>
           </div>
         </div>`;
@@ -16234,7 +16234,7 @@
               : ''}
             <div class="kd-actions">
               ${saved.applied
-                ? `<button type="button" class="kd-btn" data-kd="unapply">Batalkan Terapan Saran</button>`
+                ? `<button type="button" class="kd-btn" data-kd="unapply">Batalkan Saran Ini</button>`
                 : `<button type="button" class="kd-btn" data-kd="apply">Terapkan Saran Ini</button>`}
               <button type="button" class="kd-btn kd-btn-ghost" data-kd="share">✨ Buat Kartu Bagikan</button>
             </div>
@@ -16243,7 +16243,7 @@
               <button type="button" class="kd-btn kd-btn-danger" data-kd="delete">Hapus Hasil</button>
               <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
             </div>
-            <div class="kd-attr">Kerangka hewan terinspirasi Dr. Michael Breus, <em>The Power of When</em> (2016); pertanyaan adaptasi ARUNIKA berbasis MEQ Horne &amp; Östberg (1976), bukan kuis resmi Breus dan belum tervalidasi untuk Indonesia. Hasil ini untuk refleksi diri, bukan diagnosis.</div>
+            <div class="kd-attr">Kerangka hewan terinspirasi Dr. Michael Breus, <em>The Power of When</em> (2016); pertanyaan adaptasi ARUNIKA berbasis MEQ Horne &amp; Östberg (1976), bukan kuis resmi Breus. Adaptasi ARUNIKA dengan bahasa sederhana; belum divalidasi khusus di Indonesia, jadi bacalah sebagai bahan refleksi, bukan diagnosis.</div>
           </div>
         </div>`;
       }
@@ -16414,15 +16414,15 @@ const LL_DIMS = {
     ask:"boleh lebih sering menyebutkan hal yang kamu hargai dariku?",
     guide:{
       say:["Ucapkan apresiasi yang spesifik, sebutkan usaha atau hal baik yang benar-benar terlihat.","Dengarkan sampai selesai sebelum menanggapi, supaya kata-katanya terasa diterima.","Beri semangat sebelum momen penting, bukan hanya setelah hasilnya bagus."],
-      act:["Kirim pesan singkat tak terduga di tengah hari.","Tulis catatan kecil dan selipkan di tempat yang akan ia temukan.","Sebutkan satu hal yang kamu syukuri darinya minggu ini."],
-      avoid:["Mengabaikan usaha yang sudah ia lakukan.","Pujian yang sama persis terus-menerus sampai terasa basa-basi.","Kritik disampaikan tanpa pengakuan apa pun atas usahanya."]}},
+      act:["Kirim pesan singkat tak terduga di tengah hari.","Tulis catatan kecil dan selipkan di tempat yang akan dia temukan.","Sebutkan satu hal yang kamu syukuri dari dia minggu ini."],
+      avoid:["Mengabaikan usaha yang sudah dia lakukan.","Pujian yang sama persis terus-menerus sampai terasa basa-basi.","Kritik disampaikan tanpa pengakuan apa pun atas usaha dia."]}},
   waktu:{name:"Quality Time", gloss:"Waktu Berkualitas", color:"#c2436b", bg:"#fbe3ec", color2:"#f2a7bb",
     short:"Hadir penuh, tanpa gangguan, walau sebentar.",
     feel:"Kehadiran yang utuh, walau singkat, terasa jauh lebih berarti daripada lama tapi terpecah.",
     script:"kita punya waktu berdua yang utuh tanpa gangguan ponsel",
     ask:"boleh kita sisihkan waktu khusus berdua minggu ini, walau sebentar?",
     guide:{
-      say:["Ajak percakapan yang fokus, satu lawan satu, tanpa menyela.","Jadwalkan waktu khusus dan tepati seperti janji penting.","Tanyakan kabarnya dan benar-benar dengarkan jawabannya."],
+      say:["Ajak percakapan yang fokus, satu lawan satu, tanpa menyela.","Jadwalkan waktu khusus dan tepati seperti janji penting.","Tanyakan kabar dia dan benar-benar dengarkan jawabannya."],
       act:["Jalan santai berdua tanpa agenda lain.","Buat ritual kecil bersama, misalnya ngopi atau masak bareng.","Sisihkan 15 menit ngobrol sebelum tidur tanpa layar."],
       avoid:["Terus menatap ponsel saat sedang bersama.","Membatalkan rencana berdua berulang kali.","Lama tidak punya waktu khusus, hanya bertemu sambil lalu."]}},
   hadiah:{name:"Receiving Gifts", gloss:"Hadiah Kecil", color:"#c85a76", bg:"#fbe7ec", color2:"#eda9bc",
@@ -16431,9 +16431,9 @@ const LL_DIMS = {
     script:"kamu mengingat hal kecil yang kusukai dan menjadikannya tanda perhatian",
     ask:"boleh sesekali mengejutkanku dengan hal kecil yang kamu tahu kusukai?",
     guide:{
-      say:["Tunjukkan bahwa kamu mengingat kesukaannya, sekecil apa pun.","Jadikan hari yang penting baginya terasa diprioritaskan.","Terima pemberiannya dengan hangat dan ucapkan terima kasih yang tulus."],
-      act:["Bawakan makanan atau minuman kesukaannya tanpa diminta.","Siapkan tanda perhatian kecil di hari penting baginya.","Simpan daftar hal yang ia sukai agar mudah mengejutkannya."],
-      avoid:["Berulang kali lupa momen yang penting baginya.","Memberi asal-asalan tanpa memikirkan kesukaannya.","Meremehkan atau menerima pemberian dengan datar."]}},
+      say:["Tunjukkan bahwa kamu mengingat kesukaan dia, sekecil apa pun.","Jadikan hari yang penting bagi dia terasa diprioritaskan.","Terima pemberian dia dengan hangat dan ucapkan terima kasih yang tulus."],
+      act:["Bawakan makanan atau minuman kesukaan dia tanpa diminta.","Siapkan tanda perhatian kecil di hari penting bagi dia.","Simpan daftar hal yang dia sukai agar mudah mengejutkan dia."],
+      avoid:["Berulang kali lupa momen yang penting bagi dia.","Memberi asal-asalan tanpa memikirkan kesukaan dia.","Meremehkan atau menerima pemberian dengan datar."]}},
   bantuan:{name:"Acts of Service", gloss:"Bantuan Nyata", color:"#9c4a72", bg:"#f3e2ec", color2:"#cf8fab",
     short:"Beban yang diringankan lewat tindakan konkret.",
     feel:"Bantuan yang benar-benar meringankan terasa sebagai kepedulian yang nyata.",
@@ -16441,17 +16441,17 @@ const LL_DIMS = {
     ask:"boleh membantuku menyelesaikan satu urusan yang sedang memberatkan minggu ini?",
     guide:{
       say:["Tawarkan bantuan yang konkret, bukan sekadar \u201Ckabari saja kalau butuh\u201D.","Tanyakan bagian mana yang paling memberatkan untuk diringankan.","Sampaikan keinginan membantu untuk meringankan, bukan mengambil alih."],
-      act:["Selesaikan satu tugas kecil yang selama ini tertunda baginya.","Siapkan makanan atau urus keperluan saat ia terlihat lelah.","Tepati janji bantuan sampai tuntas, sekecil apa pun."],
-      avoid:["Berjanji membantu lalu tidak menepatinya.","Menunggu diminta berulang kali padahal beban terlihat jelas.","Membantu sambil mengungkit-ungkit jasanya."]}},
+      act:["Selesaikan satu tugas kecil yang selama ini tertunda bagi dia.","Siapkan makanan atau urus keperluan saat dia terlihat lelah.","Tepati janji bantuan sampai tuntas, sekecil apa pun."],
+      avoid:["Berjanji membantu lalu tidak menepati janji itu.","Menunggu diminta berulang kali padahal beban terlihat jelas.","Membantu sambil mengungkit-ungkit jasa dia."]}},
   sentuhan:{name:"Physical Touch", gloss:"Sentuhan Fisik", color:"#8e3a5b", bg:"#f0dde6", color2:"#bd7d9b",
     short:"Kedekatan hangat lewat sentuhan yang nyaman dan diizinkan.",
     feel:"Sentuhan yang hangat dan sesuai kenyamananmu membuatmu merasa dekat dan aman.",
     script:"ada kedekatan fisik yang hangat dan nyaman, seperti pelukan atau genggaman",
     ask:"boleh lebih sering memeluk atau menggenggam tanganku saat kita bertemu?",
     guide:{
-      say:["Tanyakan sentuhan seperti apa yang membuatnya nyaman.","Tunjukkan kehangatan lewat bahasa tubuh, tatapan, dan kedekatan.","Hormati batasnya, sentuhan selalu dengan izin dan kenyamanan."],
-      act:["Peluk hangat saat bertemu dan berpisah.","Genggam tangan atau tepuk bahu saat ia bercerita.","Duduk berdekatan saat mengobrol santai."],
-      avoid:["Mengabaikan kebutuhan kedekatan fisiknya.","Sentuhan tanpa izin atau saat ia sedang tidak nyaman.","Menarik diri dan menjauh tanpa penjelasan."]}}
+      say:["Tanyakan sentuhan seperti apa yang membuat dia nyaman.","Tunjukkan kehangatan lewat bahasa tubuh, tatapan, dan kedekatan.","Hormati batas dia, sentuhan selalu dengan izin dan kenyamanan."],
+      act:["Peluk hangat saat bertemu dan berpisah.","Genggam tangan atau tepuk bahu saat dia bercerita.","Duduk berdekatan saat mengobrol santai."],
+      avoid:["Mengabaikan kebutuhan kedekatan fisik dia.","Sentuhan tanpa izin atau saat dia sedang tidak nyaman.","Menarik diri dan menjauh tanpa penjelasan."]}}
 };
 const LL_ORDER = ["kata","waktu","hadiah","bantuan","sentuhan"];
 
@@ -16533,7 +16533,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
             <div class="ll-heart" aria-hidden="true">💗</div>
             <div class="kd-kicker ll-kicker" style="text-align:center">Kenali Diri · Bahasa Cinta</div>
             <h2 class="kd-title" style="text-align:center">Cara Aku Merasa Diperhatikan</h2>
-            <p class="kd-sub" style="margin:0 auto;text-align:center">Setiap orang merasa diperhatikan dengan cara yang berbeda. Lewat 30 pasangan pilihan, kenali cara mana saja yang paling mengena untukmu — tiap cara diadu langsung melawan cara lain, jadi hasilnya rinci. Lalu pelajari cara menyampaikannya.</p>
+            <p class="kd-sub" style="margin:0 auto;text-align:center">Setiap orang merasa diperhatikan dengan cara yang berbeda. Lewat 30 pasangan pilihan, kenali cara mana saja yang paling mengena untukmu — tiap cara dipertemukan langsung dengan cara lain, jadi hasilnya rinci. Lalu pelajari cara menyampaikannya.</p>
             <div class="kd-chips" style="justify-content:center">
               <span class="kd-chip" style="background:rgba(217,79,112,.12);color:#7e1f45;border-color:rgba(217,79,112,.3)">30 pasangan pilihan</span>
               <span class="kd-chip" style="background:rgba(217,79,112,.12);color:#7e1f45;border-color:rgba(217,79,112,.3)">± 3–4 menit</span>
@@ -16546,7 +16546,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
             ${res && res.legacy ? `<div class="ll-legacy-note">Hasil terakhirmu dari <strong>versi lama</strong> (15 penilaian). Masih bisa dibaca, tapi tes ulang dengan 30 pasangan pilihan memberi profil yang jauh lebih rinci.</div>` : ''}
             ${res ? `<p style="text-align:center;margin-top:16px"><span class="kd-status done">✓ Hasil terakhirmu: ${escapeHtml(LL_DIMS[res.rows[0].dim].name)} & ${escapeHtml(LL_DIMS[res.rows[1].dim].name)} · konteks ${escapeHtml(LL_CONTEXTS[res.context].label)} · ${kdDateLabel(saved.completedAt)}</span></p>` : ''}
             <div class="kd-actions">
-              <button type="button" class="kd-btn ll-btn" data-ll="start">${res ? (res.legacy ? 'Tes Ulang — 30 Pilihan' : 'Tes Ulang') : 'Mulai 30 Pilihan'}</button>
+              <button type="button" class="kd-btn ll-btn" data-ll="start">${res ? 'Tes Ulang' : 'Mulai Tes'}</button>
               ${res ? `<button type="button" class="kd-btn kd-btn-ghost" data-ll="see-result">Lihat Hasil Terakhir</button>` : ''}
             </div>
             <div class="kd-attr"><strong>Catatan jujur soal referensinya.</strong> Kerangka lima cara ini terinspirasi buku populer Gary Chapman, <em>The 5 Love Languages</em> (1992). Penelitian hubungan tidak mendukung gagasan bahwa setiap orang punya satu bahasa utama yang tetap, jadi di sini kelimanya dipetakan sebagai <strong>profil refleksi rinci</strong> (tiap cara muncul 12 kali dari 30 pasangan) — bukan diagnosis dan bukan label untukmu.</div>
@@ -16586,7 +16586,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         return `<div class="ll-guide${open ? ' open' : ''}">
           <button type="button" class="ll-guide-head" data-ll-guide="${row.dim}" aria-expanded="${open}">
             <span class="ll-ic" style="background:${m.bg};color:${m.color}">${LL_ICONS[row.dim]}</span>
-            <span style="min-width:0"><b>${escapeHtml(m.name)}</b><span class="ll-sub2">${escapeHtml(m.gloss)} · Peringkat ${rank} · ${row.desc} · ${row.scoreLabel}</span></span>
+            <span style="min-width:0"><b>${escapeHtml(m.name)}</b><span class="ll-sub2">${escapeHtml(m.gloss)} · Urutan ${rank} · ${row.desc} · ${row.scoreLabel}</span></span>
             <span class="ll-chev" aria-hidden="true">▾</span>
           </button>
           <div class="ll-guide-body"><div class="ll-guide-cols">
@@ -16621,7 +16621,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
               <div style="min-width:0;background:var(--surface);border:1px solid rgba(217,79,112,.22);border-radius:20px;padding:17px">
                 <h3 style="font-size:15.5px;font-weight:800;color:var(--text);margin:0">Profil lima cara</h3>
                 ${bars}
-                <p class="ll-desc" style="margin-top:14px">${res.legacy ? 'Hasil versi lama: skor adalah rata-rata penilaianmu pada tiga situasi untuk tiap cara.' : 'Total 30 pilihan; tiap cara muncul 12 kali, jadi skor maksimum tiap cara 12. Persentase adalah bagian pilihanmu untuk cara itu.'}</p>
+                <p class="ll-desc" style="margin-top:14px">${res.legacy ? 'Hasil versi lama: skor adalah rata-rata penilaianmu pada tiga situasi untuk tiap cara.' : 'Dari 30 pilihan, tiap cara muncul 12 kali, jadi skor tertinggi tiap cara adalah 12. Persentasenya menunjukkan seberapa sering cara itu kamu pilih.'}</p>
               </div>
               <div style="min-width:0">
                 ${topCards}
@@ -16780,7 +16780,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 
       /* ===== v2.22 Profil Kepribadian Big Five (Mini-IPIP 20) =====
          Mini-IPIP Donnellan dkk. (2006) dari IPIP Goldberg domain publik;
-         adaptasi ARUNIKA bahasa sederhana, belum tervalidasi di Indonesia.
+         adaptasi ARUNIKA dengan bahasa sederhana; belum divalidasi khusus di Indonesia.
          Nama dimensi Inggris primer + gloss Indonesia kecil.
          Hasil di state.kenaliDiri.bigFive (sinkron + cadangan). */
       const BF_ORDER = ['E', 'A', 'C', 'N', 'O'];
@@ -16789,32 +16789,32 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
           hi: 'Kamu dapat energi dari ketemu orang dan suasana yang ramai.',
           mid: 'Kamu seimbang — enak di keramaian, enak juga sendiri.',
           lo: 'Kamu dapat energi dari waktu tenang dan orang-orang terdekat.',
-          watch: 'Hati-hati: jangan sampai kebanyakan acara bikin kamu capek. Sisakan waktu buat santai.',
-          strat: 'atur waktu ketemu teman di Jadwal Harian, lalu sisihkan waktu istirahat setelahnya.' },
+          watch: 'Yang perlu dijaga: jangan sampai kebanyakan acara bikin kamu capek. Sisakan waktu buat santai.',
+          strat: 'Atur waktu ketemu teman di Jadwal Harian, lalu sisihkan waktu istirahat setelahnya.' },
         A: { name: 'Agreeableness', gloss: 'Kehangatan', color: '#db2777',
           hi: 'Kamu peka dan gampang peduli sama perasaan orang lain.',
           mid: 'Kamu hangat ke orang lain, tapi tetap bisa jaga batas buat diri sendiri.',
           lo: 'Kamu blak-blakan dan berani beda pendapat kalau perlu.',
-          watch: 'Hati-hati: kebutuhanmu juga penting. Berani bilang “nggak” itu sehat.',
-          strat: 'tulis satu hal baik buat orang lain di Jar of Happiness tiap minggu.' },
+          watch: 'Yang perlu dijaga: kebutuhanmu juga penting. Berani bilang “nggak” itu sehat.',
+          strat: 'Tulis satu hal baik buat orang lain di Jar of Happiness tiap minggu.' },
         C: { name: 'Conscientiousness', gloss: 'Keteraturan', color: '#059669',
-          hi: 'Kamu rapi, suka direncanakan, dan bisa diandalkan buat beresin tugas.',
+          hi: 'Kamu rapi, suka merencanakan, dan bisa diandalkan menyelesaikan tugas.',
           mid: 'Kamu cukup rapi, tapi masih bisa santai kalau keadaan berubah.',
           lo: 'Kamu spontan dan santai — aturan yang kaku malah bikin kamu terbebani.',
-          watch: 'Hati-hati: rencana boleh berubah. Jangan nyalahin diri sendiri kalau meleset.',
-          strat: 'pecah targetmu jadi langkah kecil di Ruang Diri, lalu rayakan tiap ada yang beres.' },
+          watch: 'Yang perlu dijaga: rencana boleh berubah. Tidak perlu menyalahkan diri sendiri kalau meleset.',
+          strat: 'Pecah targetmu jadi langkah kecil di Ruang Diri, lalu rayakan tiap ada yang beres.' },
         N: { name: 'Neuroticism', gloss: 'Kepekaan Emosi', color: '#7c3aed',
           hi: 'Perasaanmu kuat dan cepat terasa — itu juga yang bikin kamu gampang peduli ke orang lain.',
           mid: 'Perasaanmu cukup stabil, kadang naik kalau lagi banyak tekanan.',
           lo: 'Kamu cenderung tenang dan nggak gampang goyah pas lagi tertekan.',
-          watch: 'Hati-hati: perasaan itu bukan fakta. Ambil jeda dulu sebelum mutusin hal besar.',
-          strat: 'kalau hati lagi penuh, buka Peluk Diri dan tulis surat buat dirimu sendiri.' },
+          watch: 'Yang perlu dijaga: perasaan itu bukan fakta. Ambil jeda dulu sebelum mutusin hal besar.',
+          strat: 'Kalau hati lagi penuh, buka Peluk Diri dan tulis surat buat dirimu sendiri.' },
         O: { name: 'Openness to Experience', gloss: 'Keterbukaan', color: '#2563eb',
           hi: 'Kamu penasaran, suka berkhayal, dan senang sama ide baru.',
           mid: 'Kamu terbuka sama hal baru, tapi tetap realistis.',
           lo: 'Kamu praktis dan lebih nyaman sama hal yang sudah jelas terbukti.',
-          watch: 'Hati-hati: ide baru tetap butuh langkah nyata. Beresin satu dulu sebelum loncat ke yang lain.',
-          strat: 'coba satu hal baru kecil tiap minggu, lalu tulis rasanya di jurnal.' }
+          watch: 'Yang perlu dijaga: ide baru tetap butuh langkah nyata. Beresin satu dulu sebelum loncat ke yang lain.',
+          strat: 'Coba satu hal baru kecil tiap minggu, lalu tulis rasanya di jurnal.' }
       };
       const BF_ITEMS = [
         { d: 'E', rev: false, t: 'Aku gampang bikin suasana jadi seru pas kumpul bareng.' },
@@ -16874,7 +16874,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
               <button type="button" class="kd-btn bf-btn" data-bf="start">${res ? 'Tes Ulang' : 'Mulai Tes'}</button>
               ${res ? `<button type="button" class="kd-btn kd-btn-ghost" data-bf="see-result">Lihat Hasil Terakhir</button>` : ''}
             </div>
-            <div class="kd-attr"><strong>Tentang tes ini.</strong> Berdasarkan <em>Mini-IPIP</em> (Donnellan dkk., 2006), pengembangan singkat dari IPIP Goldberg yang berdomain publik. Pernyataannya diadaptasi ARUNIKA ke Bahasa Indonesia dengan bahasa sederhana dan <strong>belum tervalidasi di Indonesia</strong>; hasil adalah kecenderungan saat ini, bukan label dan bukan diagnosis.</div>
+            <div class="kd-attr"><strong>Tentang tes ini.</strong> Berdasarkan <em>Mini-IPIP</em> (Donnellan dkk., 2006), pengembangan singkat dari IPIP Goldberg yang berdomain publik. Adaptasi ARUNIKA dengan bahasa sederhana; belum divalidasi khusus di Indonesia, jadi bacalah sebagai bahan refleksi, bukan diagnosis. Hasilnya adalah kecenderunganmu saat ini, bukan label selamanya.</div>
           </div>
         </div>`;
       }
@@ -16939,11 +16939,11 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
                 </div>
                 <div class="bf-box">
                   <h3 style="font-size:15.5px;font-weight:800;color:var(--text);margin:0 0 6px">Langkah kecil buatmu</h3>
-                  <p class="bf-desc" style="margin:0">Terapkan saran ini untuk menyimpan pengingat langkah kecil dari kelima sisimu di hasil ini. Kamu bisa membatalkannya kapan saja.</p>
+                  <p class="bf-desc" style="margin:0">Kalau kamu terapkan, langkah kecil dari kelima sisimu tersimpan di sini sebagai pengingat. Kamu bisa membatalkannya kapan saja.</p>
                   ${applied}
                   <div class="kd-actions" style="margin-top:14px">
                     ${saved.applied
-                      ? `<button type="button" class="kd-btn kd-btn-ghost" data-bf="unapply">Batalkan Terapan Saran</button>`
+                      ? `<button type="button" class="kd-btn kd-btn-ghost" data-bf="unapply">Batalkan Saran Ini</button>`
                       : `<button type="button" class="kd-btn bf-btn" data-bf="apply">Terapkan Saran Ini</button>`}
                   </div>
                 </div>
@@ -16956,13 +16956,13 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
             </div>
             <div class="kd-actions">
               <button type="button" class="kd-btn bf-btn" data-bf="share">✨ Buat Kartu Bagikan</button>
-              <button type="button" class="kd-btn kd-btn-ghost" data-bf="start">Ulangi Tes</button>
+              <button type="button" class="kd-btn kd-btn-ghost" data-bf="start">Tes Ulang</button>
             </div>
             <div class="kd-danger-row">
               <button type="button" class="kd-btn kd-btn-danger" data-bf="delete">Hapus Hasil</button>
               <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
             </div>
-            <div class="kd-attr">Mini-IPIP (Donnellan dkk., 2006) · IPIP Goldberg domain publik · adaptasi ARUNIKA bahasa sederhana, belum tervalidasi di Indonesia. Hasil adalah kecenderungan saat ini, bukan label dan bukan diagnosis.</div>
+            <div class="kd-attr">Mini-IPIP (Donnellan dkk., 2006) · IPIP Goldberg domain publik · adaptasi ARUNIKA dengan bahasa sederhana; belum divalidasi khusus di Indonesia, jadi bacalah sebagai bahan refleksi, bukan diagnosis. Hasilnya adalah kecenderunganmu saat ini, bukan label selamanya.</div>
           </div>
         </div>`;
       }
@@ -17092,7 +17092,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
       /* ===== v2.34 Cek Kesejahteraan WHO-5 + Welas Asih pada Diri SCS 26 =====
          WHO-5 resmi tepat 5 butir (WHO 1998; versi Indonesia divalidasi
          Latifa dkk.). SCS penuh 26 butir Neff (2003), adaptasi bahasa
-         sederhana ARUNIKA, belum divalidasi khusus Indonesia; subskala
+         sederhana ARUNIKA; belum divalidasi khusus di Indonesia; subskala
          negatif dibalik. Hasil + jawaban + riwayat di
          state.kenaliDiri.who5 / .selfCompassion (sinkron + cadangan).
          Privat: tanpa kartu bagikan. Bukan diagnosis. */
@@ -17111,32 +17111,32 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
       const WHO5_SCALE = [['Setiap saat', 5], ['Hampir setiap saat', 4], ['Lebih dari separuh waktu', 3],
         ['Kurang dari separuh waktu', 2], ['Kadang-kadang', 1], ['Tidak pernah', 0]];
       const SCS_ITEMS = [
-        { t: 'Saat saya gagal dalam hal yang penting bagi saya, saya tenggelam dalam rasa tidak mampu.', sub: 'SJ' },
-        { t: 'Saat saya merasa sedih, saya cenderung terpaku dan membesar-besarkan semua yang salah.', sub: 'OI' },
-        { t: 'Saat keadaan terasa sulit, saya ingat bahwa kesulitan adalah bagian dari hidup yang dialami semua orang.', sub: 'CH' },
-        { t: 'Saat saya memikirkan kekurangan saya, saya merasa terpisah dan jauh dari orang lain.', sub: 'IS' },
-        { t: 'Saya berusaha bersikap lembut pada diri sendiri saat saya sedang menderita.', sub: 'SK' },
-        { t: 'Saat gagal dalam hal penting, saya merasa hanya saya yang mengalaminya.', sub: 'OI' },
-        { t: 'Saat saya terpuruk, saya ingat banyak orang lain juga pernah merasakan hal yang sama.', sub: 'CH' },
-        { t: 'Saat masa sulit datang, saya cenderung keras pada diri sendiri.', sub: 'SJ' },
-        { t: 'Saat sesuatu membuat saya kesal, saya berusaha menjaga emosi tetap seimbang.', sub: 'MI' },
-        { t: 'Saat saya merasa tidak mampu, saya ingat perasaan seperti ini dialami kebanyakan orang.', sub: 'CH' },
-        { t: 'Saya tidak sabar dan mudah kesal pada sisi diri saya yang tidak saya sukai.', sub: 'SJ' },
-        { t: 'Saat saya mengalami masa sangat sulit, saya memberi diri saya kelembutan dan perhatian yang saya butuhkan.', sub: 'SK' },
-        { t: 'Saat saya merasa sedih, saya cenderung merasa kebanyakan orang lebih bahagia dari saya.', sub: 'IS' },
-        { t: 'Saat hal menyakitkan terjadi, saya berusaha melihatnya dengan seimbang dan jernih.', sub: 'MI' },
-        { t: 'Saya berusaha melihat kegagalan saya sebagai bagian dari pengalaman manusia pada umumnya.', sub: 'CH' },
-        { t: 'Saat saya melihat sisi diri yang tidak saya sukai, saya mengkritik diri sendiri habis-habisan.', sub: 'SJ' },
-        { t: 'Saat gagal dalam hal penting, saya berusaha melihatnya secara proporsional, tidak dibesar-besarkan.', sub: 'MI' },
-        { t: 'Saat saya benar-benar kesulitan, saya merasa orang lain pasti lebih mudah menjalaninya.', sub: 'IS' },
-        { t: 'Saya baik dan pengertian pada diri sendiri saat saya menderita.', sub: 'SK' },
-        { t: 'Saat sesuatu membuat saya kesal, emosi saya terasa menguasai segalanya.', sub: 'OI' },
-        { t: 'Saya bisa agak dingin dan tidak peduli pada diri sendiri saat saya menderita.', sub: 'SJ' },
-        { t: 'Saat saya terpuruk, saya berusaha mendekati perasaan saya dengan rasa ingin tahu dan keterbukaan.', sub: 'MI' },
-        { t: 'Saya bisa menerima kekurangan dan kelemahan saya.', sub: 'SK' },
-        { t: 'Saat hal menyakitkan terjadi, saya cenderung membesar-besarkannya melebihi kenyataan.', sub: 'OI' },
-        { t: 'Saat gagal dalam hal penting, saya merasa sendirian dalam kegagalan itu.', sub: 'IS' },
-        { t: 'Saya berusaha memahami dan sabar pada sisi diri saya yang tidak saya sukai.', sub: 'SK' }
+        { t: 'Saat gagal dalam hal yang penting bagiku, aku tenggelam dalam rasa tidak mampu.', sub: 'SJ' },
+        { t: 'Saat merasa sedih, aku cenderung terpaku dan membesar-besarkan semua yang salah.', sub: 'OI' },
+        { t: 'Saat keadaan terasa sulit, aku ingat kesulitan adalah bagian dari hidup yang dialami semua orang.', sub: 'CH' },
+        { t: 'Saat memikirkan kekuranganku, aku merasa terpisah dan jauh dari orang lain.', sub: 'IS' },
+        { t: 'Aku berusaha lembut pada diriku sendiri saat sedang menderita.', sub: 'SK' },
+        { t: 'Saat gagal dalam hal penting, aku merasa hanya aku yang mengalaminya.', sub: 'OI' },
+        { t: 'Saat terpuruk, aku ingat banyak orang lain juga pernah merasakan hal yang sama.', sub: 'CH' },
+        { t: 'Saat masa sulit datang, aku cenderung keras pada diriku sendiri.', sub: 'SJ' },
+        { t: 'Saat sesuatu membuatku kesal, aku berusaha menjaga emosiku tetap seimbang.', sub: 'MI' },
+        { t: 'Saat merasa tidak mampu, aku ingat perasaan seperti ini dialami kebanyakan orang.', sub: 'CH' },
+        { t: 'Aku tidak sabar dan mudah kesal pada sisi diriku yang tidak kusukai.', sub: 'SJ' },
+        { t: 'Saat mengalami masa sangat sulit, aku memberi diriku kelembutan dan perhatian yang kubutuhkan.', sub: 'SK' },
+        { t: 'Saat merasa sedih, aku cenderung merasa kebanyakan orang lebih bahagia dariku.', sub: 'IS' },
+        { t: 'Saat hal menyakitkan terjadi, aku berusaha melihatnya dengan seimbang dan jernih.', sub: 'MI' },
+        { t: 'Aku berusaha melihat kegagalanku sebagai bagian dari pengalaman manusia pada umumnya.', sub: 'CH' },
+        { t: 'Saat melihat sisi diriku yang tidak kusukai, aku mengkritik diriku habis-habisan.', sub: 'SJ' },
+        { t: 'Saat gagal dalam hal penting, aku berusaha melihatnya apa adanya, tidak dibesar-besarkan.', sub: 'MI' },
+        { t: 'Saat benar-benar kesulitan, aku merasa orang lain pasti lebih mudah menjalaninya.', sub: 'IS' },
+        { t: 'Aku baik dan pengertian pada diriku sendiri saat sedang menderita.', sub: 'SK' },
+        { t: 'Saat sesuatu membuatku kesal, emosiku terasa menguasai segalanya.', sub: 'OI' },
+        { t: 'Aku bisa jadi dingin dan tidak peduli pada diriku sendiri saat sedang menderita.', sub: 'SJ' },
+        { t: 'Saat terpuruk, aku berusaha mendekati perasaanku dengan rasa ingin tahu dan terbuka.', sub: 'MI' },
+        { t: 'Aku bisa menerima kekurangan dan kelemahanku.', sub: 'SK' },
+        { t: 'Saat hal menyakitkan terjadi, aku cenderung membesar-besarkannya melebihi kenyataan.', sub: 'OI' },
+        { t: 'Saat gagal dalam hal penting, aku merasa sendirian dalam kegagalan itu.', sub: 'IS' },
+        { t: 'Aku berusaha memahami dan sabar pada sisi diriku yang tidak kusukai.', sub: 'SK' }
       ];
       const SCS_SUBS = {
         SK: { en: 'Self-Kindness', gloss: 'lembut pada diri sendiri', neg: false },
@@ -17236,14 +17236,14 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
               <span class="kd-chip">5 pernyataan resmi</span><span class="kd-chip">± 1 menit</span><span class="kd-chip">Skor 0–100</span>
             </div>
             <div class="ws-box"><h3>Kenapa hanya 5 pertanyaan?</h3>
-              <p>WHO-5 adalah instrumen resmi dari Organisasi Kesehatan Dunia (WHO) yang memang terdiri dari <strong>tepat 5 butir</strong>. Kami tidak menambah pertanyaan sendiri, supaya skornya tetap sahih dan bisa dibandingkan dari waktu ke waktu. Detailnya kami tampilkan di hasil: skor keseluruhan, rincian tiap butir, dan tren dari cek-cek sebelumnya.</p></div>
+              <p>WHO-5 adalah instrumen resmi dari Organisasi Kesehatan Dunia (WHO) yang memang terdiri dari <strong>tepat 5 butir</strong>. Aku tidak menambah pertanyaan sendiri, supaya skormu tetap bisa dibandingkan dari cek ke cek. Rinciannya kutampilkan di hasilmu: skor keseluruhan, rincian tiap butir, dan tren dari cek-cek sebelumnya.</p></div>
             <div class="ws-box"><h3>Sebelum mulai</h3><ul>
               <li>Butuh waktu kurang dari 1 menit.</li>
               <li>Boleh berhenti kapan saja, tidak ada kewajiban menyelesaikan.</li>
               <li>Ini bahan refleksi, <strong>bukan diagnosis</strong> dan tidak menggantikan penilaian tenaga profesional.</li></ul></div>
             ${res ? `<p style="text-align:center;margin-top:14px"><span class="kd-status done">✓ Cek terakhirmu: skor ${res.score}/100 · ${kdDateLabel(saved.completedAt)}${hist.length > 1 ? ' · ' + hist.length + ' kali cek' : ''}</span></p>` : ''}
             <div class="kd-actions">
-              <button type="button" class="kd-btn ws-btn" data-who5="start">${res ? 'Cek Lagi' : 'Mulai Cek Sekarang'}</button>
+              <button type="button" class="kd-btn ws-btn" data-who5="start">${res ? 'Cek Lagi' : 'Mulai Cek'}</button>
               ${res ? '<button type="button" class="kd-btn kd-btn-ghost" data-who5="see-result">Lihat Hasil Terakhir</button>' : ''}
             </div>
             ${wsPrivacy}
@@ -17308,11 +17308,11 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
                   <div class="ws-score-num">${score}</div><div class="ws-score-of">dari 100</div>
                   <span class="ws-band">${escapeHtml(band[0])}</span>
                   <p class="ws-body" style="margin-top:12px;text-align:left">${escapeHtml(band[1])}</p>
-                  <p class="ws-note" style="margin-top:8px;text-align:left">Skor dihitung dari 5 butir resmi WHO-5 (tiap butir 0–5, total dikali 4). Sebagai patokan umum, skor di bawah 50 menandakan kesejahteraan yang menurun dan layak diperhatikan lebih lanjut. Ini bahan refleksi, bukan diagnosis.</p>
+                  <p class="ws-note" style="margin-top:8px;text-align:left">Skor ini dari 5 butir resmi WHO-5. Di bawah 50 biasanya tanda kesejahteraanmu sedang menurun dan layak kamu perhatikan lebih dekat. Ini bahan refleksi, bukan diagnosis.</p>
                 </div>
                 <div class="ws-box"><h3>Satu langkah kecil untukmu</h3>
                   <p>${escapeHtml(WHO5_ITEMS[lowIdx].step)}</p>
-                  <p class="ws-note" style="margin-top:6px">Disarankan karena bagian “${escapeHtml(WHO5_ITEMS[lowIdx].short.toLowerCase())}” terasa paling kurang belakangan ini.</p></div>
+                  <p class="ws-note" style="margin-top:6px">Kusarankan ini karena bagian “${escapeHtml(WHO5_ITEMS[lowIdx].short.toLowerCase())}” terasa paling kurang belakangan ini.</p></div>
                 ${wsPrivacy}
               </div>
               <div style="min-width:0">
@@ -17320,7 +17320,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
                   <p class="ws-body" style="margin-top:10px">Bagian yang paling terasa kurang belakangan ini: <strong>${escapeHtml(WHO5_ITEMS[lowIdx].short.toLowerCase())}</strong>. Bagian terkuatmu: <strong>${escapeHtml(WHO5_ITEMS[highIdx].short.toLowerCase())}</strong> — itu modal yang bagus.</p></div>
                 <div class="ws-box"><h3>Tren dari cekmu${hist.length > 1 ? ' (' + hist.length + ' kali cek)' : ''}</h3>
                   ${who5TrendSvg(hist)}
-                  <p class="ws-note">${hist.length > 1 ? 'Melihat tren lebih bermakna daripada satu skor sesaat.' : 'Ini cek pertamamu — grafik tren akan terbentuk setelah cek berikutnya.'} Cek lagi secara berkala, misalnya tiap 2 minggu.</p></div>
+                  <p class="ws-note">${hist.length > 1 ? 'Melihat arahnya dari waktu ke waktu lebih terasa maknanya daripada satu skor saja.' : 'Ini cek pertamamu — grafik tren akan terbentuk setelah cek berikutnya.'} Cek lagi secara berkala, misalnya tiap 2 minggu.</p></div>
               </div>
             </div>
             <div class="kd-actions">
@@ -17328,7 +17328,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
               <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
             </div>
             <div class="kd-danger-row">
-              <button type="button" class="kd-btn kd-btn-danger" data-who5="delete">Hapus Hasil &amp; Riwayat</button>
+              <button type="button" class="kd-btn kd-btn-danger" data-who5="delete">Hapus Hasil</button>
             </div>
             <div class="kd-attr">WHO-5 Well-Being Index, WHO Regional Office for Europe (1998) · versi bahasa Indonesia divalidasi Latifa dkk. (1.084 responden). Hasil untuk refleksi, bukan diagnosis.</div>
           </div>
@@ -17364,7 +17364,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
               <span class="kd-chip">SCS · 26 pernyataan</span><span class="kd-chip">± 3–5 menit</span><span class="kd-chip">3 pilar · 6 subskala</span>
             </div>
             <div class="ws-box"><h3>Tentang tes ini</h3>
-              <p>Kami memakai <strong>Self-Compassion Scale (SCS) versi penuh, 26 butir</strong> dari Kristin Neff — bukan versi singkat 12 butir — supaya hasilnya lebih rinci: kamu akan melihat <strong>3 pilar</strong> dan <strong>6 subskala</strong> sekaligus.</p>
+              <p>Di sini kita pakai <strong>Self-Compassion Scale (SCS) versi penuh, 26 butir</strong> dari Kristin Neff — bukan versi singkat 12 butir — supaya hasilnya lebih rinci: kamu akan melihat <strong>3 pilar</strong> dan <strong>6 subskala</strong> sekaligus.</p>
               <div class="ws-dim-list">${pillars}</div></div>
             <div class="ws-box"><h3>Sebelum mulai</h3><ul>
               <li>26 pernyataan singkat, sekitar 3–5 menit.</li>
@@ -17372,11 +17372,11 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
               <li>Ini bahan refleksi pribadi, <strong>bukan diagnosis</strong> dan bukan ukuran nilai dirimu.</li></ul></div>
             ${res ? `<p style="text-align:center;margin-top:14px"><span class="kd-status done">✓ Hasil terakhirmu: skor ${wsFmt(res.total)}/5 · ${kdDateLabel(saved.completedAt)}${hist.length > 1 ? ' · ' + hist.length + ' kali tes' : ''}</span></p>` : ''}
             <div class="kd-actions">
-              <button type="button" class="kd-btn ws-btn" data-scs="start">${res ? 'Tes Ulang' : 'Mulai Tes Sekarang'}</button>
+              <button type="button" class="kd-btn ws-btn" data-scs="start">${res ? 'Tes Ulang' : 'Mulai Tes'}</button>
               ${res ? '<button type="button" class="kd-btn kd-btn-ghost" data-scs="see-result">Lihat Hasil Terakhir</button>' : ''}
             </div>
             ${wsPrivacy}
-            <div class="kd-attr"><strong>Sumber:</strong> Self-Compassion Scale, Kristin Neff (2003), digunakan dengan sitasi sesuai izin penulis. Butir-butirnya kami sesuaikan ke bahasa Indonesia yang sederhana; adaptasi ini <strong>belum divalidasi secara khusus untuk populasi Indonesia</strong>, jadi gunakan hasilnya sebagai bahan refleksi, bukan ukuran klinis.</div>
+            <div class="kd-attr"><strong>Sumber:</strong> Self-Compassion Scale, Kristin Neff (2003), digunakan dengan sitasi sesuai izin penulis. Butirnya kusesuaikan ke bahasa Indonesia yang sederhana. Adaptasi ARUNIKA dengan bahasa sederhana; belum divalidasi khusus di Indonesia, jadi bacalah sebagai bahan refleksi, bukan diagnosis.</div>
           </div>
         </div>`;
       }
@@ -17407,7 +17407,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         const hist = scsHistory(saved);
         const prevTotal = hist.length > 1 ? scsScores(hist[hist.length - 2].answers.map(Number)).total : null;
         const pillarBars = res.pillars.map(p => wsBarRow(p.en, p.gloss, wsFmt(p.score) + ' / 5', p.score / 5 * 100, false,
-          p === lowPillar ? '<span class="ws-tag low">paling perlu dilatih</span>' : '')).join('');
+          p === lowPillar ? '<span class="ws-tag low">paling bisa dilatih pelan-pelan</span>' : '')).join('');
         const subBars = Object.keys(SCS_SUBS).map(k => {
           const s = SCS_SUBS[k];
           return wsBarRow(s.en, s.gloss + (s.neg ? ' (semakin rendah semakin baik)' : ''), wsFmt(res.sub[k]) + ' / 5', res.sub[k] / 5 * 100, s.neg, '');
@@ -17427,7 +17427,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
                   <span class="ws-band">${escapeHtml(band[0])}</span>
                   <p class="ws-body" style="margin-top:12px;text-align:left">${escapeHtml(band[1])}</p>
                   ${prevTotal != null ? `<p class="ws-note" style="margin-top:8px;text-align:left">Tes sebelumnya: ${wsFmt(prevTotal)}/5 · ini tes ke-${hist.length}.</p>` : ''}
-                  <p class="ws-note" style="margin-top:8px;text-align:left">Patokan umum: 1,0–2,49 cenderung rendah · 2,5–3,49 sedang · 3,5–5,0 tinggi. Skor keseluruhan adalah rata-rata 6 subskala, dengan subskala negatif (Self-Judgment, Isolation, Over-Identification) dibalik nilainya.</p>
+                  <p class="ws-note" style="margin-top:8px;text-align:left">Sebagai gambaran: 1,0–2,49 cenderung rendah · 2,5–3,49 sedang · 3,5–5,0 tinggi. Skor keseluruhan adalah rata-rata 6 subskala; tiga subskala berlawanan (Self-Judgment, Isolation, Over-Identification) dibalik dulu nilainya.</p>
                 </div>
                 <div class="ws-box"><h3>3 pilar Self-Compassion</h3>${pillarBars}</div>
                 <div class="ws-box"><h3>Saran untuk pilar ${escapeHtml(lowPillar.en)}</h3>
@@ -17441,17 +17441,17 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
               </div>
               <div style="min-width:0">
                 <div class="ws-box"><h3>Rincian 6 subskala</h3>${subBars}
-                  <p class="ws-note" style="margin-top:10px">Subskala berwarna cokelat adalah sisi berlawanan; nilainya dibalik saat menghitung skor keseluruhan dan pilar.</p></div>
+                  <p class="ws-note" style="margin-top:10px">Yang berwarna cokelat adalah sisi berlawanan; nilainya dibalik saat menghitung skor keseluruhan dan pilar.</p></div>
               </div>
             </div>
             <div class="kd-actions">
-              <button type="button" class="kd-btn ws-btn" data-scs="start">Tes Lagi</button>
+              <button type="button" class="kd-btn ws-btn" data-scs="start">Tes Ulang</button>
               <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
             </div>
             <div class="kd-danger-row">
-              <button type="button" class="kd-btn kd-btn-danger" data-scs="delete">Hapus Hasil &amp; Riwayat</button>
+              <button type="button" class="kd-btn kd-btn-danger" data-scs="delete">Hapus Hasil</button>
             </div>
-            <div class="kd-attr">Adaptasi bahasa sederhana dari Self-Compassion Scale (Neff, 2003), belum divalidasi khusus untuk Indonesia — bahan refleksi, bukan ukuran klinis dan bukan diagnosis.</div>
+            <div class="kd-attr">Self-Compassion Scale (Neff, 2003) · adaptasi ARUNIKA dengan bahasa sederhana; belum divalidasi khusus di Indonesia, jadi bacalah sebagai bahan refleksi, bukan diagnosis.</div>
           </div>
         </div>`;
       }
@@ -17718,12 +17718,12 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
             <div class="pb-box"><h3>Setiap situasi, kamu menilai:</h3>
               <p>“Seberapa sulit bagiku mengatakan tidak?”</p>
               <ul style="margin:8px 0 0;padding-left:19px">${scale}</ul></div>
-            <div class="pb-box"><h3>Yang kamu dapatkan</h3>
+            <div class="pb-box"><h3>Yang akan kamu bawa pulang</h3>
               <p>Peta radar tujuh area, batas terkuat dan yang paling sering jebol, pola yang terlihat, kalimat menolak sopan siap salin, dan latihan kecil tujuh hari. Kartu bagikannya hanya ringkasan — skor dan jawabanmu tetap privat.</p>
               <p class="pb-note" style="margin-top:8px">Ini bukan tes diagnosis dan bukan label selamanya. Hasilnya cermin kecenderunganmu saat ini — batas bisa dilatih, pelan-pelan, seperti otot.</p></div>
             ${res ? `<p style="text-align:center;margin-top:14px"><span class="kd-status done">✓ Terakhir tes: kekuatan batas ${res.overall}/100 · ${kdDateLabel(saved.completedAt)}${hist.length > 1 ? ' · ' + hist.length + ' kali tes' : ''}</span></p>` : ''}
             <div class="kd-actions">
-              <button type="button" class="kd-btn pb-btn" data-pb="start">${res ? 'Tes Lagi' : 'Mulai memetakan batasanku'}</button>
+              <button type="button" class="kd-btn pb-btn" data-pb="start">${res ? 'Tes Ulang' : 'Mulai Tes'}</button>
               ${res ? '<button type="button" class="kd-btn kd-btn-ghost" data-pb="see-result">Lihat Hasil Terakhir</button>' : ''}
             </div>
             <div class="kd-attr"><strong>Tes orisinal ARUNIKA DIRI</strong> (Personal Boundaries Map) — disusun untuk refleksi diri, bukan instrumen klinis dan bukan diagnosis.</div>
@@ -17778,7 +17778,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
           <div class="kd-panel pb-panel" style="margin-top:14px">
             <div class="kd-kicker pb-kicker" style="text-align:center">Kenali Diri · Peta Batas Diriku · Personal Boundaries Map</div>
             <h2 class="kd-title" style="text-align:center">Inilah peta batasmu saat ini, ${escapeHtml(wsName())}</h2>
-            <div class="pb-score-band"><div class="pb-score-num">${res.overall}</div><div><h3>Kekuatan batas keseluruhan (dari 100)</h3><p>${escapeHtml(ovText)}</p></div></div>
+            <div class="pb-score-band"><div class="pb-score-num">${res.overall}</div><div><h3>Kekuatan batasmu secara keseluruhan · dari 100</h3><p>${escapeHtml(ovText)}</p></div></div>
             <div class="pb-verdict">
               <div class="pb-v strong"><small>Terkuat</small><b>${escapeHtml(PB_AREAS[res.strong.k].label)} · ${res.strong.score}</b><p>Kamu cukup kokoh dalam ${escapeHtml(PB_AREAS[res.strong.k].desc)}.</p></div>
               <div class="pb-v weak"><small>Paling sering jebol</small><b>${escapeHtml(PB_AREAS[res.weak.k].label)} · ${res.weak.score}</b><p>Di sinilah latihan kecilmu dimulai: ${escapeHtml(PB_AREAS[res.weak.k].desc)}.</p></div>
@@ -17800,11 +17800,11 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
             <div class="ws-privacy"><span aria-hidden="true">🔒</span><span><b>Ringkasan saja yang dibagikan.</b> Kartu bagikan hanya memuat batas terkuat, area yang sedang dilatih, dan latihan minggu ini. Skor rinci, jawaban, dan pola lengkapmu tetap privat.</span></div>
             <div class="kd-actions">
               <button type="button" class="kd-btn pb-btn" data-pb="share">✨ Bagikan Ringkasan</button>
-              <button type="button" class="kd-btn kd-btn-ghost" data-pb="start">Tes Lagi</button>
+              <button type="button" class="kd-btn kd-btn-ghost" data-pb="start">Tes Ulang</button>
               <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
             </div>
             <div class="kd-danger-row">
-              <button type="button" class="kd-btn kd-btn-danger" data-pb="delete">Hapus Hasil &amp; Riwayat</button>
+              <button type="button" class="kd-btn kd-btn-danger" data-pb="delete">Hapus Hasil</button>
             </div>
             <div class="kd-attr">Peta Batas Diriku (Personal Boundaries Map) adalah tes orisinal ARUNIKA DIRI untuk refleksi diri — bukan instrumen klinis, bukan diagnosis, dan bukan label yang mengikat.</div>
           </div>
@@ -19274,6 +19274,6 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 })();
 </script>
 
-<!-- v2.37 Bahasa Panduan disesuaikan dengan suara ARUNIKA DIRI: sapaan hangat aku/kamu, lembut dan menemani seperti teman, sederhana tidak formal; 12 bagian, pencarian, tautan, dan seluruh isi akurat v2.36 dipertahankan; fitur dan animasi terlindung tidak diubah. -->
+<!-- v2.38 Harmonisasi bahasa Kenali Diri dengan suara ARUNIKA DIRI: kami menjadi aku, label dan atribusi seragam, pertanyaan Ritme dan butir Self-Compassion lebih sederhana, panduan bahasa cinta memakai dia; istilah/kategori asli dan redaksi tervalidasi WHO-5 dipertahankan persis; skor, data, fitur, dan animasi terlindung tidak diubah. -->
 </body>
 </html>

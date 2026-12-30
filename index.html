@@ -12850,11 +12850,9 @@
       navigate = function (view, ...rest) {
         const main = document.getElementById('mainContent');
         const activeTab = document.activeElement?.classList?.contains('v2-tab');
-        if (main && view !== currentView) {
-          const sk = document.createElement('div');
-          sk.className = 'v2-skeleton'; sk.setAttribute('aria-hidden', 'true');
-          main.prepend(sk); setTimeout(() => sk.remove(), 260);
-        }
+        /* v2.13: skeleton transisi dihapus — ia diganti innerHTML pada
+           frame yang sama sehingga tak pernah terlukis, hanya menambah
+           mutasi DOM di jalur navigasi. Transisi cukup fadeSlide .view-enter. */
         const r = _v21Navigate(view, ...rest);
         if (main) main.scrollTop = 0;
         window.scrollTo({ top: 0 });
@@ -14700,8 +14698,13 @@
     var mc=document.getElementById('mainContent');
     return !!(mc&&mc.querySelector('h1')&&/Pengaturan/.test(mc.querySelector('h1').textContent));
   }
-  function openSheet(){ if(scrim){scrim.classList.add('open');} }
-  function closeSheet(){ if(scrim){scrim.classList.remove('open');} }
+  /* v2.13: semua mutasi kelas dijaga agar idempoten. classList.remove/toggle
+     pada atribut class yang sudah kosong tetap menulis atribut dan memicu
+     MutationObserver di bawah -> sync() berputar tanpa henti dan aplikasi
+     membeku setelah keluar dari Pengaturan. */
+  function setClass(el,name,on){ if(el&&el.classList.contains(name)!==!!on) el.classList.toggle(name,!!on); }
+  function openSheet(){ setClass(scrim,'open',true); }
+  function closeSheet(){ setClass(scrim,'open',false); }
   function build(){
     if(document.getElementById('kopiFab')) return;
     fab=document.createElement('button'); fab.id='kopiFab'; fab.type='button';
@@ -14737,15 +14740,15 @@
   function sync(){
     build();
     var on=isSettings();
-    fab.classList.toggle('show',on);
-    sparks.forEach(function(sp){sp.classList.toggle('show',on);});
+    if(on===wasSettings){ if(on) ensureRow(); return; }
+    setClass(fab,'show',on);
+    sparks.forEach(function(sp){setClass(sp,'show',on);});
     if(on){ ensureRow(); }
-    if(on&&!wasSettings){
-      expandTimers.forEach(clearTimeout); expandTimers=[];
-      expandTimers.push(setTimeout(function(){fab.classList.add('expanded');},900));
-      expandTimers.push(setTimeout(function(){fab.classList.remove('expanded');},4200));
-    }
-    if(!on){ fab.classList.remove('expanded'); closeSheet(); }
+    expandTimers.forEach(clearTimeout); expandTimers=[];
+    if(on){
+      expandTimers.push(setTimeout(function(){setClass(fab,'expanded',true);},900));
+      expandTimers.push(setTimeout(function(){setClass(fab,'expanded',false);},4200));
+    } else { setClass(fab,'expanded',false); closeSheet(); }
     wasSettings=on;
   }
   var mo=new MutationObserver(function(){ sync(); });

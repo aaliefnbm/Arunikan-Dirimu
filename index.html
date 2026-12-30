@@ -2164,6 +2164,19 @@
        Butir HP hanya <=640px; flip berlaku semua perangkat.
        ============================================================ */
     .kpi-bar{display:none}
+    /* v2.10 J1: jam kecil sebaris tanggal di HP; chip Bagikan */
+    .home-date-clock{display:none}
+    @media (max-width:719px){
+      .home-date-clock{display:inline-flex;align-items:center;gap:3px;margin-left:auto;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-size:11px;font-weight:800;white-space:nowrap}
+      .home-chip-row{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+      .home-chip-row>*{justify-content:center;min-height:44px;min-width:0}
+      .home-clock-chip{display:none !important}
+      .home-chip-row .v2-jar-icon-btn{order:1}
+      .home-chip-row .home-share-chip{order:2}
+      .home-chip-row #homeShutdownBtn{order:3}
+      .home-chip-row #homeKioskBtn{order:4}
+      .home-chip-row #homeShutdownBtn span,.home-chip-row #homeKioskBtn span{display:inline !important}
+    }
     /* Split-flap sungguhan: dua belahan statis + daun yang jatuh membalik */
     .v2-flip-card{padding:0 !important;height:76px;perspective:420px}
     .v2-flip-half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:linear-gradient(180deg,#3A4A56,#2C3943)}
@@ -3020,6 +3033,8 @@
         const t = formatLiveClock(now);
         const tz = getTzLabel(now);
         document.querySelectorAll('.live-clock-time').forEach(el => { el.textContent = t; });
+        const hm = t.slice(0, 5).replace(':', '.');
+        document.querySelectorAll('.live-clock-hm').forEach(el => { el.textContent = hm; });
         document.querySelectorAll('.live-clock-tz').forEach(el => { el.textContent = tz; });
       }
 
@@ -4826,20 +4841,22 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-2);">${formatLongDate(today)}</span>
+                    <span class="home-date-clock" title="Waktu Real-Time"><span aria-hidden="true">🕐</span> <span class="live-clock-hm tabular-nums">${formatLiveClock().slice(0, 5).replace(':', '.')}</span> <span class="live-clock-tz">${getTzLabel()}</span></span>
                     ${(() => { const h = getIdHoliday(today); return h ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="${h.type==='libur'?'background: var(--danger-bg); color: var(--danger-solid);':h.type==='cuti'?'background: var(--peach-bg); color: var(--peach-solid);':'background: var(--mint-bg); color: var(--mint-solid);'}">${h.type==='libur'?'🔴 ':h.type==='cuti'?'🟠 ':'✨ '}${escapeHtml(h.name)}</span>` : ''; })()}
                   </div>
                   <h1 class="text-2xl sm:text-[32px] font-extrabold tracking-tight leading-tight">${greet}, <span class="whitespace-nowrap">${escapeHtml(displayName)}! 👋</span></h1>
                   <p class="hp-greet-sub text-sm font-medium mt-1" style="color: var(--text-2);">Setiap hari adalah kesempatan untuk bertumbuh menjadi lebih baik.</p>
                 </div>
                 <div class="flex flex-col items-start lg:items-end gap-2 shrink-0">
-                  <div class="flex flex-wrap items-center gap-2 lg:justify-end">
-                    <div class="live-status-pill h-9 px-3.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 backdrop-blur-md border tabular-nums whitespace-nowrap" title="Waktu Real-Time">
+                  <div class="home-chip-row flex flex-wrap items-center gap-2 lg:justify-end">
+                    <div class="home-clock-chip live-status-pill h-9 px-3.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 backdrop-blur-md border tabular-nums whitespace-nowrap" title="Waktu Real-Time">
                       <i data-lucide="clock" class="w-3.5 h-3.5 opacity-75"></i>
                       <span class="live-clock-time">${formatLiveClock()}</span>
                       <span class="live-clock-tz text-[10px] font-bold opacity-65">${getTzLabel()}</span>
                     </div>
                     <button type="button" id="homeShutdownBtn" class="live-status-pill h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 backdrop-blur-md border transition hover:opacity-90 whitespace-nowrap" title="Mode Shutdown Malam (Penutup Hari)">🌙 <span class="hidden sm:inline">Penutup Hari</span></button>
                     <button type="button" id="homeKioskBtn" class="live-status-pill h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 backdrop-blur-md border transition hover:opacity-90 whitespace-nowrap" title="Mode Kiosk Fokus (Layar Penuh)">🖥️ <span class="hidden sm:inline">Kiosk</span></button>
+                    <button type="button" data-share-card="minggu" class="home-share-chip h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: linear-gradient(135deg, #17615A, #0E3B39); color: #F3C66E;" title="Kartu Bagikan — kartu story dari datamu"><span aria-hidden="true">✨</span><span>Kartu Bagikan</span></button>
                   </div>
                 ${liveStatus ? `
                   <button data-goto="schedule" class="live-status-pill ${liveStatus.type==='active'?'is-active':''} px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-2 backdrop-blur-md border transition hover:opacity-90 max-w-full">
@@ -4882,10 +4899,7 @@
                   <button type="button" id="homeFreeJournalBtn" class="flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: #263038; color: #F3C66E;">
                     <span>🪶</span><span>Tulis Bebas</span>
                   </button>
-                  <button type="button" data-share-card="minggu" class="flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition hover:opacity-90" style="background: linear-gradient(135deg, #17615A, #0E3B39); color: #F3C66E;" title="Kartu Bagikan — kartu story dari datamu">
-                    <span>✨</span><span>Kartu Bagikan</span>
-                  </button>
-                  <button type="button" id="homeBreathBtn" class="w-full sm:w-auto sm:flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap border transition hover:opacity-90" style="background: var(--surface); color: var(--text); border-color: var(--border);" title="Ruang Bernapas • panduan napas tenang 1 menit">
+                  <button type="button" id="homeBreathBtn" class="flex-1 md:flex-none h-10 md:h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap border transition hover:opacity-90" style="background: var(--surface); color: var(--text); border-color: var(--border);" title="Ruang Bernapas • panduan napas tenang 1 menit">
                     <span>🌬️</span><span>Ruang Bernapas</span>
                   </button>
                 </div>

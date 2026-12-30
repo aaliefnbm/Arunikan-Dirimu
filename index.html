@@ -17440,7 +17440,8 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
   }
 </style>
 
-<!-- v2.30 Micro Animation Paket B: momen berhasil.
+<!-- v2.31: emotikon keadaan kosong kembali melayang lembut terus-menerus.
+     v2.30 Micro Animation Paket B: momen berhasil.
      Pegas lembut sekali jalan lalu diam; tidak menunda aksi (data berubah
      seketika seperti sebelumnya, animasi menyusul setelah render);
      tanpa loop baru, tanpa MutationObserver. -->
@@ -17467,9 +17468,12 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
   /* Progres mengisi berpegas (lebar diatur JS hanya bila nilai berubah) */
   .kpi-bar>i,.h-full.rounded-full{transition:width .55s cubic-bezier(.34,1.35,.64,1)}
 
-  /* Keadaan kosong: melayang lembut sekali, bukan loop */
+  /* Keadaan kosong: kartu masuk sekali, emotikon terus melayang lembut (v2.31) */
+  @keyframes mbEmptyBob{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}50%{transform:translateY(-7px) rotate(2.5deg) scale(1.045)}}
   .v2-empty{animation:mbEmptyFloat .5s cubic-bezier(.34,1.4,.64,1) both}
-  .v2-empty .v2-empty-art{animation:mbEmptyFloat .6s cubic-bezier(.34,1.6,.64,1) both}
+  .v2-empty .v2-empty-art{display:inline-block;transform-origin:50% 65%;will-change:transform;animation:mbEmptyBob 2.8s ease-in-out infinite}
+  .v2-empty:nth-of-type(2n) .v2-empty-art{animation-delay:-.9s}
+  .v2-empty:nth-of-type(3n) .v2-empty-art{animation-delay:-1.7s}
 
   /* Tunas simpan jurnal */
   .mb-sprout{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);

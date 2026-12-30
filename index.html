@@ -2507,7 +2507,28 @@
     .ll-guide-cols ul{margin:0;padding-left:17px}
     .ll-guide-cols li{font-size:13px;line-height:1.6;color:var(--text-2);margin-top:4px}
     .ll-say h4{color:#c2436b}.ll-do h4{color:#1B8A6B}.ll-avoid h4{color:#B7791F}
-    @media(prefers-reduced-motion:reduce){.ll-heart,.ll-pop{animation:none}.ll-fill,.ll-chev,.ll-seg button,.ll-opt{transition:none}}
+    /* v2.19: 30 pasangan pilihan + kontras teks kecil di merah jambu */
+    .ll-kicker{color:#8e2547} html.dark .ll-kicker{color:#f6c3d2}
+    .ll-panel .kd-meta,.ll-panel .kd-attr{color:#4d152b;font-weight:600}
+    html.dark .ll-panel .kd-meta,html.dark .ll-panel .kd-attr{color:#f3d3de}
+    .ll-desc{color:#4d152b;font-weight:600;font-size:12.5px;line-height:1.55}
+    html.dark .ll-desc{color:#f0c9d6}
+    .ll-guide-cols li{color:#3d0f22;font-weight:600}
+    html.dark .ll-guide-cols li{color:#f3d3de}
+    .ll-guide-head span.ll-sub2{color:#5c1a34;font-weight:700}
+    html.dark .ll-guide-head span.ll-sub2{color:#f0c9d6}
+    .ll-pair-opts{display:grid;gap:14px;margin-top:18px}
+    @media(min-width:720px){.ll-pair-opts{grid-template-columns:1fr 1fr}}
+    .ll-pair-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:118px;padding:18px;border-radius:20px;border:2px solid #e58cab;background:#fff;color:#2e0a1a;font-family:inherit;cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;min-width:0}
+    html.dark .ll-pair-opt{background:var(--surface);color:var(--text)}
+    .ll-pair-opt:hover{border-color:#c23a62;box-shadow:0 10px 24px rgba(126,31,69,.2);transform:translateY(-2px)}
+    .ll-pair-opt .ll-letter{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#c23a62,#7e1f45);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+    .ll-pair-opt .ll-pair-text{font-size:16.5px;line-height:1.5;font-weight:700;min-width:0;overflow-wrap:anywhere}
+    .ll-pair-opt.sel{border-color:#7e1f45;background:linear-gradient(135deg,#ffe0ea,#ffc9da)}
+    html.dark .ll-pair-opt.sel{background:linear-gradient(135deg,rgba(217,79,112,.35),rgba(169,46,87,.3))}
+    .ll-legacy-note{background:#fff7e6;border:1.5px solid #d9a441;color:#4a3200;border-radius:16px;padding:13px 16px;font-size:13.5px;line-height:1.65;font-weight:700;margin-top:16px}
+    html.dark .ll-legacy-note{background:rgba(217,164,65,.16);color:#ffe3b3}
+    @media(prefers-reduced-motion:reduce){.ll-heart,.ll-pop{animation:none}.ll-fill,.ll-chev,.ll-seg button,.ll-opt,.ll-pair-opt{transition:none}.ll-pair-opt:hover{transform:none}}
 
 @media(max-width:480px){.kd-mascots figcaption{font-size:8.8px;font-weight:600}}
   </style>
@@ -15197,8 +15218,8 @@
           ? `<span class="kd-status done">✓ Sudah tes · ${escapeHtml(LL_DIMS[llSavedRes.rows[0].dim].name)} & ${escapeHtml(LL_DIMS[llSavedRes.rows[1].dim].name)}</span>`
           : `<span class="kd-status">Belum tes</span>`;
         const llMeta = llSavedRes
-          ? `Terakhir ${kdDateLabel(llSaved().completedAt)} · konteks ${escapeHtml(LL_CONTEXTS[llSavedRes.context].label)}`
-          : '15 pertanyaan · ± 2 menit';
+          ? `Terakhir ${kdDateLabel(llSaved().completedAt)} · konteks ${escapeHtml(LL_CONTEXTS[llSavedRes.context].label)}${llSavedRes.legacy ? ' · versi lama, tes ulang untuk hasil rinci' : ''}`
+          : '30 pasangan pilihan · ± 3–4 menit';
         const llMini = LL_ORDER.map(d => `<figure style="background:${LL_DIMS[d].bg};color:${LL_DIMS[d].color}">${LL_ICONS[d]}<figcaption>${escapeHtml(LL_DIMS[d].name)}</figcaption></figure>`).join('');
         return `<div class="kd-wrap">
           <div class="kd-kicker">Kenali Diri</div>
@@ -15640,55 +15661,60 @@ const LL_CONTEXTS = {
   teman:{label:"Teman dekat", short:"Teman", subject:"teman dekatmu", who:"teman dekatmu"}
 };
 
-/* 15 situational ratings, 3 per way, interleaved, own wording */
-const LL_QUESTIONS = [
-  {dim:"kata",     text:"Saat {s} mengucapkan terima kasih dengan tulus atas hal kecil yang kamu lakukan, seberapa terasa diperhatikan?"},
-  {dim:"waktu",    text:"Saat {s} menyisihkan waktu khusus berdua tanpa gangguan ponsel, seberapa terasa diperhatikan?"},
-  {dim:"hadiah",   text:"Saat {s} memberimu sesuatu kecil yang ia ingat kamu sukai, tanpa menunggu momen khusus, seberapa terasa?"},
-  {dim:"bantuan",  text:"Saat {s} membantu menyelesaikan urusan yang sedang memberatkanmu, seberapa terasa diperhatikan?"},
-  {dim:"sentuhan", text:"Saat {s} memelukmu dengan hangat ketika bertemu atau berpisah, seberapa terasa diperhatikan?"},
-  {dim:"waktu",    text:"Saat {s} mendengarkan ceritamu sampai selesai tanpa menyela atau sambil lalu, seberapa terasa?"},
-  {dim:"kata",     text:"Saat {s} menyemangatimu dengan kata-kata sebelum hari yang berat, seberapa terasa diperhatikan?"},
-  {dim:"bantuan",  text:"Saat {s} mengambil alih tugas kecil ketika kamu terlihat lelah, tanpa menunggu diminta berulang, seberapa terasa?"},
-  {dim:"sentuhan", text:"Saat {s} memberi sentuhan yang nyaman bagimu, misalnya genggaman tangan atau tepukan bahu, seberapa terasa?"},
-  {dim:"hadiah",   text:"Saat {s} mengingat hari yang penting bagimu dan menyiapkan tanda perhatian, seberapa terasa diperhatikan?"},
-  {dim:"kata",     text:"Saat {s} menyebutkan hal spesifik yang ia hargai dari dirimu, seberapa terasa diperhatikan?"},
-  {dim:"hadiah",   text:"Saat {s} membawakan makanan atau minuman kesukaanmu begitu saja, seberapa terasa diperhatikan?"},
-  {dim:"sentuhan", text:"Saat {s} duduk dekat dan menunjukkan kehadiran lewat kedekatan fisik yang kamu izinkan, seberapa terasa?"},
-  {dim:"waktu",    text:"Saat {s} mengajakmu melakukan kegiatan sederhana bersama dan benar-benar hadir, seberapa terasa?"},
-  {dim:"bantuan",  text:"Saat {s} menepati janji bantuannya sampai selesai, sekecil apa pun, seberapa terasa diperhatikan?"}
-];
-
-const LL_SCALE = [
-  {v:1,label:"Kurang terasa",hint:"hampir tidak berpengaruh"},
-  {v:2,label:"Sedikit terasa",hint:"ada, tapi tipis"},
-  {v:3,label:"Cukup terasa",hint:"lumayan berarti"},
-  {v:4,label:"Terasa",hint:"cukup mengena"},
-  {v:5,label:"Sangat terasa",hint:"langsung menghangatkan"}
-];
+/* v2.19: 30 pasangan pilihan paksa A/B, redaksi ARUNIKA sendiri.
+   10 kombinasi pasangan bahasa x 3 putaran; tiap bahasa muncul tepat 12 kali. */
+const LL_POOL = {
+  kata:["mendengar {s} bilang bangga padaku","dipuji atas usaha kecil yang kulakukan","menerima pesan penyemangat di pagi hari","mendengar {s} mengakui perasaanku tanpa menghakimi","diapresiasi setelah menyelesaikan hal yang sulit","mendengar ucapan terima kasih yang tulus","diberi tahu bahwa kehadiranku berarti","disemangati {s} saat aku ragu","dipuji dengan tulus di depan orang lain","menerima catatan kecil berisi kata-kata baik","mendengar {s} bilang percaya padaku","diingatkan tentang hal baik dalam diriku"],
+  waktu:["mengobrol berdua tanpa gangguan ponsel","jalan berdua sambil bercerita","makan bersama tanpa terburu-buru","ditemani melakukan hobi yang kusuka","punya waktu khusus hanya berdua","didengarkan ceritaku sampai selesai","menonton sesuatu bersama lalu membahasnya","duduk santai berdua di sore hari","diajak merencanakan akhir pekan bersama","ditemani saat aku sedang tidak baik-baik saja","saling berbagi cerita tentang hari masing-masing","melakukan kegiatan sederhana berdua secara rutin"],
+  hadiah:["menerima hadiah kecil tanpa momen khusus","dibawakan makanan favoritku","diberi barang yang pernah kusebut kuinginkan","menerima kartu atau ucapan buatan sendiri","dibelikan bunga atau tanaman kecil","diberi kejutan kecil saat pulang","menerima oleh-oleh yang dipilih khusus untukku","diberi buku atau alat yang mendukung hobiku","dibawakan minuman kesukaanku","menerima hadiah yang menunjukkan {s} mengingat detail tentangku","diberi sesuatu di hari biasa, bukan hanya ulang tahun","menerima paket kecil berisi hal-hal favoritku"],
+  bantuan:["dibantu menyelesaikan pekerjaan rumah","diantar saat aku kelelahan","dibantu membereskan hal yang menumpuk","dibuatkan makanan saat aku sibuk","dibantu mengurus keperluan yang merepotkan","ditawari bantuan sebelum aku meminta","dibantu memperbaiki barang yang rusak","ditemani mengurus antrean atau administrasi","dibantu menyiapkan kebutuhan esok hari","diambilkan sesuatu yang kubutuhkan","dibantu dan dirawat saat aku sakit","diuruskan hal kecil agar hariku lebih ringan"],
+  sentuhan:["dipeluk hangat saat bertemu","digenggam tanganku saat berjalan bersama","ditepuk bahuku dengan hangat","dirangkul saat duduk berdekatan","dipeluk saat aku sedang sedih","diusap punggungku untuk menenangkan","duduk berdekatan tanpa jarak","disambut dengan pelukan saat pulang","digenggam tanganku saat aku cemas","dipeluk lebih lama dari biasanya","disentuh lenganku dengan lembut saat mengobrol","ditemani berdekatan sambil bersandar"]
+};
+const LL_PAIRS = (() => {
+  const pairs = []; const used = {}; LL_ORDER.forEach(k => used[k] = 0);
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) {
+    let a = LL_ORDER[i], b = LL_ORDER[j];
+    if ((r + i + j) % 2) { const t = a; a = b; b = t; }
+    pairs.push({ a, b, ta: LL_POOL[a][used[a]++], tb: LL_POOL[b][used[b]++] });
+  }
+  return pairs.map((p, i) => [((i * 17) % 30), p]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+})();
+/* Urutan dimensi 15 soal versi lama (v2.18), hanya untuk membaca hasil lama */
+const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","kata","bantuan","sentuhan","hadiah","kata","hadiah","sentuhan","waktu","bantuan"];
 
       let llContext = 'pasangan';
       let llIdx = 0;
-      let llAnswers = new Array(LL_QUESTIONS.length).fill(null);
+      let llAnswers = new Array(LL_PAIRS.length).fill(null);
       let llOpenGuides = {};
       let llAdvTimer = null;
       const llSaved = () => (state.kenaliDiri && typeof state.kenaliDiri === 'object') ? state.kenaliDiri.caraDiperhatikan : null;
       function llScores(answers) {
+        const counts = {}; LL_ORDER.forEach(d => counts[d] = 0);
+        LL_PAIRS.forEach((p, i) => { if (answers[i] === 'a' || answers[i] === 'b') counts[p[answers[i]]]++; });
+        return LL_ORDER.map(d => {
+          const pct = Math.round(counts[d] / 12 * 100);
+          return { dim: d, count: counts[d], pct, scoreLabel: counts[d] + '/12 · ' + pct + '%',
+                   desc: counts[d] >= 9 ? 'Sangat terasa bagimu' : counts[d] >= 7 ? 'Terasa bagimu' : counts[d] >= 4 ? 'Cukup terasa' : 'Kurang menonjol saat ini' };
+        }).sort((a, b) => b.count - a.count || LL_ORDER.indexOf(a.dim) - LL_ORDER.indexOf(b.dim));
+      }
+      function llLegacyScores(answers) {
         const sums = {}, counts = {};
         LL_ORDER.forEach(d => { sums[d] = 0; counts[d] = 0; });
-        LL_QUESTIONS.forEach((q, i) => { if (answers[i] != null) { sums[q.dim] += answers[i]; counts[q.dim]++; } });
+        LL_LEGACY_DIMS.forEach((d, i) => { sums[d] += answers[i]; counts[d]++; });
         return LL_ORDER.map(d => {
-          const avg = counts[d] ? sums[d] / counts[d] : 0;
-          return { dim: d, avg, pct: Math.round(avg / 5 * 100) };
+          const avg = sums[d] / counts[d];
+          return { dim: d, avg, pct: Math.round(avg / 5 * 100), scoreLabel: avg.toFixed(1).replace('.', ',') + ' / 5',
+                   desc: avg >= 4.2 ? 'Sangat terasa bagimu' : avg >= 3.4 ? 'Terasa bagimu' : avg >= 2.6 ? 'Cukup terasa' : 'Kurang menonjol saat ini' };
         }).sort((a, b) => b.avg - a.avg || LL_ORDER.indexOf(a.dim) - LL_ORDER.indexOf(b.dim));
       }
       function llResultOf(saved) {
-        if (!saved || !Array.isArray(saved.answers) || saved.answers.length !== LL_QUESTIONS.length ||
-            saved.answers.some(v => v == null) || !LL_CONTEXTS[saved.context]) return null;
-        return { context: saved.context, rows: llScores(saved.answers) };
+        if (!saved || !Array.isArray(saved.answers) || !LL_CONTEXTS[saved.context]) return null;
+        if (saved.answers.length === LL_PAIRS.length && saved.answers.every(v => v === 'a' || v === 'b'))
+          return { context: saved.context, legacy: false, rows: llScores(saved.answers) };
+        if (saved.answers.length === LL_LEGACY_DIMS.length && saved.answers.every(v => typeof v === 'number' && v >= 1 && v <= 5))
+          return { context: saved.context, legacy: true, rows: llLegacyScores(saved.answers) };
+        return null;
       }
-      const llFmt = avg => avg.toFixed(1).replace('.', ',');
-      const llDescriptor = avg => avg >= 4.2 ? 'Sangat terasa bagimu' : avg >= 3.4 ? 'Terasa bagimu' : avg >= 2.6 ? 'Cukup terasa' : 'Kurang menonjol saat ini';
       const llCap = t => t.charAt(0).toUpperCase() + t.slice(1);
       function llScriptText(res) {
         const top = res.rows.slice(0, 2);
@@ -15707,44 +15733,49 @@ const LL_SCALE = [
             <div class="ll-heart" aria-hidden="true">💗</div>
             <div class="kd-kicker ll-kicker" style="text-align:center">Kenali Diri · Bahasa Cinta</div>
             <h2 class="kd-title" style="text-align:center">Cara Aku Merasa Diperhatikan</h2>
-            <p class="kd-sub" style="margin:0 auto;text-align:center">Setiap orang merasa diperhatikan dengan cara yang berbeda. Lewat 15 situasi singkat, kenali cara mana saja yang paling mengena untukmu — lalu pelajari cara menyampaikannya.</p>
+            <p class="kd-sub" style="margin:0 auto;text-align:center">Setiap orang merasa diperhatikan dengan cara yang berbeda. Lewat 30 pasangan pilihan, kenali cara mana saja yang paling mengena untukmu — tiap cara diadu langsung melawan cara lain, jadi hasilnya rinci. Lalu pelajari cara menyampaikannya.</p>
             <div class="kd-chips" style="justify-content:center">
-              <span class="kd-chip" style="background:rgba(217,79,112,.12);color:#c2436b;border-color:rgba(217,79,112,.3)">15 pertanyaan</span>
-              <span class="kd-chip" style="background:rgba(217,79,112,.12);color:#c2436b;border-color:rgba(217,79,112,.3)">± 2 menit</span>
-              <span class="kd-chip" style="background:rgba(217,79,112,.12);color:#c2436b;border-color:rgba(217,79,112,.3)">Tanpa jawaban benar atau salah</span>
+              <span class="kd-chip" style="background:rgba(217,79,112,.12);color:#7e1f45;border-color:rgba(217,79,112,.3)">30 pasangan pilihan</span>
+              <span class="kd-chip" style="background:rgba(217,79,112,.12);color:#7e1f45;border-color:rgba(217,79,112,.3)">± 3–4 menit</span>
+              <span class="kd-chip" style="background:rgba(217,79,112,.12);color:#7e1f45;border-color:rgba(217,79,112,.3)">Tanpa jawaban benar atau salah</span>
             </div>
             <p style="font-size:13.5px;font-weight:800;color:var(--text);margin:16px 0 0">Refleksi ini tentang hubunganmu dengan siapa?</p>
             <div class="ll-seg" role="group" aria-label="Pilih konteks hubungan">${seg}</div>
             <p class="kd-meta" style="margin-top:8px;line-height:1.6">Pertanyaannya menyesuaikan konteks ini. Profilmu bisa berbeda untuk pasangan, keluarga, dan teman — dan itu wajar.</p>
             <div class="ll-ways">${ways}</div>
+            ${res && res.legacy ? `<div class="ll-legacy-note">Hasil terakhirmu dari <strong>versi lama</strong> (15 penilaian). Masih bisa dibaca, tapi tes ulang dengan 30 pasangan pilihan memberi profil yang jauh lebih rinci.</div>` : ''}
             ${res ? `<p style="text-align:center;margin-top:16px"><span class="kd-status done">✓ Hasil terakhirmu: ${escapeHtml(LL_DIMS[res.rows[0].dim].name)} & ${escapeHtml(LL_DIMS[res.rows[1].dim].name)} · konteks ${escapeHtml(LL_CONTEXTS[res.context].label)} · ${kdDateLabel(saved.completedAt)}</span></p>` : ''}
             <div class="kd-actions">
-              <button type="button" class="kd-btn ll-btn" data-ll="start">${res ? 'Tes Ulang' : 'Mulai Refleksi'}</button>
+              <button type="button" class="kd-btn ll-btn" data-ll="start">${res ? (res.legacy ? 'Tes Ulang — 30 Pilihan' : 'Tes Ulang') : 'Mulai 30 Pilihan'}</button>
               ${res ? `<button type="button" class="kd-btn kd-btn-ghost" data-ll="see-result">Lihat Hasil Terakhir</button>` : ''}
             </div>
-            <div class="kd-attr"><strong>Catatan jujur soal referensinya.</strong> Kerangka lima cara ini terinspirasi buku populer Gary Chapman, <em>The 5 Love Languages</em> (1992). Penelitian hubungan tidak mendukung gagasan bahwa setiap orang punya satu bahasa utama yang tetap, jadi di sini kelimanya dinilai terpisah sebagai <strong>profil refleksi</strong> — bukan diagnosis dan bukan label untukmu.</div>
+            <div class="kd-attr"><strong>Catatan jujur soal referensinya.</strong> Kerangka lima cara ini terinspirasi buku populer Gary Chapman, <em>The 5 Love Languages</em> (1992). Penelitian hubungan tidak mendukung gagasan bahwa setiap orang punya satu bahasa utama yang tetap, jadi di sini kelimanya dipetakan sebagai <strong>profil refleksi rinci</strong> (tiap cara muncul 12 kali dari 30 pasangan) — bukan diagnosis dan bukan label untukmu.</div>
           </div>
         </div>`;
       }
       function llQuizHtml() {
-        const q = LL_QUESTIONS[llIdx]; const m = LL_DIMS[q.dim];
-        const pct = Math.round(llIdx / LL_QUESTIONS.length * 100);
-        const text = q.text.replace('{s}', LL_CONTEXTS[llContext].subject);
-        const opts = LL_SCALE.map(sc => `<button type="button" class="ll-opt${llAnswers[llIdx] === sc.v ? ' sel' : ''}" data-ll-answer="${sc.v}" role="radio" aria-checked="${llAnswers[llIdx] === sc.v}"><span class="ll-num" aria-hidden="true">${sc.v}</span><span style="min-width:0">${escapeHtml(sc.label)}<small>${escapeHtml(sc.hint)}</small></span></button>`).join('');
-        return `<div class="kd-room">
+        const p = LL_PAIRS[llIdx];
+        const pct = Math.round(llIdx / LL_PAIRS.length * 100);
+        const subj = LL_CONTEXTS[llContext].subject;
+        const fill = t => t.split('{s}').join(subj);
+        const opt = (v, text) => `<button type="button" class="ll-pair-opt${llAnswers[llIdx] === v ? ' sel' : ''}" data-ll-answer="${v}" role="radio" aria-checked="${llAnswers[llIdx] === v}"><span class="ll-letter" aria-hidden="true">${v.toUpperCase()}</span><span class="ll-pair-text">${escapeHtml(fill(text))}</span></button>`;
+        return `<div class="kd-room kd-room-wide">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
             <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
-            <span class="kd-status">${llIdx + 1}/${LL_QUESTIONS.length} · ${escapeHtml(LL_CONTEXTS[llContext].label)}</span>
+            <span class="kd-status">${llIdx + 1}/${LL_PAIRS.length} · ${escapeHtml(LL_CONTEXTS[llContext].label)}</span>
           </div>
           <div class="kd-panel ll-panel" style="margin-top:14px">
-            <div class="kd-progress ll-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${LL_QUESTIONS.length}" aria-valuenow="${llIdx + 1}" aria-label="Kemajuan tes"><i style="width:${pct}%"></i></div>
-            <span class="ll-dimchip" style="background:${m.bg};color:${m.color}">${LL_ICONS[q.dim]}${escapeHtml(m.name)}</span>
-            <h2 class="kd-qtext">${escapeHtml(text)}</h2>
-            <p class="kd-qhint">Bayangkan situasinya benar-benar terjadi. Nilai seberapa terasa diperhatikan, bukan seberapa sering terjadi.</p>
-            <div class="ll-opts" role="radiogroup" aria-label="Penilaian 1 sampai 5">${opts}</div>
+            <div class="kd-progress ll-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${LL_PAIRS.length}" aria-valuenow="${llIdx + 1}" aria-label="Kemajuan tes"><i style="width:${pct}%"></i></div>
+            <div class="kd-kicker ll-kicker" style="margin-top:16px">Aku merasa lebih dicintai ketika…</div>
+            <h2 class="kd-qtext" style="margin-top:6px">Pilih yang paling terasa untukmu</h2>
+            <p class="kd-qhint">Konteks: ${escapeHtml(LL_CONTEXTS[llContext].label)} · ikuti rasa pertamamu, tidak ada jawaban benar atau salah.</p>
+            <div class="ll-pair-opts" role="radiogroup" aria-label="Pilih satu dari dua situasi">
+              ${opt('a', p.ta)}
+              ${opt('b', p.tb)}
+            </div>
             <div class="kd-nav-row">
               <button type="button" class="kd-back" data-ll="prev" ${llIdx === 0 ? 'disabled style="opacity:.45"' : ''}>← Kembali</button>
-              <span class="kd-meta">Ketuk penilaian untuk lanjut</span>
+              <span class="kd-meta">Ketuk pilihan untuk lanjut</span>
             </div>
           </div>
         </div>`;
@@ -15755,7 +15786,7 @@ const LL_SCALE = [
         return `<div class="ll-guide${open ? ' open' : ''}">
           <button type="button" class="ll-guide-head" data-ll-guide="${row.dim}" aria-expanded="${open}">
             <span class="ll-ic" style="background:${m.bg};color:${m.color}">${LL_ICONS[row.dim]}</span>
-            <span style="min-width:0"><b>${escapeHtml(m.name)}</b><span class="ll-sub2">Peringkat ${rank} · ${llDescriptor(row.avg)} · ${llFmt(row.avg)} dari 5</span></span>
+            <span style="min-width:0"><b>${escapeHtml(m.name)}</b><span class="ll-sub2">Peringkat ${rank} · ${row.desc} · ${row.scoreLabel}</span></span>
             <span class="ll-chev" aria-hidden="true">▾</span>
           </button>
           <div class="ll-guide-body"><div class="ll-guide-cols">
@@ -15770,11 +15801,11 @@ const LL_SCALE = [
         if (!res) { kdScreen = 'll-intro'; return llIntroHtml(); }
         const top = res.rows.slice(0, 2);
         const bars = res.rows.map((r, i) => { const m = LL_DIMS[r.dim]; return `<div class="ll-bar-row">
-            <div class="ll-bar-head"><span class="ll-ic" style="background:${m.bg};color:${m.color}">${LL_ICONS[r.dim]}</span><b>${escapeHtml(m.name)}</b>${i < 2 ? '<span class="ll-tag">paling terasa</span>' : ''}<span class="ll-score">${llFmt(r.avg)} / 5</span></div>
+            <div class="ll-bar-head"><span class="ll-ic" style="background:${m.bg};color:${m.color}">${LL_ICONS[r.dim]}</span><b>${escapeHtml(m.name)}</b>${i < 2 ? '<span class="ll-tag">paling terasa</span>' : ''}<span class="ll-score">${r.scoreLabel}</span></div>
             <div class="ll-track"><span class="ll-fill" data-ll-w="${r.pct}" style="background:linear-gradient(90deg,${m.color2},${m.color})"></span></div>
-            <div class="ll-desc">${llDescriptor(r.avg)}</div></div>`; }).join('');
+            <div class="ll-desc">${r.desc} — ${escapeHtml(m.feel)}</div></div>`; }).join('');
         const topCards = top.map((r, i) => { const m = LL_DIMS[r.dim]; return `<div class="ll-top-card" style="background:linear-gradient(135deg,${m.color2} 0%,${m.color} 55%,#6d1f3c 135%)">
-            <span class="ll-rank">${i === 0 ? '💗 Yang paling terasa' : 'Juga sangat terasa'}</span>
+            <span class="ll-rank">${i === 0 ? '💗 Yang paling terasa' : 'Juga sangat terasa'} · ${r.scoreLabel}</span>
             <h3>${escapeHtml(m.name)}</h3><p>${escapeHtml(m.feel)}</p></div>`; }).join('');
         return `<div class="kd-room kd-room-wide">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
@@ -15785,11 +15816,12 @@ const LL_SCALE = [
             <div class="kd-kicker ll-kicker" style="text-align:center">Profilmu · Konteks ${escapeHtml(LL_CONTEXTS[res.context].label)}</div>
             <h2 class="kd-title" style="text-align:center">Begini caramu merasa diperhatikan</h2>
             <p class="kd-sub" style="margin:0 auto;text-align:center">Ini profil lima cara sekaligus, bukan satu label. Urutannya bisa berubah mengikuti konteks dan musim hidupmu.</p>
+            ${res.legacy ? `<div class="ll-legacy-note">Ini hasil <strong>versi lama</strong> (15 penilaian). Tes ulang dengan 30 pasangan pilihan untuk profil rinci per cara (skor dari 12).</div>` : ''}
             <div class="ll-result-grid">
               <div style="min-width:0;background:var(--surface);border:1px solid rgba(217,79,112,.22);border-radius:20px;padding:17px">
                 <h3 style="font-size:15.5px;font-weight:800;color:var(--text);margin:0">Profil lima cara</h3>
                 ${bars}
-                <p class="ll-desc" style="margin-top:14px">Skor adalah rata-rata penilaianmu pada tiga situasi untuk tiap cara.</p>
+                <p class="ll-desc" style="margin-top:14px">${res.legacy ? 'Hasil versi lama: skor adalah rata-rata penilaianmu pada tiga situasi untuk tiap cara.' : 'Total 30 pilihan; tiap cara muncul 12 kali, jadi skor maksimum tiap cara 12. Persentase adalah bagian pilihanmu untuk cara itu.'}</p>
               </div>
               <div style="min-width:0">
                 ${topCards}
@@ -15830,8 +15862,10 @@ const LL_SCALE = [
         const rows = llScores(llAnswers);
         if (!state.kenaliDiri || typeof state.kenaliDiri !== 'object') state.kenaliDiri = {};
         state.kenaliDiri.caraDiperhatikan = {
+          version: 2, format: 'pasangan-30',
           context: llContext, answers: llAnswers.slice(),
-          scores: Object.fromEntries(rows.map(r => [r.dim, Math.round(r.avg * 100) / 100])),
+          counts: Object.fromEntries(rows.map(r => [r.dim, r.count])),
+          scores: Object.fromEntries(rows.map(r => [r.dim, r.count])),
           top: rows.slice(0, 2).map(r => r.dim),
           completedAt: new Date().toISOString()
         };
@@ -15845,42 +15879,46 @@ const LL_SCALE = [
         const W = 1080, H = 1920; canvas.width = W; canvas.height = H;
         const ctx = canvas.getContext('2d');
         const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, '#f6b8c8'); grad.addColorStop(0.45, '#e87a90');
-        grad.addColorStop(0.78, '#c2436b'); grad.addColorStop(1, '#6d1f3c');
+        grad.addColorStop(0, '#f7b8cb'); grad.addColorStop(0.34, '#e87a90');
+        grad.addColorStop(0.68, '#a92e57'); grad.addColorStop(1, '#57122f');
         ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
         const glow = ctx.createRadialGradient(W / 2, 330, 30, W / 2, 330, 560);
         glow.addColorStop(0, 'rgba(255,243,214,0.75)'); glow.addColorStop(1, 'rgba(255,243,214,0)');
         ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(W / 2, 330, 560, 0, Math.PI * 2); ctx.fill();
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#FFFBF5'; ctx.font = '700 34px system-ui, sans-serif';
+        ctx.fillStyle = '#2e0a1a'; ctx.font = '800 34px system-ui, sans-serif';
         ctx.fillText('🌿  A R U N I K A   D I R I', W / 2, 150);
-        ctx.font = '800 31px system-ui, sans-serif'; ctx.fillStyle = '#ffe3b3';
+        ctx.font = '800 31px system-ui, sans-serif'; ctx.fillStyle = '#4d2c00';
         ctx.fillText('K E N A L I   D I R I', W / 2, 212);
         ctx.font = '120px system-ui, sans-serif'; ctx.fillText('💗', W / 2, 395);
-        ctx.fillStyle = '#FFFBF5'; ctx.font = '800 74px Georgia, serif';
+        ctx.fillStyle = '#2e0a1a'; ctx.font = '800 74px Georgia, serif';
         let y = 510;
         wrapCanvasText(ctx, 'Cara Aku Merasa Diperhatikan', 880).slice(0, 2).forEach(line => { ctx.fillText(line, W / 2, y); y += 92; });
         const name = ((state.profile && state.profile.name) || '').trim();
-        ctx.font = '700 33px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,251,245,0.9)';
+        ctx.font = '800 33px system-ui, sans-serif'; ctx.fillStyle = '#3d0f22';
         ctx.fillText(`Profil ${name || 'Kamu'} · konteks ${LL_CONTEXTS[res.context].label.toLowerCase()}`, W / 2, y + 14);
         let by = y + 130;
         ctx.textAlign = 'left';
         res.rows.forEach((r, i) => {
           const m = LL_DIMS[r.dim];
-          ctx.font = '700 37px system-ui, sans-serif'; ctx.fillStyle = '#FFFBF5';
+          ctx.fillStyle = 'rgba(255,255,255,0.55)';
+          ctx.beginPath(); ctx.roundRect(105, by - 52, 870, 112, 22); ctx.fill();
+          ctx.font = '800 37px system-ui, sans-serif'; ctx.fillStyle = '#2e0a1a';
           ctx.fillText((i < 2 ? '💗 ' : '') + m.name, 130, by);
-          ctx.textAlign = 'right'; ctx.fillText(llFmt(r.avg), 950, by); ctx.textAlign = 'left';
-          ctx.fillStyle = 'rgba(255,251,245,0.3)';
-          ctx.beginPath(); ctx.roundRect(130, by + 22, 820, 26, 13); ctx.fill();
+          ctx.textAlign = 'right'; ctx.fillText(r.scoreLabel, 950, by); ctx.textAlign = 'left';
+          ctx.fillStyle = 'rgba(61,15,34,0.35)';
+          ctx.beginPath(); ctx.roundRect(130, by + 20, 820, 24, 12); ctx.fill();
           const bg = ctx.createLinearGradient(130, 0, 950, 0);
-          bg.addColorStop(0, '#ffe3b3'); bg.addColorStop(1, '#FFFBF5');
+          bg.addColorStop(0, '#7e1f45'); bg.addColorStop(1, '#c98a2d');
           ctx.fillStyle = bg;
-          ctx.beginPath(); ctx.roundRect(130, by + 22, Math.max(26, 820 * r.pct / 100), 26, 13); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(130, by + 20, Math.max(24, 820 * r.pct / 100), 24, 12); ctx.fill();
           by += 128;
         });
         ctx.textAlign = 'center';
-        ctx.font = '600 30px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,251,245,0.92)';
         let fy = Math.max(by + 60, 1640);
+        ctx.fillStyle = 'rgba(46,10,26,0.55)';
+        ctx.beginPath(); ctx.roundRect(85, fy - 48, 910, 215, 24); ctx.fill();
+        ctx.font = '700 30px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
         wrapCanvasText(ctx, 'Profil refleksi lima cara, terinspirasi kerangka populer Gary Chapman (1992). Bukan label, bukan diagnosis.', 860).slice(0, 3)
           .forEach(line => { ctx.fillText(line, W / 2, fy); fy += 44; });
         ctx.font = '700 30px system-ui, sans-serif';
@@ -15947,7 +15985,7 @@ const LL_SCALE = [
           el.setAttribute('aria-expanded', String(!!llOpenGuides[d]));
         }));
         main.querySelectorAll('[data-ll-answer]').forEach(el => el.addEventListener('click', () => {
-          llAnswers[llIdx] = Number(el.dataset.llAnswer);
+          llAnswers[llIdx] = el.dataset.llAnswer;
           main.querySelectorAll('[data-ll-answer]').forEach(o => {
             const on = o === el;
             o.classList.toggle('sel', on);
@@ -15956,7 +15994,7 @@ const LL_SCALE = [
           });
           clearTimeout(llAdvTimer);
           llAdvTimer = setTimeout(() => {
-            if (llIdx >= LL_QUESTIONS.length - 1) llFinish();
+            if (llIdx >= LL_PAIRS.length - 1) llFinish();
             else { llIdx++; renderCurrentView(); }
           }, kdReduced() ? 60 : 300);
         }));
@@ -15973,10 +16011,10 @@ const LL_SCALE = [
             kdScreen = 'll-result'; renderCurrentView();
           }
           else if (act === 'start') {
-            llAnswers = new Array(LL_QUESTIONS.length).fill(null);
+            llAnswers = new Array(LL_PAIRS.length).fill(null);
             llIdx = 0; kdScreen = 'll-quiz'; renderCurrentView();
           }
-          else if (act === 'restart') { llAnswers = new Array(LL_QUESTIONS.length).fill(null); llIdx = 0; kdScreen = 'll-intro'; renderCurrentView(); }
+          else if (act === 'restart') { llAnswers = new Array(LL_PAIRS.length).fill(null); llIdx = 0; kdScreen = 'll-intro'; renderCurrentView(); }
           else if (act === 'prev') { clearTimeout(llAdvTimer); if (llIdx > 0) { llIdx--; renderCurrentView(); } }
           else if (act === 'share') llOpenShareCard();
           else if (act === 'copy') {

@@ -1944,6 +1944,11 @@
       .todo-badges{flex-wrap:wrap}
     }
     .quick-habit-row{min-height:46px}
+    .habit-day-chip{min-height:44px;min-width:52px;padding:8px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-2);font-size:12px;font-weight:800;transition:all .18s ease}
+    .habit-day-chip[aria-pressed="true"]{background:var(--mint-bg);border-color:#2E7D5B;color:var(--mint-solid)}
+    .habit-day-chip:active{transform:scale(.96)}
+    .habit-cell-off{opacity:.45;cursor:not-allowed;color:var(--text-3);font-weight:900}
+    @media (prefers-reduced-motion: reduce){.habit-day-chip{transition:none}}
     .jar-mood-dot{min-height:40px}
     @media (min-width:640px) and (max-width:767px){#sidebar{width:72px !important}#sidebar .sb-hide-collapsed{display:none !important}#sidebar .nav-item{justify-content:center;padding:9px 0}}
     /* Pemberitahuan pembaruan */
@@ -4344,7 +4349,44 @@
         if (!state.mits[dateKey]) state.mits[dateKey] = [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }];
         return state.mits[dateKey];
       };
-      const getHabitDoneCount = dateKey => state.habits.filter(h => !!(state.habitLogs[dateKey] || {})[h.id]).length;
+      /* v2.17 jadwal hari habit: h.days = array getDay() 0=Minggu..6=Sabtu.
+         Absen/kosong/tidak valid = setiap hari (habit lama tidak berubah). */
+      const HABIT_DAY_ORDER = [1,2,3,4,5,6,0];
+      function habitDays(h) {
+        const raw = h && Array.isArray(h.days) ? h.days.map(Number).filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : [];
+        const uniq = HABIT_DAY_ORDER.filter(d => raw.includes(d));
+        return uniq.length ? uniq : [...HABIT_DAY_ORDER];
+      }
+      function habitHasCustomDays(h) { return !!(h && Array.isArray(h.days) && habitDays(h).length < 7); }
+      function habitScheduledOn(h, dateKey) { return habitDays(h).includes(parseDateKey(dateKey).getDay()); }
+      function habitsScheduledOn(dateKey) { return (state.habits || []).filter(h => habitScheduledOn(h, dateKey)); }
+      function habitScheduleLabel(h) { return habitHasCustomDays(h) ? habitDays(h).map(d => DAYS_SHORT[d]).join(' ') : 'Setiap hari'; }
+      function habitDayChipsHtml(cls, selected) {
+        const sel = selected && selected.length ? selected : HABIT_DAY_ORDER;
+        return `<div class="flex flex-wrap gap-1.5" role="group" aria-label="Pilih hari habit">${HABIT_DAY_ORDER.map(d => `<button type="button" class="habit-day-chip ${cls}" data-day="${d}" aria-pressed="${sel.includes(d) ? 'true' : 'false'}">${DAYS_SHORT[d]}</button>`).join('')}</div>`;
+      }
+      function readHabitSchedule(scope, modeSel, chipSel) {
+        const mode = scope.querySelector(modeSel)?.value || 'daily';
+        if (mode !== 'custom') return null;
+        const days = [...scope.querySelectorAll(chipSel)].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => Number(b.dataset.day));
+        return HABIT_DAY_ORDER.filter(d => days.includes(d));
+      }
+      function bindHabitScheduleControls(scope, modeSel, wrapSel, chipSel, targetSel) {
+        const modeEl = scope.querySelector(modeSel), wrap = scope.querySelector(wrapSel);
+        if (!modeEl || !wrap) return;
+        const sync = () => { wrap.classList.toggle('hidden', modeEl.value !== 'custom'); };
+        modeEl.addEventListener('change', sync); sync();
+        scope.querySelectorAll(chipSel).forEach(btn => btn.addEventListener('click', () => {
+          const on = btn.getAttribute('aria-pressed') === 'true';
+          const count = [...scope.querySelectorAll(chipSel)].filter(b => b.getAttribute('aria-pressed') === 'true').length;
+          if (on && count <= 1) { showToast('Pilih minimal satu hari untuk habit ini.', 'error'); return; }
+          btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+          const n = [...scope.querySelectorAll(chipSel)].filter(b => b.getAttribute('aria-pressed') === 'true').length;
+          const t = targetSel ? scope.querySelector(targetSel) : null;
+          if (t) t.value = String(Math.max(1, Math.min(7, n)));
+        }));
+      }
+      const getHabitDoneCount = dateKey => habitsScheduledOn(dateKey).filter(h => !!(state.habitLogs[dateKey] || {})[h.id]).length;
 
       function calcMonthHabitProgress(year, monthIdx) {
         if (!state.habits.length) return 0;
@@ -4352,9 +4394,12 @@
         const limitDay = (year === today.getFullYear() && monthIdx === today.getMonth()) ? today.getDate()
           : (year < today.getFullYear() || (year === today.getFullYear() && monthIdx < today.getMonth())) ? daysInMonth : 0;
         if (!limitDay) return 0;
-        let done = 0;
-        for (let d = 1; d <= limitDay; d++) done += getHabitDoneCount(`${year}-${String(monthIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
-        return Math.round((done / (limitDay * state.habits.length)) * 100);
+        let done = 0, expected = 0;
+        for (let d = 1; d <= limitDay; d++) {
+          const k = `${year}-${String(monthIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          done += getHabitDoneCount(k); expected += habitsScheduledOn(k).length;
+        }
+        return expected ? Math.round((done / expected) * 100) : 0;
       }
 
       /* v2.9 Horizon 1 (1+2): streak yang memaafkan + Kartu Bagikan.
@@ -4367,12 +4412,14 @@
         d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
         return toDateKey(d);
       }
-      function streakInfo(isDone) {
+      function streakInfo(isDone, isScheduled) {
+        const scheduled = typeof isScheduled === 'function' ? isScheduled : () => true;
         const today = toDateKey();
-        let key = isDone(today) ? today : shiftDateKey(today, -1);
+        let key = (scheduled(today) && isDone(today)) ? today : shiftDateKey(today, -1);
         let streak = 0, oldestDone = null;
         const jedaKeys = [], usedWeeks = new Set();
         for (let i = 0; i < 730; i++) {
+          if (!scheduled(key)) { key = shiftDateKey(key, -1); continue; }
           if (isDone(key)) { streak++; oldestDone = key; }
           else {
             const wk = mondayKeyOf(key);
@@ -4385,10 +4432,11 @@
       }
       function calcHabitStreak() {
         if (!state.habits.length) return 0;
-        return streakInfo(k => getHabitDoneCount(k) > 0).streak;
+        return streakInfo(k => getHabitDoneCount(k) > 0, k => habitsScheduledOn(k).length > 0).streak;
       }
       function habitStreakInfo(hid) {
-        return streakInfo(k => !!((state.habitLogs[k] || {})[hid]));
+        const h = (state.habits || []).find(x => x.id === hid);
+        return streakInfo(k => !!((state.habitLogs[k] || {})[hid]), h ? (k => habitScheduledOn(h, k)) : null);
       }
       function bestHabitStreak() {
         let best = null;
@@ -4668,15 +4716,18 @@
           const qb = getQuarterBounds(goal.quarter);
           const today = new Date(), todayKey = toDateKey(today);
           const limitKey = todayKey < qb.endKey ? todayKey : qb.endKey;
-          let days = 0, done = 0;
+          let expected = 0, done = 0, guard = 0;
           if (limitKey >= qb.startKey) {
-            for (let k = qb.startKey; k <= limitKey && days < 93; k = shiftDateKey(k, 1)) {
-              days++;
+            for (let k = qb.startKey; k <= limitKey && guard < 93; k = shiftDateKey(k, 1)) {
+              guard++;
               const log = state.habitLogs[k] || {};
-              done += linkedHabitIds.filter(hid => !!log[hid]).length;
+              linkedHabitIds.forEach(hid => {
+                const h = state.habits.find(x => x.id === hid);
+                if (h && habitScheduledOn(h, k)) { expected++; if (log[hid]) done++; }
+              });
             }
           }
-          const hPct = days > 0 ? Math.round((done / (days * linkedHabitIds.length)) * 100) : 0;
+          const hPct = expected > 0 ? Math.round((done / expected) * 100) : 0;
           scoreSum += hPct * 0.25;
           weightSum += 0.25;
         }
@@ -4934,7 +4985,8 @@
         const today = toDateKey(), now = new Date(), hr = now.getHours();
         const greet = hr < 11 ? 'Selamat Pagi' : hr < 15 ? 'Selamat Siang' : hr < 18 ? 'Selamat Sore' : 'Selamat Malam';
         const displayName = (state.profile.name || '').trim() || 'Kamu';
-        const habitsDone = getHabitDoneCount(today), habitsTotal = state.habits.length;
+        const todayHabits = habitsScheduledOn(today);
+        const habitsDone = getHabitDoneCount(today), habitsTotal = todayHabits.length;
         const todosDone = state.todos.filter(t => t.done).length, todosTotal = state.todos.length;
         const monthPct = calcMonthHabitProgress(now.getFullYear(), now.getMonth());
         const streak = calcHabitStreak();
@@ -4980,7 +5032,7 @@
         const dayIdx = freeList.length ? (now.getDate() % freeList.length) : 0;
         const spotlightMemory = freeList.length ? freeList[dayIdx] : null;
 
-        const extraHabits = Math.max(0, state.habits.length - 6);
+        const extraHabits = Math.max(0, todayHabits.length - 6);
         const extraSched = Math.max(0, todaySched.length - 5);
 
         return `
@@ -5089,7 +5141,7 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="habits">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--mint-bg); color: var(--mint-solid);"><i data-lucide="leaf" class="w-5 h-5"></i></div>
-                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Habit Hari Ini</div><div class="text-2xl font-extrabold leading-tight">${habitsDone}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">dari ${habitsTotal} habit</div><div class="kpi-bar" aria-hidden="true"><i style="width:${habitsTotal ? Math.round(habitsDone/habitsTotal*100) : 0}%"></i></div></div>
+                <div class="min-w-0"><div class="kpi-title text-[11px] font-semibold truncate" style="color: var(--text-2);">Habit Hari Ini</div><div class="text-2xl font-extrabold leading-tight">${habitsDone}</div><div class="kpi-sub text-[11px]" style="color: var(--text-3);">dari ${habitsTotal} habit terjadwal</div><div class="kpi-bar" aria-hidden="true"><i style="width:${habitsTotal ? Math.round(habitsDone/habitsTotal*100) : 0}%"></i></div></div>
               </div>
               <div class="glass-kpi p-4 flex items-center gap-3 cursor-pointer" data-goto="todos">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: var(--mint-bg); color: var(--mint-solid);"><i data-lucide="check-square" class="w-5 h-5"></i></div>
@@ -5211,9 +5263,9 @@
                   <h2 class="font-bold text-base">🌱 Cek Habit Cepat</h2>
                   <button class="text-xs font-bold" style="color: var(--mint-solid);" data-goto="habits">Kelola semua →</button>
                 </div>
-                ${state.habits.length === 0 ? `<div class="text-center py-6"><div class="text-3xl mb-2">🌿</div><p class="text-xs mb-3" style="color: var(--text-3);">Belum ada habit aktif.</p><button class="btn-primary text-xs" data-goto="habits">Tambah Habit Pertama</button></div>` : `
+                ${state.habits.length === 0 ? `<div class="text-center py-6"><div class="text-3xl mb-2">🌿</div><p class="text-xs mb-3" style="color: var(--text-3);">Belum ada habit aktif.</p><button class="btn-primary text-xs" data-goto="habits">Tambah Habit Pertama</button></div>` : todayHabits.length === 0 ? `<div class="text-center py-6"><div class="text-3xl mb-2">☾</div><p class="text-xs" style="color: var(--text-3);">Tidak ada habit terjadwal hari ini. Nikmati jedanya.</p></div>` : `
                   <div class="space-y-1.5">
-                    ${state.habits.slice(0, 6).map(h => {
+                    ${todayHabits.slice(0, 6).map(h => {
                       const checked = !!todayLog[h.id];
                       return `<button class="quick-habit-row w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left border transition hover:opacity-90" data-hid="${escapeHtml(String(h.id))}" style="background: ${checked ? 'var(--mint-soft)' : 'var(--surface-2)'}; border-color: ${checked ? '#2E7D5B' : 'var(--border)'};"><span class="custom-check ${checked ? 'checked check-pop' : ''}">${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</span><span class="text-sm flex-1 truncate ${checked ? 'line-through opacity-65' : 'font-medium'}">${escapeHtml(h.emoji)} ${escapeHtml(h.name)}</span></button>`;
                     }).join('')}
@@ -6594,7 +6646,7 @@
 
                 <div class="p-3 rounded-xl flex justify-between items-center" style="background: var(--mint-soft); color: var(--mint-solid);">
                   <span class="text-xs font-semibold">Habit Selesai</span>
-                  <span class="font-extrabold text-sm">${dayHabitCount}/${state.habits.length}</span>
+                  <span class="font-extrabold text-sm">${dayHabitCount}/${habitsScheduledOn(selectedCalendarDay).length}</span>
                 </div>
 
                 <!-- Schedules with selective GCal Confirmation -->
@@ -6728,9 +6780,10 @@
             const title = mId ? `${k}: ${moodLabels[mId] || mId}` : `${k}: belum ada mood`;
             heatCells.push(`<div class="heatmap-cell" style="background: ${col};" title="${title}"></div>`);
           } else {
-            const r = state.habits.length ? c / state.habits.length : 0;
+            const schedN = habitsScheduledOn(k).length;
+            const r = schedN ? c / schedN : 0;
             const col = r === 0 ? 'var(--surface-3)' : r < 0.34 ? '#CBE4D5' : r < 0.67 ? '#6BA884' : '#2E7D5B';
-            heatCells.push(`<div class="heatmap-cell" style="background: ${col};" title="${k}: ${c}/${state.habits.length}"></div>`);
+            heatCells.push(`<div class="heatmap-cell" style="background: ${col};" title="${k}: ${c}/${schedN} terjadwal"></div>`);
           }
         }
 
@@ -6900,14 +6953,15 @@
           for (let i = 13; i >= 0; i--) { const d = new Date(today); d.setDate(today.getDate() - i); dates.push({ key: toDateKey(d), label: DAYS_SHORT[d.getDay()].slice(0,2), num: d.getDate() }); }
         }
         const totalToday = getHabitDoneCount(todayKey);
+        const scheduledToday = habitsScheduledOn(todayKey).length;
 
         return `
           <div class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 class="text-xl sm:text-2xl font-extrabold">Habit Tracker</h1>
-                <p class="text-xs sm:text-sm" style="color: var(--text-2);">Streak gabungan: <strong>${calcHabitStreak()} hari</strong> • Hari ini: <strong>${totalToday}/${state.habits.length}</strong> tuntas.</p>
-                <p class="text-[11px] mt-0.5" style="color: var(--text-3);">☾ Satu hari jeda per minggu tidak memutus streak — istirahat juga bagian dari jalan.</p>
+                <p class="text-xs sm:text-sm" style="color: var(--text-2);">Streak gabungan: <strong>${calcHabitStreak()} hari</strong> • Hari ini: <strong>${totalToday}/${scheduledToday}</strong> terjadwal tuntas.</p>
+                <p class="text-[11px] mt-0.5" style="color: var(--text-3);">☾ Satu hari jeda per minggu tidak memutus streak. Hari di luar jadwal habit tidak dihitung bolong.</p>
               </div>
               <div class="flex items-center gap-2">
               <button type="button" data-share-card="streak" class="px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition hover:opacity-90" style="background: linear-gradient(135deg, #17615A, #0E3B39); color: #F3C66E;">✨ Kartu Bagikan</button>
@@ -6928,6 +6982,11 @@
                 </select>
               </div>
               <button type="submit" class="btn-primary">+ Tambah Habit</button>
+              <div class="w-full flex flex-wrap items-start gap-2.5">
+                <div class="w-44 max-w-full"><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Jadwal Habit</label>
+                  <select id="hfSchedule" class="input-base w-full"><option value="daily">Setiap hari</option><option value="custom">Hari tertentu</option></select></div>
+                <div id="hfDaysWrap" class="hidden flex-1 min-w-[240px]"><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Pilih hari dilaksanakan</label>${habitDayChipsHtml('hf-day', HABIT_DAY_ORDER)}<p class="text-[11px] mt-1" style="color: var(--text-3);">Hari lain tidak dihitung bolong dan tidak memutus streak.</p></div>
+              </div>
             </form>
 
             <div class="card overflow-x-auto">
@@ -6944,8 +7003,8 @@
                 <tbody>
                   ${state.habits.length === 0 ? `<tr><td colspan="${dates.length + 4}" class="p-8 text-center text-xs" style="color: var(--text-3);">Belum ada habit aktif. Tambahkan kebiasaan pertamamu di atas!</td></tr>` : state.habits.map(h => {
                     const targetPerWeek = Math.max(1, Math.min(7, Number(h.target) || 7));
-                    const expected = targetPerWeek * weeksMult;
-                    const done = dates.filter(d => !!(state.habitLogs[d.key]||{})[h.id]).length;
+                    const expected = habitHasCustomDays(h) ? dates.filter(d => habitScheduledOn(h, d.key)).length : targetPerWeek * weeksMult;
+                    const done = dates.filter(d => habitScheduledOn(h, d.key) && !!(state.habitLogs[d.key]||{})[h.id]).length;
                     const pct = Math.min(100, Math.round((done / Math.max(1, expected)) * 100));
                     const hInfo = habitStreakInfo(h.id);
                     const hStreak = hInfo.streak;
@@ -6961,6 +7020,11 @@
                               <select class="he-target input-base !py-1 !text-xs">
                                 ${[7,6,5,4,3,2,1].map(n => `<option value="${n}" ${targetPerWeek===n?'selected':''}>${n}x / minggu</option>`).join('')}
                               </select>
+                              <select class="he-schedule input-base !py-1 !text-xs" aria-label="Jadwal habit">
+                                <option value="daily" ${!habitHasCustomDays(h)?'selected':''}>Setiap hari</option>
+                                <option value="custom" ${habitHasCustomDays(h)?'selected':''}>Hari tertentu</option>
+                              </select>
+                              <div class="he-days-wrap w-full ${habitHasCustomDays(h)?'':'hidden'}">${habitDayChipsHtml('he-day', habitDays(h))}</div>
                               <button type="button" class="habit-edit-cancel btn-secondary !py-1 !px-3 text-xs">Batal</button>
                               <button type="submit" class="btn-primary !py-1 !px-4 text-xs">Simpan</button>
                             </form>
@@ -6973,11 +7037,13 @@
                       <tr class="border-b last:border-b-0" style="border-color: var(--border);">
                         <td class="p-3.5">
                           <div class="text-sm font-semibold">${escapeHtml(h.emoji)} ${escapeHtml(h.name)}</div>
-                          <div class="text-[10px]" style="color: var(--text-3);">Target ${targetPerWeek}x/minggu</div>
+                          <div class="text-[10px]" style="color: var(--text-3);">${habitHasCustomDays(h) ? `🗓️ ${habitScheduleLabel(h)}` : `Target ${targetPerWeek}x/minggu • Setiap hari`}</div>
                         </td>
                         ${dates.map(d => {
+                          const sched = habitScheduledOn(h, d.key);
                           const c = !!(state.habitLogs[d.key]||{})[h.id];
-                          const jeda = !c && hInfo.jedaKeys.includes(d.key);
+                          const jeda = sched && !c && hInfo.jedaKeys.includes(d.key);
+                          if (!sched) return `<td class="p-1.5 text-center"><button class="habit-cell-btn custom-check !w-7 !h-7 !rounded-lg mx-auto habit-cell-off ${c?'checked':''}" data-hid="${escapeHtml(String(h.id))}" data-key="${escapeHtml(String(d.key))}" ${c?'':'disabled'} title="Bukan hari terjadwal (${habitScheduleLabel(h)})" aria-label="Bukan hari terjadwal ${escapeHtml(String(d.key))}">${c?'<i data-lucide="check" class="w-4 h-4"></i>':'·'}</button></td>`;
                           return `<td class="p-1.5 text-center"><button class="habit-cell-btn custom-check !w-7 !h-7 !rounded-lg mx-auto ${c?'checked check-pop':''} ${jeda?'habit-jeda':''}" data-hid="${escapeHtml(String(h.id))}" data-key="${escapeHtml(String(d.key))}" ${jeda?`title="Hari jeda — streak tidak putus" aria-label="Hari jeda ${escapeHtml(String(d.key))}, streak tidak putus"`:''}>${c?'<i data-lucide="check" class="w-4 h-4"></i>':jeda?'☾':''}</button></td>`;
                         }).join('')}
                         <td class="p-2 text-center text-xs font-bold" style="color: ${hStreak>0?'var(--coral-solid)':'var(--text-3)'};">${hStreak > 0 ? hStreak : '—'}</td>
@@ -6996,8 +7062,9 @@
                       <td class="p-3 text-[11px] font-bold" style="color: var(--text-2);">Total Harian</td>
                       ${dates.map(d => {
                         const cnt = getHabitDoneCount(d.key);
-                        const full = state.habits.length > 0 && cnt === state.habits.length;
-                        return `<td class="p-2 text-center text-[10.5px] font-extrabold" style="color: ${full?'var(--mint-solid)':'var(--text-3)'};">${cnt}/${state.habits.length}</td>`;
+                        const schedN = habitsScheduledOn(d.key).length;
+                        const full = schedN > 0 && cnt === schedN;
+                        return `<td class="p-2 text-center text-[10.5px] font-extrabold" style="color: ${full?'var(--mint-solid)':'var(--text-3)'};">${cnt}/${schedN}</td>`;
                       }).join('')}
                       <td colspan="3"></td>
                     </tr>
@@ -9435,13 +9502,14 @@
         }
 
         const totalHabits = (state.habits || []).length;
-        let habitDoneTotal = 0;
+        let habitDoneTotal = 0, habitExpectedTotal = 0;
         const moodCounts = {};
         let focusSessions = 0, focusMinutes = 0, reflCount = 0;
         const highlights = [];
 
         keys.forEach(k => {
           habitDoneTotal += getHabitDoneCount(k);
+          habitExpectedTotal += habitsScheduledOn(k).length;
           const sd = ((state.pomodoro && state.pomodoro.sessionsByDate) || {})[k];
           if (sd) {
             focusSessions += Number(sd.count || 0);
@@ -9455,7 +9523,7 @@
           }
         });
 
-        const habitPct = totalHabits > 0 ? Math.round((habitDoneTotal / (totalHabits * 7)) * 100) : 0;
+        const habitPct = habitExpectedTotal > 0 ? Math.round((habitDoneTotal / habitExpectedTotal) * 100) : 0;
         const todosDone = (state.todos || []).filter(t => t.done).length;
         const memCount = (state.freeJournals || []).filter(m => keys.includes(m.date)).length;
         const review = (state.weeklyReviews || {})[weekKey] || { win: '', improve: '', nextFocus: '' };
@@ -9481,7 +9549,7 @@
               <div class="card p-4">
                 <div class="text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--text-3);">Konsistensi Habit</div>
                 <div class="text-2xl font-extrabold mt-1" style="color: var(--mint-solid);">${habitPct}%</div>
-                <div class="text-[11px]" style="color: var(--text-3);">${habitDoneTotal} / ${totalHabits * 7} centang</div>
+                <div class="text-[11px]" style="color: var(--text-3);">${habitDoneTotal} / ${habitExpectedTotal} centang terjadwal</div>
               </div>
               <div class="card p-4">
                 <div class="text-[10.5px] font-bold uppercase tracking-wider" style="color: var(--text-3);">Total Fokus</div>
@@ -9574,10 +9642,12 @@
         const highlights = [];
         const holidays = [];
 
+        let habitExpectedTotal = 0;
+        elapsedKeys.forEach(k => { habitExpectedTotal += habitsScheduledOn(k).length; });
         keys.forEach(k => {
           const log = (state.habitLogs || {})[k] || {};
           habits.forEach(h => {
-            if (log[h.id]) {
+            if (log[h.id] && habitScheduledOn(h, k)) {
               habitDoneTotal++;
               perHabitDone[h.id] = (perHabitDone[h.id] || 0) + 1;
             }
@@ -9604,8 +9674,7 @@
           if (hol) holidays.push({ date: k, day: Number(k.slice(8)), name: hol.name, type: hol.type });
         });
 
-        const denomDays = Math.max(1, daysElapsed || daysInMonth);
-        const habitDenom = daysElapsed === 0 ? 0 : habits.length * denomDays;
+        const habitDenom = daysElapsed === 0 ? 0 : habitExpectedTotal;
         const habitPct = habitDenom > 0 ? Math.min(100, Math.round((habitDoneTotal / habitDenom) * 100)) : 0;
         const schedPct = schedTotal > 0 ? Math.round((schedDone / schedTotal) * 100) : 0;
 
@@ -10776,7 +10845,7 @@
             state.habitLogs[today][hid] = !state.habitLogs[today][hid];
             saveState();
             if (state.habitLogs[today][hid]) maybeHabitMilestone(hid);
-            if (state.habitLogs[today][hid] && state.habits.length > 0 && getHabitDoneCount(today) === state.habits.length) {
+            if (state.habitLogs[today][hid] && habitsScheduledOn(today).length > 0 && getHabitDoneCount(today) === habitsScheduledOn(today).length) {
               celebrate('Luar biasa! 100% habit hari ini selesai! 🌱');
             }
             renderCurrentView();
@@ -11329,11 +11398,17 @@
 
         if (view === 'habits') {
           document.querySelectorAll('.habit-mode-btn').forEach(btn => btn.addEventListener('click', () => { habitViewMode = btn.dataset.mode; renderCurrentView(); }));
-          document.getElementById('addHabitForm')?.addEventListener('submit', e => {
+          const addForm = document.getElementById('addHabitForm');
+          if (addForm) bindHabitScheduleControls(addForm, '#hfSchedule', '#hfDaysWrap', '.hf-day', '#hfTarget');
+          addForm?.addEventListener('submit', e => {
             e.preventDefault();
             const name = document.getElementById('hfName').value.trim(); if (!name) return;
-            const target = Number(document.getElementById('hfTarget').value) || 7;
-            state.habits.push({ id: uid(), name, emoji: document.getElementById('hfEmoji').value.trim()||'✨', target });
+            const days = readHabitSchedule(addForm, '#hfSchedule', '.hf-day');
+            if (days !== null && days.length < 1) { showToast('Pilih minimal satu hari untuk habit ini.', 'error'); return; }
+            const target = days ? days.length : (Number(document.getElementById('hfTarget').value) || 7);
+            const habit = { id: uid(), name, emoji: document.getElementById('hfEmoji').value.trim()||'✨', target };
+            if (days && days.length < 7) habit.days = days;
+            state.habits.push(habit);
             saveState(); showToast('Habit baru ditambahkan!'); renderCurrentView();
           });
           document.querySelectorAll('.habit-cell-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -11342,24 +11417,30 @@
             state.habitLogs[key][hid] = !state.habitLogs[key][hid];
             saveState();
             if (key === toDateKey() && state.habitLogs[key][hid]) maybeHabitMilestone(hid);
-            if (key === toDateKey() && state.habitLogs[key][hid] && state.habits.length > 0 && getHabitDoneCount(key) === state.habits.length) {
+            if (key === toDateKey() && state.habitLogs[key][hid] && habitsScheduledOn(key).length > 0 && getHabitDoneCount(key) === habitsScheduledOn(key).length) {
               celebrate('Luar biasa! 100% habit hari ini selesai! 🌱');
             }
             renderCurrentView();
           }));
           document.querySelectorAll('.habit-edit').forEach(btn => btn.addEventListener('click', () => { habitEditingId = btn.dataset.id; renderCurrentView(); }));
           document.querySelectorAll('.habit-edit-cancel').forEach(btn => btn.addEventListener('click', () => { habitEditingId = null; renderCurrentView(); }));
-          document.querySelectorAll('.habit-edit-form').forEach(form => form.addEventListener('submit', e => {
-            e.preventDefault();
-            const h = state.habits.find(x => x.id === form.dataset.id);
-            const name = form.querySelector('.he-name').value.trim();
-            if (!h || !name) return;
-            h.emoji = form.querySelector('.he-emoji').value.trim() || '✨';
-            h.name = name;
-            h.target = Number(form.querySelector('.he-target').value) || 7;
-            habitEditingId = null;
-            saveState(); showToast('Habit diperbarui!'); renderCurrentView();
-          }));
+          document.querySelectorAll('.habit-edit-form').forEach(form => {
+            bindHabitScheduleControls(form, '.he-schedule', '.he-days-wrap', '.he-day', '.he-target');
+            form.addEventListener('submit', e => {
+              e.preventDefault();
+              const h = state.habits.find(x => x.id === form.dataset.id);
+              const name = form.querySelector('.he-name').value.trim();
+              if (!h || !name) return;
+              const days = readHabitSchedule(form, '.he-schedule', '.he-day');
+              if (days !== null && days.length < 1) { showToast('Pilih minimal satu hari untuk habit ini.', 'error'); return; }
+              h.emoji = form.querySelector('.he-emoji').value.trim() || '✨';
+              h.name = name;
+              if (days && days.length < 7) { h.days = days; h.target = days.length; }
+              else { delete h.days; h.target = Number(form.querySelector('.he-target').value) || 7; }
+              habitEditingId = null;
+              saveState(); showToast('Habit diperbarui!'); renderCurrentView();
+            });
+          });
           document.querySelectorAll('.habit-del').forEach(btn => btn.addEventListener('click', () => {
             askConfirm('Hapus Habit', 'Habit ini akan dihapus dari daftar aktif.', () => { state.habits = state.habits.filter(h => h.id !== btn.dataset.id); saveState(); renderCurrentView(); });
           }));
@@ -11893,11 +11974,17 @@
             saveState(); document.getElementById('quickAddModal').classList.add('hidden'); showToast('To-Do ditambahkan!'); renderCurrentView();
           });
         } else {
-          body.innerHTML = `<form id="qaHabitForm" class="space-y-3"><div class="flex gap-2"><input id="qaHEmoji" type="text" class="input-base w-16 text-center" value="🌱" maxlength="4" /><input id="qaHName" type="text" class="input-base flex-1" placeholder="Nama habit baru..." required /></div><button type="submit" class="btn-primary w-full py-2.5">Simpan Habit</button></form>`;
-          document.getElementById('qaHabitForm').addEventListener('submit', e => {
+          body.innerHTML = `<form id="qaHabitForm" class="space-y-3"><div class="flex gap-2"><input id="qaHEmoji" type="text" class="input-base w-16 text-center" value="🌱" maxlength="4" /><input id="qaHName" type="text" class="input-base flex-1" placeholder="Nama habit baru..." required /></div><div><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Jadwal Habit</label><select id="qaHSchedule" class="input-base w-full"><option value="daily">Setiap hari</option><option value="custom">Hari tertentu</option></select></div><div id="qaHDaysWrap" class="hidden"><label class="block text-[11px] font-bold mb-1" style="color: var(--text-3);">Pilih hari dilaksanakan</label>${habitDayChipsHtml('qa-h-day', HABIT_DAY_ORDER)}</div><button type="submit" class="btn-primary w-full py-2.5">Simpan Habit</button></form>`;
+          const qaForm = document.getElementById('qaHabitForm');
+          bindHabitScheduleControls(qaForm, '#qaHSchedule', '#qaHDaysWrap', '.qa-h-day', null);
+          qaForm.addEventListener('submit', e => {
             e.preventDefault();
             const name = document.getElementById('qaHName').value.trim(); if (!name) return;
-            state.habits.push({ id: uid(), name, emoji: document.getElementById('qaHEmoji').value.trim()||'✨', target: 7 });
+            const days = readHabitSchedule(qaForm, '#qaHSchedule', '.qa-h-day');
+            if (days !== null && days.length < 1) { showToast('Pilih minimal satu hari untuk habit ini.', 'error'); return; }
+            const habit = { id: uid(), name, emoji: document.getElementById('qaHEmoji').value.trim()||'✨', target: days ? days.length : 7 };
+            if (days && days.length < 7) habit.days = days;
+            state.habits.push(habit);
             saveState(); document.getElementById('quickAddModal').classList.add('hidden'); showToast('Habit baru ditambahkan!'); renderCurrentView();
           });
         }
@@ -14451,7 +14538,14 @@
               empty.appendChild(emptyBtn);
               section.appendChild(empty);
             }
-            state.habits.forEach(h => {
+            const scheduledHabits = state.habits.filter(h => habitScheduledOn(h, todayKey));
+            if (state.habits.length && !scheduledHabits.length) {
+              const rest = document.createElement('div');
+              rest.className = 'card v2-empty';
+              rest.innerHTML = '<div class="v2-empty-art" aria-hidden="true">☾</div><h3>Tidak ada habit terjadwal hari ini</h3><p>Hari di luar jadwal tidak dihitung bolong. Nikmati jedanya.</p>';
+              section.appendChild(rest);
+            }
+            scheduledHabits.forEach(h => {
               const doneToday = !!((state.habitLogs[todayKey] || {})[h.id]);
               const streak = calcSingleHabitStreak(h.id);
               const target = Math.max(1, Math.min(7, Number(h.target) || 7));
@@ -14472,7 +14566,7 @@
                 if (nowDone) maybeHabitMilestone(h.id);
                 if (nowDone) {
                   v2PlaySound('done');
-                  if (state.habits.length && getHabitDoneCount(todayKey) === state.habits.length)
+                  if (scheduledHabits.length && getHabitDoneCount(todayKey) === scheduledHabits.length)
                     celebrate('Luar biasa! 100% habit hari ini selesai! 🌱');
                 }
                 renderCurrentView();
@@ -14490,9 +14584,11 @@
                 const dot = document.createElement('span');
                 const hpDone = !!((state.habitLogs[d.key] || {})[h.id]);
                 const hpJeda = !hpDone && hpInfo.jedaKeys.includes(d.key);
-                dot.className = 'hp-dot' + (hpDone ? ' done' : '') + (hpJeda ? ' jeda' : '') + (d.key === todayKey ? ' today' : '');
-                if (hpJeda) dot.textContent = '☾';
-                dot.title = d.label + (d.key === todayKey ? ' (hari ini)' : hpJeda ? ' (hari jeda, streak tidak putus)' : '');
+                const hpSched = habitScheduledOn(h, d.key);
+                dot.className = 'hp-dot' + (hpDone && hpSched ? ' done' : '') + (hpJeda ? ' jeda' : '') + (d.key === todayKey ? ' today' : '');
+                if (!hpSched) { dot.style.opacity = '.3'; dot.textContent = '·'; }
+                else if (hpJeda) dot.textContent = '☾';
+                dot.title = d.label + (!hpSched ? ' (bukan hari terjadwal)' : d.key === todayKey ? ' (hari ini)' : hpJeda ? ' (hari jeda, streak tidak putus)' : '');
                 dots.appendChild(dot);
               });
               mid.appendChild(name);
@@ -14511,7 +14607,7 @@
               }
               const meta = document.createElement('div');
               meta.className = 'hp-habit-meta';
-              meta.textContent = `Target ${target}x/minggu` + (streak > 0 ? ` • 🔥 ${streak} hari beruntun` : '') + (hpInfo.jedaKeys.length ? ' • ☾ jeda terpakai' : '');
+              meta.textContent = (habitHasCustomDays(h) ? `🗓️ ${habitScheduleLabel(h)}` : `Target ${target}x/minggu • Setiap hari`) + (streak > 0 ? ` • 🔥 ${streak} hari beruntun` : '') + (hpInfo.jedaKeys.length ? ' • ☾ jeda terpakai' : '');
               mid.appendChild(meta);
               const menuBtn = document.createElement('button');
               menuBtn.type = 'button';

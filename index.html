@@ -2826,6 +2826,85 @@
       #changePasswordModal .cp-slide{height:52px;position:sticky;bottom:8px;z-index:6;box-shadow:0 8px 22px rgba(20,28,24,.18)}
       #changePasswordModal .cp-thumb{width:44px;height:44px}
     }
+    /* ===== v2.34 WHO-5 (amber) + Self-Compassion SCS 26 (sage) =====
+       Aditif; font kecil kontras tegas (plum gelap di terang). */
+    .ws-panel{--ws-accent:#b45309;--ws-deep:#7c3a06;--ws-ink:#33202e;--ws-soft:rgba(245,158,11,.13);--ws-line:rgba(180,83,9,.34)}
+    .ws-scs{--ws-accent:#43663a;--ws-deep:#2c4a26;--ws-soft:rgba(95,158,122,.15);--ws-line:rgba(67,102,58,.36)}
+    .ws-who{background:linear-gradient(165deg,#fff6e3,var(--surface) 46%);border-color:var(--ws-line)}
+    .ws-scs{background:linear-gradient(165deg,#eef6e6,var(--surface) 46%);border-color:var(--ws-line)}
+    html.dark .ws-panel{--ws-ink:#f7eef4}
+    html.dark .ws-who{--ws-deep:#fcd34d;background:linear-gradient(165deg,rgba(180,83,9,.26),var(--surface) 52%)}
+    html.dark .ws-scs{--ws-deep:#a7d7b5;background:linear-gradient(165deg,rgba(67,102,58,.3),var(--surface) 52%)}
+    .ws-kicker{color:var(--ws-deep)}
+    .ws-panel .kd-meta,.ws-panel .kd-attr{color:var(--ws-ink);font-weight:650}
+    .ws-sub,.ws-hint{color:var(--ws-ink);font-weight:600}
+    .ws-orb{width:78px;height:78px;margin:2px auto 6px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(140deg,#fbbf24,#b45309);box-shadow:0 14px 30px rgba(180,83,9,.32);animation:kdBob 3.2s ease-in-out 1}
+    .ws-scs .ws-orb{background:linear-gradient(140deg,#a3c585,#43663a);box-shadow:0 14px 30px rgba(67,102,58,.32)}
+    .ws-btn{background:linear-gradient(135deg,#d97706,#92400e);box-shadow:0 8px 20px rgba(146,64,14,.32)}
+    .ws-scs .ws-btn{background:linear-gradient(135deg,#5f9e7a,#33512c);box-shadow:0 8px 20px rgba(51,81,44,.32)}
+    .ws-progress>i{background:linear-gradient(90deg,#fbbf24,#b45309)}
+    .ws-scs .ws-progress>i{background:linear-gradient(90deg,#a3c585,#43663a)}
+    .ws-statement{text-align:center}
+    .ws-opt .ll-num{background:var(--ws-soft);color:var(--ws-deep)}
+    .ws-opt:hover{border-color:var(--ws-accent)}
+    .ws-opt.sel{border-color:var(--ws-accent);background:var(--ws-soft)}
+    .ws-opt.sel .ll-num{background:var(--ws-accent);color:#fff}
+    .ws-opt small{color:var(--ws-ink);font-weight:700}
+    .ws-box{background:var(--surface);border:1px solid var(--ws-line);border-radius:20px;padding:17px;min-width:0;margin-top:14px}
+    .ws-box h3{font-size:15.5px;font-weight:850;color:var(--text);margin:0 0 8px;line-height:1.35}
+    .ws-box p,.ws-box li{font-size:13.5px;line-height:1.65;color:var(--ws-ink);font-weight:600}
+    .ws-box ul{margin:0;padding-left:19px}
+    .ws-box li{margin-top:4px}
+    .ws-note{font-size:12.5px;line-height:1.6;color:var(--ws-ink);font-weight:650}
+    .ws-body{font-size:13.5px;line-height:1.65;color:var(--ws-ink);font-weight:600}
+    .ws-privacy{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:13px;line-height:1.6;color:var(--ws-ink);font-weight:650;background:var(--ws-soft);border:1px solid var(--ws-line);border-radius:16px;padding:12px 14px;min-width:0}
+    .ws-hero{text-align:center}
+    .ws-score-num{font-size:clamp(52px,10vw,68px);font-weight:850;line-height:1;color:var(--ws-deep);font-variant-numeric:tabular-nums;animation:wsScoreIn .55s cubic-bezier(.34,1.56,.64,1) 1}
+    @keyframes wsScoreIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+    .ws-score-of{font-size:13.5px;color:var(--ws-ink);font-weight:800;margin-top:4px}
+    .ws-band{display:inline-block;margin-top:11px;font-size:13.5px;font-weight:800;padding:7px 16px;border-radius:999px;background:var(--ws-accent);color:#fff;line-height:1.35;max-width:100%}
+    .ws-result-grid{display:grid;grid-template-columns:1fr;gap:0 16px;align-items:start;margin-top:4px;min-width:0}
+    @media(min-width:820px){.ws-result-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+    .ws-bar-row{margin-top:15px;min-width:0}
+    .ws-bar-head{display:flex;align-items:flex-start;gap:10px;min-width:0;flex-wrap:wrap}
+    .ws-bar-name{flex:1 1 170px;min-width:0}
+    .ws-bar-name b{display:block;font-size:14.5px;color:var(--text);line-height:1.3;overflow-wrap:normal;word-break:normal}
+    .ws-gloss{display:block;font-size:11.5px;font-weight:750;line-height:1.4;color:var(--ws-ink);margin-top:1px}
+    .ws-bar-num{margin-left:auto;font-size:16px;font-weight:850;color:var(--ws-deep);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .ws-track{height:11px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;margin-top:7px}
+    .ws-fill{display:block;height:100%;border-radius:99px;width:0;background:linear-gradient(90deg,#fbbf24,#b45309);transition:width .9s cubic-bezier(.2,.9,.25,1)}
+    .ws-scs .ws-fill{background:linear-gradient(90deg,#a3c585,#43663a)}
+    .ws-fill.neg{background:linear-gradient(90deg,#c9a27e,#9a6b45)}
+    .ws-item-line{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px dashed var(--border);font-size:13.5px;line-height:1.55;color:var(--ws-ink);font-weight:650;min-width:0}
+    .ws-item-line:last-of-type{border-bottom:none}
+    .ws-item-line b{white-space:nowrap;color:var(--ws-deep);font-variant-numeric:tabular-nums}
+    .ws-tag{display:inline-block;font-size:11px;font-weight:850;padding:2px 9px;border-radius:99px;vertical-align:1px;margin-left:6px;white-space:nowrap}
+    .ws-tag.low{background:#fde8d7;color:#7c3a06}
+    .ws-tag.high{background:#e6efdd;color:#2c4a26}
+    html.dark .ws-tag.low{background:rgba(245,158,11,.24);color:#fde8bd}
+    html.dark .ws-tag.high{background:rgba(95,158,122,.28);color:#d3ecd9}
+    .ws-chart{width:100%;height:auto;display:block;margin-top:4px}
+    .ws-chart-line50{stroke:#c9b48a;stroke-width:1.5;stroke-dasharray:5 5}
+    html.dark .ws-chart-line50{stroke:rgba(252,211,77,.5)}
+    .ws-chart-poly{fill:none;stroke:#b45309;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+    html.dark .ws-chart-poly{stroke:#fbbf24}
+    .ws-chart-dot{fill:#e6b356;stroke:#fff;stroke-width:2}
+    .ws-chart-dot.last{fill:#92400e}
+    html.dark .ws-chart-dot.last{fill:#f59e0b}
+    .ws-chart-score{font-size:13px;font-weight:800;fill:#7c3a06}
+    html.dark .ws-chart-score{fill:#fcd34d}
+    .ws-chart-date{font-size:12px;font-weight:650;fill:#33202e}
+    html.dark .ws-chart-date{fill:#f7eef4}
+    .ws-chart-note{font-size:12px;font-weight:700;fill:#6b5320}
+    html.dark .ws-chart-note{fill:#fde8bd}
+    .ws-dim-list{display:grid;gap:9px;margin-top:12px}
+    @media(min-width:720px){.ws-dim-list{grid-template-columns:1fr 1fr}.ws-dim-list .ws-dim:last-child{grid-column:1/-1}}
+    .ws-dim{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--ws-line);border-radius:16px;padding:12px 14px;min-width:0}
+    .ws-dim i{width:13px;height:13px;border-radius:4px;flex:none;background:linear-gradient(135deg,#a3c585,#43663a)}
+    .ws-dim b{display:block;font-size:14.5px;color:var(--text);line-height:1.3;overflow-wrap:normal;word-break:normal}
+    .kdg-dots i.on:nth-child(4){animation-delay:.36s}
+    .kdg-dots i.on:nth-child(5){animation-delay:.48s}
+    @media(prefers-reduced-motion:reduce){.ws-orb,.ws-score-num{animation:none}.ws-fill{transition:none}}
 
 </style>
   <script src="./vendor/supabase.js"></script>
@@ -4074,7 +4153,7 @@
           weeklyReviews: {},
           monthlyReviews: {},
           shutdownLogs: {},
-          kenaliDiri: { ritmeHariku: null, caraDiperhatikan: null, bigFive: null },
+          kenaliDiri: { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, who5: null, selfCompassion: null },
           winLog: [],
           streakCelebrations: {},
           scheduleTemplates: buildDefaultScheduleTemplates(),
@@ -4146,7 +4225,7 @@
           silentCustomCategories: Array.isArray(parsed.silentCustomCategories) ? parsed.silentCustomCategories : [],
           silentPrivacyBlur: !!parsed.silentPrivacyBlur,
           timeCapsules: Array.isArray(parsed.timeCapsules) ? parsed.timeCapsules : [],
-          kenaliDiri: (parsed.kenaliDiri && typeof parsed.kenaliDiri === 'object') ? { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, ...parsed.kenaliDiri } : { ritmeHariku: null, caraDiperhatikan: null, bigFive: null },
+          kenaliDiri: (parsed.kenaliDiri && typeof parsed.kenaliDiri === 'object') ? { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, who5: null, selfCompassion: null, ...parsed.kenaliDiri } : { ritmeHariku: null, caraDiperhatikan: null, bigFive: null, who5: null, selfCompassion: null },
           weeklyReviews: (parsed.weeklyReviews && typeof parsed.weeklyReviews === 'object') ? parsed.weeklyReviews : {},
           monthlyReviews: (parsed.monthlyReviews && typeof parsed.monthlyReviews === 'object') ? parsed.monthlyReviews : {},
           scheduleTemplates: Array.isArray(parsed.scheduleTemplates) ? parsed.scheduleTemplates : buildDefaultScheduleTemplates(),
@@ -8872,6 +8951,17 @@
                 </div>
               </div>
             </div>
+            <!-- Kenali Diri -->
+            <div class="card p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-extrabold text-sm sm:text-base">🪞 Kenali Diri</h2>
+                <button type="button" class="btn-secondary !py-1 !px-3 text-xs" data-goto="kenali">Buka Kenali Diri →</button>
+              </div>
+              <p class="text-xs leading-relaxed" style="color: var(--text-2);">
+                Lima tes kecil untuk mengenali pola dirimu pelan-pelan: <strong>Ritme Hariku</strong> (jam biologis &amp; maskot ritme), <strong>Cara Aku Merasa Diperhatikan</strong> (bahasa cinta), <strong>Profil Kepribadian Big Five</strong>, <strong>Cek Kesejahteraan WHO-5</strong> (5 pernyataan resmi tentang 2 minggu terakhir, skor 0–100, lengkap dengan tren riwayat cekmu), dan <strong>Welas Asih pada Diri</strong> (Self-Compassion Scale 26 butir: 3 pilar &amp; 6 subskala). Hasilnya tersimpan di akunmu dan ikut cadangan; kamu bisa tes ulang atau menghapusnya kapan saja. Khusus WHO-5 dan Self-Compassion bersifat <strong>privat</strong> — tidak ada tombol bagikan. Semua hasil untuk refleksi diri, <strong>bukan diagnosis</strong> dan bukan label yang mengikat. 🌿
+              </p>
+            </div>
+
 
             <!-- FAQ Pengguna Baru -->
             <div class="card p-5 space-y-3">
@@ -15756,18 +15846,14 @@
         try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); }
         catch (e) { return ''; }
       }
-      const KD_SOON = [
-        { ico: '🌤️', cls: 'kdg-who', title: 'Cek Kesejahteraan', sub: 'WHO-5 Well-Being Index',
-          desc: 'Lima pertanyaan singkat tentang perasaanmu dalam dua minggu terakhir — ceria, tenang, berenergi, segar saat bangun, dan tertarik pada keseharian.',
-          meta: '5 pernyataan · ± 1 menit',
-          visual: '<div class="kdg-mood" aria-hidden="true"><span>😞</span><span>😐</span><span>🙂</span><span>😊</span><span>🤩</span></div>' },
-        { ico: '🫂', cls: 'kdg-welas', title: 'Welas Asih pada Diri', sub: 'SCS-SF · Self-Compassion Scale',
-          desc: 'Seberapa lembut kamu memperlakukan diri sendiri saat sedang sulit? Tes ini memetakan kebaikan pada diri, rasa kemanusiaan bersama, dan kesadaran yang jernih.',
-          meta: '12 pernyataan · ± 2 menit',
-          visual: '<div class="kdg-chips" aria-hidden="true"><span class="kdg-chip">💚 Baik pada diri</span><span class="kdg-chip">🌍 Manusiawi</span><span class="kdg-chip">🧘 Mindful</span><span class="kdg-chip">🤗 Peluk diri</span></div>' }
-      ];
 
       function renderKenaliDiri() {
+        if (kdScreen === 'who-intro') return who5IntroHtml();
+        if (kdScreen === 'who-quiz') return who5QuizHtml();
+        if (kdScreen === 'who-result') return who5ResultHtml();
+        if (kdScreen === 'scs-intro') return scsIntroHtml();
+        if (kdScreen === 'scs-quiz') return scsQuizHtml();
+        if (kdScreen === 'scs-result') return scsResultHtml();
         if (kdScreen === 'bf-intro') return bfIntroHtml();
         if (kdScreen === 'bf-quiz') return bfQuizHtml();
         if (kdScreen === 'bf-result') return bfResultHtml();
@@ -15790,17 +15876,22 @@
         const llChips = LL_ORDER.map(d => `<span class="kdg-chip" style="color:#33202e"><span style="color:${LL_DIMS[d].color};display:inline-flex">${LL_ICONS[d]}</span>${escapeHtml(LL_DIMS[d].name)}</span>`).join('');
         const bfRes = bfResultOf(bfSaved());
         const bfTop = bfRes ? bfRes.rows.slice().sort((a, b) => b.pct - a.pct)[0] : null;
+        const whoRes = who5ResultOf(who5Saved());
+        const whoHist = who5History(who5Saved());
+        const scsRes = scsResultOf(scsSaved());
+        const scsHist = scsHistory(scsSaved());
+        const scsChips = SCS_PILLARS.map(p => `<span class="kdg-chip" style="color:#33202e">🫂 ${escapeHtml(p.en)}</span>`).join('');
         const bfChips = BF_ORDER.map(d => `<span class="kdg-chip"><i class="kdg-dot" style="background:${BF_DIMS[d].color}"></i>${escapeHtml(BF_DIMS[d].name)}</span>`).join('');
-        const doneCount = (res ? 1 : 0) + (llSavedRes ? 1 : 0) + (bfRes ? 1 : 0);
+        const doneCount = (res ? 1 : 0) + (llSavedRes ? 1 : 0) + (bfRes ? 1 : 0) + (whoRes ? 1 : 0) + (scsRes ? 1 : 0);
         const ringCirc = 150.8;
         const ringOff = (ringCirc * (1 - doneCount / 5)).toFixed(1);
         const progTitle = doneCount === 0 ? 'Belum ada tes yang selesai'
-          : doneCount === 3 ? '3 dari 5 tes selesai 🎉'
+          : doneCount === 5 ? '5 dari 5 tes selesai 🎉'
           : doneCount + ' dari 5 tes selesai';
         const progSub = doneCount === 0 ? 'Mulai dari yang paling membuatmu penasaran.'
-          : doneCount === 3 ? 'Tinggal menunggu dua tes berikutnya hadir.'
+          : doneCount === 5 ? 'Kelima tes sudah kamu kenali — ulangi kapan saja untuk melihat perubahanmu.'
           : 'Pelan-pelan saja — lanjutkan yang paling membuatmu penasaran.';
-        const dots = [!!res, !!llSavedRes, !!bfRes, false, false].map(on => `<i class="${on ? 'on' : ''}"></i>`).join('');
+        const dots = [!!res, !!llSavedRes, !!bfRes, !!whoRes, !!scsRes].map(on => `<i class="${on ? 'on' : ''}"></i>`).join('');
         const statusChip = done => done
           ? '<span class="kdg-status done">✓ Sudah tes</span>'
           : '<span class="kdg-status">🌱 Belum tes</span>';
@@ -15860,18 +15951,32 @@
                 <button type="button" class="kdg-cta" data-bf="open">${bfRes ? 'Lihat Hasil →' : 'Mulai Tes →'}</button>
               </div>
             </article>
-            ${KD_SOON.map((t, i) => `<article class="kdg-card kdg-soon ${t.cls}${i === 1 ? ' kdg-wide' : ''}" aria-disabled="true">
+            <article class="kdg-card kdg-who" data-kdg-open="who">
               <div class="kdg-head">
-                <div class="kdg-ico" aria-hidden="true">${t.ico}</div>
-                <div style="min-width:0"><h3>${t.title}</h3><p class="kdg-sub">${t.sub}</p></div>
+                <div class="kdg-ico" aria-hidden="true">🌤️</div>
+                <div style="min-width:0"><h3>Cek Kesejahteraan</h3><p class="kdg-sub">WHO-5 Well-Being Index</p></div>
               </div>
-              <p class="kdg-desc">${t.desc}</p>
-              <div class="kdg-visual"><span class="kdg-lock">🔒 Segera</span>${t.visual}</div>
+              <p class="kdg-desc">Lima pernyataan resmi tentang perasaanmu dalam 2 minggu terakhir — ceria, tenang, berenergi, segar saat bangun, dan tertarik pada keseharian. Skor 0–100 plus tren riwayatmu.</p>
+              <div class="kdg-visual"><div class="kdg-mood" aria-hidden="true"><span>😞</span><span>😐</span><span>🙂</span><span>😊</span><span>🤩</span></div></div>
               <div class="kdg-foot">
-                <div class="kdg-meta-row"><span class="kdg-status">🔒 Segera</span><span class="kdg-meta">🕐 ${t.meta}</span></div>
-                <button type="button" class="kdg-cta" disabled aria-disabled="true">Segera Hadir ✨</button>
+                ${whoRes ? `<p class="kdg-result">🌤️ Skor ${whoRes.score}/100 · ${escapeHtml(who5Band(whoRes.score)[0])}</p>` : ''}
+                <div class="kdg-meta-row">${statusChip(!!whoRes)}<span class="kdg-meta">🕐 ${whoRes ? 'Terakhir ' + kdDateLabel(who5Saved().completedAt) + (whoHist.length > 1 ? ' · ' + whoHist.length + ' kali cek' : '') : '5 pernyataan · ± 1 menit'}</span></div>
+                <button type="button" class="kdg-cta" data-who5="open">${whoRes ? 'Lihat Hasil →' : 'Mulai Cek →'}</button>
               </div>
-            </article>`).join('')}
+            </article>
+            <article class="kdg-card kdg-welas kdg-wide" data-kdg-open="scs">
+              <div class="kdg-head">
+                <div class="kdg-ico" aria-hidden="true">🫂</div>
+                <div style="min-width:0"><h3>Welas Asih pada Diri</h3><p class="kdg-sub">Self-Compassion Scale · SCS 26 butir</p></div>
+              </div>
+              <p class="kdg-desc">Seberapa lembut kamu memperlakukan diri sendiri saat sedang sulit? Tes penuh 26 butir ini memetakan Self-Kindness, Common Humanity, dan Mindfulness — lengkap dengan 6 subskala.</p>
+              <div class="kdg-visual"><div class="kdg-chips" aria-hidden="true">${scsChips}</div></div>
+              <div class="kdg-foot">
+                ${scsRes ? `<p class="kdg-result">🫂 Skor ${wsFmt(scsRes.total)}/5 · ${escapeHtml(scsBand(scsRes.total)[0])}</p>` : ''}
+                <div class="kdg-meta-row">${statusChip(!!scsRes)}<span class="kdg-meta">🕐 ${scsRes ? 'Terakhir ' + kdDateLabel(scsSaved().completedAt) + (scsHist.length > 1 ? ' · ' + scsHist.length + ' kali tes' : '') : '26 pernyataan · ± 3–5 menit'}</span></div>
+                <button type="button" class="kdg-cta" data-scs="open">${scsRes ? 'Lihat Hasil →' : 'Mulai Tes →'}</button>
+              </div>
+            </article>
           </div>
           <p class="kd-meta" style="margin-top:16px;line-height:1.6">Hasil tes hanya untuk refleksi diri — bukan label yang mengikat, bukan diagnosis medis atau psikologis. 🌿</p>
         </div>`;
@@ -16891,6 +16996,458 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         scrim.querySelector('#bfShareClose').addEventListener('click', close);
         scrim.addEventListener('click', e => { if (e.target === scrim) close(); });
       }
+      /* ===== v2.34 Cek Kesejahteraan WHO-5 + Welas Asih pada Diri SCS 26 =====
+         WHO-5 resmi tepat 5 butir (WHO 1998; versi Indonesia divalidasi
+         Latifa dkk.). SCS penuh 26 butir Neff (2003), adaptasi bahasa
+         sederhana ARUNIKA, belum divalidasi khusus Indonesia; subskala
+         negatif dibalik. Hasil + jawaban + riwayat di
+         state.kenaliDiri.who5 / .selfCompassion (sinkron + cadangan).
+         Privat: tanpa kartu bagikan. Bukan diagnosis. */
+      const WHO5_ITEMS = [
+        { t: 'Saya merasa ceria dan bersemangat', short: 'Ceria & bersemangat',
+          step: 'Putar satu lagu yang kamu sukai, lalu bergerak atau bernyanyi mengikuti iramanya selama lagu itu.' },
+        { t: 'Saya merasa tenang dan rileks', short: 'Tenang & rileks',
+          step: 'Luangkan 5 menit tanpa ponsel: duduk nyaman, tarik napas pelan, hembuskan lebih pelan lagi.' },
+        { t: 'Saya merasa aktif dan penuh tenaga', short: 'Aktif & penuh tenaga',
+          step: 'Jalan santai 10 menit di sekitar rumah atau kantor, tidak perlu cepat.' },
+        { t: 'Saya bangun tidur dengan perasaan segar dan cukup istirahat', short: 'Bangun segar & cukup istirahat',
+          step: 'Malam ini, matikan layar 30 menit sebelum tidur dan tidurlah 30 menit lebih awal dari biasanya.' },
+        { t: 'Kehidupan sehari-hari saya dipenuhi hal-hal yang menarik bagi saya', short: 'Hari-hari terasa menarik',
+          step: 'Sisipkan satu hal kecil yang kamu nikmati hari ini — teh favorit, halaman buku, atau menyapa teman lama.' }
+      ];
+      const WHO5_SCALE = [['Setiap saat', 5], ['Hampir setiap saat', 4], ['Lebih dari separuh waktu', 3],
+        ['Kurang dari separuh waktu', 2], ['Kadang-kadang', 1], ['Tidak pernah', 0]];
+      const SCS_ITEMS = [
+        { t: 'Saat saya gagal dalam hal yang penting bagi saya, saya tenggelam dalam rasa tidak mampu.', sub: 'SJ' },
+        { t: 'Saat saya merasa sedih, saya cenderung terpaku dan membesar-besarkan semua yang salah.', sub: 'OI' },
+        { t: 'Saat keadaan terasa sulit, saya ingat bahwa kesulitan adalah bagian dari hidup yang dialami semua orang.', sub: 'CH' },
+        { t: 'Saat saya memikirkan kekurangan saya, saya merasa terpisah dan jauh dari orang lain.', sub: 'IS' },
+        { t: 'Saya berusaha bersikap lembut pada diri sendiri saat saya sedang menderita.', sub: 'SK' },
+        { t: 'Saat gagal dalam hal penting, saya merasa hanya saya yang mengalaminya.', sub: 'OI' },
+        { t: 'Saat saya terpuruk, saya ingat banyak orang lain juga pernah merasakan hal yang sama.', sub: 'CH' },
+        { t: 'Saat masa sulit datang, saya cenderung keras pada diri sendiri.', sub: 'SJ' },
+        { t: 'Saat sesuatu membuat saya kesal, saya berusaha menjaga emosi tetap seimbang.', sub: 'MI' },
+        { t: 'Saat saya merasa tidak mampu, saya ingat perasaan seperti ini dialami kebanyakan orang.', sub: 'CH' },
+        { t: 'Saya tidak sabar dan mudah kesal pada sisi diri saya yang tidak saya sukai.', sub: 'SJ' },
+        { t: 'Saat saya mengalami masa sangat sulit, saya memberi diri saya kelembutan dan perhatian yang saya butuhkan.', sub: 'SK' },
+        { t: 'Saat saya merasa sedih, saya cenderung merasa kebanyakan orang lebih bahagia dari saya.', sub: 'IS' },
+        { t: 'Saat hal menyakitkan terjadi, saya berusaha melihatnya dengan seimbang dan jernih.', sub: 'MI' },
+        { t: 'Saya berusaha melihat kegagalan saya sebagai bagian dari pengalaman manusia pada umumnya.', sub: 'CH' },
+        { t: 'Saat saya melihat sisi diri yang tidak saya sukai, saya mengkritik diri sendiri habis-habisan.', sub: 'SJ' },
+        { t: 'Saat gagal dalam hal penting, saya berusaha melihatnya secara proporsional, tidak dibesar-besarkan.', sub: 'MI' },
+        { t: 'Saat saya benar-benar kesulitan, saya merasa orang lain pasti lebih mudah menjalaninya.', sub: 'IS' },
+        { t: 'Saya baik dan pengertian pada diri sendiri saat saya menderita.', sub: 'SK' },
+        { t: 'Saat sesuatu membuat saya kesal, emosi saya terasa menguasai segalanya.', sub: 'OI' },
+        { t: 'Saya bisa agak dingin dan tidak peduli pada diri sendiri saat saya menderita.', sub: 'SJ' },
+        { t: 'Saat saya terpuruk, saya berusaha mendekati perasaan saya dengan rasa ingin tahu dan keterbukaan.', sub: 'MI' },
+        { t: 'Saya bisa menerima kekurangan dan kelemahan saya.', sub: 'SK' },
+        { t: 'Saat hal menyakitkan terjadi, saya cenderung membesar-besarkannya melebihi kenyataan.', sub: 'OI' },
+        { t: 'Saat gagal dalam hal penting, saya merasa sendirian dalam kegagalan itu.', sub: 'IS' },
+        { t: 'Saya berusaha memahami dan sabar pada sisi diri saya yang tidak saya sukai.', sub: 'SK' }
+      ];
+      const SCS_SUBS = {
+        SK: { en: 'Self-Kindness', gloss: 'lembut pada diri sendiri', neg: false },
+        SJ: { en: 'Self-Judgment', gloss: 'menghakimi diri sendiri', neg: true },
+        CH: { en: 'Common Humanity', gloss: 'kesulitan dialami semua manusia', neg: false },
+        IS: { en: 'Isolation', gloss: 'merasa sendirian dalam kesulitan', neg: true },
+        MI: { en: 'Mindfulness', gloss: 'menyadari perasaan dengan seimbang', neg: false },
+        OI: { en: 'Over-Identification', gloss: 'tenggelam & membesar-besarkan perasaan', neg: true }
+      };
+      const SCS_PILLARS = [
+        { en: 'Self-Kindness', gloss: 'kelembutan pada diri', pos: 'SK', neg: 'SJ',
+          tip: 'Saat berikutnya kamu membuat kesalahan, coba ucapkan dalam hati kalimat yang akan kamu katakan ke sahabat baikmu — lalu tujukan kalimat itu ke dirimu sendiri.' },
+        { en: 'Common Humanity', gloss: 'kemanusiaan bersama', pos: 'CH', neg: 'IS',
+          tip: 'Saat merasa sendirian dalam kesulitan, ingat satu orang yang pernah mengalami hal serupa. Kamu tidak harus menghubunginya — cukup sadari kamu tidak sendirian.' },
+        { en: 'Mindfulness', gloss: 'kesadaran seimbang', pos: 'MI', neg: 'OI',
+          tip: 'Saat emosi terasa besar, berhenti sejenak dan beri nama perasaanmu: “Ini rasa kecewa.” Menamai perasaan membantu melihatnya lebih jernih, tidak tenggelam di dalamnya.' }
+      ];
+      const SCS_SCALE = [['Hampir tidak pernah', 1], ['Jarang', 2], ['Kadang-kadang', 3], ['Sering', 4], ['Hampir selalu', 5]];
+      let who5Idx = 0, who5Answers = new Array(5).fill(null), who5AdvTimer = null;
+      let scsIdx = 0, scsAnswers = new Array(26).fill(null), scsAdvTimer = null;
+      const who5Saved = () => (state.kenaliDiri && typeof state.kenaliDiri === 'object') ? state.kenaliDiri.who5 : null;
+      const scsSaved = () => (state.kenaliDiri && typeof state.kenaliDiri === 'object') ? state.kenaliDiri.selfCompassion : null;
+      const wsName = () => ((state.profile && state.profile.name) || '').trim() || 'Kamu';
+      const wsFmt = n => Number(n).toFixed(2).replace('.', ',');
+      const wsPrivacy = '<div class="ws-privacy"><span aria-hidden="true">🔒</span><span><b>Privat untukmu.</b> Hasil ini hanya untukmu — tidak ada tombol bagikan dan tidak dibagikan ke siapa pun.</span></div>';
+      function who5Score(a) { return a.reduce((x, y) => x + Number(y || 0), 0) * 4; }
+      function who5ResultOf(saved) {
+        if (!saved || !Array.isArray(saved.answers) || saved.answers.length !== 5 ||
+            saved.answers.some(v => ![0, 1, 2, 3, 4, 5].includes(Number(v)))) return null;
+        const a = saved.answers.map(Number);
+        return { answers: a, score: who5Score(a) };
+      }
+      function who5Band(score) {
+        if (score >= 75) return ['Kesejahteraan terasa baik', 'Kabar baik. Akhir-akhir ini kamu tampak cukup ceria, tenang, dan berenergi. Pertahankan hal-hal kecil yang membantumu merasa seperti ini.'];
+        if (score >= 50) return ['Cukup baik, ada ruang untuk lebih ringan', 'Secara umum kamu cukup baik. Ada bagian yang terasa kurang belakangan ini — lihat rincian di bawah, mungkin ada satu langkah kecil yang bisa membantu.'];
+        if (score >= 28) return ['Sedang terasa berat — kamu tidak sendirian', 'Skor di bawah 50 berarti kesejahteraanmu sedang menurun belakangan ini. Ini bukan diagnosis, dan bukan salahmu. Beristirahatlah, dan pertimbangkan bercerita ke orang yang kamu percaya. Jika rasa berat ini menetap, berbicara dengan tenaga profesional bisa sangat membantu.'];
+        return ['Sedang sangat berat — tolong jangan ditanggung sendiri', 'Skor ini sangat rendah. Ini bukan diagnosis, tapi tanda kamu mungkin butuh dukungan lebih. Tolong pertimbangkan menghubungi tenaga profesional atau orang terdekat yang kamu percaya sesegera mungkin. Kamu layak dibantu.'];
+      }
+      function who5History(saved) {
+        const h = (saved && Array.isArray(saved.history)) ? saved.history.filter(x => x && Array.isArray(x.answers) && x.answers.length === 5) : [];
+        if (h.length) return h.map(x => ({ answers: x.answers.map(Number), score: who5Score(x.answers.map(Number)), completedAt: x.completedAt || '' }));
+        const r = who5ResultOf(saved);
+        return r ? [{ answers: r.answers, score: r.score, completedAt: saved.completedAt || '' }] : [];
+      }
+      function scsScores(a) {
+        const sub = {};
+        for (const k in SCS_SUBS) {
+          const vals = SCS_ITEMS.map((it, i) => it.sub === k ? Number(a[i]) : null).filter(v => v != null);
+          sub[k] = vals.reduce((x, y) => x + y, 0) / vals.length;
+        }
+        const total = Object.keys(SCS_SUBS).reduce((sum, k) => sum + (SCS_SUBS[k].neg ? 6 - sub[k] : sub[k]), 0) / 6;
+        const pillars = SCS_PILLARS.map(p => ({ ...p, score: (sub[p.pos] + (6 - sub[p.neg])) / 2 }));
+        return { sub, total, pillars };
+      }
+      function scsResultOf(saved) {
+        if (!saved || !Array.isArray(saved.answers) || saved.answers.length !== 26 ||
+            saved.answers.some(v => ![1, 2, 3, 4, 5].includes(Number(v)))) return null;
+        return scsScores(saved.answers.map(Number));
+      }
+      function scsBand(total) {
+        if (total >= 3.5) return ['Self-Compassion yang cukup kuat', 'Kamu cenderung memperlakukan dirimu dengan lembut saat masa sulit. Itu kekuatan yang nyata — terus rawat ya.'];
+        if (total >= 2.5) return ['Di tengah-tengah — sedang bertumbuh', 'Kadang kamu lembut pada diri sendiri, kadang masih keras. Itu sangat manusiawi. Rincian di bawah menunjukkan bagian mana yang paling bisa dilatih.'];
+        return ['Cenderung keras pada diri sendiri', 'Saat sulit, kamu tampaknya sering menghakimi atau mengisolasi diri. Ini bukan vonis — Self-Compassion adalah keterampilan yang bisa dilatih pelan-pelan, dan menyadarinya adalah langkah pertama.'];
+      }
+      function scsHistory(saved) {
+        const h = (saved && Array.isArray(saved.history)) ? saved.history.filter(x => x && Array.isArray(x.answers) && x.answers.length === 26) : [];
+        if (h.length) return h;
+        return scsResultOf(saved) ? [{ answers: saved.answers, completedAt: saved.completedAt || '' }] : [];
+      }
+      function wsBarRow(name, gloss, valueText, pct, neg, tag) {
+        return `<div class="ws-bar-row"><div class="ws-bar-head"><span class="ws-bar-name"><b>${escapeHtml(name)}</b><span class="ws-gloss">${escapeHtml(gloss)}${tag || ''}</span></span><span class="ws-bar-num">${escapeHtml(valueText)}</span></div>
+          <div class="ws-track"><span class="ws-fill${neg ? ' neg' : ''}" data-ws-w="${Math.max(0, Math.min(100, pct))}"></span></div></div>`;
+      }
+      function wsSaveRetry() {
+        // Bila simpan pertama terlewat saat sinkron awal cloud masih berjalan,
+        // simpan ulang hasil yang masih ada di memori supaya tidak hilang.
+        [1200, 3500].forEach(ms => setTimeout(() => { try { saveState(); } catch (e) {} }, ms));
+      }
+      function wsAnimateBars() {
+        document.querySelectorAll('[data-ws-w]').forEach(el => {
+          const w = el.dataset.wsW + '%';
+          if (kdReduced()) { el.style.width = w; return; }
+          requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = w; }));
+        });
+      }
+      function who5IntroHtml() {
+        const saved = who5Saved(); const res = who5ResultOf(saved);
+        const hist = who5History(saved);
+        return `<div class="kd-room">
+          <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+          <div class="kd-panel ws-panel ws-who" style="margin-top:14px">
+            <div class="ws-orb" aria-hidden="true">🌤️</div>
+            <div class="kd-kicker ws-kicker" style="text-align:center">Kenali Diri · WHO-5 Well-Being Index</div>
+            <h2 class="kd-title" style="text-align:center">Halo, ${escapeHtml(wsName())}. Apa kabar akhir-akhir ini?</h2>
+            <p class="kd-sub ws-sub" style="margin:0 auto;text-align:center">Lima pernyataan singkat tentang <strong>2 minggu terakhir</strong>. Jawab sejujurnya — tidak ada jawaban benar atau salah.</p>
+            <div class="kd-chips" style="justify-content:center">
+              <span class="kd-chip">5 pernyataan resmi</span><span class="kd-chip">± 1 menit</span><span class="kd-chip">Skor 0–100</span>
+            </div>
+            <div class="ws-box"><h3>Kenapa hanya 5 pertanyaan?</h3>
+              <p>WHO-5 adalah instrumen resmi dari Organisasi Kesehatan Dunia (WHO) yang memang terdiri dari <strong>tepat 5 butir</strong>. Kami tidak menambah pertanyaan sendiri, supaya skornya tetap sahih dan bisa dibandingkan dari waktu ke waktu. Detailnya kami tampilkan di hasil: skor keseluruhan, rincian tiap butir, dan tren dari cek-cek sebelumnya.</p></div>
+            <div class="ws-box"><h3>Sebelum mulai</h3><ul>
+              <li>Butuh waktu kurang dari 1 menit.</li>
+              <li>Boleh berhenti kapan saja, tidak ada kewajiban menyelesaikan.</li>
+              <li>Ini bahan refleksi, <strong>bukan diagnosis</strong> dan tidak menggantikan penilaian tenaga profesional.</li></ul></div>
+            ${res ? `<p style="text-align:center;margin-top:14px"><span class="kd-status done">✓ Cek terakhirmu: skor ${res.score}/100 · ${kdDateLabel(saved.completedAt)}${hist.length > 1 ? ' · ' + hist.length + ' kali cek' : ''}</span></p>` : ''}
+            <div class="kd-actions">
+              <button type="button" class="kd-btn ws-btn" data-who5="start">${res ? 'Cek Lagi' : 'Mulai Cek Sekarang'}</button>
+              ${res ? '<button type="button" class="kd-btn kd-btn-ghost" data-who5="see-result">Lihat Hasil Terakhir</button>' : ''}
+            </div>
+            ${wsPrivacy}
+            <div class="kd-attr"><strong>Sumber:</strong> WHO-5 Well-Being Index, WHO Regional Office for Europe (1998). Versi bahasa Indonesia telah divalidasi oleh Latifa dkk. pada 1.084 responden.</div>
+          </div>
+        </div>`;
+      }
+      function who5QuizHtml() {
+        const i = who5Idx; const pct = Math.round(i / 5 * 100);
+        const opts = WHO5_SCALE.map(([label, v]) => `<button type="button" class="ll-opt ws-opt${who5Answers[i] === v ? ' sel' : ''}" data-who5-answer="${v}" role="radio" aria-checked="${who5Answers[i] === v}"><span class="ll-num" aria-hidden="true">${v}</span><span>${escapeHtml(label)}<small>${v} dari 5</small></span></button>`).join('');
+        return `<div class="kd-room">
+          <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+          <div class="kd-panel ws-panel ws-who" style="margin-top:14px">
+            <div class="kd-kicker ws-kicker">Kenali Diri · WHO-5 Well-Being Index</div>
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px"><span class="kd-meta">Pertanyaan ${i + 1} dari 5</span><span class="kd-meta">${pct}%</span></div>
+            <div class="kd-progress ws-progress" role="progressbar" aria-valuenow="${i + 1}" aria-valuemin="1" aria-valuemax="5"><i style="width:${pct}%"></i></div>
+            <p class="kd-qtext ws-statement">“${escapeHtml(WHO5_ITEMS[i].t)}”</p>
+            <p class="kd-qhint ws-hint" style="text-align:center">Dalam 2 minggu terakhir, seberapa sering kamu merasakannya?</p>
+            <div class="ll-opts" role="radiogroup" aria-label="Pilihan jawaban">${opts}</div>
+            <div class="kd-nav-row">
+              <button type="button" class="kd-back" data-who5="prev" ${i === 0 ? 'disabled style="opacity:.45"' : ''}>← Kembali</button>
+              <span class="kd-meta">Ketuk jawaban untuk lanjut</span>
+            </div>
+          </div>
+        </div>`;
+      }
+      function who5TrendSvg(hist) {
+        const pts = hist.slice(-8);
+        const W = 560, H = 190, pad = 36;
+        const x = i => pts.length === 1 ? W / 2 : pad + i * (W - 2 * pad) / (pts.length - 1);
+        const y = s => H - 30 - (s / 100) * (H - 62);
+        const label = iso => { try { return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }); } catch (e) { return ''; } };
+        const line = pts.map((p, i) => x(i).toFixed(1) + ',' + y(p.score).toFixed(1)).join(' ');
+        return `<svg class="ws-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik tren skor WHO-5 dari ${pts.length} cek">
+          <line x1="${pad}" y1="${y(50)}" x2="${W - pad}" y2="${y(50)}" class="ws-chart-line50"/>
+          <text x="${W - pad}" y="${y(50) - 7}" class="ws-chart-note" text-anchor="end">patokan 50</text>
+          ${pts.length > 1 ? `<polyline points="${line}" class="ws-chart-poly"/>` : ''}
+          ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.score)}" r="${i === pts.length - 1 ? 6.5 : 5}" class="ws-chart-dot${i === pts.length - 1 ? ' last' : ''}"/>
+            <text x="${x(i)}" y="${y(p.score) - 13}" class="ws-chart-score" text-anchor="middle">${p.score}</text>
+            <text x="${x(i)}" y="${H - 8}" class="ws-chart-date" text-anchor="middle">${escapeHtml(label(p.completedAt))}</text>`).join('')}
+        </svg>`;
+      }
+      function who5ResultHtml() {
+        const saved = who5Saved(); const res = who5ResultOf(saved);
+        if (!res) { kdScreen = 'who-intro'; return who5IntroHtml(); }
+        const a = res.answers, score = res.score, band = who5Band(score);
+        const min = Math.min(...a), max = Math.max(...a);
+        const lowIdx = a.indexOf(min), highIdx = a.indexOf(max);
+        const hist = who5History(saved);
+        const items = WHO5_ITEMS.map((it, i) => `<div class="ws-item-line"><span>${escapeHtml(it.short)}${a[i] === min && min < max ? '<span class="ws-tag low">paling kurang</span>' : ''}${a[i] === max && min < max ? '<span class="ws-tag high">paling kuat</span>' : ''}</span><b>${a[i]} / 5</b></div>`).join('');
+        return `<div class="kd-room kd-room-wide">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+            <span class="kd-status done">✓ Selesai · ${kdDateLabel(saved.completedAt)}</span>
+          </div>
+          <div class="kd-panel ws-panel ws-who" style="margin-top:14px">
+            <div class="kd-kicker ws-kicker" style="text-align:center">Kenali Diri · WHO-5 Well-Being Index</div>
+            <h2 class="kd-title" style="text-align:center">Hasil cekmu, ${escapeHtml(wsName())}</h2>
+            <div class="ws-result-grid">
+              <div style="min-width:0">
+                <div class="ws-box ws-hero">
+                  <div class="ws-score-num">${score}</div><div class="ws-score-of">dari 100</div>
+                  <span class="ws-band">${escapeHtml(band[0])}</span>
+                  <p class="ws-body" style="margin-top:12px;text-align:left">${escapeHtml(band[1])}</p>
+                  <p class="ws-note" style="margin-top:8px;text-align:left">Skor dihitung dari 5 butir resmi WHO-5 (tiap butir 0–5, total dikali 4). Sebagai patokan umum, skor di bawah 50 menandakan kesejahteraan yang menurun dan layak diperhatikan lebih lanjut. Ini bahan refleksi, bukan diagnosis.</p>
+                </div>
+                <div class="ws-box"><h3>Satu langkah kecil untukmu</h3>
+                  <p>${escapeHtml(WHO5_ITEMS[lowIdx].step)}</p>
+                  <p class="ws-note" style="margin-top:6px">Disarankan karena bagian “${escapeHtml(WHO5_ITEMS[lowIdx].short.toLowerCase())}” terasa paling kurang belakangan ini.</p></div>
+                ${wsPrivacy}
+              </div>
+              <div style="min-width:0">
+                <div class="ws-box"><h3>Rincian tiap butir</h3>${items}
+                  <p class="ws-body" style="margin-top:10px">Bagian yang paling terasa kurang belakangan ini: <strong>${escapeHtml(WHO5_ITEMS[lowIdx].short.toLowerCase())}</strong>. Bagian terkuatmu: <strong>${escapeHtml(WHO5_ITEMS[highIdx].short.toLowerCase())}</strong> — itu modal yang bagus.</p></div>
+                <div class="ws-box"><h3>Tren dari cekmu${hist.length > 1 ? ' (' + hist.length + ' kali cek)' : ''}</h3>
+                  ${who5TrendSvg(hist)}
+                  <p class="ws-note">${hist.length > 1 ? 'Melihat tren lebih bermakna daripada satu skor sesaat.' : 'Ini cek pertamamu — grafik tren akan terbentuk setelah cek berikutnya.'} Cek lagi secara berkala, misalnya tiap 2 minggu.</p></div>
+              </div>
+            </div>
+            <div class="kd-actions">
+              <button type="button" class="kd-btn ws-btn" data-who5="start">Cek Lagi</button>
+              <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
+            </div>
+            <div class="kd-danger-row">
+              <button type="button" class="kd-btn kd-btn-danger" data-who5="delete">Hapus Hasil &amp; Riwayat</button>
+            </div>
+            <div class="kd-attr">WHO-5 Well-Being Index, WHO Regional Office for Europe (1998) · versi bahasa Indonesia divalidasi Latifa dkk. (1.084 responden). Hasil untuk refleksi, bukan diagnosis.</div>
+          </div>
+        </div>`;
+      }
+      function who5Finish() {
+        const prev = who5History(who5Saved());
+        const now = new Date().toISOString();
+        const entry = { answers: who5Answers.slice(), score: who5Score(who5Answers), completedAt: now };
+        if (!state.kenaliDiri || typeof state.kenaliDiri !== 'object') state.kenaliDiri = {};
+        state.kenaliDiri.who5 = {
+          version: 1, format: 'who-5',
+          answers: entry.answers.slice(), score: entry.score, completedAt: now,
+          history: [...prev, entry].slice(-104)
+        };
+        saveState(); wsSaveRetry();
+        kdScreen = 'who-result';
+        renderCurrentView();
+        showToast('Cek kesejahteraanmu tersimpan 🌤️', 'celebrate');
+      }
+      function scsIntroHtml() {
+        const saved = scsSaved(); const res = scsResultOf(saved);
+        const hist = scsHistory(saved);
+        const pillars = SCS_PILLARS.map(p => `<div class="ws-dim"><i aria-hidden="true"></i><div style="min-width:0"><b>${escapeHtml(p.en)}</b><span class="ws-gloss">${escapeHtml(p.gloss)} · ↔ ${escapeHtml(SCS_SUBS[p.neg].en)}</span></div></div>`).join('');
+        return `<div class="kd-room">
+          <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+          <div class="kd-panel ws-panel ws-scs" style="margin-top:14px">
+            <div class="ws-orb" aria-hidden="true">🫂</div>
+            <div class="kd-kicker ws-kicker" style="text-align:center">Kenali Diri · Self-Compassion</div>
+            <h2 class="kd-title" style="text-align:center">Halo, ${escapeHtml(wsName())}. Saat gagal atau terluka, bagaimana kamu memperlakukan dirimu sendiri?</h2>
+            <p class="kd-sub ws-sub" style="margin:0 auto;text-align:center">Tes ini membantumu melihatnya dengan jujur — tanpa menghakimi.</p>
+            <div class="kd-chips" style="justify-content:center">
+              <span class="kd-chip">SCS · 26 pernyataan</span><span class="kd-chip">± 3–5 menit</span><span class="kd-chip">3 pilar · 6 subskala</span>
+            </div>
+            <div class="ws-box"><h3>Tentang tes ini</h3>
+              <p>Kami memakai <strong>Self-Compassion Scale (SCS) versi penuh, 26 butir</strong> dari Kristin Neff — bukan versi singkat 12 butir — supaya hasilnya lebih rinci: kamu akan melihat <strong>3 pilar</strong> dan <strong>6 subskala</strong> sekaligus.</p>
+              <div class="ws-dim-list">${pillars}</div></div>
+            <div class="ws-box"><h3>Sebelum mulai</h3><ul>
+              <li>26 pernyataan singkat, sekitar 3–5 menit.</li>
+              <li>Jawab sejujurnya untuk dirimu — tidak ada yang melihat selain kamu.</li>
+              <li>Ini bahan refleksi pribadi, <strong>bukan diagnosis</strong> dan bukan ukuran nilai dirimu.</li></ul></div>
+            ${res ? `<p style="text-align:center;margin-top:14px"><span class="kd-status done">✓ Hasil terakhirmu: skor ${wsFmt(res.total)}/5 · ${kdDateLabel(saved.completedAt)}${hist.length > 1 ? ' · ' + hist.length + ' kali tes' : ''}</span></p>` : ''}
+            <div class="kd-actions">
+              <button type="button" class="kd-btn ws-btn" data-scs="start">${res ? 'Tes Ulang' : 'Mulai Tes Sekarang'}</button>
+              ${res ? '<button type="button" class="kd-btn kd-btn-ghost" data-scs="see-result">Lihat Hasil Terakhir</button>' : ''}
+            </div>
+            ${wsPrivacy}
+            <div class="kd-attr"><strong>Sumber:</strong> Self-Compassion Scale, Kristin Neff (2003), digunakan dengan sitasi sesuai izin penulis. Butir-butirnya kami sesuaikan ke bahasa Indonesia yang sederhana; adaptasi ini <strong>belum divalidasi secara khusus untuk populasi Indonesia</strong>, jadi gunakan hasilnya sebagai bahan refleksi, bukan ukuran klinis.</div>
+          </div>
+        </div>`;
+      }
+      function scsQuizHtml() {
+        const i = scsIdx; const pct = Math.round(i / 26 * 100);
+        const opts = SCS_SCALE.map(([label, v]) => `<button type="button" class="ll-opt ws-opt${scsAnswers[i] === v ? ' sel' : ''}" data-scs-answer="${v}" role="radio" aria-checked="${scsAnswers[i] === v}"><span class="ll-num" aria-hidden="true">${v}</span><span>${escapeHtml(label)}<small>${v} dari 5</small></span></button>`).join('');
+        return `<div class="kd-room">
+          <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+          <div class="kd-panel ws-panel ws-scs" style="margin-top:14px">
+            <div class="kd-kicker ws-kicker">Kenali Diri · Self-Compassion</div>
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px"><span class="kd-meta">Pernyataan ${i + 1} dari 26</span><span class="kd-meta">${pct}%</span></div>
+            <div class="kd-progress ws-progress" role="progressbar" aria-valuenow="${i + 1}" aria-valuemin="1" aria-valuemax="26"><i style="width:${pct}%"></i></div>
+            <p class="kd-qtext ws-statement">“${escapeHtml(SCS_ITEMS[i].t)}”</p>
+            <p class="kd-qhint ws-hint" style="text-align:center">Seberapa sering ini menggambarkan dirimu? Tidak perlu lama-lama — kesan pertamamu biasanya paling jujur.</p>
+            <div class="ll-opts" role="radiogroup" aria-label="Pilihan jawaban">${opts}</div>
+            <div class="kd-nav-row">
+              <button type="button" class="kd-back" data-scs="prev" ${i === 0 ? 'disabled style="opacity:.45"' : ''}>← Kembali</button>
+              <span class="kd-meta">Ketuk jawaban untuk lanjut</span>
+            </div>
+          </div>
+        </div>`;
+      }
+      function scsResultHtml() {
+        const saved = scsSaved(); const res = scsResultOf(saved);
+        if (!res) { kdScreen = 'scs-intro'; return scsIntroHtml(); }
+        const band = scsBand(res.total);
+        const lowPillar = res.pillars.reduce((x, y) => y.score < x.score ? y : x);
+        const hist = scsHistory(saved);
+        const prevTotal = hist.length > 1 ? scsScores(hist[hist.length - 2].answers.map(Number)).total : null;
+        const pillarBars = res.pillars.map(p => wsBarRow(p.en, p.gloss, wsFmt(p.score) + ' / 5', p.score / 5 * 100, false,
+          p === lowPillar ? '<span class="ws-tag low">paling perlu dilatih</span>' : '')).join('');
+        const subBars = Object.keys(SCS_SUBS).map(k => {
+          const s = SCS_SUBS[k];
+          return wsBarRow(s.en, s.gloss + (s.neg ? ' (semakin rendah semakin baik)' : ''), wsFmt(res.sub[k]) + ' / 5', res.sub[k] / 5 * 100, s.neg, '');
+        }).join('');
+        return `<div class="kd-room kd-room-wide">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
+            <span class="kd-status done">✓ Selesai · ${kdDateLabel(saved.completedAt)}</span>
+          </div>
+          <div class="kd-panel ws-panel ws-scs" style="margin-top:14px">
+            <div class="kd-kicker ws-kicker" style="text-align:center">Kenali Diri · Self-Compassion</div>
+            <h2 class="kd-title" style="text-align:center">Hasil tesmu, ${escapeHtml(wsName())}</h2>
+            <div class="ws-result-grid">
+              <div style="min-width:0">
+                <div class="ws-box ws-hero">
+                  <div class="ws-score-num">${wsFmt(res.total)}</div><div class="ws-score-of">dari 5 · skor keseluruhan</div>
+                  <span class="ws-band">${escapeHtml(band[0])}</span>
+                  <p class="ws-body" style="margin-top:12px;text-align:left">${escapeHtml(band[1])}</p>
+                  ${prevTotal != null ? `<p class="ws-note" style="margin-top:8px;text-align:left">Tes sebelumnya: ${wsFmt(prevTotal)}/5 · ini tes ke-${hist.length}.</p>` : ''}
+                  <p class="ws-note" style="margin-top:8px;text-align:left">Patokan umum: 1,0–2,49 cenderung rendah · 2,5–3,49 sedang · 3,5–5,0 tinggi. Skor keseluruhan adalah rata-rata 6 subskala, dengan subskala negatif (Self-Judgment, Isolation, Over-Identification) dibalik nilainya.</p>
+                </div>
+                <div class="ws-box"><h3>3 pilar Self-Compassion</h3>${pillarBars}</div>
+                <div class="ws-box"><h3>Saran untuk pilar ${escapeHtml(lowPillar.en)}</h3>
+                  <p>Pilar ini terasa paling lemah saat ini, jadi di sinilah latihan kecil akan paling terasa.</p>
+                  <p style="margin-top:8px">${escapeHtml(lowPillar.tip)}</p></div>
+                <div class="kd-actions" style="margin-top:14px">
+                  <button type="button" class="kd-btn ws-btn" data-scs="peluk">🤍 Buka Peluk Diri</button>
+                  <button type="button" class="kd-btn kd-btn-ghost" data-scs="breath">🌬️ Bernapas 1 menit</button>
+                </div>
+                ${wsPrivacy}
+              </div>
+              <div style="min-width:0">
+                <div class="ws-box"><h3>Rincian 6 subskala</h3>${subBars}
+                  <p class="ws-note" style="margin-top:10px">Subskala berwarna cokelat adalah sisi berlawanan; nilainya dibalik saat menghitung skor keseluruhan dan pilar.</p></div>
+              </div>
+            </div>
+            <div class="kd-actions">
+              <button type="button" class="kd-btn ws-btn" data-scs="start">Tes Lagi</button>
+              <button type="button" class="kd-btn kd-btn-ghost" data-kd="back-gallery">Kembali ke Kenali Diri</button>
+            </div>
+            <div class="kd-danger-row">
+              <button type="button" class="kd-btn kd-btn-danger" data-scs="delete">Hapus Hasil &amp; Riwayat</button>
+            </div>
+            <div class="kd-attr">Adaptasi bahasa sederhana dari Self-Compassion Scale (Neff, 2003), belum divalidasi khusus untuk Indonesia — bahan refleksi, bukan ukuran klinis dan bukan diagnosis.</div>
+          </div>
+        </div>`;
+      }
+      function scsFinish() {
+        const prev = scsHistory(scsSaved());
+        const now = new Date().toISOString();
+        const r = scsScores(scsAnswers);
+        const entry = { answers: scsAnswers.slice(), total: Math.round(r.total * 100) / 100, completedAt: now };
+        if (!state.kenaliDiri || typeof state.kenaliDiri !== 'object') state.kenaliDiri = {};
+        state.kenaliDiri.selfCompassion = {
+          version: 1, format: 'scs-26',
+          answers: entry.answers.slice(),
+          total: entry.total,
+          subscales: Object.fromEntries(Object.keys(r.sub).map(k => [k, Math.round(r.sub[k] * 100) / 100])),
+          pillars: Object.fromEntries(r.pillars.map(p => [p.en, Math.round(p.score * 100) / 100])),
+          completedAt: now,
+          history: [...prev, entry].slice(-104)
+        };
+        saveState(); wsSaveRetry();
+        kdScreen = 'scs-result';
+        renderCurrentView();
+        showToast('Hasil Self-Compassion tersimpan 🫂', 'celebrate');
+      }
+      function bindWhoScsEvents(main) {
+        main.querySelectorAll('[data-who5-answer]').forEach(el => el.addEventListener('click', () => {
+          who5Answers[who5Idx] = Number(el.dataset.who5Answer);
+          main.querySelectorAll('[data-who5-answer]').forEach(o => {
+            const on = o === el;
+            o.classList.toggle('sel', on);
+            o.classList.toggle('ll-pop', on && !kdReduced());
+            o.setAttribute('aria-checked', String(on));
+          });
+          clearTimeout(who5AdvTimer);
+          who5AdvTimer = setTimeout(() => {
+            if (who5Idx >= WHO5_ITEMS.length - 1) who5Finish();
+            else { who5Idx++; renderCurrentView(); }
+          }, kdReduced() ? 60 : 300);
+        }));
+        main.querySelectorAll('[data-who5]').forEach(el => el.addEventListener('click', () => {
+          const act = el.dataset.who5;
+          if (act === 'open') { kdScreen = who5ResultOf(who5Saved()) ? 'who-result' : 'who-intro'; renderCurrentView(); }
+          else if (act === 'see-result') { kdScreen = 'who-result'; renderCurrentView(); }
+          else if (act === 'start') { who5Answers = new Array(5).fill(null); who5Idx = 0; kdScreen = 'who-quiz'; renderCurrentView(); }
+          else if (act === 'prev') { clearTimeout(who5AdvTimer); if (who5Idx > 0) { who5Idx--; renderCurrentView(); } }
+          else if (act === 'delete') {
+            askConfirm('Hapus Hasil Cek Kesejahteraan', 'Skor, jawaban, dan seluruh riwayat cek WHO-5 akan dihapus dari perangkat dan akunmu. Kamu bisa cek lagi kapan saja.', () => {
+              if (state.kenaliDiri) delete state.kenaliDiri.who5;
+              saveState(); wsSaveRetry();
+              kdScreen = 'gallery';
+              renderCurrentView();
+              showToast('Hasil Cek Kesejahteraan dihapus.');
+            });
+          }
+        }));
+        main.querySelectorAll('[data-scs-answer]').forEach(el => el.addEventListener('click', () => {
+          scsAnswers[scsIdx] = Number(el.dataset.scsAnswer);
+          main.querySelectorAll('[data-scs-answer]').forEach(o => {
+            const on = o === el;
+            o.classList.toggle('sel', on);
+            o.classList.toggle('ll-pop', on && !kdReduced());
+            o.setAttribute('aria-checked', String(on));
+          });
+          clearTimeout(scsAdvTimer);
+          scsAdvTimer = setTimeout(() => {
+            if (scsIdx >= SCS_ITEMS.length - 1) scsFinish();
+            else { scsIdx++; renderCurrentView(); }
+          }, kdReduced() ? 60 : 300);
+        }));
+        main.querySelectorAll('[data-scs]').forEach(el => el.addEventListener('click', () => {
+          const act = el.dataset.scs;
+          if (act === 'open') { kdScreen = scsResultOf(scsSaved()) ? 'scs-result' : 'scs-intro'; renderCurrentView(); }
+          else if (act === 'see-result') { kdScreen = 'scs-result'; renderCurrentView(); }
+          else if (act === 'start') { scsAnswers = new Array(26).fill(null); scsIdx = 0; kdScreen = 'scs-quiz'; renderCurrentView(); }
+          else if (act === 'prev') { clearTimeout(scsAdvTimer); if (scsIdx > 0) { scsIdx--; renderCurrentView(); } }
+          else if (act === 'peluk') { journalSubTab = 'hug'; navigate('journal'); }
+          else if (act === 'breath') { openBreathingModal(); }
+          else if (act === 'delete') {
+            askConfirm('Hapus Hasil Self-Compassion', 'Skor, jawaban, dan seluruh riwayat tes Self-Compassion akan dihapus dari perangkat dan akunmu. Kamu bisa tes lagi kapan saja.', () => {
+              if (state.kenaliDiri) delete state.kenaliDiri.selfCompassion;
+              saveState(); wsSaveRetry();
+              kdScreen = 'gallery';
+              renderCurrentView();
+              showToast('Hasil Self-Compassion dihapus.');
+            });
+          }
+        }));
+        if (kdScreen === 'who-result' || kdScreen === 'scs-result') wsAnimateBars();
+      }
+
       function bindBigFiveEvents(main) {
         main.querySelectorAll('[data-bf-answer]').forEach(el => el.addEventListener('click', () => {
           bfAnswers[bfIdx] = Number(el.dataset.bfAnswer);
@@ -17012,6 +17569,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         if (!main) return;
         bindLoveLangEvents(main);
         bindBigFiveEvents(main);
+        bindWhoScsEvents(main);
         if (kdScreen === 'gallery') {
           const fine = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);
           main.querySelectorAll('.kdg-card').forEach(card => {
@@ -17044,13 +17602,15 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
                 if (r2) llOpenGuides = { [r2.rows[0].dim]: true, [r2.rows[1].dim]: true };
                 kdScreen = r2 ? 'll-result' : 'll-intro'; renderCurrentView();
               } else if (open === 'bigfive') { kdScreen = bfResultOf(bfSaved()) ? 'bf-result' : 'bf-intro'; renderCurrentView(); }
+              else if (open === 'who') { kdScreen = who5ResultOf(who5Saved()) ? 'who-result' : 'who-intro'; renderCurrentView(); }
+              else if (open === 'scs') { kdScreen = scsResultOf(scsSaved()) ? 'scs-result' : 'scs-intro'; renderCurrentView(); }
             });
           });
         }
         main.querySelectorAll('[data-kd]').forEach(el => el.addEventListener('click', () => {
           const act = el.dataset.kd;
           if (act === 'open-ritme') { kdScreen = kdResultOf(kdSaved()) ? 'result' : 'intro'; renderCurrentView(); }
-          else if (act === 'back-gallery') { clearTimeout(kdAdvTimer); clearTimeout(llAdvTimer); clearTimeout(bfAdvTimer); kdScreen = 'gallery'; renderCurrentView(); }
+          else if (act === 'back-gallery') { clearTimeout(kdAdvTimer); clearTimeout(llAdvTimer); clearTimeout(bfAdvTimer); clearTimeout(who5AdvTimer); clearTimeout(scsAdvTimer); kdScreen = 'gallery'; renderCurrentView(); }
           else if (act === 'see-result') { kdScreen = 'result'; renderCurrentView(); }
           else if (act === 'start') {
             kdAnswers = new Array(19).fill(null);
@@ -17863,6 +18423,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 })();
 </script>
 
+<!-- v2.34 Kenali Diri lengkap 5 tes: Cek Kesejahteraan WHO-5 resmi 5 butir (skor 0-100, rincian butir, tren riwayat, langkah kecil) + Welas Asih pada Diri Self-Compassion Scale penuh 26 butir Neff (total, 3 pilar, 6 subskala, saran pilar terlemah, Peluk Diri/Bernapas); privat tanpa kartu bagikan, bukan diagnosis; hasil+jawaban+riwayat di state.kenaliDiri (sinkron+cadangan); aditif, animasi terlindung tidak diubah. -->
 <!-- v2.33 Micro Animation Paket C — Pemanis (tanpa logo login terbit).
      Aditif saja: tidak mengubah emotikon/animasi lama (mbEmptyBob, jarShake,
      scrollUnroll, Peluk Diri, kopi, galeri Kenali, flip, PIN, mic, streak,

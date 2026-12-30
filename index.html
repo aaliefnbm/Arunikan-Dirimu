@@ -2177,18 +2177,39 @@
       .home-chip-row #homeKioskBtn{order:4}
       .home-chip-row #homeShutdownBtn span,.home-chip-row #homeKioskBtn span{display:inline !important}
     }
-    /* v2.11 D3: desktop/tablet samakan HP J1 — jam kecil sebaris
-       tanggal, chip Jam besar hilang, sapaan lebar satu baris,
-       chip Jar/Penutup/Kiosk/Bagikan satu baris rata kanan di
-       bawah area sapaan (tidak lagi melayang di tengah kanan). */
+    /* v2.12 R2: desktop/tablet baris atas satu garis — kiri tanggal
+       + jam real-time teks polos tanpa pil, kanan aksi Jar/Penutup
+       Hari/Kiosk/Kartu Bagikan pil lembut kecil sejajar tanggal,
+       Bagikan hijau solid; sapaan satu baris + subjudul di bawah.
+       HP tetap J1 (jam pil kecil sebaris tanggal, chip 2x2). */
+    @media (max-width:719px){
+      .home-hero-top{gap:10px !important}
+      .home-date-row{order:1}
+      .home-hero-greet{order:2}
+      .home-hero-side{order:3}
+    }
     @media (min-width:720px){
-      .home-date-clock{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-size:11px;font-weight:800;white-space:nowrap}
+      .home-hero-top{display:grid !important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date side" "greet greet";align-items:start !important;column-gap:18px;row-gap:14px}
+      .home-date-row{grid-area:date;flex-wrap:nowrap !important;min-width:0;padding-top:10px}
+      .home-date-row>span:first-child{white-space:nowrap}
+      .home-hero-greet{grid-area:greet;min-width:0}
+      .home-hero-side{grid-area:side;align-items:flex-end !important}
+      .home-date-clock{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;color:var(--text-2);font-size:11px;font-weight:800;letter-spacing:.09em;white-space:nowrap}
+      .home-date-clock::before{content:"·";opacity:.7}
+      .home-date-clock-ico{display:none}
       .home-clock-chip{display:none !important}
-      .home-hero-top{flex-direction:column !important;align-items:stretch !important;gap:10px !important}
-      .home-hero-greet{flex:none !important;width:100%}
-      .home-hero-side{align-items:flex-end !important;width:100%}
-      .home-hero-side .home-chip-row{justify-content:flex-end;flex-wrap:wrap}
-      .home-hero-side .home-chip-row>*{min-height:44px}
+      .home-hero-side .home-chip-row{justify-content:flex-end;flex-wrap:nowrap;gap:5px}
+      .home-hero-side .home-chip-row>*{min-height:38px;padding:8px 10px;font-size:12px}
+      .home-hero-side .v2-jar-icon-btn .jar-ico{font-size:16px}
+      .home-hero-side .home-share-chip{background:#0C5B47 !important;color:#fff !important}
+    }
+    @media (min-width:720px) and (max-width:900px){
+      .home-hero-top{column-gap:12px}
+      .home-date-row{font-size:10px}
+      .home-date-row>span:first-child{font-size:10px;letter-spacing:.05em}
+      .home-date-clock{font-size:10px;letter-spacing:.05em}
+      .home-hero-side .home-chip-row{gap:4px}
+      .home-hero-side .home-chip-row>*{padding:7px;font-size:11.5px}
     }
     /* Split-flap sungguhan: dua belahan statis + daun yang jatuh membalik */
     .v2-flip-card{padding:0 !important;height:76px;perspective:420px}
@@ -4851,12 +4872,12 @@
             <!-- Atmospheric Hero Greeting -->
             <div class="pt-3 pb-1 space-y-3">
               <div class="home-hero-top flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="home-hero-greet min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <div class="home-date-row flex flex-wrap items-center gap-2">
                     <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-2);">${formatLongDate(today)}</span>
-                    <span class="home-date-clock" title="Waktu Real-Time"><span aria-hidden="true">🕐</span> <span class="live-clock-hm tabular-nums">${formatLiveClock().slice(0, 5).replace(':', '.')}</span> <span class="live-clock-tz">${getTzLabel()}</span></span>
+                    <span class="home-date-clock" title="Waktu Real-Time"><span class="home-date-clock-ico" aria-hidden="true">🕐</span> <span class="live-clock-hm tabular-nums">${formatLiveClock().slice(0, 5).replace(':', '.')}</span> <span class="live-clock-tz">${getTzLabel()}</span></span>
                     ${(() => { const h = getIdHoliday(today); return h ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="${h.type==='libur'?'background: var(--danger-bg); color: var(--danger-solid);':h.type==='cuti'?'background: var(--peach-bg); color: var(--peach-solid);':'background: var(--mint-bg); color: var(--mint-solid);'}">${h.type==='libur'?'🔴 ':h.type==='cuti'?'🟠 ':'✨ '}${escapeHtml(h.name)}</span>` : ''; })()}
                   </div>
+                <div class="home-hero-greet min-w-0 flex-1">
                   <h1 class="text-2xl sm:text-[32px] font-extrabold tracking-tight leading-tight">${greet}, <span class="whitespace-nowrap">${escapeHtml(displayName)}! 👋</span></h1>
                   <p class="hp-greet-sub text-sm font-medium mt-1" style="color: var(--text-2);">Setiap hari adalah kesempatan untuk bertumbuh menjadi lebih baik.</p>
                 </div>

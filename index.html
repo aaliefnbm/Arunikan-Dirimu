@@ -2529,6 +2529,27 @@
     .ll-legacy-note{background:#fff7e6;border:1.5px solid #d9a441;color:#4a3200;border-radius:16px;padding:13px 16px;font-size:13.5px;line-height:1.65;font-weight:700;margin-top:16px}
     html.dark .ll-legacy-note{background:rgba(217,164,65,.16);color:#ffe3b3}
     @media(prefers-reduced-motion:reduce){.ll-heart,.ll-pop{animation:none}.ll-fill,.ll-chev,.ll-seg button,.ll-opt,.ll-pair-opt{transition:none}.ll-pair-opt:hover{transform:none}}
+    /* v2.20: nama tipe Inggris primer + gloss Indonesia kecil; wrap per kata, tidak patah tengah kata */
+    .ll-gloss{display:block;font-size:11.5px;font-weight:700;line-height:1.35;color:#8e2547;margin-top:1px}
+    html.dark .ll-gloss{color:#f6c3d2}
+    .ll-way span.ll-gloss{font-size:11.5px;color:#8e2547}
+    html.dark .ll-way span.ll-gloss{color:#f6c3d2}
+    .ll-ways-mini figcaption{overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:balance}
+    .ll-way b,.ll-bar-head b,.ll-guide-head b,.ll-top-card h3{overflow-wrap:normal;word-break:normal;hyphens:none;line-height:1.3}
+    .ll-bar-head{align-items:flex-start;flex-wrap:wrap;row-gap:5px}
+    .ll-bar-name{flex:1 1 150px;min-width:0}
+    .ll-bar-head .ll-tag{order:4;margin-left:41px}
+    .ll-top-card h3{margin-bottom:2px}
+    .ll-top-card .ll-gloss{color:rgba(255,243,214,.92);font-size:12.5px;margin:0 0 7px}
+    .kd-card-love .kd-status,.ll-panel .kd-status{display:inline-block;max-width:100%;line-height:1.5;overflow-wrap:normal;word-break:normal;hyphens:none}
+    .kd-card-love .kd-card-foot>div{min-width:0;flex:1 1 180px}
+    @media(max-width:1023px){
+      .ll-ways-mini{grid-template-columns:repeat(6,1fr);gap:7px}
+      .ll-ways-mini figure{grid-column:span 2;padding:10px 4px 8px}
+      .ll-ways-mini figure:nth-child(4){grid-column:2/span 2}
+      .ll-ways-mini figure:nth-child(5){grid-column:4/span 2}
+      .ll-ways-mini figcaption{font-size:10.5px;line-height:1.3}
+    }
 
 @media(max-width:480px){.kd-mascots figcaption{font-size:8.8px;font-weight:600}}
   </style>
@@ -15249,7 +15270,7 @@
                   <p style="margin-top:2px;font-weight:700">Bahasa cinta · profil lima cara</p>
                 </div>
               </div>
-              <p>Kata afirmasi, waktu berkualitas, hadiah kecil, bantuan nyata, atau sentuhan fisik — cara mana saja yang paling membuatmu merasa diperhatikan?</p>
+              <p>Words of Affirmation, Quality Time, Receiving Gifts, Acts of Service, atau Physical Touch — cara mana saja yang paling membuatmu merasa diperhatikan?</p>
               <div class="ll-ways-mini" aria-hidden="true">${llMini}</div>
               <div class="kd-card-foot">
                 <div>${llStatus}<div class="kd-meta" style="margin-top:7px">${llMeta}</div></div>
@@ -15607,7 +15628,7 @@ const LL_ICONS = {
 };
 
 const LL_DIMS = {
-  kata:{name:"Kata Afirmasi", color:"#a92e57", bg:"#f9dde6", color2:"#e87a90",
+  kata:{name:"Words of Affirmation", gloss:"Kata Afirmasi", color:"#a92e57", bg:"#f9dde6", color2:"#e87a90",
     short:"Apresiasi, semangat, dan kata yang menguatkan.",
     feel:"Kata yang tulus dan spesifik membuatmu merasa dilihat dan dihargai.",
     script:"mendengar apresiasi yang spesifik dan kata penyemangat darimu",
@@ -15616,7 +15637,7 @@ const LL_DIMS = {
       say:["Ucapkan apresiasi yang spesifik, sebutkan usaha atau hal baik yang benar-benar terlihat.","Dengarkan sampai selesai sebelum menanggapi, supaya kata-katanya terasa diterima.","Beri semangat sebelum momen penting, bukan hanya setelah hasilnya bagus."],
       act:["Kirim pesan singkat tak terduga di tengah hari.","Tulis catatan kecil dan selipkan di tempat yang akan ia temukan.","Sebutkan satu hal yang kamu syukuri darinya minggu ini."],
       avoid:["Mengabaikan usaha yang sudah ia lakukan.","Pujian yang sama persis terus-menerus sampai terasa basa-basi.","Kritik disampaikan tanpa pengakuan apa pun atas usahanya."]}},
-  waktu:{name:"Waktu Berkualitas", color:"#c2436b", bg:"#fbe3ec", color2:"#f2a7bb",
+  waktu:{name:"Quality Time", gloss:"Waktu Berkualitas", color:"#c2436b", bg:"#fbe3ec", color2:"#f2a7bb",
     short:"Hadir penuh, tanpa gangguan, walau sebentar.",
     feel:"Kehadiran yang utuh, walau singkat, terasa jauh lebih berarti daripada lama tapi terpecah.",
     script:"kita punya waktu berdua yang utuh tanpa gangguan ponsel",
@@ -15625,7 +15646,7 @@ const LL_DIMS = {
       say:["Ajak percakapan yang fokus, satu lawan satu, tanpa menyela.","Jadwalkan waktu khusus dan tepati seperti janji penting.","Tanyakan kabarnya dan benar-benar dengarkan jawabannya."],
       act:["Jalan santai berdua tanpa agenda lain.","Buat ritual kecil bersama, misalnya ngopi atau masak bareng.","Sisihkan 15 menit ngobrol sebelum tidur tanpa layar."],
       avoid:["Terus menatap ponsel saat sedang bersama.","Membatalkan rencana berdua berulang kali.","Lama tidak punya waktu khusus, hanya bertemu sambil lalu."]}},
-  hadiah:{name:"Hadiah Kecil", color:"#c85a76", bg:"#fbe7ec", color2:"#eda9bc",
+  hadiah:{name:"Receiving Gifts", gloss:"Hadiah Kecil", color:"#c85a76", bg:"#fbe7ec", color2:"#eda9bc",
     short:"Tanda perhatian yang menunjukkan kamu diingat.",
     feel:"Bukan soal harga, melainkan rasa diingat dan dipikirkan di sela kesibukan.",
     script:"kamu mengingat hal kecil yang kusukai dan menjadikannya tanda perhatian",
@@ -15634,7 +15655,7 @@ const LL_DIMS = {
       say:["Tunjukkan bahwa kamu mengingat kesukaannya, sekecil apa pun.","Jadikan hari yang penting baginya terasa diprioritaskan.","Terima pemberiannya dengan hangat dan ucapkan terima kasih yang tulus."],
       act:["Bawakan makanan atau minuman kesukaannya tanpa diminta.","Siapkan tanda perhatian kecil di hari penting baginya.","Simpan daftar hal yang ia sukai agar mudah mengejutkannya."],
       avoid:["Berulang kali lupa momen yang penting baginya.","Memberi asal-asalan tanpa memikirkan kesukaannya.","Meremehkan atau menerima pemberian dengan datar."]}},
-  bantuan:{name:"Bantuan Nyata", color:"#9c4a72", bg:"#f3e2ec", color2:"#cf8fab",
+  bantuan:{name:"Acts of Service", gloss:"Bantuan Nyata", color:"#9c4a72", bg:"#f3e2ec", color2:"#cf8fab",
     short:"Beban yang diringankan lewat tindakan konkret.",
     feel:"Bantuan yang benar-benar meringankan terasa sebagai kepedulian yang nyata.",
     script:"kamu ikut meringankan beban lewat bantuan yang konkret sampai selesai",
@@ -15643,7 +15664,7 @@ const LL_DIMS = {
       say:["Tawarkan bantuan yang konkret, bukan sekadar \u201Ckabari saja kalau butuh\u201D.","Tanyakan bagian mana yang paling memberatkan untuk diringankan.","Sampaikan keinginan membantu untuk meringankan, bukan mengambil alih."],
       act:["Selesaikan satu tugas kecil yang selama ini tertunda baginya.","Siapkan makanan atau urus keperluan saat ia terlihat lelah.","Tepati janji bantuan sampai tuntas, sekecil apa pun."],
       avoid:["Berjanji membantu lalu tidak menepatinya.","Menunggu diminta berulang kali padahal beban terlihat jelas.","Membantu sambil mengungkit-ungkit jasanya."]}},
-  sentuhan:{name:"Sentuhan Fisik", color:"#8e3a5b", bg:"#f0dde6", color2:"#bd7d9b",
+  sentuhan:{name:"Physical Touch", gloss:"Sentuhan Fisik", color:"#8e3a5b", bg:"#f0dde6", color2:"#bd7d9b",
     short:"Kedekatan hangat lewat sentuhan yang nyaman dan diizinkan.",
     feel:"Sentuhan yang hangat dan sesuai kenyamananmu membuatmu merasa dekat dan aman.",
     script:"ada kedekatan fisik yang hangat dan nyaman, seperti pelukan atau genggaman",
@@ -15724,7 +15745,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
       function llIntroHtml() {
         const saved = llSaved(); const res = llResultOf(saved);
         if (res && !llAnswers.some(v => v != null)) llContext = res.context;
-        const ways = LL_ORDER.map(d => `<div class="ll-way"><span class="ll-ic" style="background:${LL_DIMS[d].bg};color:${LL_DIMS[d].color}">${LL_ICONS[d]}</span><div style="min-width:0"><b>${escapeHtml(LL_DIMS[d].name)}</b><span>${escapeHtml(LL_DIMS[d].short)}</span></div></div>`).join('');
+        const ways = LL_ORDER.map(d => `<div class="ll-way"><span class="ll-ic" style="background:${LL_DIMS[d].bg};color:${LL_DIMS[d].color}">${LL_ICONS[d]}</span><div style="min-width:0"><b>${escapeHtml(LL_DIMS[d].name)}</b><span class="ll-gloss">${escapeHtml(LL_DIMS[d].gloss)}</span><span>${escapeHtml(LL_DIMS[d].short)}</span></div></div>`).join('');
         const seg = Object.keys(LL_CONTEXTS).map(k =>
           `<button type="button" data-ll-context="${k}" aria-pressed="${llContext === k}">${escapeHtml(LL_CONTEXTS[k].short || LL_CONTEXTS[k].label)}</button>`).join('');
         return `<div class="kd-room kd-room-wide">
@@ -15786,7 +15807,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         return `<div class="ll-guide${open ? ' open' : ''}">
           <button type="button" class="ll-guide-head" data-ll-guide="${row.dim}" aria-expanded="${open}">
             <span class="ll-ic" style="background:${m.bg};color:${m.color}">${LL_ICONS[row.dim]}</span>
-            <span style="min-width:0"><b>${escapeHtml(m.name)}</b><span class="ll-sub2">Peringkat ${rank} · ${row.desc} · ${row.scoreLabel}</span></span>
+            <span style="min-width:0"><b>${escapeHtml(m.name)}</b><span class="ll-sub2">${escapeHtml(m.gloss)} · Peringkat ${rank} · ${row.desc} · ${row.scoreLabel}</span></span>
             <span class="ll-chev" aria-hidden="true">▾</span>
           </button>
           <div class="ll-guide-body"><div class="ll-guide-cols">
@@ -15801,12 +15822,12 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
         if (!res) { kdScreen = 'll-intro'; return llIntroHtml(); }
         const top = res.rows.slice(0, 2);
         const bars = res.rows.map((r, i) => { const m = LL_DIMS[r.dim]; return `<div class="ll-bar-row">
-            <div class="ll-bar-head"><span class="ll-ic" style="background:${m.bg};color:${m.color}">${LL_ICONS[r.dim]}</span><b>${escapeHtml(m.name)}</b>${i < 2 ? '<span class="ll-tag">paling terasa</span>' : ''}<span class="ll-score">${r.scoreLabel}</span></div>
+            <div class="ll-bar-head"><span class="ll-ic" style="background:${m.bg};color:${m.color}">${LL_ICONS[r.dim]}</span><span class="ll-bar-name"><b>${escapeHtml(m.name)}</b><span class="ll-gloss">${escapeHtml(m.gloss)}</span></span>${i < 2 ? '<span class="ll-tag">paling terasa</span>' : ''}<span class="ll-score">${r.scoreLabel}</span></div>
             <div class="ll-track"><span class="ll-fill" data-ll-w="${r.pct}" style="background:linear-gradient(90deg,${m.color2},${m.color})"></span></div>
             <div class="ll-desc">${r.desc} — ${escapeHtml(m.feel)}</div></div>`; }).join('');
         const topCards = top.map((r, i) => { const m = LL_DIMS[r.dim]; return `<div class="ll-top-card" style="background:linear-gradient(135deg,${m.color2} 0%,${m.color} 55%,#6d1f3c 135%)">
             <span class="ll-rank">${i === 0 ? '💗 Yang paling terasa' : 'Juga sangat terasa'} · ${r.scoreLabel}</span>
-            <h3>${escapeHtml(m.name)}</h3><p>${escapeHtml(m.feel)}</p></div>`; }).join('');
+            <h3>${escapeHtml(m.name)}</h3><span class="ll-gloss">${escapeHtml(m.gloss)}</span><p>${escapeHtml(m.feel)}</p></div>`; }).join('');
         return `<div class="kd-room kd-room-wide">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
             <button type="button" class="kd-back" data-kd="back-gallery">← Kenali Diri</button>
@@ -15904,7 +15925,11 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
           ctx.fillStyle = 'rgba(255,255,255,0.55)';
           ctx.beginPath(); ctx.roundRect(105, by - 52, 870, 112, 22); ctx.fill();
           ctx.font = '800 37px system-ui, sans-serif'; ctx.fillStyle = '#2e0a1a';
-          ctx.fillText((i < 2 ? '💗 ' : '') + m.name, 130, by);
+          const llLabel = (i < 2 ? '💗 ' : '') + m.name;
+          ctx.fillText(llLabel, 130, by);
+          const llGlossX = 130 + ctx.measureText(llLabel).width + 18;
+          ctx.font = '700 26px system-ui, sans-serif'; ctx.fillStyle = 'rgba(61,15,34,0.72)';
+          if (llGlossX + ctx.measureText(m.gloss).width < 745) ctx.fillText(m.gloss, llGlossX, by);
           ctx.textAlign = 'right'; ctx.fillText(r.scoreLabel, 950, by); ctx.textAlign = 'left';
           ctx.fillStyle = 'rgba(61,15,34,0.35)';
           ctx.beginPath(); ctx.roundRect(130, by + 20, 820, 24, 12); ctx.fill();

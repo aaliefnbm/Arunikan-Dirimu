@@ -1141,9 +1141,9 @@
     #mainContent .glass-kpi { padding: 12px 14px; border-radius: 16px; transition: transform .16s ease, box-shadow .16s ease; }
     #mainContent .glass-kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .home-label { font-size: 12px; font-weight: 800; color: var(--text-2); margin: 0; }
-    /* Tambah cepat hanya di HP; desktop/tablet memakai tombol melayang */
+    /* v2.21: Beranda HP tanpa Tambah cepat/+Tugas (FAB + menu Jadwal & Tugas tetap); tablet/desktop tidak berubah */
     .home-quick-add { display: none !important; }
-    @media (max-width: 639px) { .home-quick-add { display: inline-flex !important; align-items: center; min-height: 44px; } }
+    @media (max-width: 639px) { .home-quick-add, .home-task-add { display: none !important; } }
     .home-bar { padding-top: 4px; }
     @media (max-width: 639px) {
       #mainContent .glass-kpi { padding: 10px; gap: 8px; }
@@ -5274,7 +5274,7 @@
             <div class="flex flex-wrap items-center gap-2 home-bar">
               <h2 class="home-label mr-auto">Fokus hari ini</h2>
               <button type="button" class="home-quick-add btn-primary" data-quick="schedule">Tambah cepat</button>
-              <button type="button" class="btn-primary" data-quick="todo">+ Tugas</button>
+              <button type="button" class="home-task-add btn-primary" data-quick="todo">+ Tugas</button>
               <span class="text-xs hidden md:inline" style="color: var(--text-3);">atau tekan N</span>
             </div>
 

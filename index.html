@@ -2803,7 +2803,31 @@
       .kdg-card.kdg-tapped .kdg-ico,.kdg-card.kdg-tapped .kdg-chip,.kdg-card.kdg-tapped .kdg-mascots figure,.kdg-card.kdg-tapped .kdg-mood span,.kdg-card.kdg-tapped .kdg-status{animation:none}
     }
 
-  </style>
+  
+    /* Ganti Password (v2.32) */
+    .cp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--border);min-height:56px}
+    .cp-row:hover{border-color:var(--border-strong)}
+    .cp-row:focus-visible{outline:3px solid var(--v2-gold);outline-offset:2px}
+    .cp-field{position:relative}
+    .cp-field input{width:100%;padding-right:48px}
+    .cp-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:17px}
+    .cp-slide{position:relative;height:56px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;touch-action:none;user-select:none}
+    .cp-slide-fill{position:absolute;inset:0;background:linear-gradient(90deg,#2E7D5B,#3E9B72);transform:scaleX(0);transform-origin:left;opacity:.22}
+    .cp-slide-label{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--text-2);pointer-events:none;padding-left:44px}
+    .cp-thumb{position:absolute;left:4px;top:4px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2E7D5B,#3E9B72);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:900;cursor:grab;box-shadow:0 4px 14px rgba(46,125,91,.35);touch-action:none}
+    .cp-thumb:focus-visible{outline:3px solid var(--v2-gold);outline-offset:2px}
+    .cp-slide.busy{opacity:.65;pointer-events:none}
+    .cp-err{border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:650;background:rgba(180,35,24,.08);color:#B42318;border:1px solid rgba(180,35,24,.3)}
+    html.dark .cp-err{color:#FCA5A5}
+    #changePasswordModal{z-index:150}
+    @media (max-width:640px){
+      #changePasswordModal>*{padding:16px 16px calc(14px + env(safe-area-inset-bottom)) !important}
+      #changePasswordForm>*+*{margin-top:9px !important}
+      #changePasswordModal .cp-slide{height:52px;position:sticky;bottom:8px;z-index:6;box-shadow:0 8px 22px rgba(20,28,24,.18)}
+      #changePasswordModal .cp-thumb{width:44px;height:44px}
+    }
+
+</style>
   <script src="./vendor/supabase.js"></script>
 </head>
 <body>
@@ -3047,6 +3071,48 @@
   </div>
 
   <!-- Confirm Modal -->
+
+  <div id="changePasswordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="changePasswordTitle">
+    <div class="card p-5 sm:p-6 w-full max-w-md space-y-4" style="background: var(--surface);">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="changePasswordTitle" class="font-extrabold text-base">🔑 Ganti Password</h2>
+          <p id="changePasswordSub" class="text-xs mt-1" style="color: var(--text-3);">Untuk akun yang sedang masuk.</p>
+        </div>
+        <button type="button" id="changePasswordCloseBtn" class="btn-secondary !px-3" style="min-width:44px;min-height:44px" aria-label="Tutup">✕</button>
+      </div>
+      <div id="changePasswordLoggedOut" class="hidden space-y-3">
+        <p class="text-sm leading-relaxed" style="color: var(--text-2);">Kamu belum masuk ke akun cloud, jadi password belum bisa diganti dari sini. Masuk dulu dengan email dan password akunmu, lalu buka lagi Pengaturan → Ganti Password.</p>
+        <button type="button" id="changePasswordLoginBtn" class="btn-primary text-xs w-full">Masuk Akun</button>
+      </div>
+      <form id="changePasswordForm" class="space-y-3" autocomplete="off">
+        <div>
+          <label class="block text-[10.5px] font-bold uppercase tracking-wider mb-1" for="cpCurrentInput" style="color: var(--text-3);">Password saat ini</label>
+          <div class="cp-field"><input id="cpCurrentInput" type="password" class="input-base" autocomplete="current-password" placeholder="Password yang sekarang" /><button type="button" class="cp-eye" data-cp-eye="cpCurrentInput" aria-label="Tampilkan password saat ini">👁️</button></div>
+        </div>
+        <div>
+          <label class="block text-[10.5px] font-bold uppercase tracking-wider mb-1" for="cpNewInput" style="color: var(--text-3);">Password baru (minimal 8 karakter)</label>
+          <div class="cp-field"><input id="cpNewInput" type="password" class="input-base" autocomplete="new-password" placeholder="Password baru" /><button type="button" class="cp-eye" data-cp-eye="cpNewInput" aria-label="Tampilkan password baru">👁️</button></div>
+        </div>
+        <div>
+          <label class="block text-[10.5px] font-bold uppercase tracking-wider mb-1" for="cpRepeatInput" style="color: var(--text-3);">Ulangi password baru</label>
+          <div class="cp-field"><input id="cpRepeatInput" type="password" class="input-base" autocomplete="new-password" placeholder="Ulangi password baru" /><button type="button" class="cp-eye" data-cp-eye="cpRepeatInput" aria-label="Tampilkan ulangi password baru">👁️</button></div>
+        </div>
+        <label class="flex items-start gap-2.5 text-xs leading-relaxed cursor-pointer py-1" style="color: var(--text-2);">
+          <input id="cpSignOutOthersInput" type="checkbox" class="mt-0.5 w-4 h-4 shrink-0" />
+          <span><strong style="color: var(--text);">Keluar dari perangkat lain</strong><br>Perangkat lain yang sedang masuk akan diminta masuk lagi dengan password baru.</span>
+        </label>
+        <p class="text-[11.5px] leading-relaxed" style="color: var(--text-3);">Password diganti langsung di akun cloud-mu. Setelah berhasil, password lama tidak bisa dipakai lagi. Password tidak disimpan di aplikasi ini.</p>
+        <div id="changePasswordError" class="cp-err hidden" role="alert"></div>
+        <div id="cpSlide" class="cp-slide" aria-label="Geser untuk mengganti password">
+          <div id="cpSlideFill" class="cp-slide-fill"></div>
+          <div id="cpSlideLabel" class="cp-slide-label">Geser untuk Ganti Password</div>
+          <button type="button" id="cpThumb" class="cp-thumb" aria-label="Geser sampai ujung, atau tahan Enter untuk mengganti password">›</button>
+        </div>
+        <p class="text-[11px] text-center" style="color: var(--text-3);">Geser tombol hijau sampai ujung. Di keyboard: fokus ke tombol lalu tahan Enter.</p>
+      </form>
+    </div>
+  </div>
   <div id="confirmModal" class="modal-backdrop hidden">
     <div class="modal-box p-5" style="max-width: 400px;">
       <h3 id="confirmTitle" class="font-bold text-base mb-2">Konfirmasi</h3>
@@ -4652,6 +4718,184 @@
         document.getElementById('confirmMessage').textContent = message;
         confirmCallback = onOk;
         document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      /* --- Ganti Password akun cloud (v2.32) --- */
+      let cpBusy = false;
+      function cpIsLoggedIn() { return !!(supa && currentUser?.id && currentUser?.email && !currentUser.localOnly); }
+      function cpSetError(msg) {
+        const el = document.getElementById('changePasswordError');
+        if (!el) return;
+        el.textContent = msg || '';
+        el.classList.toggle('hidden', !msg);
+      }
+      function cpResetSlide() {
+        const thumb = document.getElementById('cpThumb');
+        const fill = document.getElementById('cpSlideFill');
+        const label = document.getElementById('cpSlideLabel');
+        if (thumb) thumb.style.transform = '';
+        if (fill) fill.style.transform = 'scaleX(0)';
+        if (label) label.textContent = cpBusy ? 'Mengganti password…' : 'Geser untuk Ganti Password';
+        document.getElementById('cpSlide')?.classList.toggle('busy', cpBusy);
+      }
+      function cpClearFields() {
+        ['cpCurrentInput','cpNewInput','cpRepeatInput'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.value = ''; el.type = 'password'; }
+        });
+        const cb = document.getElementById('cpSignOutOthersInput');
+        if (cb) cb.checked = false;
+        document.querySelectorAll('[data-cp-eye]').forEach(b => { b.textContent = '👁️'; });
+        cpSetError('');
+      }
+      function openChangePassword() {
+        const modal = document.getElementById('changePasswordModal');
+        if (!modal) return;
+        cpClearFields(); cpResetSlide();
+        const loggedIn = cpIsLoggedIn();
+        document.getElementById('changePasswordForm')?.classList.toggle('hidden', !loggedIn);
+        document.getElementById('changePasswordLoggedOut')?.classList.toggle('hidden', loggedIn);
+        const sub = document.getElementById('changePasswordSub');
+        if (sub) sub.textContent = loggedIn ? 'Untuk akun yang sedang masuk: ' + currentUser.email : 'Masuk ke akun cloud dulu ya.';
+        modal.classList.remove('hidden');
+        setTimeout(() => document.getElementById(loggedIn ? 'cpCurrentInput' : 'changePasswordLoginBtn')?.focus(), 60);
+      }
+      function closeChangePassword() {
+        if (cpBusy) return;
+        cpClearFields();
+        document.getElementById('changePasswordModal')?.classList.add('hidden');
+        document.getElementById('changePasswordBtn')?.focus();
+      }
+      function cpErrorMessage(error, stage) {
+        const msg = String(error?.message || '').toLowerCase();
+        if (stage === 'verify') {
+          if (msg.includes('invalid login credentials') || msg.includes('invalid_credentials')) return 'Password saat ini tidak sesuai. Periksa lagi ya.';
+          if (msg.includes('email not confirmed')) return 'Email akun ini belum dikonfirmasi. Buka tautan konfirmasi di emailmu dulu ya.';
+        }
+        if (msg.includes('same password') || msg.includes('different from the old')) return 'Password baru harus berbeda dari password saat ini.';
+        if (msg.includes('password') && (msg.includes('at least') || msg.includes('weak') || msg.includes('short'))) return 'Password baru belum memenuhi syarat. Pakai minimal 8 karakter, lebih panjang lebih baik.';
+        if (msg.includes('fetch') || msg.includes('network') || msg.includes('failed')) return 'Koneksi ke server bermasalah. Periksa internetmu lalu coba lagi.';
+        if (msg.includes('rate') || msg.includes('too many')) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi ya.';
+        if (msg.includes('session') || msg.includes('jwt') || msg.includes('not authenticated')) return 'Sesi masukmu sudah berakhir. Keluar lalu masuk lagi, kemudian coba ganti password.';
+        return stage === 'verify' ? 'Password saat ini belum bisa diverifikasi. Coba lagi sebentar ya.' : 'Password belum bisa diganti. Coba lagi sebentar ya.';
+      }
+      async function submitChangePassword() {
+        if (cpBusy) return;
+        if (!cpIsLoggedIn()) { cpSetError('Kamu belum masuk ke akun cloud. Masuk dulu ya.'); return; }
+        const currentEl = document.getElementById('cpCurrentInput');
+        const newEl = document.getElementById('cpNewInput');
+        const repeatEl = document.getElementById('cpRepeatInput');
+        let current = currentEl?.value || '';
+        let next = newEl?.value || '';
+        let repeat = repeatEl?.value || '';
+        const signOutOthers = !!document.getElementById('cpSignOutOthersInput')?.checked;
+        const fail = (msg, el) => { cpSetError(msg); cpResetSlide(); el?.focus(); el?.select?.(); };
+        if (!current) return fail('Isi password saat ini dulu ya.', currentEl);
+        if (next.length < 8) return fail('Password baru minimal 8 karakter ya.', newEl);
+        if (next !== repeat) return fail('Ulangi password baru belum sama. Periksa lagi ya.', repeatEl);
+        if (next === current) return fail('Password baru harus berbeda dari password saat ini.', newEl);
+        cpBusy = true; cpSetError(''); cpResetSlide();
+        try {
+          const email = currentUser.email;
+          const uid = currentUser.id;
+          const verify = await supa.auth.signInWithPassword({ email, password: current });
+          if (verify.error) { cpBusy = false; return fail(cpErrorMessage(verify.error, 'verify'), currentEl); }
+          if (!verify.data?.user || verify.data.user.id !== uid) {
+            cpBusy = false;
+            return fail('Akun yang terverifikasi berbeda dari akun yang sedang masuk. Keluar lalu masuk lagi ya.', currentEl);
+          }
+          const upd = await supa.auth.updateUser({ password: next });
+          if (upd.error) { cpBusy = false; return fail(cpErrorMessage(upd.error, 'update'), newEl); }
+          let othersNote = '';
+          if (signOutOthers) {
+            try {
+              const out = await supa.auth.signOut({ scope: 'others' });
+              if (out?.error) othersNote = ' Perangkat lain belum bisa dikeluarkan otomatis, kamu bisa keluar manual di perangkat itu.';
+            } catch (e) { othersNote = ' Perangkat lain belum bisa dikeluarkan otomatis, kamu bisa keluar manual di perangkat itu.'; }
+          }
+          current = ''; next = ''; repeat = '';
+          cpBusy = false;
+          cpClearFields();
+          document.getElementById('changePasswordModal')?.classList.add('hidden');
+          showToast('Password berhasil diganti. Pakai password baru saat masuk berikutnya ya. 🔑' + othersNote, othersNote ? 'error' : 'success');
+        } catch (ex) {
+          cpBusy = false;
+          fail(cpErrorMessage(ex, 'update'), newEl);
+        } finally {
+          current = ''; next = ''; repeat = '';
+          if (!cpBusy) cpResetSlide();
+        }
+      }
+      function initChangePassword() {
+        const modal = document.getElementById('changePasswordModal');
+        if (!modal || modal.dataset.cpReady) return;
+        modal.dataset.cpReady = '1';
+        document.getElementById('changePasswordCloseBtn')?.addEventListener('click', closeChangePassword);
+        modal.addEventListener('click', e => { if (e.target === modal) closeChangePassword(); });
+        document.getElementById('changePasswordLoginBtn')?.addEventListener('click', () => {
+          document.getElementById('changePasswordModal')?.classList.add('hidden');
+          if (typeof openLoginGate === 'function') openLoginGate();
+        });
+        document.querySelectorAll('[data-cp-eye]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById(btn.dataset.cpEye);
+            if (!inp) return;
+            const show = inp.type === 'password';
+            inp.type = show ? 'text' : 'password';
+            btn.textContent = show ? '🙈' : '👁️';
+            btn.setAttribute('aria-label', (show ? 'Sembunyikan ' : 'Tampilkan ') + (inp.id === 'cpCurrentInput' ? 'password saat ini' : inp.id === 'cpNewInput' ? 'password baru' : 'ulangi password baru'));
+            inp.focus();
+          });
+        });
+        document.getElementById('changePasswordForm')?.addEventListener('submit', e => e.preventDefault());
+        const track = document.getElementById('cpSlide');
+        const thumb = document.getElementById('cpThumb');
+        const fill = document.getElementById('cpSlideFill');
+        if (!track || !thumb) return;
+        let dragging = false, startX = 0, maxX = 0, done = false;
+        const setPos = x => {
+          const clamped = Math.max(0, Math.min(maxX, x));
+          thumb.style.transform = 'translateX(' + clamped + 'px)';
+          if (fill) fill.style.transform = 'scaleX(' + (maxX ? clamped / maxX : 0) + ')';
+          return clamped;
+        };
+        thumb.addEventListener('pointerdown', e => {
+          if (cpBusy) return;
+          dragging = true; done = false;
+          maxX = Math.max(0, track.clientWidth - thumb.offsetWidth - 8);
+          startX = e.clientX;
+          thumb.setPointerCapture?.(e.pointerId);
+          e.preventDefault();
+        });
+        thumb.addEventListener('pointermove', e => {
+          if (!dragging || cpBusy) return;
+          const pos = setPos(e.clientX - startX);
+          if (maxX > 0 && pos >= maxX - 2 && !done) {
+            done = true; dragging = false;
+            submitChangePassword();
+          }
+        });
+        const release = () => { if (dragging && !done) cpResetSlide(); dragging = false; };
+        thumb.addEventListener('pointerup', release);
+        thumb.addEventListener('pointercancel', release);
+        let holdTimer = null, holdStart = 0;
+        const holdTick = () => {
+          const p = Math.min(1, (Date.now() - holdStart) / 900);
+          maxX = Math.max(0, track.clientWidth - thumb.offsetWidth - 8);
+          setPos(maxX * p);
+          if (p >= 1) { cancelHold(); submitChangePassword(); }
+          else holdTimer = requestAnimationFrame(holdTick);
+        };
+        const cancelHold = () => { if (holdTimer) cancelAnimationFrame(holdTimer); holdTimer = null; };
+        thumb.addEventListener('keydown', e => {
+          if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !cpBusy) {
+            e.preventDefault(); holdStart = Date.now(); cancelHold(); holdTimer = requestAnimationFrame(holdTick);
+          }
+        });
+        thumb.addEventListener('keyup', e => {
+          if (e.key === 'Enter' || e.key === ' ') { cancelHold(); if (!cpBusy) cpResetSlide(); }
+        });
+        thumb.addEventListener('blur', () => { cancelHold(); if (!cpBusy) cpResetSlide(); });
       }
 
       function playChime() {
@@ -8624,7 +8868,7 @@
                 </div>
                 <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--surface-2); border-color: var(--border);">
                   <div class="font-bold text-sm" style="color: var(--text);">⚙️ Pengaturan</div>
-                  <p>Kelola akun &amp; sinkronisasi cloud, aktifkan PIN 4 digit, cadangkan atau pulihkan data JSON, atur kategori jadwal, kutipan pribadi, dan isi Jar of Happiness.</p>
+                  <p>Kelola akun &amp; sinkronisasi cloud, ganti password akun, aktifkan PIN 4 digit, cadangkan atau pulihkan data JSON, atur kategori jadwal, kutipan pribadi, dan isi Jar of Happiness.</p>
                 </div>
               </div>
             </div>
@@ -8656,6 +8900,10 @@
                 <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
                   <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Bisa ubah mood check-in hari ini kalau perasaan berubah?</summary>
                   <p class="mt-2" style="color: var(--text-2);">Bisa banget. Perasaan manusia memang bisa berganti dalam sehari — cukup klik tombol <strong>Lihat / Ubah</strong> pada kartu <em>Suasana hati hari ini</em> di Beranda.</p>
+                </details>
+                <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
+                  <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Bagaimana cara mengganti password akun?</summary>
+                  <p class="mt-2" style="color: var(--text-2);">Buka <strong>Pengaturan → Ganti Password</strong> saat kamu sudah masuk. Isi password saat ini, password baru (minimal 8 karakter), lalu ulangi password baru dan geser tombol konfirmasi sampai ujung. Kamu juga bisa memilih keluar dari perangkat lain. Password lama langsung tidak berlaku setelah penggantian berhasil. Kalau lupa password saat ini, keluar dulu lalu pakai <strong>Lupa kata sandi?</strong> di layar masuk.</p>
                 </details>
                 <details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);">
                   <summary class="font-bold cursor-pointer select-none" style="color: var(--text);">Kalau dipakai di HP dan laptop, apakah datanya otomatis sama?</summary>
@@ -10886,6 +11134,13 @@
                   </div>
                 </div>
               </div>
+              <button type="button" id="changePasswordBtn" class="cp-row" aria-haspopup="dialog">
+                <span class="min-w-0">
+                  <span class="block font-bold text-sm">🔑 Ganti Password</span>
+                  <span class="block text-xs mt-0.5" style="color: var(--text-3);">${(currentUser?.email && !currentUser.localOnly) ? 'Untuk akun yang sedang masuk' : 'Masuk ke akun cloud dulu untuk mengganti password'}</span>
+                </span>
+                <span aria-hidden="true" class="text-lg shrink-0" style="color: var(--text-3);">›</span>
+              </button>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 class="font-bold text-sm">🔒 Kunci Privasi (PIN 4 Digit)</h2>
@@ -12138,6 +12393,8 @@
           document.getElementById('lockLoginNowBtn')?.addEventListener('click', () => {
             performLogout();
           });
+          initChangePassword();
+          document.getElementById('changePasswordBtn')?.addEventListener('click', openChangePassword);
           document.getElementById('setPinForm')?.addEventListener('submit', e => {
             e.preventDefault();
             const raw = (document.getElementById('newPinInput')?.value || '').trim();
@@ -13215,7 +13472,7 @@
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('cmdModal').classList.remove('hidden'); document.getElementById('cmdSearchInput').value = ''; renderCmdResults(''); setTimeout(() => document.getElementById('cmdSearchInput').focus(), 40); }
         if (!document.getElementById('loginGateOverlay').classList.contains('hidden')) { return; }
         if (!document.getElementById('pinLockOverlay').classList.contains('hidden')) { if (/^\d$/.test(e.key)) submitPinDigit(e.key); if (e.key === 'Backspace') { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); } return; }
-        if (e.key === 'Escape') { closeBreathingModal(); closeShutdownModal(); closeKioskOverlay(); stopVoiceDictation(); ['quickAddModal','cmdModal','confirmModal','zenOverlay','memoryReaderModal','mitPickerModal','schedTodoModal','catManagerModal','jarScrollModal'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
+        if (e.key === 'Escape') { closeChangePassword(); closeBreathingModal(); closeShutdownModal(); closeKioskOverlay(); stopVoiceDictation(); ['quickAddModal','cmdModal','confirmModal','zenOverlay','memoryReaderModal','mitPickerModal','schedTodoModal','catManagerModal','jarScrollModal'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
       });
 
       document.getElementById('collapseSidebarBtn')?.addEventListener('click', () => { setTimeout(() => { try { localStorage.setItem('arunika_sidebar_collapsed', document.getElementById('sidebar')?.classList.contains('collapsed') ? '1' : '0'); } catch (e) {} }, 50);

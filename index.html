@@ -2981,7 +2981,48 @@
     @media(max-width:479px){.pb-hero-art{flex-direction:column;text-align:center}.pb-score-band{flex-direction:column;text-align:center;gap:8px}}
     @media(prefers-reduced-motion:reduce){.pb-score-num{animation:none}.pb-fill{transition:none}.pb-copy:active{transform:none}}
 
-</style>
+
+    /* ===== ANIMASI SIDEBAR v2.39 (kunang-kunang terang / lampion gelap) — blok ini + blok JS senama di akhir body mudah dicabut utuh ===== */
+    #sidebar { isolation: isolate; overflow: hidden; }
+    #sidebar::before, #sidebar::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity 1.15s ease; }
+    #sidebar::before { background: linear-gradient(180deg, #253038 0%, #2D373D 58%, #3F3C32 100%); opacity: 1; }
+    #sidebar::after { background: linear-gradient(180deg, #EAF0E2 0%, #DCE8D2 58%, #F0EAD9 100%); opacity: 0; }
+    html:not(.dark) #sidebar::before { opacity: 0; }
+    html:not(.dark) #sidebar::after { opacity: 1; }
+    #sidebarAmbience { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    #sidebar > *:not(#sidebarAmbience) { position: relative; z-index: 1; }
+    #sidebar .nav-item, #sidebar #brandNameDisplay, #sidebar #brandTaglineDisplay,
+    #sidebar .sb-group-label, #sidebar #openCmdBtn, #sidebar #sidebarFooterRow,
+    #sidebar #sidebarDateCard, #sidebar #themeToggleBtn, #sidebar #sidebarLogoutBtn,
+    #sidebar #collapseSidebarBtn, #sidebar #closeMobileSidebarBtn, #sidebar .input-base {
+      transition: color 1.15s ease, background-color 1.15s ease, border-color 1.15s ease;
+    }
+    /* Mode terang: sidebar sage lembut, teks gelap tetap terbaca di atas kunang-kunang */
+    html:not(.dark) .arunika-sidebar { color: #2E3B33; border-right-color: rgba(46,59,51,0.12); }
+    html:not(.dark) #sidebar .nav-item { color: rgba(46,59,51,0.80); }
+    html:not(.dark) #sidebar .nav-item:hover { background: rgba(46,125,91,0.13); color: #1E3327; }
+    html:not(.dark) #sidebar .nav-item.active { background: linear-gradient(90deg, rgba(248,239,222,0.96) 0%, rgba(226,214,190,0.55) 100%); color: #1E3327; box-shadow: 0 4px 14px rgba(35,94,68,0.18); }
+    html:not(.dark) #sidebar #brandNameDisplay { color: #23402F !important; }
+    html:not(.dark) #sidebar #brandTaglineDisplay { color: rgba(46,59,51,0.62) !important; }
+    html:not(.dark) #sidebar .sb-group-label { color: rgba(46,59,51,0.50) !important; }
+    html:not(.dark) #sidebar #collapseSidebarBtn, html:not(.dark) #sidebar #closeMobileSidebarBtn { color: rgba(46,59,51,0.65); }
+    html:not(.dark) #sidebar .input-base { background: rgba(255,255,255,0.55); border-color: rgba(46,59,51,0.16); color: #2E3B33; }
+    html:not(.dark) #sidebar .input-base::placeholder { color: rgba(46,59,51,0.45); }
+    html:not(.dark) #sidebar #openCmdBtn { background: rgba(255,255,255,0.45) !important; border-color: rgba(46,59,51,0.14) !important; color: rgba(46,59,51,0.85) !important; }
+    html:not(.dark) #sidebar #openCmdBtn kbd { background: rgba(46,59,51,0.08) !important; border-color: rgba(46,59,51,0.16) !important; }
+    html:not(.dark) #sidebar #sidebarFooterRow { background: linear-gradient(to top, rgba(214,228,204,0.92) 0%, rgba(214,228,204,0.30) 100%) !important; border-top-color: rgba(46,59,51,0.10) !important; }
+    html:not(.dark) #sidebar #sidebarDateCard { background: rgba(255,255,255,0.50) !important; border-color: rgba(46,59,51,0.12) !important; color: #2E3B33 !important; }
+    html:not(.dark) #sidebar #sidebarDateDay { color: #96690F !important; }
+    html:not(.dark) #sidebar #themeToggleBtn { background: rgba(255,255,255,0.50) !important; border-color: rgba(46,59,51,0.12) !important; color: #96690F !important; }
+    html:not(.dark) #sidebar #sidebarLogoutBtn { background: rgba(255,255,255,0.50) !important; border-color: rgba(46,59,51,0.12) !important; color: #C0392B !important; }
+    @media (prefers-reduced-motion: reduce) {
+      #sidebar::before, #sidebar::after, #sidebar .nav-item, #sidebar #brandNameDisplay,
+      #sidebar #brandTaglineDisplay, #sidebar .sb-group-label, #sidebar #openCmdBtn,
+      #sidebar #sidebarFooterRow, #sidebar #sidebarDateCard, #sidebar #themeToggleBtn,
+      #sidebar #sidebarLogoutBtn, #sidebar .input-base { transition: none !important; }
+    }
+    /* ===== akhir ANIMASI SIDEBAR v2.39 (CSS) ===== */
+  </style>
   <script src="./vendor/supabase.js"></script>
 </head>
 <body>
@@ -19274,6 +19315,89 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 })();
 </script>
 
+<script>
+/* ===== ANIMASI SIDEBAR v2.39 (kunang-kunang terang / lampion gelap) — blok ini + blok CSS senama mudah dicabut utuh ===== */
+(function () {
+  var sidebar = document.getElementById('sidebar');
+  if (!sidebar || document.getElementById('sidebarAmbience')) return;
+  var canvas = document.createElement('canvas');
+  canvas.id = 'sidebarAmbience';
+  canvas.setAttribute('aria-hidden', 'true');
+  sidebar.insertBefore(canvas, sidebar.firstChild);
+  var ctx = canvas.getContext('2d');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var W = 0, H = 0, raf = 0, running = false, last = 0;
+  var mix = document.documentElement.classList.contains('dark') ? 1 : 0; /* 0=kunang-kunang, 1=lampion */
+  var target = mix;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  var flies = [], lanterns = [];
+  for (var i = 0; i < 26; i++) flies.push({ x: Math.random(), y: Math.random(), r: rnd(1.1, 2.2), p: rnd(0, 6.28), s: rnd(0.5, 1), dx: rnd(-0.008, 0.008), dy: rnd(-0.006, 0.006) });
+  for (var j = 0; j < 13; j++) lanterns.push({ x: Math.random(), y: Math.random(), r: rnd(7, 15), p: rnd(0, 6.28), v: rnd(0.010, 0.020), sway: rnd(0.004, 0.010) });
+  function resize() {
+    var r = sidebar.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (reduced.matches) draw(0);
+  }
+  function glow(x, y, r, inner, outer) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, inner); g.addColorStop(1, outer);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var fa = 1 - mix, la = mix, k, o, tw;
+    if (fa > 0.01) for (k = 0; k < flies.length; k++) {
+      o = flies[k]; tw = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * 0.0011 * o.s + o.p), 2);
+      glow(o.x * W, o.y * H, o.r * 5, 'rgba(214,196,92,' + (0.20 * tw * fa).toFixed(3) + ')', 'rgba(160,190,90,0)');
+      ctx.fillStyle = 'rgba(146,138,44,' + (0.55 * tw * fa).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(o.x * W, o.y * H, o.r, 0, 6.2832); ctx.fill();
+    }
+    if (la > 0.01) for (k = 0; k < lanterns.length; k++) {
+      o = lanterns[k]; tw = 0.75 + 0.25 * Math.sin(t * 0.0009 + o.p);
+      var lx = (o.x + Math.sin(t * 0.0004 + o.p) * o.sway) * W, ly = o.y * H;
+      glow(lx, ly, o.r * 2.6, 'rgba(243,198,110,' + (0.16 * tw * la).toFixed(3) + ')', 'rgba(232,150,70,0)');
+      glow(lx, ly, o.r, 'rgba(255,214,140,' + (0.28 * tw * la).toFixed(3) + ')', 'rgba(240,160,80,0.02)');
+    }
+  }
+  function step(t) {
+    if (!running) return;
+    var dt = Math.min(50, t - last || 16); last = t;
+    if (mix !== target) {
+      var d = dt / 1150; /* silang halus ~1,15 detik */
+      mix = target > mix ? Math.min(target, mix + d) : Math.max(target, mix - d);
+    }
+    flies.forEach(function (o) {
+      o.x += o.dx * dt / 1000 + Math.sin(t * 0.0006 + o.p) * 0.00012;
+      o.y += o.dy * dt / 1000 + Math.cos(t * 0.0005 + o.p) * 0.00010;
+      if (o.x < -0.03) o.x = 1.03; if (o.x > 1.03) o.x = -0.03;
+      if (o.y < -0.03) o.y = 1.03; if (o.y > 1.03) o.y = -0.03;
+    });
+    lanterns.forEach(function (o) {
+      o.y -= o.v * dt / 1000;
+      if (o.y < -0.06) { o.y = 1.06; o.x = Math.random(); }
+    });
+    draw(t);
+    raf = requestAnimationFrame(step);
+  }
+  function start() { if (!running && !reduced.matches && !document.hidden) { running = true; last = 0; raf = requestAnimationFrame(step); } }
+  function stop() { running = false; if (raf) cancelAnimationFrame(raf); }
+  new MutationObserver(function () {
+    target = document.documentElement.classList.contains('dark') ? 1 : 0;
+    if (reduced.matches) { mix = target; draw(0); } else start();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(sidebar);
+  window.addEventListener('resize', resize);
+  if (reduced.addEventListener) reduced.addEventListener('change', function () { reduced.matches ? (stop(), mix = target, draw(0)) : start(); });
+  resize(); start();
+})();
+/* ===== akhir ANIMASI SIDEBAR v2.39 (JS) ===== */
+</script>
+
+<!-- v2.39 Animasi sidebar: kunang-kunang samar di mode terang, lampion samar di mode gelap, transisi silang halus ~1,15 detik; menu tetap terbaca, reduced-motion dihormati, blok CSS/JS senama mudah dicabut; Supabase/akun/data tidak diubah. -->
 <!-- v2.38 Harmonisasi bahasa Kenali Diri dengan suara ARUNIKA DIRI: kami menjadi aku, label dan atribusi seragam, pertanyaan Ritme dan butir Self-Compassion lebih sederhana, panduan bahasa cinta memakai dia; istilah/kategori asli dan redaksi tervalidasi WHO-5 dipertahankan persis; skor, data, fitur, dan animasi terlindung tidak diubah. -->
 </body>
 </html>

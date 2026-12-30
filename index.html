@@ -2177,6 +2177,19 @@
       .home-chip-row #homeKioskBtn{order:4}
       .home-chip-row #homeShutdownBtn span,.home-chip-row #homeKioskBtn span{display:inline !important}
     }
+    /* v2.11 D3: desktop/tablet samakan HP J1 — jam kecil sebaris
+       tanggal, chip Jam besar hilang, sapaan lebar satu baris,
+       chip Jar/Penutup/Kiosk/Bagikan satu baris rata kanan di
+       bawah area sapaan (tidak lagi melayang di tengah kanan). */
+    @media (min-width:720px){
+      .home-date-clock{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-size:11px;font-weight:800;white-space:nowrap}
+      .home-clock-chip{display:none !important}
+      .home-hero-top{flex-direction:column !important;align-items:stretch !important;gap:10px !important}
+      .home-hero-greet{flex:none !important;width:100%}
+      .home-hero-side{align-items:flex-end !important;width:100%}
+      .home-hero-side .home-chip-row{justify-content:flex-end;flex-wrap:wrap}
+      .home-hero-side .home-chip-row>*{min-height:44px}
+    }
     /* Split-flap sungguhan: dua belahan statis + daun yang jatuh membalik */
     .v2-flip-card{padding:0 !important;height:76px;perspective:420px}
     .v2-flip-half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:linear-gradient(180deg,#3A4A56,#2C3943)}
@@ -4837,8 +4850,8 @@
           <div class="space-y-5">
             <!-- Atmospheric Hero Greeting -->
             <div class="pt-3 pb-1 space-y-3">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="min-w-0 flex-1">
+              <div class="home-hero-top flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="home-hero-greet min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-2);">${formatLongDate(today)}</span>
                     <span class="home-date-clock" title="Waktu Real-Time"><span aria-hidden="true">🕐</span> <span class="live-clock-hm tabular-nums">${formatLiveClock().slice(0, 5).replace(':', '.')}</span> <span class="live-clock-tz">${getTzLabel()}</span></span>
@@ -4847,7 +4860,7 @@
                   <h1 class="text-2xl sm:text-[32px] font-extrabold tracking-tight leading-tight">${greet}, <span class="whitespace-nowrap">${escapeHtml(displayName)}! 👋</span></h1>
                   <p class="hp-greet-sub text-sm font-medium mt-1" style="color: var(--text-2);">Setiap hari adalah kesempatan untuk bertumbuh menjadi lebih baik.</p>
                 </div>
-                <div class="flex flex-col items-start lg:items-end gap-2 shrink-0">
+                <div class="home-hero-side flex flex-col items-start lg:items-end gap-2 shrink-0">
                   <div class="home-chip-row flex flex-wrap items-center gap-2 lg:justify-end">
                     <div class="home-clock-chip live-status-pill h-9 px-3.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 backdrop-blur-md border tabular-nums whitespace-nowrap" title="Waktu Real-Time">
                       <i data-lucide="clock" class="w-3.5 h-3.5 opacity-75"></i>

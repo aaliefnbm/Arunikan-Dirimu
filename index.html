@@ -5135,9 +5135,9 @@
       function updateShellMeta() {
         const now = new Date();
         document.getElementById('brandNameDisplay').textContent = 'ARUNIKA DIRI';
-        document.getElementById('brandTaglineDisplay').textContent = 'Ruang Kelola Diri';
-        document.getElementById('footerBrandText').textContent = '© ARUNIKA DIRI • Ruang Kelola Diri, Tumbuh Lebih Utuh';
-        document.title = 'ARUNIKA DIRI — Ruang Kelola Diri, Tumbuh Lebih Utuh';
+        document.getElementById('brandTaglineDisplay').textContent = (localStorage.getItem('arunika_language_v1')==='en') ? 'A Space to Tend to Yourself' : 'Ruang Kelola Diri';
+        document.getElementById('footerBrandText').textContent = (localStorage.getItem('arunika_language_v1')==='en') ? '© ARUNIKA DIRI • A Space to Tend to Yourself, Growing Whole' : '© ARUNIKA DIRI • Ruang Kelola Diri, Tumbuh Lebih Utuh';
+        document.title = (localStorage.getItem('arunika_language_v1')==='en') ? 'ARUNIKA DIRI — A Space to Tend to Yourself, Growing Whole' : 'ARUNIKA DIRI — Ruang Kelola Diri, Tumbuh Lebih Utuh';
         document.getElementById('sidebarDateDay').textContent = now.getDate();
         document.getElementById('sidebarDateWeekday').textContent = DAYS_ID[now.getDay()];
         document.getElementById('sidebarDateMonthYear').textContent = `${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}`;
@@ -7231,7 +7231,7 @@
       }
 
       function exportConfirmedGCalICS(monthYearPrefix = null) {
-        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ARUNIKA DIRI//ID', 'CALSCALE:GREGORIAN'];
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', (localStorage.getItem('arunika_language_v1')==='en') ? 'PRODID:-//ARUNIKA DIRI//EN' : 'PRODID:-//ARUNIKA DIRI//ID', 'CALSCALE:GREGORIAN'];
         let count = 0;
 
         Object.entries(state.schedules || {}).forEach(([dKey, list]) => {
@@ -19559,13 +19559,13 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
 /* ===== akhir ANIMASI SIDEBAR v2.41 (JS) ===== */
 </script>
 
-<!-- v2.43 Audit mendalam Mode Bahasa Inggris: canvas kartu bagikan, label/tooltip Chart.js, teks bagikan/salin, surat Peluk Diri (payload bahasa + fallback Inggris), pengingat push berbahasa pilihan, kutipan/Jar Inggris, pola dinamis luas, atribut alt/data-tip, bahasa ikut profil akun, tanpa kedip bahasa lama. Nama ARUNIKA DIRI dan tulisan pengguna tidak diubah. -->
+<!-- v2.44 Audit mendalam Mode Bahasa Inggris: canvas kartu bagikan, label/tooltip Chart.js, teks bagikan/salin, surat Peluk Diri (payload bahasa + fallback Inggris), pengingat push berbahasa pilihan, kutipan/Jar Inggris, pola dinamis luas, atribut alt/data-tip, bahasa ikut profil akun, tanpa kedip bahasa lama. Nama ARUNIKA DIRI dan tulisan pengguna tidak diubah. -->
 <!-- v2.41 Pengaturan Animasi Sidebar di Pengaturan: satu baris ringkas, diklik baru terbuka; user memilih pakai animasi atau tidak, tingkat kecerahan (Samar/Sedang/Terang), blur cahaya (Lembut/Sedang/Tajam), kecepatan, dan jeda gerakan, dengan pratinjau mini; pilihan tersimpan per perangkat; bawaan Aktif · Samar seperti v2.40; sidebar tetap warna asli di kedua mode; reduced-motion dihormati; Supabase/akun/data tidak diubah. -->
 <!-- v2.40 Koreksi animasi sidebar: warna latar sidebar dikembalikan ke warna asli/gelapnya di kedua mode (mode terang tidak lagi sage, teks menu kembali terang seperti aslinya); kunang-kunang mode terang dan lampion mode gelap tetap samar di belakang menu dengan transisi silang halus ~1,15 detik; reduced-motion dihormati; Supabase/akun/data tidak diubah. -->
 <!-- v2.39 Animasi sidebar: kunang-kunang samar di mode terang, lampion samar di mode gelap, transisi silang halus ~1,15 detik; menu tetap terbaca, reduced-motion dihormati, blok CSS/JS senama mudah dicabut; Supabase/akun/data tidak diubah. -->
 <!-- v2.38 Harmonisasi bahasa Kenali Diri dengan suara ARUNIKA DIRI: kami menjadi aku, label dan atribusi seragam, pertanyaan Ritme dan butir Self-Compassion lebih sederhana, panduan bahasa cinta memakai dia; istilah/kategori asli dan redaksi tervalidasi WHO-5 dipertahankan persis; skor, data, fitur, dan animasi terlindung tidak diubah. -->
 <script>
-/* ===== MODE BAHASA / LANGUAGE MODE v2.43 (audit mendalam) =====
+/* ===== MODE BAHASA / LANGUAGE MODE v2.44 (audit mendalam) =====
    Pilihan bahasa tersimpan per perangkat + ikut profil akun (sinkron).
    Teks antarmuka diterjemahkan lewat kamus frasa + pola dinamis; nama
    aplikasi ARUNIKA DIRI dan istilah asli yang sudah Inggris tidak diubah.
@@ -19612,7 +19612,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
     if (quoted && Object.prototype.hasOwnProperty.call(DICT, quoted[2])) {
       return lead + quoted[1] + DICT[quoted[2]] + quoted[3] + trail;
     }
-    var out = core;
+    var out = core.replace(/Simpan salinan agar jurnal & habitmu aman\./g, 'Save a copy so your journal & habits stay safe.');
     /* --- tanggal & waktu --- */
     out = out.replace(/\b(Minggu|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu), (\d{1,2}) (Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember) (\d{4})\b/g,
       function (m, d, n, mo, y) { return DAYS[d] + ', ' + MONTHS[mo] + ' ' + n + ', ' + y; });
@@ -19713,7 +19713,7 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
       .replace(/^(.+) teratas$/, '$1 on top')
       .replace(/^🌟 (.+) (\d+)% teratas$/, '🌟 $1 $2% on top')
       .replace(/^Area yang sedang kulatih: (.+)$/, function (m, a) { return "Area I'm practising: " + (DICT[a] || a); })
-      .replace(/^Area (?!yang sedang kulatih:|I'm practising:)(.+)$/, function (m, a) { return (DICT[a] || a) + ' area'; })
+      .replace(/^Area (?!yang\b|I'm practising:)(.+)$/, function (m, a) { return (DICT[a] || a) + ' area'; })
       .replace(/^Kamu cukup kokoh dalam (.+)\.$/, 'You are fairly solid in $1.')
       .replace(/^Inilah peta batasmu saat ini, (.+)$/, "Here's your boundaries map right now, $1")
       .replace(/^Latihan kecil 7 hari · fokus (.+)$/, function (m, a) { return '7-day small practice · ' + (DICT[a] || a).toLowerCase() + ' focus'; })
@@ -20006,6 +20006,25 @@ const LL_LEGACY_DIMS = ["kata","waktu","hadiah","bantuan","sentuhan","waktu","ka
     var meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
     meta.content = lang === 'en' ? 'A space to grow and know yourself' : 'Ruang Bertumbuh, Mengenal Diri';
+    try {
+      var mlink = document.querySelector('link[rel="manifest"]');
+      if (mlink) {
+        if (lang === 'en') {
+          if (!window.__arunikaManifestEn) {
+            var base = new URL('./', location.href).href;
+            var man = { name:'ARUNIKA DIRI — A Space to Tend to Yourself', short_name:'Arunika Diri',
+              description:'A space to grow and know yourself', lang:'en', start_url:base, scope:base,
+              display:'standalone', background_color:'#F4F0E8', theme_color:'#263038', orientation:'any',
+              icons:[{src:base+'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},
+                     {src:base+'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},
+                     {src:base+'icon-maskable-192.png',sizes:'192x192',type:'image/png',purpose:'maskable'},
+                     {src:base+'icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}] };
+            window.__arunikaManifestEn = URL.createObjectURL(new Blob([JSON.stringify(man)], {type:'application/manifest+json'}));
+          }
+          mlink.href = window.__arunikaManifestEn;
+        } else { mlink.href = './manifest.json'; }
+      }
+    } catch (e) {}
     if (lang === 'en') translateTree(document.body); else restoreTree();
     injectSelector();
     storeLangForSw();

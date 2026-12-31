@@ -3018,6 +3018,69 @@
     /* ===== akhir ANIMASI SIDEBAR v2.41 (CSS) ===== */
   </style>
   <script src="./vendor/supabase.js"></script>
+
+  <!-- v2.45 Tata letak HP: Rencana 3 Bulan bertumpuk, judul panjang membungkus (tidak terpotong), chip geser berpetunjuk fade. Desktop/tablet dipertahankan. -->
+  <style>
+    /* --- Rencana 3 Bulan: baris chip/ikon, judul selebar kartu, baris meta --- */
+    .qg-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:6px}
+    .qg-area{order:1;white-space:nowrap}
+    .qg-pace{order:2;white-space:nowrap}
+    .qg-pct{order:3;white-space:nowrap}
+    .qg-sync-countdown{order:4;white-space:nowrap;margin-left:auto}
+    .qg-head .v2-item-menu-btn{order:5}
+    .qg-del{order:6}
+    .qg-title{order:7;flex:1 1 100%;min-width:0;overflow-wrap:anywhere;line-height:1.35;margin-top:4px}
+    .qg-note{order:8;flex:1 1 100%;min-width:0;overflow-wrap:anywhere;line-height:1.5}
+    .qg-date{order:9;flex:1 1 100%;white-space:nowrap;margin-top:4px}
+    .cal-day-main,.cal-day-cd{min-width:0}
+    @media (max-width:640px){
+      .qg-card{padding:16px !important}
+      .qg-head .v2-item-menu-btn{order:3;margin-left:auto}
+      .qg-del{order:4}
+      .qg-title{order:5}
+      .qg-note{order:6}
+      .qg-date{order:7;flex:0 1 auto;margin-top:6px}
+      .qg-pct{order:8;margin-top:6px}
+      .qg-sync-countdown{order:9;margin-top:6px;min-width:0}
+      /* Judul tulisan pengguna: membungkus, tidak disembunyikan elipsis */
+      .sched-title,.sched-note,.todo-title,.matrix-title,.quick-habit-name,
+      .home-agenda-title,.mo-habit-name,.mo-plan-title,.cd-title,.ss-release-title,
+      .cal-day-main,.cal-day-cd,.cal-day-todo,.cal-day-memory-title,.wk-mood-label{
+        white-space:normal !important;overflow:visible !important;
+        text-overflow:clip !important;overflow-wrap:anywhere;line-height:1.35}
+      .sched-badges{flex-wrap:wrap !important;overflow:visible !important}
+      .sched-row{gap:6px !important;align-items:flex-start !important}
+      .sched-time{min-width:42px !important}
+      .hp-quickhabit .space-y-1\.5{grid-template-columns:1fr !important}
+      .hp-agenda-row-main{flex-direction:column !important;align-items:flex-start !important;gap:2px !important}
+      .hp-agenda-row-main>div:last-child{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere}
+      .cd-head{padding-right:40px !important}
+      .ss-release-card{align-items:flex-start !important}
+      .matrix-item{align-items:flex-start !important}
+      /* Evaluasi Mingguan: 4+3 agar label mood utuh terbaca */
+      .wk-mood-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+      /* Panduan: tombol pintasan tidak saling tumpang tindih */
+      .gd-sec .gd-goto{margin:0 !important;min-height:44px;line-height:1.25;
+        flex:0 1 auto;position:static !important;white-space:normal}
+      /* Baris chip geser: fade tepi kanan + ruang intip sebagai petunjuk geser */
+      #mainContent div:has(>.sched-cat-chip),.hp-jumpbar{
+        -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 30px),transparent 100%);
+        mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 30px),transparent 100%);
+        padding-right:30px !important;scroll-padding-right:30px;scroll-snap-type:x proximity}
+      #mainContent div:has(>.sched-cat-chip)>*,.hp-jump-chip{scroll-snap-align:start}
+      .hp-jump-chip{white-space:nowrap}
+    }
+    @media (max-width:380px){
+      .qg-sync-countdown{font-size:10.5px !important;padding-left:7px !important;padding-right:7px !important}
+      .qg-date{font-size:10.5px !important}
+    }
+    /* Pengaturan: footer bebas dari tombol melayang Traktir Kopi di akhir guliran */
+    @media (max-width:767px){
+      body:has(#kopiFab.show) footer{
+        padding-bottom:calc(176px + env(safe-area-inset-bottom,0px)) !important;
+        padding-right:92px !important}
+    }
+  </style>
 </head>
 <body>
   <div id="v2BootSkeleton" aria-hidden="true" style="position:fixed;inset:0;z-index:300;background:#F4F0E8;padding:28px;display:grid;gap:16px;align-content:start">
@@ -5683,22 +5746,16 @@
                 const linkedHabits = g.linkedHabitIds || [];
                 const isAddingMs = qAddingMsForGoal === g.id;
                 return `
-                  <div class="card p-5 space-y-4">
-                    <div class="flex flex-wrap items-start justify-between gap-3">
-                      <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                          <span class="badge" style="background: ${area.bg}; color: ${area.color};">${area.emoji} ${escapeHtml(area.label)}</span>
-                          <span class="badge !text-[10px]" style="background: ${gPace.bg}; color: ${gPace.color};">${gPace.status}</span>
-                          <span class="text-[11px] font-semibold" style="color: var(--text-3);">Target: ${g.targetDate}</span>
-                          <span class="badge" style="background: var(--mint-bg); color: var(--mint-solid);">${pct}%</span>
-                        </div>
-                        <h3 class="font-extrabold text-base">${escapeHtml(g.title)}</h3>
-                        ${g.note ? `<p class="text-xs mt-0.5" style="color: var(--text-2);">${escapeHtml(g.note)}</p>` : ''}
-                      </div>
-                      <div class="flex items-center gap-1.5">
-                        <button class="qg-sync-countdown btn-secondary !py-1 !px-2.5 !text-[11px]" data-id="${escapeHtml(String(g.id))}" ${inCountdown?'disabled':''}>${inCountdown?'✓ Di Hitung Mundur':'⏳ Ke Hitung Mundur'}</button>
-                        <button class="qg-del p-1.5 opacity-60 hover:opacity-100" data-id="${escapeHtml(String(g.id))}" style="color: var(--text-3);" title="Hapus target"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                      </div>
+                  <div class="card p-5 space-y-4 qg-card">
+                    <div class="qg-head">
+                      <span class="badge qg-area" style="background: ${area.bg}; color: ${area.color};">${area.emoji} ${escapeHtml(area.label)}</span>
+                      <span class="badge !text-[10px] qg-pace" style="background: ${gPace.bg}; color: ${gPace.color};">${gPace.status}</span>
+                      <span class="badge qg-pct" style="background: var(--mint-bg); color: var(--mint-solid);">${pct}%</span>
+                      <button class="qg-sync-countdown btn-secondary !py-1 !px-2.5 !text-[11px]" data-id="${escapeHtml(String(g.id))}" ${inCountdown?'disabled':''}>${inCountdown?'✓ Di Hitung Mundur':'⏳ Ke Hitung Mundur'}</button>
+                      <button class="qg-del p-1.5 opacity-60 hover:opacity-100" data-id="${escapeHtml(String(g.id))}" style="color: var(--text-3);" title="Hapus target"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                      <h3 class="font-extrabold text-base qg-title">${escapeHtml(g.title)}</h3>
+                      ${g.note ? `<p class="text-xs qg-note" style="color: var(--text-2);">${escapeHtml(g.note)}</p>` : ''}
+                      <span class="text-[11px] font-semibold qg-date" style="color: var(--text-3);">🎯 Target: ${(() => { const d = parseDateKey(g.targetDate); return isNaN(d) ? escapeHtml(g.targetDate || '') : d.getDate() + ' ' + MONTHS_ID[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear(); })()}</span>
                     </div>
 
                     <div class="relative w-full h-2 rounded-full overflow-hidden" style="background: var(--surface-3);">
@@ -6066,7 +6123,7 @@
                   <div class="space-y-1.5">
                     ${todayHabits.slice(0, 6).map(h => {
                       const checked = !!todayLog[h.id];
-                      return `<button class="quick-habit-row w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left border transition hover:opacity-90" data-hid="${escapeHtml(String(h.id))}" style="background: ${checked ? 'var(--mint-soft)' : 'var(--surface-2)'}; border-color: ${checked ? '#2E7D5B' : 'var(--border)'};"><span class="custom-check ${checked ? 'checked check-pop' : ''}">${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</span><span class="text-sm flex-1 truncate ${checked ? 'line-through opacity-65' : 'font-medium'}">${escapeHtml(h.emoji)} ${escapeHtml(h.name)}</span></button>`;
+                      return `<button class="quick-habit-row w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left border transition hover:opacity-90" data-hid="${escapeHtml(String(h.id))}" style="background: ${checked ? 'var(--mint-soft)' : 'var(--surface-2)'}; border-color: ${checked ? '#2E7D5B' : 'var(--border)'};"><span class="custom-check ${checked ? 'checked check-pop' : ''}">${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</span><span class="text-sm flex-1 truncate quick-habit-name ${checked ? 'line-through opacity-65' : 'font-medium'}">${escapeHtml(h.emoji)} ${escapeHtml(h.name)}</span></button>`;
                     }).join('')}
                     ${extraHabits > 0 ? `<button type="button" class="w-full text-center text-[11px] font-bold pt-1.5 hover:underline" style="color: var(--text-2);" data-goto="habits">+${extraHabits} habit lainnya →</button>` : ''}
                   </div>
@@ -6086,7 +6143,7 @@
                     ${todaySched.slice(0, 5).map(it => {
                       const cat = getCat(it.category);
                       const isConf = conflicts.has(it.id);
-                      return `<div class="p-3 rounded-xl border flex items-center gap-2.5" style="background: var(--surface-2); border-color: ${isConf ? 'var(--danger-solid)' : 'var(--border)'};"><button type="button" class="home-sched-toggle custom-check !w-5 !h-5 flex-shrink-0 ${it.done ? 'checked' : ''}" data-id="${escapeHtml(String(it.id))}" aria-label="Tandai agenda selesai">${it.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button><div class="min-w-0 flex-1"><div class="text-xs font-bold" style="color: ${isConf?'var(--danger-solid)':'var(--text-2)'};">${escapeHtml(it.start)} – ${escapeHtml(it.end)}</div><div class="text-sm font-semibold truncate ${it.done?'line-through opacity-60':''}">${escapeHtml(it.title)}</div></div><span class="badge !text-[10px] flex-shrink-0" style="background: ${cat.bg}; color: ${cat.color};">${cat.label}</span></div>`;
+                      return `<div class="p-3 rounded-xl border flex items-center gap-2.5" style="background: var(--surface-2); border-color: ${isConf ? 'var(--danger-solid)' : 'var(--border)'};"><button type="button" class="home-sched-toggle custom-check !w-5 !h-5 flex-shrink-0 ${it.done ? 'checked' : ''}" data-id="${escapeHtml(String(it.id))}" aria-label="Tandai agenda selesai">${it.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button><div class="min-w-0 flex-1"><div class="text-xs font-bold" style="color: ${isConf?'var(--danger-solid)':'var(--text-2)'};">${escapeHtml(it.start)} – ${escapeHtml(it.end)}</div><div class="text-sm font-semibold truncate home-agenda-title ${it.done?'line-through opacity-60':''}">${escapeHtml(it.title)}</div></div><span class="badge !text-[10px] flex-shrink-0" style="background: ${cat.bg}; color: ${cat.color};">${cat.label}</span></div>`;
                     }).join('')}
                     ${extraSched > 0 ? `<button type="button" class="w-full text-center text-[11px] font-bold pt-1.5 hover:underline" style="color: var(--text-2);" data-goto="schedule">+${extraSched} agenda lainnya →</button>` : ''}
                   </div>
@@ -6882,10 +6939,10 @@
                       ${list.length === 0 ? `<div class="text-xs py-5 text-center border border-dashed rounded-xl" style="color: var(--text-3); border-color: var(--border-strong);">Lepas tugas di sini</div>` : list.map(t => {
                         const overdue = !t.done && t.due && t.due < todayKey;
                         return `
-                          <div class="drag-item p-2.5 rounded-xl border flex items-center gap-2" draggable="true" data-id="${escapeHtml(String(t.id))}" style="background: var(--surface-2); border-color: ${overdue ? 'var(--danger-solid)' : 'var(--border)'};">
+                          <div class="drag-item matrix-item p-2.5 rounded-xl border flex items-center gap-2" draggable="true" data-id="${escapeHtml(String(t.id))}" style="background: var(--surface-2); border-color: ${overdue ? 'var(--danger-solid)' : 'var(--border)'};">
                             <button class="todo-toggle custom-check !w-5 !h-5 flex-shrink-0 ${t.done ? 'checked' : ''}" data-id="${escapeHtml(String(t.id))}">${t.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</button>
                             <div class="flex-1 min-w-0">
-                              <div class="text-xs font-medium truncate ${t.done ? 'line-through opacity-55' : ''}">${t.goalId ? '🧭 ' : ''}${escapeHtml(t.text)}</div>
+                              <div class="text-xs font-medium truncate matrix-title ${t.done ? 'line-through opacity-55' : ''}">${t.goalId ? '🧭 ' : ''}${escapeHtml(t.text)}</div>
                               ${t.due ? `<div class="text-[9.5px] font-semibold mt-0.5" style="color: ${overdue ? 'var(--danger-solid)' : 'var(--text-3)'};">📅 ${t.due}${overdue ? ' • Lewat dari rencana' : ''}</div>` : ''}
                             </div>
                             ${!t.done ? `<button type="button" class="matrix-focus p-1 rounded-lg opacity-60 hover:opacity-100 flex-shrink-0" data-id="${escapeHtml(String(t.id))}" title="Mulai Pomodoro" style="color: var(--mint-solid);"><i data-lucide="play" class="w-3 h-3"></i></button>` : ''}
@@ -7140,10 +7197,10 @@
                 <button type="button" class="cd-edit p-1 opacity-55 hover:opacity-100" data-id="${escapeHtml(String(cd.id))}" title="Edit countdown" style="color: var(--text-2);"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                 <button type="button" class="cd-del p-1 opacity-55 hover:opacity-100" data-id="${escapeHtml(String(cd.id))}" title="Hapus countdown" style="color: var(--text-3);"><i data-lucide="x" class="w-4 h-4"></i></button>
               </div>
-              <div class="flex items-center gap-3 pr-12">
+              <div class="flex items-center gap-3 pr-12 cd-head">
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl flex-shrink-0" style="background: ${bg};">${escapeHtml(cd.emoji || '🎯')}</div>
                 <div class="min-w-0">
-                  <div class="font-bold text-sm truncate">${escapeHtml(cd.title)}</div>
+                  <div class="font-bold text-sm truncate cd-title">${escapeHtml(cd.title)}</div>
                   <div class="text-xs" style="color: var(--text-3);">${formatLongDate(cd.date)}</div>
                 </div>
               </div>
@@ -7456,8 +7513,8 @@
                     <span class="text-[10px]" style="color: var(--text-3);">Centang untuk GCal</span>
                   </div>
                   ${daySched.length === 0 ? `<p class="text-xs" style="color: var(--text-3);">Tidak ada agenda.</p>` : daySched.map(s => `
-                    <div class="p-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs" style="background: var(--surface-2); border-color: ${s.syncGCal ? 'var(--sky-solid)' : 'var(--border)'};">
-                      <div class="min-w-0 truncate">
+                    <div class="p-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs cal-day-row" style="background: var(--surface-2); border-color: ${s.syncGCal ? 'var(--sky-solid)' : 'var(--border)'};">
+                      <div class="min-w-0 truncate cal-day-main">
                         <strong style="color: var(--text-2);">${escapeHtml(s.start)}</strong> — <span class="${s.done?'line-through opacity-60':'font-semibold'}">${escapeHtml(s.title)}</span>
                       </div>
                       ${s.syncGCal ? `<a href="${buildGCalEventUrl(selectedCalendarDay, s, false)}" target="_blank" rel="noopener noreferrer" title="Terkonfirmasi Google Kalender — klik untuk membuka" class="shrink-0 text-xs" style="color: var(--sky-solid);">🔔</a>` : ''}
@@ -7471,7 +7528,7 @@
                     <div class="text-xs font-bold" style="color: var(--text-2);">Countdown (${dayCds.length})</div>
                     ${dayCds.map(cd => `
                       <div class="p-2.5 rounded-xl border flex items-center justify-between gap-2" style="background: var(--peach-bg); border-color: ${cd.syncGCal ? 'var(--sky-solid)' : 'transparent'};">
-                        <div class="text-xs font-bold truncate">${escapeHtml(cd.emoji || '🎯')} ${escapeHtml(cd.title)}</div>
+                        <div class="text-xs font-bold truncate cal-day-cd">${escapeHtml(cd.emoji || '🎯')} ${escapeHtml(cd.title)}</div>
                         ${cd.syncGCal ? `<a href="${buildGCalEventUrl(cd.date, { title: (cd.emoji||'') + ' ' + cd.title, note: cd.note }, true)}" target="_blank" rel="noopener noreferrer" title="Terkonfirmasi Google Kalender — klik untuk membuka" class="shrink-0 text-xs" style="color: var(--sky-solid);">🔔</a>` : ''}
                       </div>
                     `).join('')}
@@ -7483,7 +7540,7 @@
                   <div class="space-y-1.5">
                     <div class="text-xs font-bold" style="color: var(--text-2);">To-Do Jatuh Tempo (${dayTodos.length})</div>
                     <ul class="space-y-1 text-xs">
-                      ${dayTodos.map(t => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background: #7A54B5;"></span><span class="${t.done?'line-through opacity-55':''}">${escapeHtml(t.text)}</span></li>`).join('')}
+                      ${dayTodos.map(t => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background: #7A54B5;"></span><span class="cal-day-todo ${t.done?'line-through opacity-55':''}">${escapeHtml(t.text)}</span></li>`).join('')}
                     </ul>
                   </div>
                 ` : ''}
@@ -7494,7 +7551,7 @@
                     <div class="text-xs font-bold" style="color: var(--text-2);">Kartu Memori (${dayFreeJournals.length})</div>
                     ${dayFreeJournals.map(fj => `
                       <button type="button" class="cal-open-memory w-full text-left p-2.5 rounded-xl border transition hover:opacity-90" data-mid="${fj.id}" style="background: var(--surface-2); border-color: var(--border);">
-                        <div class="text-[11px] font-bold truncate" style="font-family: 'Lora', Georgia, serif;">🪶 ${escapeHtml(fj.title || 'Catatan Tanpa Judul')}</div>
+                        <div class="text-[11px] font-bold truncate cal-day-memory-title" style="font-family: 'Lora', Georgia, serif;">🪶 ${escapeHtml(fj.title || 'Catatan Tanpa Judul')}</div>
                         <div class="text-[10.5px] italic truncate opacity-75" style="font-family: 'Lora', Georgia, serif;">“${escapeHtml((fj.body || '').slice(0, 60))}”</div>
                       </button>
                     `).join('')}
@@ -8403,11 +8460,11 @@
                   const seal = ssGetSeal(l.seal);
                   const st = ssStatusBadge(l.status);
                   return `
-                    <div class="card p-4 flex items-center justify-between gap-3">
+                    <div class="card p-4 flex items-center justify-between gap-3 ss-release-card">
                       <div class="flex items-center gap-3 min-w-0">
                         <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:${env.bg};"><span class="ss-seal" style="width:26px;height:26px;font-size:11px;">${seal.icon}</span></div>
                         <div class="min-w-0">
-                          <div class="font-bold text-sm truncate ${state.silentPrivacyBlur?'ss-blur':''}">${escapeHtml(l.title || 'Tanpa Judul')}</div>
+                          <div class="font-bold text-sm truncate ss-release-title ${state.silentPrivacyBlur?'ss-blur':''}">${escapeHtml(l.title || 'Tanpa Judul')}</div>
                           <div class="text-[11px] flex items-center gap-1.5" style="color: var(--text-3);">
                             <span class="px-1.5 py-0.5 rounded-full font-bold ${st.cls}">${st.label}</span>
                             <span>${(l.createdAt || '').slice(0, 10)}</span>
@@ -8774,7 +8831,7 @@
         const dayNames = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
         const todayKey = toDateKey();
         return `
-          <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
+          <div class="grid grid-cols-7 gap-1.5 sm:gap-2 wk-mood-grid">
             ${weekKeys.map((dk, idx) => {
               const j = (state.journals && state.journals[dk]) || {};
               const m = MOODS.find(x => x.id === j.mood);
@@ -8787,7 +8844,7 @@
                   <span class="text-[10.5px] font-bold" style="color: ${isToday ? 'var(--mint-solid)' : 'var(--text-3)'};">${dayNames[idx]}</span>
                   <span class="text-[10px] font-semibold opacity-70" style="color: var(--text-2);">${dayNum}</span>
                   <span class="text-xl leading-none my-0.5">${m ? m.emoji : '·'}</span>
-                  <span class="text-[10px] font-bold leading-tight truncate w-full px-0.5" style="color: ${m ? m.color : 'var(--text-3)'};">${m ? escapeHtml(m.label) : '-'}</span>
+                  <span class="text-[10px] font-bold leading-tight truncate w-full px-0.5 wk-mood-label" style="color: ${m ? m.color : 'var(--text-3)'};">${m ? escapeHtml(m.label) : '-'}</span>
                 </div>
               `;
             }).join('')}
@@ -8951,7 +9008,7 @@
           </div>`;
         const box = (t, d) => `<div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border);"><strong style="color: var(--text);">${t}</strong> ${d}</div>`;
         const grid2 = items => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${items.map(i => box(i[0], i[1])).join('')}</div>`;
-        const goto = (v, label) => `<button type="button" class="btn-secondary !py-1 !px-3 text-xs" data-goto="${v}">${label} →</button>`;
+        const goto = (v, label) => `<button type="button" class="btn-secondary gd-goto !py-1 !px-3 text-xs" data-goto="${v}">${label} →</button>`;
         const faq = (q, a) => `<details class="rounded-xl border p-3.5" style="background: var(--surface-2); border-color: var(--border);"><summary class="font-bold cursor-pointer select-none" style="color: var(--text);">${q}</summary><p class="mt-2">${a}</p></details>`;
         return `
           <style>.gd-sec summary::-webkit-details-marker{display:none}.gd-sec summary{list-style:none}</style><div class="max-w-4xl mx-auto space-y-4">
@@ -10573,7 +10630,7 @@
                     ${habitRank.slice(0, 8).map(hr => `
                       <div>
                         <div class="flex items-center justify-between text-xs mb-1">
-                          <span class="font-semibold truncate pr-2">${escapeHtml(hr.emoji)} ${escapeHtml(hr.name)}</span>
+                          <span class="font-semibold truncate pr-2 mo-habit-name">${escapeHtml(hr.emoji)} ${escapeHtml(hr.name)}</span>
                           <span class="shrink-0 font-bold" style="color: var(--text-2);">${hr.cnt}/${hr.targetCnt} <span class="opacity-65">(${hr.pct}%)</span></span>
                         </div>
                         <div class="h-2 rounded-full overflow-hidden" style="background: var(--surface-2);">
@@ -10664,7 +10721,7 @@
                       return `
                         <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border);">
                           <div class="flex items-center justify-between gap-2 text-xs mb-1">
-                            <span class="font-bold truncate">${escapeHtml(p.title)}</span>
+                            <span class="font-bold truncate mo-plan-title">${escapeHtml(p.title)}</span>
                             <span class="shrink-0 font-bold" style="color: var(--mint-solid);">${pct}%</span>
                           </div>
                           <div class="h-1.5 rounded-full overflow-hidden mb-1" style="background: var(--surface);">
@@ -15610,12 +15667,10 @@
             const eyebrow = card.querySelector?.(':scope > div.tracking-widest');
             const src = h2 || eyebrow;
             if (!src) return;
-            let label = src.textContent.replace(/[^\p{L}\p{N} &/-]/gu, '').replace(/\s+/g, ' ').trim();
-            label = label.split('—')[0].trim();
+            let label = src.textContent.split('—')[0].replace(/[^\p{L}\p{N} &/-]/gu, '').replace(/\s+/g, ' ').trim();
             if (/Pertanyaan/.test(label)) label = 'FAQ';
             else if (/Tips/.test(label)) label = 'Tips';
             else if (/Pintasan/.test(label)) label = 'Pintasan';
-            if (label.length > 20) label = label.slice(0, 20).trim() + '…';
             if (label) items.push([label, card]);
           });
           if (items.length) {

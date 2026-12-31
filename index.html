@@ -3019,7 +3019,7 @@
   </style>
   <script src="./vendor/supabase.js"></script>
 
-  <!-- v2.45 Tata letak HP: Rencana 3 Bulan bertumpuk, judul panjang membungkus (tidak terpotong), chip geser berpetunjuk fade. Desktop/tablet dipertahankan. -->
+  <!-- v2.46 Dialog data sebelum masuk: pilihan diingat per akun; snapshot sama tidak ditawarkan berulang. v2.45 Tata letak HP: Rencana 3 Bulan bertumpuk, judul panjang membungkus (tidak terpotong), chip geser berpetunjuk fade. Desktop/tablet dipertahankan. -->
   <style>
     /* --- Rencana 3 Bulan: baris chip/ikon, judul selebar kartu, baris meta --- */
     .qg-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:6px}
@@ -15094,12 +15094,119 @@
       }
       async function v2OfferGuestMerge(user) {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ruanghari_planner_v1');
-          if (!raw) return;
-          const guest = JSON.parse(raw);
-          if (!v2ValidateStateShape(guest).ok) return;
+          if (!user?.id) return;
+          const guestKeys = [STORAGE_KEY, 'ruanghari_planner_v1'];
+          const snapshots = [];
+          guestKeys.forEach(key => {
+            const raw = localStorage.getItem(key);
+            if (!raw) return;
+            try {
+              const guest = JSON.parse(raw);
+              if (v2ValidateStateShape(guest).ok) snapshots.push({ key, guest: mergeStateWithDefault(guest) });
+            } catch (e) {}
+          });
+          if (!snapshots.length) return;
+
+          const arrayKeys = ['habits', 'todos', 'countdowns', 'routines', 'freeJournals', 'silentLetters', 'pelukLetters', 'quarterlyPlans', 'timeCapsules', 'customCategories', 'customQuotes', 'scheduleTemplates', 'silentCustomCategories', 'winLog'];
+          const objectKeys = ['habitLogs', 'mits', 'weeklyReviews', 'monthlyReviews', 'shutdownLogs'];
+          // Gabungkan snapshot tamu lama + baru tanpa menggandakan ID yang sama.
+          const guest = mergeStateWithDefault({});
+          snapshots.forEach(({ guest: g }) => {
+            arrayKeys.forEach(key => {
+              const ids = new Set((guest[key] || []).map(x => x.id));
+              (g[key] || []).forEach(item => { if (item && !ids.has(item.id)) guest[key].push(item); });
+            });
+            objectKeys.forEach(key => Object.entries(g[key] || {}).forEach(([day, v]) => { if (!guest[key][day]) guest[key][day] = v; }));
+            Object.entries(g.jarScrolls || {}).forEach(([mood, arr]) => {
+              guest.jarScrolls[mood] = guest.jarScrolls[mood] || [];
+              (arr || []).forEach(t => { if (!guest.jarScrolls[mood].includes(t)) guest.jarScrolls[mood].push(t); });
+            });
+            if (g.brainDump && !String(guest.brainDump || '').includes(g.brainDump)) guest.brainDump = [guest.brainDump, g.brainDump].filter(Boolean).join('\n');
+            Object.entries(g.schedules || {}).forEach(([day, items]) => {
+              guest.schedules[day] = guest.schedules[day] || [];
+              const ids = new Set(guest.schedules[day].map(x => x.id));
+              (items || []).forEach(it => { if (it && !ids.has(it.id)) guest.schedules[day].push(it); });
+            });
+            Object.entries(g.journals || {}).forEach(([day, j]) => { if (!guest.journals[day]) guest.journals[day] = j; });
+          });
+
+          // Data contoh bawaan yang tersimpan sebelum masuk bukan data tamu.
+          // Buang item ber-ID bawaan agar dialog tidak muncul hanya karena
+          // snapshot default dibuat ulang setelah pembaruan/logout.
+          const defaults = createDefaultState();
+          arrayKeys.forEach(key => {
+            const defaultIds = new Set((defaults[key] || []).map(x => x.id));
+            guest[key] = (guest[key] || []).filter(item => item && !defaultIds.has(item.id));
+          });
+          Object.entries(guest.schedules || {}).forEach(([day, items]) => {
+            const defaultIds = new Set(Object.values(defaults.schedules || {}).flat().map(x => x.id));
+            guest.schedules[day] = (items || []).filter(it => it && !defaultIds.has(it.id));
+            if (!guest.schedules[day].length) delete guest.schedules[day];
+          });
+          Object.entries(guest.jarScrolls || {}).forEach(([mood, arr]) => {
+            const defaultIds = new Set((defaults.jarScrolls?.[mood] || []).map(x => x.id || x.text || x));
+            guest.jarScrolls[mood] = (arr || []).filter(t => !defaultIds.has(t?.id || t?.text || t));
+          });
+
           const summary = v2StateSummary(guest);
-          if (/^0 habit • 0 tugas/.test(summary)) return;
+          const hasGuestData = arrayKeys.some(key => (guest[key] || []).length)
+            || objectKeys.some(key => Object.keys(guest[key] || {}).length)
+            || Object.keys(guest.schedules || {}).length
+            || Object.keys(guest.journals || {}).length
+            || Object.values(guest.jarScrolls || {}).some(arr => (arr || []).length)
+            || !!guest.brainDump;
+          if (!hasGuestData) {
+            snapshots.forEach(({ key }) => localStorage.removeItem(key));
+            return;
+          }
+
+          // Sidik hanya dari identitas item yang bisa digabungkan. Snapshot yang
+          // sama tidak ditawarkan lagi; item tamu yang benar-benar baru mengubah sidik.
+          const identity = [];
+          arrayKeys.forEach(key => (guest[key] || []).forEach(item => { if (item?.id) identity.push(`${key}:${item.id}`); }));
+          objectKeys.forEach(key => Object.keys(guest[key] || {}).forEach(day => identity.push(`${key}:${day}`)));
+          Object.entries(guest.schedules || {}).forEach(([day, items]) => (items || []).forEach(it => { if (it?.id) identity.push(`schedules:${day}:${it.id}`); }));
+          Object.keys(guest.journals || {}).forEach(day => identity.push(`journals:${day}`));
+          Object.entries(guest.jarScrolls || {}).forEach(([mood, arr]) => (arr || []).forEach(t => identity.push(`jar:${mood}:${t?.id || t?.text || t}`)));
+          if (guest.brainDump) identity.push(`brainDump:${guest.brainDump}`);
+          identity.sort();
+          let hash = 0xcbf29ce484222325n;
+          const identityText = identity.join('|');
+          for (let i = 0; i < identityText.length; i++) {
+            hash ^= BigInt(identityText.charCodeAt(i));
+            hash = (hash * 0x100000001b3n) & 0xffffffffffffffffn;
+          }
+          const fingerprint = `${identity.length}:${hash.toString(16)}`;
+          const decisionKey = `arunika_guest_merge_decision_v1_${user.id}`;
+          const remember = (choice) => {
+            try { localStorage.setItem(decisionKey, JSON.stringify({ fingerprint, choice, at: new Date().toISOString() })); } catch (e) {}
+          };
+          try {
+            const prior = JSON.parse(localStorage.getItem(decisionKey) || 'null');
+            if (prior?.fingerprint === fingerprint && (prior.choice === 'merge' || prior.choice === 'skip')) return;
+          } catch (e) {}
+
+          // Migrasi snapshot lama: bila semua itemnya sudah ada di akun, ini sisa
+          // merge sebelumnya (termasuk kunci legacy), bukan data tamu baru.
+          const alreadyInAccount = identity.length > 0
+            && arrayKeys.every(key => {
+              const ids = new Set((state[key] || []).map(x => x.id));
+              return (guest[key] || []).every(item => !item?.id || ids.has(item.id));
+            })
+            && objectKeys.every(key => Object.keys(guest[key] || {}).every(day => !!state[key]?.[day]))
+            && Object.entries(guest.schedules || {}).every(([day, items]) => {
+              const ids = new Set((state.schedules?.[day] || []).map(x => x.id));
+              return (items || []).every(it => !it?.id || ids.has(it.id));
+            })
+            && Object.keys(guest.journals || {}).every(day => !!state.journals?.[day])
+            && Object.entries(guest.jarScrolls || {}).every(([mood, arr]) => (arr || []).every(t => (state.jarScrolls?.[mood] || []).some(x => (x?.id || x?.text || x) === (t?.id || t?.text || t))))
+            && (!guest.brainDump || String(state.brainDump || '').includes(guest.brainDump));
+          if (alreadyInAccount) {
+            remember('merge');
+            snapshots.forEach(({ key }) => localStorage.removeItem(key));
+            return;
+          }
+
           const choice = await v2Dialog({
             title: 'Ada data sebelum masuk di perangkat ini',
             bodyHtml: `<p>Sebelum masuk, perangkat ini menyimpan data: <strong>${v2Esc(summary)}</strong>.</p>
@@ -15109,31 +15216,31 @@
               { label: 'Tidak usah', value: 'skip' }
             ]
           });
-          if (choice === 'merge') {
-            const g = mergeStateWithDefault(guest);
-            const mergeArr = (key) => {
-              const ids = new Set((state[key] || []).map(x => x.id));
-              (g[key] || []).forEach(item => { if (item && !ids.has(item.id)) state[key].push(item); });
-            };
-            ['habits', 'todos', 'countdowns', 'routines', 'freeJournals', 'silentLetters', 'pelukLetters', 'quarterlyPlans', 'timeCapsules', 'customCategories', 'customQuotes', 'scheduleTemplates', 'silentCustomCategories', 'winLog'].forEach(mergeArr);
-            ['habitLogs', 'mits', 'weeklyReviews', 'monthlyReviews', 'shutdownLogs'].forEach(k => {
-              Object.entries(g[k] || {}).forEach(([day, v]) => { if (!state[k][day]) state[k][day] = v; });
-            });
-            Object.entries(g.jarScrolls || {}).forEach(([mood, arr]) => {
-              state.jarScrolls[mood] = state.jarScrolls[mood] || [];
-              (arr || []).forEach(t => { if (!state.jarScrolls[mood].includes(t)) state.jarScrolls[mood].push(t); });
-            });
-            if (g.brainDump && !String(state.brainDump || '').includes(g.brainDump)) state.brainDump = [state.brainDump, g.brainDump].filter(Boolean).join('\n');
-            Object.entries(g.schedules || {}).forEach(([day, items]) => {
-              state.schedules[day] = state.schedules[day] || [];
-              const ids = new Set(state.schedules[day].map(x => x.id));
-              (items || []).forEach(it => { if (!ids.has(it.id)) state.schedules[day].push(it); });
-            });
-            Object.entries(g.journals || {}).forEach(([day, j]) => { if (!state.journals[day]) state.journals[day] = j; });
-            saveState(); renderCurrentView();
-            showToast('Data sebelum masuk sudah digabungkan ke akunmu. 🌱');
-            localStorage.removeItem(STORAGE_KEY);
-          }
+          if (choice === 'skip') { remember('skip'); return; }
+          if (choice !== 'merge') return;
+          const mergeArr = (key) => {
+            const ids = new Set((state[key] || []).map(x => x.id));
+            (guest[key] || []).forEach(item => { if (item && !ids.has(item.id)) state[key].push(item); });
+          };
+          arrayKeys.forEach(mergeArr);
+          objectKeys.forEach(k => {
+            Object.entries(guest[k] || {}).forEach(([day, v]) => { if (!state[k][day]) state[k][day] = v; });
+          });
+          Object.entries(guest.jarScrolls || {}).forEach(([mood, arr]) => {
+            state.jarScrolls[mood] = state.jarScrolls[mood] || [];
+            (arr || []).forEach(t => { if (!state.jarScrolls[mood].includes(t)) state.jarScrolls[mood].push(t); });
+          });
+          if (guest.brainDump && !String(state.brainDump || '').includes(guest.brainDump)) state.brainDump = [state.brainDump, guest.brainDump].filter(Boolean).join('\n');
+          Object.entries(guest.schedules || {}).forEach(([day, items]) => {
+            state.schedules[day] = state.schedules[day] || [];
+            const ids = new Set(state.schedules[day].map(x => x.id));
+            (items || []).forEach(it => { if (it && !ids.has(it.id)) state.schedules[day].push(it); });
+          });
+          Object.entries(guest.journals || {}).forEach(([day, j]) => { if (!state.journals[day]) state.journals[day] = j; });
+          saveState(); renderCurrentView();
+          remember('merge');
+          snapshots.forEach(({ key }) => localStorage.removeItem(key));
+          showToast('Data sebelum masuk sudah digabungkan ke akunmu. 🌱');
         } catch (e) { console.warn('Guest merge:', e); }
       }
       const _origLogout = performLogout;
